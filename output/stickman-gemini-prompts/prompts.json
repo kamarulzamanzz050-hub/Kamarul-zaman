@@ -1,7 +1,7 @@
 {
   "nama_paket": "Stickman Shorts - Paket Prompt Gambar Gemini",
-  "versi": "1.1",
-  "jumlah_prompt": 258,
+  "versi": "1.2",
+  "jumlah_prompt": 264,
   "kalimat_referensi": "Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.",
   "gaya": {
     "aset": "Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.",
@@ -3118,6 +3118,66 @@
       "nama_file": "anim_04_melambai.png",
       "prompt": "Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, all standing on the same invisible baseline, each frame clearly separated by empty space. The sequence shows a friendly wave, front view:\nFrame 1: standing, arm down by his side, smiling.\nFrame 2: arm raised up, the forearm tilted to the left.\nFrame 3: arm raised up, the forearm tilted to the right.\nFrame 4: arm raised up, the forearm tilted to the left again.\n\nIMPORTANT style match: draw him exactly like the uploaded STIKO master: the body, arm and leg lines are exactly as thick as the head outline (no thicker), the head outline is not heavier than in the master, and the red scarf is wrapped around the neck with ONE short end hanging down (not a bib, not a cape). Only the waving arm changes between frames; the head, body, legs and scarf stay in exactly the same place in every frame.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.\n\nDo not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.",
       "catatan": "Pengganti A04 yang garisnya tebal. Upload master STIKO dulu."
+    },
+    {
+      "id": "Y01",
+      "kategori": "background",
+      "judul": "Jalur pendakian gunung (curam)",
+      "tokoh": [],
+      "rasio": "9:16",
+      "nama_file": "bg_31_jalur_gunung.png",
+      "prompt": "Create a vertical 9:16 background illustration for a stickman animation video: a mountain hiking trail at dawn: in the foreground a wide, flat rocky ledge, behind it a steep rocky slope with a winding path rising toward a distant summit, grey rocks and small tufts of grass, soft orange and blue sky.\n\nThis is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.\n\nArt style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.\n\nDo not include: any readable text, letters, numbers, signs with words, logos or watermark.",
+      "catatan": "Untuk cerita S3. Simpan di assets/backgrounds/"
+    },
+    {
+      "id": "Y02",
+      "kategori": "background",
+      "judul": "Lorong mal",
+      "tokoh": [],
+      "rasio": "9:16",
+      "nama_file": "bg_32_mall.png",
+      "prompt": "Create a vertical 9:16 background illustration for a stickman animation video: a bright, clean shopping mall corridor: a row of shop fronts with blank signboards without text, glass windows, a shiny light floor, potted plants and soft ceiling lights.\n\nThis is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.\n\nArt style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.\n\nDo not include: any readable text, letters, numbers, signs with words, logos or watermark.",
+      "catatan": "Untuk cerita S4. Simpan di assets/backgrounds/"
+    },
+    {
+      "id": "Y03",
+      "kategori": "background",
+      "judul": "Restoran keluarga",
+      "tokoh": [],
+      "rasio": "9:16",
+      "nama_file": "bg_33_restoran.png",
+      "prompt": "Create a vertical 9:16 background illustration for a stickman animation video: a cozy family restaurant interior: wooden tables and chairs, warm hanging lamps, a serving counter in the back, a framed picture without text on the wall.\n\nThis is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.\n\nArt style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.\n\nDo not include: any readable text, letters, numbers, signs with words, logos or watermark.",
+      "catatan": "Untuk cerita S4. Simpan di assets/backgrounds/"
+    },
+    {
+      "id": "Y04",
+      "kategori": "background",
+      "judul": "Lorong rumah depan pintu kamar (malam, tidak seram)",
+      "tokoh": [],
+      "rasio": "9:16",
+      "nama_file": "bg_34_lorong_rumah.png",
+      "prompt": "Create a vertical 9:16 background illustration for a stickman animation video: a simple house hallway at night lit by one warm ceiling lamp: a closed wooden bedroom door on the right, a plain wall, a small shoe rack; calm and homely, not scary.\n\nThis is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.\n\nArt style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.\n\nDo not include: any readable text, letters, numbers, signs with words, logos or watermark.",
+      "catatan": "Untuk cerita S7. Simpan di assets/backgrounds/"
+    },
+    {
+      "id": "Y05",
+      "kategori": "props",
+      "judul": "Papan presentasi kosong",
+      "tokoh": [],
+      "rasio": "1:1",
+      "nama_file": "props_26_papan_presentasi.png",
+      "prompt": "Create a square 1:1 image of a single isolated prop for a stickman animation: a large, completely blank white presentation board (whiteboard) with a thin grey frame, standing on a simple three-legged easel, nothing written on it.\n\nDraw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, brand logos, people or watermark.",
+      "catatan": "Untuk cerita S6. Simpan di assets_src/05_props/"
+    },
+    {
+      "id": "Y06",
+      "kategori": "efek",
+      "judul": "Bayangan monster (siluet)",
+      "tokoh": [],
+      "rasio": "1:1",
+      "nama_file": "efek_27_bayangan_monster.png",
+      "prompt": "Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a huge, spooky but cartoonish monster-like shadow silhouette in solid very dark purple: a round head with messy spiky hair shapes, two long thin arms raised high with clawed fingers, flat silhouette with no inner details and no outline.\n\nKeep it bold and simple, flat solid color, no gradients, no 3D.\n\nBackground: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.\n\nDo not include: any text, letters or numbers, no people, no watermark.",
+      "catatan": "Untuk cerita S8. Simpan di assets_src/05_efek/"
     }
   ],
   "prompt_perbaikan": [

@@ -1,7 +1,7 @@
-Stickman Shorts - Paket Prompt Gambar Gemini (v1.1)
+Stickman Shorts - Paket Prompt Gambar Gemini (v1.2)
 ==============================================================================
 
-Total: 258 prompt gambar siap copy-paste + 15 prompt perbaikan.
+Total: 264 prompt gambar siap copy-paste + 15 prompt perbaikan.
 
 ISI PAKET
   00_MULAI_DISINI.txt        -> baca ini dulu
@@ -16,8 +16,15 @@ ISI PAKET
   09_prompt_perbaikan.txt    -> prompt buat benerin hasil yang meleset
   10_tambahan.txt            -> 35 prompt baru v1.1: pose Emak/Bimo/Pak Bos/Adik/Mira,
                                 pose cerita Stiko, melambai v2
+  11_tambahan_v12.txt        -> 6 prompt baru v1.2: latar jalur gunung, mal, restoran,
+                                lorong rumah, papan presentasi, bayangan monster
   prompts.json / prompts.csv -> semua prompt dalam format data (buat mesin / otomasi
                                 tahap berikutnya; CSV bisa dibuka di Excel / Sheets)
+
+BARU DI v1.2
+  - 11_tambahan_v12.txt: aset yang masih kurang untuk cerita S1-S8: 4 latar (jalur
+    gunung S3, mal & restoran S4, lorong rumah S7), papan presentasi kosong (S6), dan
+    efek bayangan monster (S8).
 
 BARU DI v1.1
   - 10_tambahan.txt: 23 pose tokoh pendukung (Emak 7, Bimo 5, Pak Bos 4, Adik 4,

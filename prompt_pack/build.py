@@ -85,6 +85,12 @@ SECTIONS = {
         "KALIMAT REFERENSI + prompt. Simpan hasilnya di assets_src/02_pose/ (A04B di\n"
         "assets_src/06_frames/anim_04_melambai/), lalu jalankan pipeline aset.",
     ),
+    "11_tambahan_v12": (
+        "11 - TAMBAHAN v1.2 (latar, props & efek yang kurang untuk cerita S1-S8)",
+        "Hasil cek 8 cerita storyboard terhadap aset: 4 latar, 1 props, dan 1 efek yang\n"
+        "belum ada. Tidak perlu upload master (tidak ada tokoh). Simpan dengan nama dari\n"
+        "\"Simpan sebagai\" di folder yang disebut di catatan tiap prompt.",
+    ),
 }
 
 
@@ -189,8 +195,15 @@ ISI PAKET
   09_prompt_perbaikan.txt    -> prompt buat benerin hasil yang meleset
   10_tambahan.txt            -> {counts['10_tambahan']} prompt baru v1.1: pose Emak/Bimo/Pak Bos/Adik/Mira,
                                 pose cerita Stiko, melambai v2
+  11_tambahan_v12.txt        -> {counts['11_tambahan_v12']} prompt baru v1.2: latar jalur gunung, mal, restoran,
+                                lorong rumah, papan presentasi, bayangan monster
   prompts.json / prompts.csv -> semua prompt dalam format data (buat mesin / otomasi
                                 tahap berikutnya; CSV bisa dibuka di Excel / Sheets)
+
+BARU DI v1.2
+  - 11_tambahan_v12.txt: aset yang masih kurang untuk cerita S1-S8: 4 latar (jalur
+    gunung S3, mal & restoran S4, lorong rumah S7), papan presentasi kosong (S6), dan
+    efek bayangan monster (S8).
 
 BARU DI v1.1
   - 10_tambahan.txt: {sum(1 for i in sections['10_tambahan'] if i['tokoh'] != ['STIKO'])} pose tokoh pendukung (Emak 7, Bimo 5, Pak Bos 4, Adik 4,

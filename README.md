@@ -18,11 +18,12 @@
 
 **Download:** [`output/stickman-gemini-prompts.zip`](output/stickman-gemini-prompts.zip)
 
-258 prompt gambar siap copy-paste (+15 prompt perbaikan) untuk Gemini:
+264 prompt gambar siap copy-paste (+15 prompt perbaikan) untuk Gemini:
 6 tokoh original (Stiko, Mira, Bimo, Emak, Pak Bos, Adik), 44 pose, 24 ekspresi,
 30 latar 9:16, 25 props, 26 efek, 10 sprite sheet animasi, 8 cerita storyboard
-(50 adegan), 6 thumbnail, dan (v1.1) 35 prompt tambahan: pose tokoh pendukung,
-pose cerita Stiko, dan animasi melambai v2. Mulai dari `00_MULAI_DISINI.txt`
+(50 adegan), 6 thumbnail, (v1.1) 35 prompt tambahan: pose tokoh pendukung,
+pose cerita Stiko, dan animasi melambai v2, serta (v1.2) 6 prompt latar, props,
+dan efek yang masih kurang untuk cerita S1-S8. Mulai dari `00_MULAI_DISINI.txt`
 di dalam ZIP.
 
 Semua prompt dirakit dari satu sumber data, `prompt_pack/data.py`. Kalau ingin

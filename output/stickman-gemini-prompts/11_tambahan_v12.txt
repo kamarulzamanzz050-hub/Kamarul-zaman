@@ -1,0 +1,86 @@
+==============================================================================
+11 - TAMBAHAN v1.2 (latar, props & efek yang kurang untuk cerita S1-S8)
+==============================================================================
+Hasil cek 8 cerita storyboard terhadap aset: 4 latar, 1 props, dan 1 efek yang
+belum ada. Tidak perlu upload master (tidak ada tokoh). Simpan dengan nama dari
+"Simpan sebagai" di folder yang disebut di catatan tiap prompt.
+
+Jumlah prompt di file ini: 6
+
+------------------------------------------------------------------------------
+[Y01] Jalur pendakian gunung (curam)
+Rasio: 9:16 | Simpan sebagai: bg_31_jalur_gunung.png
+Catatan: Untuk cerita S3. Simpan di assets/backgrounds/
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a mountain hiking trail at dawn: in the foreground a wide, flat rocky ledge, behind it a steep rocky slope with a winding path rising toward a distant summit, grey rocks and small tufts of grass, soft orange and blue sky.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[Y02] Lorong mal
+Rasio: 9:16 | Simpan sebagai: bg_32_mall.png
+Catatan: Untuk cerita S4. Simpan di assets/backgrounds/
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a bright, clean shopping mall corridor: a row of shop fronts with blank signboards without text, glass windows, a shiny light floor, potted plants and soft ceiling lights.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[Y03] Restoran keluarga
+Rasio: 9:16 | Simpan sebagai: bg_33_restoran.png
+Catatan: Untuk cerita S4. Simpan di assets/backgrounds/
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a cozy family restaurant interior: wooden tables and chairs, warm hanging lamps, a serving counter in the back, a framed picture without text on the wall.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[Y04] Lorong rumah depan pintu kamar (malam, tidak seram)
+Rasio: 9:16 | Simpan sebagai: bg_34_lorong_rumah.png
+Catatan: Untuk cerita S7. Simpan di assets/backgrounds/
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a simple house hallway at night lit by one warm ceiling lamp: a closed wooden bedroom door on the right, a plain wall, a small shoe rack; calm and homely, not scary.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[Y05] Papan presentasi kosong
+Rasio: 1:1 | Simpan sebagai: props_26_papan_presentasi.png
+Catatan: Untuk cerita S6. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a large, completely blank white presentation board (whiteboard) with a thin grey frame, standing on a simple three-legged easel, nothing written on it.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Y06] Bayangan monster (siluet)
+Rasio: 1:1 | Simpan sebagai: efek_27_bayangan_monster.png
+Catatan: Untuk cerita S8. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a huge, spooky but cartoonish monster-like shadow silhouette in solid very dark purple: a round head with messy spiky hair shapes, two long thin arms raised high with clawed fingers, flat silhouette with no inner details and no outline.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.

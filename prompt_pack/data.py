@@ -13,7 +13,7 @@ bahasa Inggris); judul, catatan, dan teks layar dalam bahasa Indonesia.
 
 PACK_NAME = "Stickman Shorts - Paket Prompt Gambar Gemini"
 PACK_SLUG = "stickman-gemini-prompts"
-PACK_VERSION = "1.1"
+PACK_VERSION = "1.2"
 
 # ---------------------------------------------------------------------------
 # Potongan gaya yang dipakai berulang (STYLE LOCK)
@@ -1365,6 +1365,67 @@ def build_tambahan():
     return items
 
 
+# ---------------------------------------------------------------------------
+# 11 TAMBAHAN v1.2 — hasil cek cerita S1-S8 terhadap aset (yang belum ada prompt-nya)
+# ---------------------------------------------------------------------------
+
+# (jenis, slug, judul, deskripsi, untuk cerita)
+EXTRA_V12 = [
+    ("background", "jalur_gunung", "Jalur pendakian gunung (curam)",
+     "a mountain hiking trail at dawn: in the foreground a wide, flat rocky ledge, behind it a "
+     "steep rocky slope with a winding path rising toward a distant summit, grey rocks and small "
+     "tufts of grass, soft orange and blue sky", "S3"),
+    ("background", "mall", "Lorong mal",
+     "a bright, clean shopping mall corridor: a row of shop fronts with blank signboards without "
+     "text, glass windows, a shiny light floor, potted plants and soft ceiling lights", "S4"),
+    ("background", "restoran", "Restoran keluarga",
+     "a cozy family restaurant interior: wooden tables and chairs, warm hanging lamps, a serving "
+     "counter in the back, a framed picture without text on the wall", "S4"),
+    ("background", "lorong_rumah", "Lorong rumah depan pintu kamar (malam, tidak seram)",
+     "a simple house hallway at night lit by one warm ceiling lamp: a closed wooden bedroom door "
+     "on the right, a plain wall, a small shoe rack; calm and homely, not scary", "S7"),
+    ("props", "papan_presentasi", "Papan presentasi kosong",
+     "a large, completely blank white presentation board (whiteboard) with a thin grey frame, "
+     "standing on a simple three-legged easel, nothing written on it", "S6"),
+    ("efek", "bayangan_monster", "Bayangan monster (siluet)",
+     "a huge, spooky but cartoonish monster-like shadow silhouette in solid very dark purple: "
+     "a round head with messy spiky hair shapes, two long thin arms raised high with clawed "
+     "fingers, flat silhouette with no inner details and no outline", "S8"),
+]
+V12_NUM = {"background": 31, "props": 26, "efek": 27}
+
+
+def build_tambahan_v12():
+    items, nomor = [], dict(V12_NUM)
+    for n, (jenis, slug, judul, desc, cerita) in enumerate(EXTRA_V12, 1):
+        i = nomor[jenis]
+        nomor[jenis] += 1
+        if jenis == "background":
+            prompt = _join(
+                f"Create a vertical 9:16 background illustration for a stickman animation video: {desc}.",
+                BG_STAGE, BG_STYLE, BG_AVOID)
+            file, rasio, folder = f"bg_{i:02d}_{slug}.png", "9:16", "assets/backgrounds/"
+        elif jenis == "props":
+            prompt = _join(
+                f"Create a square 1:1 image of a single isolated prop for a stickman animation: {desc}.",
+                "Draw it in the same style as the stickman characters: thick uniform black "
+                "outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.",
+                BG_WHITE,
+                "Do not include: any text, letters, numbers, brand logos, people or watermark.")
+            file, rasio, folder = f"props_{i:02d}_{slug}.png", "1:1", "assets_src/05_props/"
+        else:
+            prompt = _join(
+                f"Create a square 1:1 image of a single isolated cartoon effect element for a "
+                f"stickman animation: {desc}.",
+                "Keep it bold and simple, flat solid color, no gradients, no 3D.",
+                BG_GREEN,
+                "Do not include: any text, letters or numbers, no people, no watermark.")
+            file, rasio, folder = f"efek_{i:02d}_{slug}.png", "1:1", "assets_src/05_efek/"
+        items.append(_item(f"Y{n:02d}", jenis, judul, file, rasio, [], prompt,
+                           catatan=f"Untuk cerita {cerita}. Simpan di {folder}"))
+    return items
+
+
 def build_all():
     return {
         "01_karakter": build_karakter(),
@@ -1376,4 +1437,5 @@ def build_all():
         "07_storyboard": build_storyboard(),
         "08_thumbnail": build_thumbnail(),
         "10_tambahan": build_tambahan(),
+        "11_tambahan_v12": build_tambahan_v12(),
     }
