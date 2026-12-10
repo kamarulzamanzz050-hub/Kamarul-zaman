@@ -13,7 +13,7 @@ bahasa Inggris); judul, catatan, dan teks layar dalam bahasa Indonesia.
 
 PACK_NAME = "Stickman Shorts - Paket Prompt Gambar Gemini"
 PACK_SLUG = "stickman-gemini-prompts"
-PACK_VERSION = "1.0"
+PACK_VERSION = "1.1"
 
 # ---------------------------------------------------------------------------
 # Potongan gaya yang dipakai berulang (STYLE LOCK)
@@ -1211,6 +1211,160 @@ FIX_FLIP_NOTE = (
 )
 
 
+# ---------------------------------------------------------------------------
+# 10 TAMBAHAN v1.1 (hasil cek aset: pose tokoh pendukung + pose cerita + A04 v2)
+# ---------------------------------------------------------------------------
+
+# (tokoh, slug, judul, sudut, detail pose)
+EXTRA_POSES = [
+    # EMAK
+    ("emak", "memanggil_sendok", "Emak memanggil sambil pegang sendok sayur", FRONT,
+     "calling out loudly: one hand cupped beside her open mouth, the other hand holding a big soup ladle, eyebrows raised."),
+    ("emak", "angkat_sandal", "Emak angkat sandal (aura galak)", TQ,
+     "raising a flip-flop sandal high above her head in one hand, the other hand on her hip, furious narrowed eyes, a dark purple angry aura glowing around her whole body."),
+    ("emak", "tangan_bersilang_puas", "Emak tangan bersilang, puas", FRONT,
+     "arms crossed over her chest, chin raised, eyes half closed with a satisfied smug smile."),
+    ("emak", "facepalm", "Emak facepalm", FRONT,
+     "one hand covering her face, head tilted down, sighing, the other arm hanging loosely."),
+    ("emak", "tertawa", "Emak tertawa", FRONT,
+     "laughing heartily, one hand covering her mouth, eyes closed as happy arcs, body leaning back slightly."),
+    ("emak", "pukul_panci", "Emak memukul panci (bangunin)", FRONT,
+     "banging a small cooking pot held in one hand with a metal spoon in the other hand, mouth wide open shouting, determined eyes."),
+    ("emak", "mengaduk_masak", "Emak memasak (mengaduk)", SIDE,
+     "cooking: holding a cooking pot at waist height with one hand and stirring it with a long wooden spoon in the other, calm content face, a little steam rising from the pot."),
+    # BIMO
+    ("bimo", "makan_pipi_penuh", "Bimo makan, pipi penuh", FRONT,
+     "eating greedily: both cheeks stuffed full and round, a fried snack held in each hand, happy squinting eyes."),
+    ("bimo", "mind_blown", "Bimo takjub (mind-blown)", FRONT,
+     "amazed: both hands on the sides of his head, eyes wide open, mouth a big open O, small burst lines around his head."),
+    ("bimo", "melambai", "Bimo melambai", FRONT,
+     "waving hello with one arm raised high, big open grin."),
+    ("bimo", "jempol", "Bimo dua jempol", FRONT,
+     "giving two thumbs up with both arms forward, wide grin, one eye winking."),
+    ("bimo", "kaget", "Bimo kaget", FRONT,
+     "jumping back in shock: both arms raised, eyes huge, mouth a big O, his cap popping slightly up off his head."),
+    # PAK BOS
+    ("pakbos", "bersilang_marah", "Pak Bos tangan bersilang, marah", FRONT,
+     "arms crossed, deep frown, eyebrows angled down, mustache bristling, tapping one foot."),
+    ("pakbos", "senyum_palsu", "Pak Bos senyum palsu", TQ,
+     "leaning forward slightly with a fake wide smile, hands clasped together in front of his chest, eyes not smiling."),
+    ("pakbos", "menunjuk_marah", "Pak Bos menunjuk sambil marah", TQ,
+     "pointing forward angrily with one arm fully extended, face tinted red, mouth open shouting, a small anger vein mark on his forehead."),
+    ("pakbos", "berdiri_tegas", "Pak Bos berdiri tegas", FRONT,
+     "standing straight and stiff with both hands behind his back, serious face, chin up."),
+    # ADIK
+    ("adik", "tidur", "Adik tidur", SIDE,
+     "sleeping lying on his side on the floor, hugging a small pillow, mouth open, a little drool, peaceful closed eyes."),
+    ("adik", "berdiri_bangku_ngemil", "Adik berdiri di bangku ambil camilan", TQ,
+     "standing on tiptoes on a small wooden stool, one arm reaching up high, the other hand already holding a bag of chips, mischievous grin."),
+    ("adik", "duduk_ngemil", "Adik duduk ngemil", FRONT,
+     "sitting cross-legged on the floor eating chips from a bag on his lap, cheeks full, a few crumbs around him, happy eyes."),
+    ("adik", "tertawa", "Adik tertawa", FRONT,
+     "laughing loudly, both hands holding his belly, eyes squeezed shut, mouth wide open."),
+    # MIRA
+    ("mira", "melambai", "Mira melambai", FRONT,
+     "waving hello with one arm raised, gentle warm smile."),
+    ("mira", "menasihati", "Mira menasihati", TQ,
+     "giving advice: one arm raised with its rounded tip pointing up as if making a point, the other hand on her hip, calm wise expression with eyebrows slightly raised."),
+    ("mira", "pegang_buku", "Mira memegang buku", FRONT,
+     "holding an open book in front of her chest with both hands, looking at the viewer with a soft smile."),
+    # STIKO (pose yang dibutuhkan cerita S1-S8)
+    ("stiko", "tidur_selimut", "Stiko tidur berselimut, tangan keluar", SIDE,
+     "sleeping on his back under a simple blue blanket, only his head and one arm sticking out of the blanket, mouth open snoring, eyes closed."),
+    ("stiko", "bangun_panik", "Stiko bangun panik", FRONT,
+     "sitting bolt upright on the floor in panic, the blue blanket sliding off his legs, eyes huge, mouth open screaming, hands on his cheeks."),
+    ("stiko", "lari_roti_tas", "Stiko lari bawa roti + tas", SIDE,
+     "running fast to the right, a slice of toast held in his mouth, a backpack hanging from one shoulder, panicked eyes, arms pumping."),
+    ("stiko", "jalan_zombie", "Stiko jalan zombie (ngantuk)", TQ,
+     "walking like a zombie: both arms stretched forward, half-closed tired eyes, slumped shoulders, dragging his feet."),
+    ("stiko", "tidur_meja", "Stiko tidur di meja", SIDE,
+     "asleep sitting on a simple chair, his head resting on his folded arms on a small desk in front of him, a little drool."),
+    ("stiko", "memanjat", "Stiko memanjat tangga", TQ,
+     "climbing a short wooden ladder, one hand gripping a higher rung, one knee raised, determined face."),
+    ("stiko", "bangkit", "Stiko bangkit dari tanah", TQ,
+     "getting back up from the ground: one knee on the floor, one hand pushing on the other knee, looking up with a determined face."),
+    ("stiko", "minum_panik", "Stiko minum air panik (kepedesan)", FRONT,
+     "gulping water from a big glass in panic, face tinted red, eyes watering, small sweat drops, as if he just ate something very spicy."),
+    ("stiko", "kacamata_kipas_uang", "Stiko pakai kacamata hitam, kipas uang", TQ,
+     "wearing black sunglasses, fanning himself with a fan of plain green paper money (no numbers, no text) in one hand, smug grin, leaning back."),
+    ("stiko", "bawa_belanjaan", "Stiko bawa belanjaan", FRONT,
+     "walking while carrying several colorful shopping bags in both hands, arms pulled down by the weight, tired but proud face."),
+    ("stiko", "mengendap_senter_sapu", "Stiko mengendap bawa senter + sapu", TQ,
+     "sneaking on tiptoes, holding a flashlight in one hand and a broom raised like a weapon in the other, scared but brave face."),
+]
+
+SAME_SIZE = (
+    "Keep exactly the same head size, body proportions, line thickness and colors as "
+    "the uploaded master image of this character."
+)
+
+A04_V2_LOCK = (
+    "IMPORTANT style match: draw him exactly like the uploaded STIKO master: the body, "
+    "arm and leg lines are exactly as thick as the head outline (no thicker), the head "
+    "outline is not heavier than in the master, and the red scarf is wrapped around the "
+    "neck with ONE short end hanging down (not a bib, not a cape). Only the waving arm "
+    "changes between frames; "
+    "the head, body, legs and scarf stay in exactly the same place in every frame."
+)
+
+
+def extra_pose_entries():
+    """EXTRA_POSES + nama file: Stiko lanjut nomor pose (45, 46, ...), tokoh lain pose_<tokoh>_NN_<slug>."""
+    out, count, stiko_no = [], {}, len(POSES)
+    for key, slug, judul, view, detail in EXTRA_POSES:
+        if key == "stiko":
+            stiko_no += 1
+            nama_file = f"pose_{stiko_no:02d}_{slug}.png"
+        else:
+            count[key] = count.get(key, 0) + 1
+            nama_file = f"pose_{key}_{count[key]:02d}_{slug}.png"
+        out.append((key, slug, judul, view, detail, nama_file))
+    return out
+
+
+def build_tambahan():
+    items = []
+    for n, (key, slug, judul, view, detail, nama_file) in enumerate(extra_pose_entries(), 1):
+        c = CHARACTERS[key]
+        prompt = _join(
+            f"Create a square 1:1 image: a full-body illustration of the stickman "
+            f"character {c['nama']}, {view}.\nPose: {detail}",
+            characters_block([key]),
+            SAME_SIZE,
+            STYLE,
+            BG_WHITE,
+            AVOID_ASSET,
+        )
+        items.append(_item(
+            f"X{n:02d}", "pose_tambahan", judul, nama_file, "1:1", [key], prompt,
+            catatan=f"Upload master {c['nama']} dulu. Hasilnya taruh di assets_src/02_pose/.",
+        ))
+    # A04 v2: melambai, gaya garis disamakan dengan master
+    i, (slug, judul, mode, aksi, frames) = next(
+        (i, a) for i, a in enumerate(ANIMATIONS, 1) if a[0] == "melambai")
+    frame_lines = "\n".join(f"Frame {k}: {f}." for k, f in enumerate(frames, 1))
+    prompt = _join(
+        f"Create a wide 16:9 animation sprite sheet of the stickman character STIKO: "
+        f"{len(frames)} full-body frames of the same character arranged in one single "
+        f"horizontal row from left to right, evenly spaced, all at exactly the same "
+        f"scale, all standing on the same invisible baseline, each frame clearly "
+        f"separated by empty space. The sequence shows {aksi}:\n" + frame_lines,
+        A04_V2_LOCK,
+        characters_block(["stiko"]),
+        STYLE,
+        "Background: plain solid pure white (#FFFFFF), no floor line, no shadows, "
+        "no borders or boxes around the frames.",
+        "Do not include: frame numbers, arrows, labels, text or watermark; "
+        "realistic anatomy or detailed hands and feet; extra characters.",
+    )
+    items.append(_item(
+        f"A{i:02d}B", "animasi", judul + " (v2, gaya garis disamakan)", f"anim_{i:02d}_{slug}.png",
+        "16:9", ["stiko"], prompt,
+        catatan="Pengganti A04 yang garisnya tebal. Upload master STIKO dulu.",
+    ))
+    return items
+
+
 def build_all():
     return {
         "01_karakter": build_karakter(),
@@ -1221,4 +1375,5 @@ def build_all():
         "06_frame_animasi": build_animasi(),
         "07_storyboard": build_storyboard(),
         "08_thumbnail": build_thumbnail(),
+        "10_tambahan": build_tambahan(),
     }

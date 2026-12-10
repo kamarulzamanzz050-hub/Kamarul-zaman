@@ -1,0 +1,3302 @@
+{
+ "conventions": {
+  "canvas": 1080,
+  "ground_y": 926,
+  "center_x": 540,
+  "head_w": 190,
+  "stiko_h": 718
+ },
+ "assets": {
+  "karakter/karakter_adik_master.png": {
+   "scale": 0.603,
+   "height_px": 465,
+   "cast_ratio": 0.647,
+   "head": {
+    "x0": 452,
+    "y0": 509,
+    "x1": 627,
+    "y1": 678,
+    "w": 176,
+    "cx": 539.5,
+    "cy": 593.5
+   },
+   "src": "01_karakter/karakter_adik_master.png",
+   "bbox": [
+    393,
+    462,
+    686,
+    925
+   ]
+  },
+  "karakter/karakter_bimo_master.png": {
+   "scale": 0.777,
+   "height_px": 648,
+   "cast_ratio": 0.903,
+   "head": null,
+   "src": "01_karakter/karakter_bimo_master.png",
+   "bbox": [
+    391,
+    279,
+    690,
+    926
+   ]
+  },
+  "karakter/karakter_emak_master.png": {
+   "scale": 0.87,
+   "height_px": 736,
+   "cast_ratio": 1.025,
+   "head": null,
+   "src": "01_karakter/karakter_emak_master.png",
+   "bbox": [
+    359,
+    191,
+    721,
+    926
+   ]
+  },
+  "karakter/karakter_lineup_semua.png": {
+   "reference": true,
+   "edge_ok": true,
+   "src": "01_karakter/karakter_lineup_semua.png",
+   "bbox": [
+    74,
+    174,
+    1846,
+    912
+   ]
+  },
+  "karakter/karakter_mira_master.png": {
+   "scale": 0.832,
+   "height_px": 689,
+   "cast_ratio": 0.96,
+   "head": null,
+   "src": "01_karakter/karakter_mira_master.png",
+   "bbox": [
+    375,
+    238,
+    705,
+    926
+   ]
+  },
+  "karakter/karakter_pakbos_master.png": {
+   "scale": 0.913,
+   "height_px": 818,
+   "cast_ratio": 1.139,
+   "head": null,
+   "src": "01_karakter/karakter_pakbos_master.png",
+   "bbox": [
+    414,
+    110,
+    666,
+    927
+   ]
+  },
+  "karakter/karakter_stiko_master.png": {
+   "scale": 1.0,
+   "height_px": 718,
+   "cast_ratio": 1.0,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "src": "01_karakter/karakter_stiko_master.png",
+   "bbox": [
+    395,
+    209,
+    684,
+    926
+   ]
+  },
+  "karakter/karakter_stiko_turnaround.png": {
+   "reference": true,
+   "edge_ok": true,
+   "src": "01_karakter/karakter_stiko_turnaround.png",
+   "bbox": [
+    129,
+    145,
+    1789,
+    939
+   ]
+  },
+  "pose/pose_01_berdiri_santai.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_01_berdiri_santai.png",
+   "bbox": [
+    395,
+    209,
+    684,
+    926
+   ]
+  },
+  "pose/pose_02_melambai.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_02_melambai.png",
+   "bbox": [
+    326,
+    209,
+    684,
+    926
+   ]
+  },
+  "pose/pose_03_menunjuk_samping.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_03_menunjuk_samping.png",
+   "bbox": [
+    431,
+    209,
+    793,
+    926
+   ]
+  },
+  "pose/pose_04_menunjuk_atas.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_04_menunjuk_atas.png",
+   "bbox": [
+    405,
+    173,
+    709,
+    926
+   ]
+  },
+  "pose/pose_05_menunjuk_penonton.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_05_menunjuk_penonton.png",
+   "bbox": [
+    393,
+    209,
+    684,
+    926
+   ]
+  },
+  "pose/pose_06_berpikir.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 3,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_06_berpikir.png",
+   "bbox": [
+    431,
+    209,
+    648,
+    926
+   ]
+  },
+  "pose/pose_07_facepalm.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_07_facepalm.png",
+   "bbox": [
+    403,
+    209,
+    647,
+    926
+   ]
+  },
+  "pose/pose_08_tangan_pinggang.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 2,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_08_tangan_pinggang.png",
+   "bbox": [
+    402,
+    209,
+    677,
+    926
+   ]
+  },
+  "pose/pose_09_tangan_bersilang.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 4,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_09_tangan_bersilang.png",
+   "bbox": [
+    427,
+    209,
+    651,
+    926
+   ]
+  },
+  "pose/pose_10_angkat_bahu.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_10_angkat_bahu.png",
+   "bbox": [
+    342,
+    209,
+    737,
+    926
+   ]
+  },
+  "pose/pose_11_jalan.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 925,
+   "head": {
+    "x0": 444,
+    "y0": 223,
+    "x1": 635,
+    "y1": 414,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 318.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_11_jalan.png",
+   "bbox": [
+    381,
+    210,
+    711,
+    926
+   ]
+  },
+  "pose/pose_12_lari.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 853,
+   "head": {
+    "x0": 498,
+    "y0": 311,
+    "x1": 689,
+    "y1": 503,
+    "w": 192,
+    "cx": 593.5,
+    "cy": 407.0
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_12_lari.png",
+   "bbox": [
+    295,
+    299,
+    784,
+    926
+   ]
+  },
+  "pose/pose_13_lompat_senang.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": false,
+   "src_bottom": 807,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_13_lompat_senang.png",
+   "bbox": [
+    311,
+    209,
+    768,
+    807
+   ]
+  },
+  "pose/pose_14_duduk_kursi.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 4,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 927,
+   "head": {
+    "x0": 444,
+    "y0": 221,
+    "x1": 635,
+    "y1": 412,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 316.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_14_duduk_kursi.png",
+   "bbox": [
+    353,
+    208,
+    732,
+    926
+   ]
+  },
+  "pose/pose_15_duduk_bersila.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 3,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 870,
+   "head": {
+    "x0": 444,
+    "y0": 278,
+    "x1": 635,
+    "y1": 469,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 373.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_15_duduk_bersila.png",
+   "bbox": [
+    312,
+    265,
+    767,
+    926
+   ]
+  },
+  "pose/pose_16_tidur.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 0.922,
+   "grounded": true,
+   "src_bottom": 657,
+   "head": {
+    "x0": 175,
+    "y0": 721,
+    "x1": 364,
+    "y1": 909,
+    "w": 190,
+    "cx": 269.5,
+    "cy": 815.0
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_16_tidur.png",
+   "bbox": [
+    163,
+    709,
+    915,
+    926
+   ]
+  },
+  "pose/pose_17_tersandung.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": false,
+   "src_bottom": 870,
+   "head": {
+    "x0": 546,
+    "y0": 222,
+    "x1": 737,
+    "y1": 413,
+    "w": 192,
+    "cx": 641.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_17_tersandung.png",
+   "bbox": [
+    251,
+    209,
+    853,
+    870
+   ]
+  },
+  "pose/pose_18_terkapar.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 712,
+   "head": {
+    "x0": 677,
+    "y0": 694,
+    "x1": 870,
+    "y1": 886,
+    "w": 194,
+    "cx": 773.5,
+    "cy": 790.0
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_18_terkapar.png",
+   "bbox": [
+    105,
+    681,
+    974,
+    926
+   ]
+  },
+  "pose/pose_19_berlutut_sedih.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 2,
+   "scale": 0.918,
+   "grounded": true,
+   "src_bottom": 883,
+   "head": {
+    "x0": 500,
+    "y0": 350,
+    "x1": 689,
+    "y1": 539,
+    "w": 190,
+    "cx": 594.5,
+    "cy": 444.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_19_berlutut_sedih.png",
+   "bbox": [
+    378,
+    339,
+    700,
+    926
+   ]
+  },
+  "pose/pose_20_menangis.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 2,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": null,
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_20_menangis.png",
+   "bbox": [
+    309,
+    209,
+    770,
+    926
+   ]
+  },
+  "pose/pose_21_tertawa.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": null,
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_21_tertawa.png",
+   "bbox": [
+    366,
+    212,
+    718,
+    926
+   ]
+  },
+  "pose/pose_22_marah.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": null,
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_22_marah.png",
+   "bbox": [
+    395,
+    209,
+    684,
+    926
+   ]
+  },
+  "pose/pose_23_kaget.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": false,
+   "src_bottom": 909,
+   "head": null,
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_23_kaget.png",
+   "bbox": [
+    337,
+    209,
+    742,
+    909
+   ]
+  },
+  "pose/pose_24_takut.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 3,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_24_takut.png",
+   "bbox": [
+    392,
+    209,
+    687,
+    926
+   ]
+  },
+  "pose/pose_25_juara.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_25_juara.png",
+   "bbox": [
+    362,
+    204,
+    708,
+    926
+   ]
+  },
+  "pose/pose_26_jempol.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_26_jempol.png",
+   "bbox": [
+    335,
+    209,
+    684,
+    926
+   ]
+  },
+  "pose/pose_27_menyerah.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_27_menyerah.png",
+   "bbox": [
+    374,
+    209,
+    705,
+    926
+   ]
+  },
+  "pose/pose_28_mengetik_laptop.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 4,
+   "scale": 0.964,
+   "grounded": true,
+   "src_bottom": 887,
+   "head": {
+    "x0": 396,
+    "y0": 295,
+    "x1": 585,
+    "y1": 483,
+    "w": 190,
+    "cx": 490.5,
+    "cy": 389.0
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_28_mengetik_laptop.png",
+   "bbox": [
+    269,
+    282,
+    825,
+    927
+   ]
+  },
+  "pose/pose_29_main_hp.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 2,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 928,
+   "head": {
+    "x0": 447,
+    "y0": 221,
+    "x1": 639,
+    "y1": 412,
+    "w": 193,
+    "cx": 543.0,
+    "cy": 316.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_29_main_hp.png",
+   "bbox": [
+    435,
+    208,
+    691,
+    926
+   ]
+  },
+  "pose/pose_30_rebahan_hp.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 3,
+   "scale": 0.945,
+   "grounded": true,
+   "src_bottom": 741,
+   "head": {
+    "x0": 603,
+    "y0": 565,
+    "x1": 792,
+    "y1": 753,
+    "w": 190,
+    "cx": 697.5,
+    "cy": 659.0
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_30_rebahan_hp.png",
+   "bbox": [
+    187,
+    554,
+    893,
+    926
+   ]
+  },
+  "pose/pose_31_makan.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 2,
+   "scale": 0.785,
+   "grounded": true,
+   "src_bottom": 889,
+   "head": {
+    "x0": 433,
+    "y0": 416,
+    "x1": 622,
+    "y1": 605,
+    "w": 190,
+    "cx": 527.5,
+    "cy": 510.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_31_makan.png",
+   "bbox": [
+    378,
+    404,
+    741,
+    926
+   ]
+  },
+  "pose/pose_32_minum_kopi.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_32_minum_kopi.png",
+   "bbox": [
+    418,
+    209,
+    715,
+    926
+   ]
+  },
+  "pose/pose_33_baca_buku.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 2,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_33_baca_buku.png",
+   "bbox": [
+    431,
+    209,
+    760,
+    926
+   ]
+  },
+  "pose/pose_34_pushup.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 0.868,
+   "grounded": true,
+   "src_bottom": 835,
+   "head": {
+    "x0": 662,
+    "y0": 478,
+    "x1": 851,
+    "y1": 667,
+    "w": 190,
+    "cx": 756.5,
+    "cy": 572.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_34_pushup.png",
+   "bbox": [
+    212,
+    466,
+    863,
+    926
+   ]
+  },
+  "pose/pose_35_angkat_barbel.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 2,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 925,
+   "head": {
+    "x0": 444,
+    "y0": 255,
+    "x1": 635,
+    "y1": 414,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 334.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_35_angkat_barbel.png",
+   "bbox": [
+    128,
+    155,
+    951,
+    926
+   ]
+  },
+  "pose/pose_36_menendang.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 928,
+   "head": {
+    "x0": 296,
+    "y0": 220,
+    "x1": 487,
+    "y1": 411,
+    "w": 192,
+    "cx": 391.5,
+    "cy": 315.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_36_menendang.png",
+   "bbox": [
+    284,
+    207,
+    788,
+    926
+   ]
+  },
+  "pose/pose_37_meninju.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 914,
+   "head": {
+    "x0": 444,
+    "y0": 234,
+    "x1": 635,
+    "y1": 425,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 329.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_37_meninju.png",
+   "bbox": [
+    246,
+    221,
+    832,
+    926
+   ]
+  },
+  "pose/pose_38_angkat_kardus.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 929,
+   "head": {
+    "x0": 324,
+    "y0": 245,
+    "x1": 510,
+    "y1": 431,
+    "w": 187,
+    "cx": 417.0,
+    "cy": 338.0
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_38_angkat_kardus.png",
+   "bbox": [
+    258,
+    215,
+    816,
+    926
+   ]
+  },
+  "pose/pose_39_mengendap.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 934,
+   "head": {
+    "x0": 458,
+    "y0": 216,
+    "x1": 649,
+    "y1": 407,
+    "w": 192,
+    "cx": 553.5,
+    "cy": 311.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_39_mengendap.png",
+   "bbox": [
+    401,
+    204,
+    721,
+    926
+   ]
+  },
+  "pose/pose_40_mengintip.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 3,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 925,
+   "head": {
+    "x0": 444,
+    "y0": 223,
+    "x1": 635,
+    "y1": 414,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 318.5
+   },
+   "edge_ok": true,
+   "cut_edge_x": 419,
+   "src": "02_pose/pose_40_mengintip.png",
+   "bbox": [
+    385,
+    210,
+    648,
+    926
+   ]
+  },
+  "pose/pose_41_berdoa.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_41_berdoa.png",
+   "bbox": [
+    427,
+    209,
+    652,
+    926
+   ]
+  },
+  "pose/pose_42_naik_motor.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 4,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 922,
+   "head": {
+    "x0": 444,
+    "y0": 226,
+    "x1": 635,
+    "y1": 417,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 321.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_42_naik_motor.png",
+   "bbox": [
+    145,
+    213,
+    866,
+    926
+   ]
+  },
+  "pose/pose_43_menguap.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 0,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_43_menguap.png",
+   "bbox": [
+    374,
+    170,
+    705,
+    926
+   ]
+  },
+  "pose/pose_44_menunggu.png": {
+   "tokoh": "stiko",
+   "gaps_cleared": 1,
+   "scale": 1.0,
+   "grounded": true,
+   "src_bottom": 926,
+   "head": {
+    "x0": 444,
+    "y0": 222,
+    "x1": 635,
+    "y1": 413,
+    "w": 192,
+    "cx": 539.5,
+    "cy": 317.5
+   },
+   "edge_ok": false,
+   "cut_edge_x": null,
+   "src": "02_pose/pose_44_menunggu.png",
+   "bbox": [
+    431,
+    209,
+    663,
+    926
+   ]
+  },
+  "ekspresi/ekspresi_01_netral.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_01_netral.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_02_senyum.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 335,
+    "y0": 184,
+    "x1": 743,
+    "y1": 591,
+    "w": 409,
+    "cx": 539.0,
+    "cy": 387.5
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_02_senyum.png",
+   "bbox": [
+    234,
+    159,
+    845,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_03_senang_banget.png": {
+   "gaps_cleared": 1,
+   "head": {
+    "x0": 335,
+    "y0": 285,
+    "x1": 744,
+    "y1": 701,
+    "w": 410,
+    "cx": 539.5,
+    "cy": 493.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_03_senang_banget.png",
+   "bbox": [
+    261,
+    259,
+    818,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_04_tertawa.png": {
+   "gaps_cleared": 1,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_04_tertawa.png",
+   "bbox": [
+    177,
+    211,
+    902,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_05_sedih.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 338,
+    "y0": 211,
+    "x1": 740,
+    "y1": 614,
+    "w": 403,
+    "cx": 539.0,
+    "cy": 412.5
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_05_sedih.png",
+   "bbox": [
+    243,
+    185,
+    836,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_06_nangis_kejer.png": {
+   "gaps_cleared": 2,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_06_nangis_kejer.png",
+   "bbox": [
+    255,
+    216,
+    824,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_07_marah.png": {
+   "gaps_cleared": 2,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_07_marah.png",
+   "bbox": [
+    217,
+    139,
+    862,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_08_murka.png": {
+   "gaps_cleared": 0,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_08_murka.png",
+   "bbox": [
+    270,
+    70,
+    809,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_09_kaget.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 581,
+    "y0": 385,
+    "x1": 683,
+    "y1": 488,
+    "w": 103,
+    "cx": 632.0,
+    "cy": 436.5
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_09_kaget.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_10_syok.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 382,
+    "y0": 361,
+    "x1": 503,
+    "y1": 482,
+    "w": 122,
+    "cx": 442.5,
+    "cy": 421.5
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_10_syok.png",
+   "bbox": [
+    244,
+    82,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_11_bingung.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_11_bingung.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_12_curiga.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_12_curiga.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_13_malu.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_13_malu.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_14_jatuh_cinta.png": {
+   "gaps_cleared": 0,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_14_jatuh_cinta.png",
+   "bbox": [
+    201,
+    128,
+    878,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_15_ngantuk.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_15_ngantuk.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_16_takut.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 404,
+    "y0": 390,
+    "x1": 491,
+    "y1": 479,
+    "w": 88,
+    "cx": 447.5,
+    "cy": 434.5
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_16_takut.png",
+   "bbox": [
+    233,
+    207,
+    846,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_17_jijik.png": {
+   "gaps_cleared": 0,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_17_jijik.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_18_sombong.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_18_sombong.png",
+   "bbox": [
+    244,
+    207,
+    875,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_19_lapar.png": {
+   "gaps_cleared": 0,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_19_lapar.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_20_pusing.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_20_pusing.png",
+   "bbox": [
+    244,
+    76,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_21_datar.png": {
+   "gaps_cleared": 0,
+   "head": {
+    "x0": 323,
+    "y0": 234,
+    "x1": 756,
+    "y1": 664,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_21_datar.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_22_licik.png": {
+   "gaps_cleared": 0,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_22_licik.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_23_semangat.png": {
+   "gaps_cleared": 0,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_23_semangat.png",
+   "bbox": [
+    244,
+    49,
+    835,
+    1079
+   ]
+  },
+  "ekspresi/ekspresi_24_tahan_tawa.png": {
+   "gaps_cleared": 0,
+   "head": null,
+   "edge_ok": true,
+   "src": "03_ekspresi/ekspresi_24_tahan_tawa.png",
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  "props/props_01_hp.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_01_hp.png",
+   "bbox": [
+    297,
+    136,
+    782,
+    953
+   ]
+  },
+  "props/props_02_laptop.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_02_laptop.png",
+   "bbox": [
+    162,
+    260,
+    917,
+    819
+   ]
+  },
+  "props/props_03_kopi.png": {
+   "gaps_cleared": 1,
+   "edge_ok": true,
+   "src": "05_props/props_03_kopi.png",
+   "bbox": [
+    352,
+    211,
+    818,
+    874
+   ]
+  },
+  "props/props_04_mi_instan.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_04_mi_instan.png",
+   "bbox": [
+    283,
+    251,
+    797,
+    835
+   ]
+  },
+  "props/props_05_nasi.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_05_nasi.png",
+   "bbox": [
+    191,
+    308,
+    888,
+    777
+   ]
+  },
+  "props/props_06_gorengan.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_06_gorengan.png",
+   "bbox": [
+    167,
+    324,
+    912,
+    760
+   ]
+  },
+  "props/props_07_uang.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_07_uang.png",
+   "bbox": [
+    105,
+    239,
+    979,
+    844
+   ]
+  },
+  "props/props_08_dompet_kosong.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_08_dompet_kosong.png",
+   "bbox": [
+    204,
+    172,
+    842,
+    905
+   ]
+  },
+  "props/props_09_sandal.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_09_sandal.png",
+   "bbox": [
+    361,
+    192,
+    719,
+    892
+   ]
+  },
+  "props/props_10_jam_weker.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_10_jam_weker.png",
+   "bbox": [
+    197,
+    194,
+    882,
+    885
+   ]
+  },
+  "props/props_11_tas.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_11_tas.png",
+   "bbox": [
+    296,
+    269,
+    783,
+    810
+   ]
+  },
+  "props/props_12_buku.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_12_buku.png",
+   "bbox": [
+    133,
+    255,
+    946,
+    835
+   ]
+  },
+  "props/props_13_bohlam.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_13_bohlam.png",
+   "bbox": [
+    184,
+    125,
+    894,
+    954
+   ]
+  },
+  "props/props_14_piala.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_14_piala.png",
+   "bbox": [
+    323,
+    264,
+    756,
+    815
+   ]
+  },
+  "props/props_15_bola.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_15_bola.png",
+   "bbox": [
+    237,
+    237,
+    842,
+    842
+   ]
+  },
+  "props/props_16_kardus.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_16_kardus.png",
+   "bbox": [
+    257,
+    284,
+    822,
+    811
+   ]
+  },
+  "props/props_17_skuter.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_17_skuter.png",
+   "bbox": [
+    203,
+    322,
+    877,
+    766
+   ]
+  },
+  "props/props_18_kursi.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_18_kursi.png",
+   "bbox": [
+    265,
+    150,
+    814,
+    967
+   ]
+  },
+  "props/props_19_meja.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_19_meja.png",
+   "bbox": [
+    158,
+    368,
+    920,
+    714
+   ]
+  },
+  "props/props_20_sapu.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_20_sapu.png",
+   "bbox": [
+    237,
+    203,
+    819,
+    878
+   ]
+  },
+  "props/props_21_senter.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_21_senter.png",
+   "bbox": [
+    140,
+    367,
+    936,
+    775
+   ]
+  },
+  "props/props_22_kalender.png": {
+   "gaps_cleared": 3,
+   "edge_ok": true,
+   "src": "05_props/props_22_kalender.png",
+   "bbox": [
+    124,
+    191,
+    955,
+    891
+   ]
+  },
+  "props/props_23_panci_sendok.png": {
+   "gaps_cleared": 2,
+   "edge_ok": true,
+   "src": "05_props/props_23_panci_sendok.png",
+   "bbox": [
+    177,
+    335,
+    902,
+    744
+   ]
+  },
+  "props/props_24_hp_notif.png": {
+   "gaps_cleared": 5,
+   "edge_ok": true,
+   "src": "05_props/props_24_hp_notif.png",
+   "bbox": [
+    160,
+    170,
+    905,
+    879
+   ]
+  },
+  "props/props_25_belanjaan.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_props/props_25_belanjaan.png",
+   "bbox": [
+    221,
+    319,
+    858,
+    760
+   ]
+  },
+  "efek/efek_01_balon_kata.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_01_balon_kata.png",
+   "bbox": [
+    173,
+    239,
+    906,
+    840
+   ]
+  },
+  "efek/efek_02_balon_pikiran.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_02_balon_pikiran.png",
+   "bbox": [
+    194,
+    216,
+    885,
+    872
+   ]
+  },
+  "efek/efek_03_balon_teriak.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_03_balon_teriak.png",
+   "bbox": [
+    113,
+    172,
+    966,
+    906
+   ]
+  },
+  "efek/efek_04_tanda_seru.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_04_tanda_seru.png",
+   "bbox": [
+    412,
+    156,
+    667,
+    923
+   ]
+  },
+  "efek/efek_05_tanda_tanya.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_05_tanda_tanya.png",
+   "bbox": [
+    321,
+    216,
+    758,
+    871
+   ]
+  },
+  "efek/efek_06_tiga_tanya.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_06_tiga_tanya.png",
+   "bbox": [
+    260,
+    293,
+    815,
+    791
+   ]
+  },
+  "efek/efek_07_keringat.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_07_keringat.png",
+   "bbox": [
+    329,
+    215,
+    743,
+    864
+   ]
+  },
+  "efek/efek_08_urat_marah.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_08_urat_marah.png",
+   "bbox": [
+    135,
+    135,
+    944,
+    944
+   ]
+  },
+  "efek/efek_09_uap_marah.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_09_uap_marah.png",
+   "bbox": [
+    81,
+    338,
+    998,
+    739
+   ]
+  },
+  "efek/efek_10_garis_gerak.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_10_garis_gerak.png",
+   "bbox": [
+    162,
+    389,
+    917,
+    690
+   ]
+  },
+  "efek/efek_11_awan_debu.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_11_awan_debu.png",
+   "bbox": [
+    191,
+    312,
+    854,
+    774
+   ]
+  },
+  "efek/efek_12_ledakan_pow.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_12_ledakan_pow.png",
+   "bbox": [
+    140,
+    163,
+    940,
+    916
+   ]
+  },
+  "efek/efek_13_bintang_pusing.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_13_bintang_pusing.png",
+   "bbox": [
+    177,
+    358,
+    902,
+    738
+   ]
+  },
+  "efek/efek_14_hati.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_14_hati.png",
+   "bbox": [
+    301,
+    237,
+    783,
+    847
+   ]
+  },
+  "efek/efek_15_kilau.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_15_kilau.png",
+   "bbox": [
+    271,
+    273,
+    808,
+    807
+   ]
+  },
+  "efek/efek_16_zzz.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_16_zzz.png",
+   "bbox": [
+    163,
+    190,
+    916,
+    889
+   ]
+  },
+  "efek/efek_17_gelembung_tidur.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_17_gelembung_tidur.png",
+   "bbox": [
+    242,
+    238,
+    837,
+    880
+   ]
+  },
+  "efek/efek_18_air_mata.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_18_air_mata.png",
+   "bbox": [
+    289,
+    287,
+    790,
+    792
+   ]
+  },
+  "efek/efek_19_petir.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_19_petir.png",
+   "bbox": [
+    348,
+    119,
+    735,
+    978
+   ]
+  },
+  "efek/efek_20_konfeti.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_20_konfeti.png",
+   "bbox": [
+    130,
+    155,
+    949,
+    952
+   ]
+  },
+  "efek/efek_21_aura_gelap.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_21_aura_gelap.png",
+   "bbox": [
+    104,
+    75,
+    975,
+    961
+   ]
+  },
+  "efek/efek_22_api_semangat.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_22_api_semangat.png",
+   "bbox": [
+    302,
+    229,
+    777,
+    851
+   ]
+  },
+  "efek/efek_23_garis_suara.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_23_garis_suara.png",
+   "bbox": [
+    348,
+    212,
+    731,
+    867
+   ]
+  },
+  "efek/efek_24_kepala_meledak.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_24_kepala_meledak.png",
+   "bbox": [
+    215,
+    138,
+    839,
+    942
+   ]
+  },
+  "efek/efek_25_benar_salah.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_25_benar_salah.png",
+   "bbox": [
+    74,
+    326,
+    1005,
+    753
+   ]
+  },
+  "efek/efek_26_panah.png": {
+   "gaps_cleared": 0,
+   "edge_ok": true,
+   "src": "05_efek/efek_26_panah.png",
+   "bbox": [
+    111,
+    129,
+    968,
+    950
+   ]
+  },
+  "anim/anim_01_jalan/frame_01.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 451,
+    "y0": 215,
+    "x1": 629,
+    "y1": 393,
+    "w": 179,
+    "cx": 540.0,
+    "cy": 304.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    552,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_01.png",
+   "bbox": [
+    359,
+    200,
+    698,
+    926
+   ]
+  },
+  "anim/anim_01_jalan/frame_02.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 452,
+    "y0": 243,
+    "x1": 629,
+    "y1": 422,
+    "w": 178,
+    "cx": 540.5,
+    "cy": 332.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    581,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_02.png",
+   "bbox": [
+    364,
+    228,
+    644,
+    926
+   ]
+  },
+  "anim/anim_01_jalan/frame_03.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 451,
+    "y0": 201,
+    "x1": 629,
+    "y1": 380,
+    "w": 179,
+    "cx": 540.0,
+    "cy": 290.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    569,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_03.png",
+   "bbox": [
+    385,
+    186,
+    643,
+    926
+   ]
+  },
+  "anim/anim_01_jalan/frame_04.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 451,
+    "y0": 175,
+    "x1": 628,
+    "y1": 354,
+    "w": 178,
+    "cx": 539.5,
+    "cy": 264.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    550,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_04.png",
+   "bbox": [
+    370,
+    160,
+    690,
+    926
+   ]
+  },
+  "anim/anim_01_jalan/frame_05.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 451,
+    "y0": 214,
+    "x1": 629,
+    "y1": 393,
+    "w": 179,
+    "cx": 540.0,
+    "cy": 303.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    552,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_05.png",
+   "bbox": [
+    359,
+    200,
+    698,
+    926
+   ]
+  },
+  "anim/anim_01_jalan/frame_06.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 452,
+    "y0": 243,
+    "x1": 629,
+    "y1": 421,
+    "w": 178,
+    "cx": 540.5,
+    "cy": 332.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    581,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_06.png",
+   "bbox": [
+    364,
+    228,
+    644,
+    926
+   ]
+  },
+  "anim/anim_01_jalan/frame_07.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 451,
+    "y0": 201,
+    "x1": 629,
+    "y1": 380,
+    "w": 179,
+    "cx": 540.0,
+    "cy": 290.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    569,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_07.png",
+   "bbox": [
+    384,
+    186,
+    644,
+    926
+   ]
+  },
+  "anim/anim_01_jalan/frame_08.png": {
+   "scale": 0.877,
+   "head": {
+    "x0": 451,
+    "y0": 175,
+    "x1": 629,
+    "y1": 354,
+    "w": 179,
+    "cx": 540.0,
+    "cy": 264.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    550,
+    979
+   ],
+   "src": "06_frames/anim_01_jalan/frame_08.png",
+   "bbox": [
+    370,
+    160,
+    692,
+    926
+   ]
+  },
+  "anim/anim_02_lari/frame_01.png": {
+   "scale": 0.792,
+   "head": {
+    "x0": 445,
+    "y0": 269,
+    "x1": 635,
+    "y1": 458,
+    "w": 191,
+    "cx": 540.0,
+    "cy": 363.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    646,
+    979
+   ],
+   "src": "06_frames/anim_02_lari/frame_01.png",
+   "bbox": [
+    217,
+    252,
+    695,
+    926
+   ]
+  },
+  "anim/anim_02_lari/frame_02.png": {
+   "scale": 0.792,
+   "head": {
+    "x0": 446,
+    "y0": 273,
+    "x1": 635,
+    "y1": 462,
+    "w": 190,
+    "cx": 540.5,
+    "cy": 367.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    636,
+    979
+   ],
+   "src": "06_frames/anim_02_lari/frame_02.png",
+   "bbox": [
+    275,
+    256,
+    652,
+    926
+   ]
+  },
+  "anim/anim_02_lari/frame_03.png": {
+   "scale": 0.792,
+   "head": {
+    "x0": 446,
+    "y0": 257,
+    "x1": 634,
+    "y1": 446,
+    "w": 189,
+    "cx": 540.0,
+    "cy": 351.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    640,
+    979
+   ],
+   "src": "06_frames/anim_02_lari/frame_03.png",
+   "bbox": [
+    232,
+    239,
+    690,
+    926
+   ]
+  },
+  "anim/anim_02_lari/frame_04.png": {
+   "scale": 0.792,
+   "head": {
+    "x0": 445,
+    "y0": 302,
+    "x1": 634,
+    "y1": 491,
+    "w": 190,
+    "cx": 539.5,
+    "cy": 396.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    644,
+    979
+   ],
+   "src": "06_frames/anim_02_lari/frame_04.png",
+   "bbox": [
+    208,
+    285,
+    706,
+    926
+   ]
+  },
+  "anim/anim_02_lari/frame_05.png": {
+   "scale": 0.792,
+   "head": {
+    "x0": 445,
+    "y0": 275,
+    "x1": 635,
+    "y1": 464,
+    "w": 191,
+    "cx": 540.0,
+    "cy": 369.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    618,
+    979
+   ],
+   "src": "06_frames/anim_02_lari/frame_05.png",
+   "bbox": [
+    304,
+    258,
+    652,
+    926
+   ]
+  },
+  "anim/anim_02_lari/frame_06.png": {
+   "scale": 0.792,
+   "head": {
+    "x0": 446,
+    "y0": 255,
+    "x1": 635,
+    "y1": 445,
+    "w": 190,
+    "cx": 540.5,
+    "cy": 350.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    640,
+    979
+   ],
+   "src": "06_frames/anim_02_lari/frame_06.png",
+   "bbox": [
+    229,
+    237,
+    690,
+    926
+   ]
+  },
+  "anim/anim_03_lompat/frame_01.png": {
+   "scale": 1.073,
+   "head": {
+    "x0": 528,
+    "y0": 321,
+    "x1": 717,
+    "y1": 510,
+    "w": 190,
+    "cx": 622.5,
+    "cy": 415.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    565,
+    979
+   ],
+   "src": "06_frames/anim_03_lompat/frame_01.png",
+   "bbox": [
+    291,
+    306,
+    732,
+    926
+   ]
+  },
+  "anim/anim_03_lompat/frame_02.png": {
+   "scale": 1.073,
+   "head": {
+    "x0": 445,
+    "y0": 148,
+    "x1": 633,
+    "y1": 337,
+    "w": 189,
+    "cx": 539.0,
+    "cy": 242.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    519,
+    979
+   ],
+   "src": "06_frames/anim_03_lompat/frame_02.png",
+   "bbox": [
+    350,
+    125,
+    773,
+    883
+   ]
+  },
+  "anim/anim_03_lompat/frame_03.png": {
+   "scale": 1.073,
+   "head": {
+    "x0": 441,
+    "y0": 2,
+    "x1": 630,
+    "y1": 187,
+    "w": 190,
+    "cx": 535.5,
+    "cy": 94.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    553,
+    979
+   ],
+   "src": "06_frames/anim_03_lompat/frame_03.png",
+   "bbox": [
+    331,
+    2,
+    718,
+    644
+   ]
+  },
+  "anim/anim_03_lompat/frame_04.png": {
+   "scale": 1.073,
+   "head": {
+    "x0": 464,
+    "y0": 116,
+    "x1": 653,
+    "y1": 305,
+    "w": 190,
+    "cx": 558.5,
+    "cy": 210.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    546,
+    979
+   ],
+   "src": "06_frames/anim_03_lompat/frame_04.png",
+   "bbox": [
+    286,
+    101,
+    779,
+    829
+   ]
+  },
+  "anim/anim_03_lompat/frame_05.png": {
+   "scale": 1.073,
+   "head": {
+    "x0": 478,
+    "y0": 316,
+    "x1": 667,
+    "y1": 505,
+    "w": 190,
+    "cx": 572.5,
+    "cy": 410.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    523,
+    979
+   ],
+   "src": "06_frames/anim_03_lompat/frame_05.png",
+   "bbox": [
+    337,
+    301,
+    778,
+    925
+   ]
+  },
+  "anim/anim_04_melambai/frame_01.png": {
+   "scale": 0.911,
+   "head": {
+    "x0": 453,
+    "y0": 159,
+    "x1": 626,
+    "y1": 333,
+    "w": 174,
+    "cx": 539.5,
+    "cy": 246.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    540,
+    979
+   ],
+   "src": "06_frames/anim_04_melambai/frame_01.png",
+   "bbox": [
+    419,
+    125,
+    660,
+    926
+   ]
+  },
+  "anim/anim_04_melambai/frame_02.png": {
+   "scale": 0.911,
+   "head": {
+    "x0": 453,
+    "y0": 159,
+    "x1": 627,
+    "y1": 333,
+    "w": 175,
+    "cx": 540.0,
+    "cy": 246.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    575,
+    979
+   ],
+   "src": "06_frames/anim_04_melambai/frame_02.png",
+   "bbox": [
+    353,
+    125,
+    661,
+    926
+   ]
+  },
+  "anim/anim_04_melambai/frame_03.png": {
+   "scale": 0.911,
+   "head": {
+    "x0": 453,
+    "y0": 159,
+    "x1": 627,
+    "y1": 333,
+    "w": 175,
+    "cx": 540.0,
+    "cy": 246.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    539,
+    979
+   ],
+   "src": "06_frames/anim_04_melambai/frame_03.png",
+   "bbox": [
+    420,
+    125,
+    660,
+    926
+   ]
+  },
+  "anim/anim_04_melambai/frame_04.png": {
+   "scale": 0.911,
+   "head": {
+    "x0": 454,
+    "y0": 159,
+    "x1": 628,
+    "y1": 332,
+    "w": 175,
+    "cx": 541.0,
+    "cy": 245.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    576,
+    979
+   ],
+   "src": "06_frames/anim_04_melambai/frame_04.png",
+   "bbox": [
+    353,
+    125,
+    662,
+    926
+   ]
+  },
+  "anim/anim_05_bicara_gestur/frame_01.png": {
+   "scale": 0.805,
+   "head": {
+    "x0": 444,
+    "y0": 234,
+    "x1": 636,
+    "y1": 425,
+    "w": 193,
+    "cx": 540.0,
+    "cy": 329.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    478,
+    979
+   ],
+   "src": "06_frames/anim_05_bicara_gestur/frame_01.png",
+   "bbox": [
+    429,
+    218,
+    749,
+    925
+   ]
+  },
+  "anim/anim_05_bicara_gestur/frame_02.png": {
+   "scale": 0.805,
+   "head": null,
+   "edge_ok": false,
+   "anchor": [
+    538,
+    979
+   ],
+   "src": "06_frames/anim_05_bicara_gestur/frame_02.png",
+   "bbox": [
+    309,
+    218,
+    773,
+    925
+   ]
+  },
+  "anim/anim_05_bicara_gestur/frame_03.png": {
+   "scale": 0.805,
+   "head": {
+    "x0": 444,
+    "y0": 234,
+    "x1": 636,
+    "y1": 426,
+    "w": 193,
+    "cx": 540.0,
+    "cy": 330.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    539,
+    979
+   ],
+   "src": "06_frames/anim_05_bicara_gestur/frame_03.png",
+   "bbox": [
+    429,
+    219,
+    651,
+    925
+   ]
+  },
+  "anim/anim_05_bicara_gestur/frame_04.png": {
+   "scale": 0.805,
+   "head": {
+    "x0": 444,
+    "y0": 234,
+    "x1": 636,
+    "y1": 425,
+    "w": 193,
+    "cx": 540.0,
+    "cy": 329.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    539,
+    979
+   ],
+   "src": "06_frames/anim_05_bicara_gestur/frame_04.png",
+   "bbox": [
+    429,
+    218,
+    651,
+    926
+   ]
+  },
+  "anim/anim_06_tinju/frame_01.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 487,
+    "y0": 207,
+    "x1": 673,
+    "y1": 393,
+    "w": 187,
+    "cx": 580.0,
+    "cy": 300.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    508,
+    979
+   ],
+   "src": "06_frames/anim_06_tinju/frame_01.png",
+   "bbox": [
+    381,
+    191,
+    751,
+    925
+   ]
+  },
+  "anim/anim_06_tinju/frame_02.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 518,
+    "y0": 227,
+    "x1": 703,
+    "y1": 413,
+    "w": 186,
+    "cx": 610.5,
+    "cy": 320.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    520,
+    979
+   ],
+   "src": "06_frames/anim_06_tinju/frame_02.png",
+   "bbox": [
+    321,
+    211,
+    791,
+    925
+   ]
+  },
+  "anim/anim_06_tinju/frame_03.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 520,
+    "y0": 223,
+    "x1": 705,
+    "y1": 409,
+    "w": 186,
+    "cx": 612.5,
+    "cy": 316.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    463,
+    979
+   ],
+   "src": "06_frames/anim_06_tinju/frame_03.png",
+   "bbox": [
+    334,
+    207,
+    873,
+    925
+   ]
+  },
+  "anim/anim_06_tinju/frame_04.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 494,
+    "y0": 207,
+    "x1": 680,
+    "y1": 393,
+    "w": 187,
+    "cx": 587.0,
+    "cy": 300.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    501,
+    979
+   ],
+   "src": "06_frames/anim_06_tinju/frame_04.png",
+   "bbox": [
+    388,
+    191,
+    757,
+    925
+   ]
+  },
+  "anim/anim_07_jatuh/frame_01.png": {
+   "scale": 0.927,
+   "head": {
+    "x0": 458,
+    "y0": 240,
+    "x1": 646,
+    "y1": 429,
+    "w": 189,
+    "cx": 552.0,
+    "cy": 334.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    540,
+    855
+   ],
+   "src": "06_frames/anim_07_jatuh/frame_01.png",
+   "bbox": [
+    330,
+    227,
+    750,
+    926
+   ]
+  },
+  "anim/anim_07_jatuh/frame_02.png": {
+   "scale": 0.927,
+   "head": null,
+   "edge_ok": false,
+   "anchor": [
+    540,
+    979
+   ],
+   "src": "06_frames/anim_07_jatuh/frame_02.png",
+   "bbox": [
+    224,
+    152,
+    856,
+    755
+   ]
+  },
+  "anim/anim_07_jatuh/frame_03.png": {
+   "scale": 0.927,
+   "head": null,
+   "edge_ok": false,
+   "anchor": [
+    540,
+    979
+   ],
+   "src": "06_frames/anim_07_jatuh/frame_03.png",
+   "bbox": [
+    217,
+    248,
+    862,
+    694
+   ]
+  },
+  "anim/anim_07_jatuh/frame_04.png": {
+   "scale": 0.927,
+   "head": null,
+   "edge_ok": false,
+   "anchor": [
+    540,
+    979
+   ],
+   "src": "06_frames/anim_07_jatuh/frame_04.png",
+   "bbox": [
+    186,
+    467,
+    894,
+    926
+   ]
+  },
+  "anim/anim_07_jatuh/frame_05.png": {
+   "scale": 0.927,
+   "head": {
+    "x0": 194,
+    "y0": 649,
+    "x1": 383,
+    "y1": 838,
+    "w": 190,
+    "cx": 288.5,
+    "cy": 743.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    540,
+    934
+   ],
+   "src": "06_frames/anim_07_jatuh/frame_05.png",
+   "bbox": [
+    181,
+    635,
+    899,
+    925
+   ]
+  },
+  "anim/anim_08_duduk/frame_01.png": {
+   "scale": 0.87,
+   "head": {
+    "x0": 644,
+    "y0": 174,
+    "x1": 821,
+    "y1": 351,
+    "w": 178,
+    "cx": 732.5,
+    "cy": 262.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    425,
+    979
+   ],
+   "src": "06_frames/anim_08_duduk/frame_01.png",
+   "bbox": [
+    445,
+    161,
+    834,
+    926
+   ]
+  },
+  "anim/anim_08_duduk/frame_02.png": {
+   "scale": 0.87,
+   "head": {
+    "x0": 631,
+    "y0": 206,
+    "x1": 809,
+    "y1": 383,
+    "w": 179,
+    "cx": 720.0,
+    "cy": 294.5
+   },
+   "edge_ok": false,
+   "anchor": [
+    432,
+    979
+   ],
+   "src": "06_frames/anim_08_duduk/frame_02.png",
+   "bbox": [
+    445,
+    193,
+    822,
+    926
+   ]
+  },
+  "anim/anim_08_duduk/frame_03.png": {
+   "scale": 0.87,
+   "head": {
+    "x0": 620,
+    "y0": 259,
+    "x1": 798,
+    "y1": 437,
+    "w": 179,
+    "cx": 709.0,
+    "cy": 348.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    438,
+    979
+   ],
+   "src": "06_frames/anim_08_duduk/frame_03.png",
+   "bbox": [
+    445,
+    246,
+    811,
+    926
+   ]
+  },
+  "anim/anim_08_duduk/frame_04.png": {
+   "scale": 0.87,
+   "head": {
+    "x0": 479,
+    "y0": 289,
+    "x1": 657,
+    "y1": 467,
+    "w": 179,
+    "cx": 568.0,
+    "cy": 378.0
+   },
+   "edge_ok": false,
+   "anchor": [
+    440,
+    979
+   ],
+   "src": "06_frames/anim_08_duduk/frame_04.png",
+   "bbox": [
+    444,
+    276,
+    809,
+    926
+   ]
+  },
+  "anim/anim_09_mulut/frame_01.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 323,
+    "y0": 232,
+    "x1": 756,
+    "y1": 665,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 448.5
+   },
+   "edge_ok": true,
+   "anchor": [
+    539,
+    391
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_09_mulut/frame_01.png",
+   "bbox": [
+    296,
+    206,
+    783,
+    701
+   ]
+  },
+  "anim/anim_09_mulut/frame_02.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 323,
+    "y0": 232,
+    "x1": 756,
+    "y1": 666,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "anchor": [
+    540,
+    391
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_09_mulut/frame_02.png",
+   "bbox": [
+    295,
+    206,
+    782,
+    701
+   ]
+  },
+  "anim/anim_09_mulut/frame_03.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 324,
+    "y0": 232,
+    "x1": 756,
+    "y1": 666,
+    "w": 433,
+    "cx": 540.0,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "anchor": [
+    538,
+    391
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_09_mulut/frame_03.png",
+   "bbox": [
+    297,
+    206,
+    784,
+    701
+   ]
+  },
+  "anim/anim_09_mulut/frame_04.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 323,
+    "y0": 233,
+    "x1": 756,
+    "y1": 666,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.5
+   },
+   "edge_ok": true,
+   "anchor": [
+    539,
+    391
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_09_mulut/frame_04.png",
+   "bbox": [
+    296,
+    206,
+    783,
+    701
+   ]
+  },
+  "anim/anim_09_mulut/frame_05.png": {
+   "scale": 0.836,
+   "head": null,
+   "edge_ok": true,
+   "anchor": [
+    539,
+    391
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_09_mulut/frame_05.png",
+   "bbox": [
+    295,
+    206,
+    784,
+    701
+   ]
+  },
+  "anim/anim_09_mulut/frame_06.png": {
+   "scale": 0.836,
+   "head": {
+    "x0": 323,
+    "y0": 232,
+    "x1": 756,
+    "y1": 666,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 449.0
+   },
+   "edge_ok": true,
+   "anchor": [
+    539,
+    391
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_09_mulut/frame_06.png",
+   "bbox": [
+    296,
+    206,
+    783,
+    701
+   ]
+  },
+  "anim/anim_10_kedip/frame_01.png": {
+   "scale": 0.786,
+   "head": {
+    "x0": 323,
+    "y0": 232,
+    "x1": 756,
+    "y1": 665,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 448.5
+   },
+   "edge_ok": true,
+   "anchor": [
+    538,
+    406
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_10_kedip/frame_01.png",
+   "bbox": [
+    300,
+    209,
+    779,
+    701
+   ]
+  },
+  "anim/anim_10_kedip/frame_02.png": {
+   "scale": 0.786,
+   "head": {
+    "x0": 323,
+    "y0": 232,
+    "x1": 755,
+    "y1": 665,
+    "w": 433,
+    "cx": 539.0,
+    "cy": 448.5
+   },
+   "edge_ok": true,
+   "anchor": [
+    540,
+    406
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_10_kedip/frame_02.png",
+   "bbox": [
+    300,
+    209,
+    779,
+    701
+   ]
+  },
+  "anim/anim_10_kedip/frame_03.png": {
+   "scale": 0.786,
+   "head": {
+    "x0": 323,
+    "y0": 232,
+    "x1": 756,
+    "y1": 665,
+    "w": 434,
+    "cx": 539.5,
+    "cy": 448.5
+   },
+   "edge_ok": true,
+   "anchor": [
+    540,
+    406
+   ],
+   "overlay_head": true,
+   "src": "06_frames/anim_10_kedip/frame_03.png",
+   "bbox": [
+    300,
+    209,
+    779,
+    701
+   ]
+  }
+ },
+ "warnings": []
+}

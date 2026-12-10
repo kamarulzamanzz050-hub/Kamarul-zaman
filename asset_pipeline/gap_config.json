@@ -1,0 +1,1021 @@
+{
+ "_note": "Bolongan putih tertutup yang harus jadi transparan. seed = titik di dalam bolongan; area = luas saat direview (cek drift). Komponen tipis (lebar/tinggi <= 3 px) dibersihkan otomatis.",
+ "files": {
+  "02_pose/pose_04_menunjuk_atas.png": [
+   {
+    "seed": [
+     503,
+     456
+    ],
+    "area": 9794,
+    "bbox": [
+     430,
+     456,
+     527,
+     621
+    ]
+   }
+  ],
+  "02_pose/pose_06_berpikir.png": [
+   {
+    "seed": [
+     506,
+     456
+    ],
+    "area": 871,
+    "bbox": [
+     489,
+     456,
+     521,
+     524
+    ]
+   },
+   {
+    "seed": [
+     552,
+     461
+    ],
+    "area": 1835,
+    "bbox": [
+     552,
+     461,
+     619,
+     548
+    ]
+   },
+   {
+    "seed": [
+     527,
+     509
+    ],
+    "area": 438,
+    "bbox": [
+     504,
+     509,
+     527,
+     547
+    ]
+   }
+  ],
+  "02_pose/pose_07_facepalm.png": [
+   {
+    "seed": [
+     467,
+     399
+    ],
+    "area": 1490,
+    "bbox": [
+     434,
+     399,
+     484,
+     461
+    ]
+   }
+  ],
+  "02_pose/pose_08_tangan_pinggang.png": [
+   {
+    "seed": [
+     503,
+     456
+    ],
+    "area": 9514,
+    "bbox": [
+     427,
+     456,
+     527,
+     616
+    ]
+   },
+   {
+    "seed": [
+     552,
+     461
+    ],
+    "area": 6594,
+    "bbox": [
+     552,
+     461,
+     652,
+     616
+    ]
+   }
+  ],
+  "02_pose/pose_09_tangan_bersilang.png": [
+   {
+    "seed": [
+     507,
+     456
+    ],
+    "area": 3807,
+    "bbox": [
+     451,
+     456,
+     527,
+     567
+    ]
+   },
+   {
+    "seed": [
+     552,
+     461
+    ],
+    "area": 1360,
+    "bbox": [
+     552,
+     461,
+     628,
+     566
+    ]
+   },
+   {
+    "seed": [
+     533,
+     544
+    ],
+    "area": 206,
+    "bbox": [
+     480,
+     544,
+     538,
+     562
+    ]
+   },
+   {
+    "seed": [
+     583,
+     559
+    ],
+    "area": 201,
+    "bbox": [
+     540,
+     559,
+     598,
+     573
+    ]
+   }
+  ],
+  "02_pose/pose_14_duduk_kursi.png": [
+   {
+    "seed": [
+     589,
+     531
+    ],
+    "area": 3588,
+    "bbox": [
+     585,
+     531,
+     670,
+     663
+    ]
+   },
+   {
+    "seed": [
+     544,
+     546
+    ],
+    "area": 715,
+    "bbox": [
+     544,
+     546,
+     557,
+     643
+    ]
+   },
+   {
+    "seed": [
+     508,
+     548
+    ],
+    "area": 2688,
+    "bbox": [
+     480,
+     548,
+     525,
+     649
+    ]
+   },
+   {
+    "seed": [
+     452,
+     553
+    ],
+    "area": 6312,
+    "bbox": [
+     407,
+     553,
+     498,
+     667
+    ]
+   }
+  ],
+  "02_pose/pose_15_duduk_bersila.png": [
+   {
+    "seed": [
+     508,
+     457
+    ],
+    "area": 22543,
+    "bbox": [
+     359,
+     457,
+     526,
+     728
+    ]
+   },
+   {
+    "seed": [
+     553,
+     462
+    ],
+    "area": 20096,
+    "bbox": [
+     552,
+     462,
+     720,
+     728
+    ]
+   },
+   {
+    "seed": [
+     370,
+     716
+    ],
+    "area": 8837,
+    "bbox": [
+     370,
+     716,
+     709,
+     801
+    ]
+   }
+  ],
+  "02_pose/pose_16_tidur.png": [
+   {
+    "seed": [
+     395,
+     579
+    ],
+    "area": 4211,
+    "bbox": [
+     389,
+     579,
+     520,
+     632
+    ]
+   }
+  ],
+  "02_pose/pose_19_berlutut_sedih.png": [
+   {
+    "seed": [
+     533,
+     715
+    ],
+    "area": 3523,
+    "bbox": [
+     533,
+     715,
+     626,
+     831
+    ]
+   },
+   {
+    "seed": [
+     481,
+     821
+    ],
+    "area": 1448,
+    "bbox": [
+     466,
+     821,
+     548,
+     857
+    ]
+   }
+  ],
+  "02_pose/pose_20_menangis.png": [
+   {
+    "seed": [
+     459,
+     392
+    ],
+    "area": 2735,
+    "bbox": [
+     415,
+     392,
+     484,
+     473
+    ]
+   },
+   {
+    "seed": [
+     619,
+     392
+    ],
+    "area": 2735,
+    "bbox": [
+     595,
+     392,
+     664,
+     473
+    ]
+   }
+  ],
+  "02_pose/pose_21_tertawa.png": [
+   {
+    "seed": [
+     497,
+     461
+    ],
+    "area": 6539,
+    "bbox": [
+     444,
+     461,
+     530,
+     571
+    ]
+   }
+  ],
+  "02_pose/pose_24_takut.png": [
+   {
+    "seed": [
+     474,
+     405
+    ],
+    "area": 1024,
+    "bbox": [
+     450,
+     405,
+     484,
+     478
+    ]
+   },
+   {
+    "seed": [
+     604,
+     405
+    ],
+    "area": 1012,
+    "bbox": [
+     595,
+     405,
+     629,
+     478
+    ]
+   },
+   {
+    "seed": [
+     539,
+     684
+    ],
+    "area": 589,
+    "bbox": [
+     534,
+     684,
+     545,
+     772
+    ]
+   }
+  ],
+  "02_pose/pose_28_mengetik_laptop.png": [
+   {
+    "seed": [
+     416,
+     485
+    ],
+    "area": 19709,
+    "bbox": [
+     369,
+     485,
+     590,
+     743
+    ]
+   },
+   {
+    "seed": [
+     486,
+     528
+    ],
+    "area": 881,
+    "bbox": [
+     485,
+     528,
+     541,
+     577
+    ]
+   },
+   {
+    "seed": [
+     460,
+     679
+    ],
+    "area": 240,
+    "bbox": [
+     460,
+     679,
+     551,
+     688
+    ]
+   }
+  ],
+  "02_pose/pose_29_main_hp.png": [
+   {
+    "seed": [
+     484,
+     449
+    ],
+    "area": 803,
+    "bbox": [
+     483,
+     449,
+     499,
+     534
+    ]
+   },
+   {
+    "seed": [
+     523,
+     462
+    ],
+    "area": 1696,
+    "bbox": [
+     513,
+     462,
+     584,
+     556
+    ]
+   }
+  ],
+  "02_pose/pose_30_rebahan_hp.png": [
+   {
+    "seed": [
+     644,
+     593
+    ],
+    "area": 2754,
+    "bbox": [
+     644,
+     593,
+     730,
+     708
+    ]
+   },
+   {
+    "seed": [
+     261,
+     620
+    ],
+    "area": 2054,
+    "bbox": [
+     236,
+     620,
+     332,
+     682
+    ]
+   },
+   {
+    "seed": [
+     794,
+     660
+    ],
+    "area": 548,
+    "bbox": [
+     769,
+     660,
+     807,
+     692
+    ]
+   }
+  ],
+  "02_pose/pose_31_makan.png": [
+   {
+    "seed": [
+     466,
+     533
+    ],
+    "area": 12649,
+    "bbox": [
+     384,
+     533,
+     491,
+     727
+    ]
+   },
+   {
+    "seed": [
+     680,
+     760
+    ],
+    "area": 2753,
+    "bbox": [
+     395,
+     760,
+     685,
+     820
+    ]
+   }
+  ],
+  "02_pose/pose_33_baca_buku.png": [
+   {
+    "seed": [
+     506,
+     456
+    ],
+    "area": 5665,
+    "bbox": [
+     458,
+     456,
+     527,
+     568
+    ]
+   },
+   {
+    "seed": [
+     552,
+     461
+    ],
+    "area": 440,
+    "bbox": [
+     552,
+     461,
+     559,
+     542
+    ]
+   }
+  ],
+  "02_pose/pose_35_angkat_barbel.png": [
+   {
+    "seed": [
+     630,
+     256
+    ],
+    "area": 7392,
+    "bbox": [
+     595,
+     256,
+     709,
+     421
+    ]
+   },
+   {
+    "seed": [
+     433,
+     257
+    ],
+    "area": 7454,
+    "bbox": [
+     370,
+     257,
+     484,
+     421
+    ]
+   }
+  ],
+  "02_pose/pose_36_menendang.png": [
+   {
+    "seed": [
+     376,
+     460
+    ],
+    "area": 2426,
+    "bbox": [
+     343,
+     460,
+     406,
+     541
+    ]
+   }
+  ],
+  "02_pose/pose_38_angkat_kardus.png": [
+   {
+    "seed": [
+     480,
+     501
+    ],
+    "area": 508,
+    "bbox": [
+     480,
+     501,
+     532,
+     549
+    ]
+   }
+  ],
+  "02_pose/pose_39_mengendap.png": [
+   {
+    "seed": [
+     491,
+     449
+    ],
+    "area": 791,
+    "bbox": [
+     491,
+     449,
+     513,
+     519
+    ]
+   }
+  ],
+  "02_pose/pose_40_mengintip.png": [
+   {
+    "seed": [
+     459,
+     439
+    ],
+    "area": 3996,
+    "bbox": [
+     420,
+     439,
+     482,
+     538
+    ]
+   },
+   {
+    "seed": [
+     506,
+     458
+    ],
+    "area": 3321,
+    "bbox": [
+     471,
+     458,
+     549,
+     565
+    ]
+   },
+   {
+    "seed": [
+     424,
+     553
+    ],
+    "area": 799,
+    "bbox": [
+     420,
+     553,
+     440,
+     628
+    ]
+   }
+  ],
+  "02_pose/pose_41_berdoa.png": [
+   {
+    "seed": [
+     601,
+     500
+    ],
+    "area": 813,
+    "bbox": [
+     587,
+     500,
+     627,
+     564
+    ]
+   }
+  ],
+  "02_pose/pose_42_naik_motor.png": [
+   {
+    "seed": [
+     511,
+     458
+    ],
+    "area": 3335,
+    "bbox": [
+     511,
+     458,
+     664,
+     561
+    ]
+   },
+   {
+    "seed": [
+     493,
+     480
+    ],
+    "area": 23806,
+    "bbox": [
+     466,
+     480,
+     695,
+     803
+    ]
+   },
+   {
+    "seed": [
+     567,
+     662
+    ],
+    "area": 1964,
+    "bbox": [
+     567,
+     662,
+     610,
+     807
+    ]
+   },
+   {
+    "seed": [
+     547,
+     682
+    ],
+    "area": 5565,
+    "bbox": [
+     506,
+     682,
+     577,
+     805
+    ]
+   }
+  ],
+  "02_pose/pose_44_menunggu.png": [
+   {
+    "seed": [
+     548,
+     461
+    ],
+    "area": 6255,
+    "bbox": [
+     545,
+     461,
+     637,
+     617
+    ]
+   }
+  ],
+  "06_frames/anim_02_lari/frame_02.png": [
+   {
+    "seed": [
+     492,
+     481
+    ],
+    "area": 560,
+    "bbox": [
+     463,
+     481,
+     492,
+     529
+    ]
+   }
+  ],
+  "06_frames/anim_02_lari/frame_05.png": [
+   {
+    "seed": [
+     468,
+     492
+    ],
+    "area": 274,
+    "bbox": [
+     449,
+     492,
+     469,
+     526
+    ]
+   }
+  ],
+  "06_frames/anim_06_tinju/frame_03.png": [
+   {
+    "seed": [
+     447,
+     443
+    ],
+    "area": 1067,
+    "bbox": [
+     395,
+     443,
+     447,
+     490
+    ]
+   }
+  ],
+  "06_frames/anim_07_jatuh/frame_05.png": [
+   {
+    "seed": [
+     551,
+     756
+    ],
+    "area": 360,
+    "bbox": [
+     485,
+     756,
+     620,
+     760
+    ]
+   }
+  ],
+  "06_frames/anim_08_duduk/frame_01.png": [
+   {
+    "seed": [
+     391,
+     781
+    ],
+    "area": 8684,
+    "bbox": [
+     383,
+     781,
+     524,
+     844
+    ]
+   }
+  ],
+  "06_frames/anim_08_duduk/frame_02.png": [
+   {
+    "seed": [
+     398,
+     781
+    ],
+    "area": 8684,
+    "bbox": [
+     390,
+     781,
+     531,
+     844
+    ]
+   }
+  ],
+  "06_frames/anim_08_duduk/frame_03.png": [
+   {
+    "seed": [
+     404,
+     782
+    ],
+    "area": 8688,
+    "bbox": [
+     396,
+     782,
+     537,
+     845
+    ]
+   }
+  ],
+  "06_frames/anim_08_duduk/frame_04.png": [
+   {
+    "seed": [
+     379,
+     566
+    ],
+    "area": 2748,
+    "bbox": [
+     379,
+     566,
+     435,
+     745
+    ]
+   },
+   {
+    "seed": [
+     405,
+     791
+    ],
+    "area": 8677,
+    "bbox": [
+     397,
+     791,
+     538,
+     854
+    ]
+   }
+  ]
+ },
+ "special": {
+  "02_pose/pose_40_mengintip.png": {
+   "remove_wall": {
+    "wall_rgb": [
+     214,
+     215,
+     220
+    ],
+    "edge_x0": 409,
+    "edge_x1": 419,
+    "keep_rows": [
+     500,
+     560
+    ]
+   }
+  }
+ },
+ "reviewed": [
+  "01_karakter/karakter_adik_master.png",
+  "01_karakter/karakter_bimo_master.png",
+  "01_karakter/karakter_emak_master.png",
+  "01_karakter/karakter_lineup_semua.png",
+  "01_karakter/karakter_mira_master.png",
+  "01_karakter/karakter_pakbos_master.png",
+  "01_karakter/karakter_stiko_master.png",
+  "01_karakter/karakter_stiko_turnaround.png",
+  "02_pose/pose_01_berdiri_santai.png",
+  "02_pose/pose_02_melambai.png",
+  "02_pose/pose_03_menunjuk_samping.png",
+  "02_pose/pose_04_menunjuk_atas.png",
+  "02_pose/pose_05_menunjuk_penonton.png",
+  "02_pose/pose_06_berpikir.png",
+  "02_pose/pose_07_facepalm.png",
+  "02_pose/pose_08_tangan_pinggang.png",
+  "02_pose/pose_09_tangan_bersilang.png",
+  "02_pose/pose_10_angkat_bahu.png",
+  "02_pose/pose_11_jalan.png",
+  "02_pose/pose_12_lari.png",
+  "02_pose/pose_13_lompat_senang.png",
+  "02_pose/pose_14_duduk_kursi.png",
+  "02_pose/pose_15_duduk_bersila.png",
+  "02_pose/pose_16_tidur.png",
+  "02_pose/pose_17_tersandung.png",
+  "02_pose/pose_18_terkapar.png",
+  "02_pose/pose_19_berlutut_sedih.png",
+  "02_pose/pose_20_menangis.png",
+  "02_pose/pose_21_tertawa.png",
+  "02_pose/pose_22_marah.png",
+  "02_pose/pose_23_kaget.png",
+  "02_pose/pose_24_takut.png",
+  "02_pose/pose_25_juara.png",
+  "02_pose/pose_26_jempol.png",
+  "02_pose/pose_27_menyerah.png",
+  "02_pose/pose_28_mengetik_laptop.png",
+  "02_pose/pose_29_main_hp.png",
+  "02_pose/pose_30_rebahan_hp.png",
+  "02_pose/pose_31_makan.png",
+  "02_pose/pose_32_minum_kopi.png",
+  "02_pose/pose_33_baca_buku.png",
+  "02_pose/pose_34_pushup.png",
+  "02_pose/pose_35_angkat_barbel.png",
+  "02_pose/pose_36_menendang.png",
+  "02_pose/pose_37_meninju.png",
+  "02_pose/pose_38_angkat_kardus.png",
+  "02_pose/pose_39_mengendap.png",
+  "02_pose/pose_40_mengintip.png",
+  "02_pose/pose_41_berdoa.png",
+  "02_pose/pose_42_naik_motor.png",
+  "02_pose/pose_43_menguap.png",
+  "02_pose/pose_44_menunggu.png",
+  "03_ekspresi/ekspresi_01_netral.png",
+  "03_ekspresi/ekspresi_02_senyum.png",
+  "03_ekspresi/ekspresi_03_senang_banget.png",
+  "03_ekspresi/ekspresi_04_tertawa.png",
+  "03_ekspresi/ekspresi_05_sedih.png",
+  "03_ekspresi/ekspresi_06_nangis_kejer.png",
+  "03_ekspresi/ekspresi_07_marah.png",
+  "03_ekspresi/ekspresi_08_murka.png",
+  "03_ekspresi/ekspresi_09_kaget.png",
+  "03_ekspresi/ekspresi_10_syok.png",
+  "03_ekspresi/ekspresi_11_bingung.png",
+  "03_ekspresi/ekspresi_12_curiga.png",
+  "03_ekspresi/ekspresi_13_malu.png",
+  "03_ekspresi/ekspresi_14_jatuh_cinta.png",
+  "03_ekspresi/ekspresi_15_ngantuk.png",
+  "03_ekspresi/ekspresi_16_takut.png",
+  "03_ekspresi/ekspresi_17_jijik.png",
+  "03_ekspresi/ekspresi_18_sombong.png",
+  "03_ekspresi/ekspresi_19_lapar.png",
+  "03_ekspresi/ekspresi_20_pusing.png",
+  "03_ekspresi/ekspresi_21_datar.png",
+  "03_ekspresi/ekspresi_22_licik.png",
+  "03_ekspresi/ekspresi_23_semangat.png",
+  "03_ekspresi/ekspresi_24_tahan_tawa.png",
+  "06_frames/anim_01_jalan/frame_01.png",
+  "06_frames/anim_01_jalan/frame_02.png",
+  "06_frames/anim_01_jalan/frame_03.png",
+  "06_frames/anim_01_jalan/frame_04.png",
+  "06_frames/anim_01_jalan/frame_05.png",
+  "06_frames/anim_01_jalan/frame_06.png",
+  "06_frames/anim_01_jalan/frame_07.png",
+  "06_frames/anim_01_jalan/frame_08.png",
+  "06_frames/anim_02_lari/frame_01.png",
+  "06_frames/anim_02_lari/frame_02.png",
+  "06_frames/anim_02_lari/frame_03.png",
+  "06_frames/anim_02_lari/frame_04.png",
+  "06_frames/anim_02_lari/frame_05.png",
+  "06_frames/anim_02_lari/frame_06.png",
+  "06_frames/anim_03_lompat/frame_01.png",
+  "06_frames/anim_03_lompat/frame_02.png",
+  "06_frames/anim_03_lompat/frame_03.png",
+  "06_frames/anim_03_lompat/frame_04.png",
+  "06_frames/anim_03_lompat/frame_05.png",
+  "06_frames/anim_04_melambai/frame_01.png",
+  "06_frames/anim_04_melambai/frame_02.png",
+  "06_frames/anim_04_melambai/frame_03.png",
+  "06_frames/anim_04_melambai/frame_04.png",
+  "06_frames/anim_05_bicara_gestur/frame_01.png",
+  "06_frames/anim_05_bicara_gestur/frame_02.png",
+  "06_frames/anim_05_bicara_gestur/frame_03.png",
+  "06_frames/anim_05_bicara_gestur/frame_04.png",
+  "06_frames/anim_06_tinju/frame_01.png",
+  "06_frames/anim_06_tinju/frame_02.png",
+  "06_frames/anim_06_tinju/frame_03.png",
+  "06_frames/anim_06_tinju/frame_04.png",
+  "06_frames/anim_07_jatuh/frame_01.png",
+  "06_frames/anim_07_jatuh/frame_02.png",
+  "06_frames/anim_07_jatuh/frame_03.png",
+  "06_frames/anim_07_jatuh/frame_04.png",
+  "06_frames/anim_07_jatuh/frame_05.png",
+  "06_frames/anim_08_duduk/frame_01.png",
+  "06_frames/anim_08_duduk/frame_02.png",
+  "06_frames/anim_08_duduk/frame_03.png",
+  "06_frames/anim_08_duduk/frame_04.png",
+  "06_frames/anim_09_mulut/frame_01.png",
+  "06_frames/anim_09_mulut/frame_02.png",
+  "06_frames/anim_09_mulut/frame_03.png",
+  "06_frames/anim_09_mulut/frame_04.png",
+  "06_frames/anim_09_mulut/frame_05.png",
+  "06_frames/anim_09_mulut/frame_06.png",
+  "06_frames/anim_10_kedip/frame_01.png",
+  "06_frames/anim_10_kedip/frame_02.png",
+  "06_frames/anim_10_kedip/frame_03.png"
+ ]
+}

@@ -1,0 +1,3489 @@
+{
+ "nama": "Aset Mesin Video Shorts Stickman",
+ "versi": "1.0",
+ "konvensi": {
+  "video": {
+   "lebar": 1080,
+   "tinggi": 1920,
+   "fps": 30
+  },
+  "kanvas_tokoh": {
+   "lebar": 1080,
+   "tinggi": 1080,
+   "ground_y": 926,
+   "center_x": 540,
+   "lebar_kepala_stiko": 190,
+   "tinggi_stiko": 718
+  },
+  "koordinat": "piksel, (0,0) = kiri atas",
+  "cara_menaruh_tokoh": "Semua gambar tokoh (karakter, pose, frame animasi badan) berkanvas 1080x1080 dengan telapak kaki di y=926 dan badan di tengah x=540. Untuk menaruh di background pada titik kaki (X, stand_y) dengan skala k: gambar diperbesar k lalu pojok kiri-atasnya di (X - 540*k, stand_y - 926*k). k standar = char_scale background (1.0 = Stiko setinggi 718 px di video 1920).",
+  "ruang_teks": {
+   "atas_y0": 0,
+   "atas_y1": 384,
+   "catatan": "Seperlima atas layar dikosongkan untuk teks/caption."
+  },
+  "ekspresi": "Ekspresi = close-up kepala+bahu, kanvas 1080x1080, untuk shot dekat (zoom).",
+  "props_efek": "Kanvas 1080x1080 (efek layar penuh 1920x1080). Ukur pakai tinggi_saran_px / lebar_saran_px di skala Stiko lalu kalikan char_scale background.",
+  "balik_kiri_kanan": "Pose & frame boleh di-mirror horizontal untuk menghadap kiri."
+ },
+ "tokoh": {
+  "stiko": {
+   "nama": "STIKO",
+   "peran": "Tokoh utama. Cowok umur 20-an, polos, mageran, tapi baik hati.",
+   "ciri": "Kepala bulat putih, mata titik, syal merah (#E53935).",
+   "master": "karakter/karakter_stiko_master.png",
+   "tinggi_px": 718,
+   "rasio_tinggi_vs_stiko": 1.0,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    395,
+    209,
+    684,
+    926
+   ],
+   "turnaround": "karakter/karakter_stiko_turnaround.png"
+  },
+  "mira": {
+   "nama": "MIRA",
+   "peran": "Sahabat Stiko (cewek). Pintar, kalem, suka menasihati.",
+   "ciri": "Hijab pink (#F48FB1), gaun A-line pink, bulu mata.",
+   "master": "karakter/karakter_mira_master.png",
+   "tinggi_px": 689,
+   "rasio_tinggi_vs_stiko": 0.96,
+   "kepala": null,
+   "bbox": [
+    375,
+    238,
+    705,
+    926
+   ]
+  },
+  "bimo": {
+   "nama": "BIMO",
+   "peran": "Sohib Stiko. Doyan makan, heboh, gampang kaget.",
+   "ciri": "Perut oval, topi hijau terbalik (#43A047), senyum lebar.",
+   "master": "karakter/karakter_bimo_master.png",
+   "tinggi_px": 648,
+   "rasio_tinggi_vs_stiko": 0.903,
+   "kepala": null,
+   "bbox": [
+    391,
+    279,
+    690,
+    926
+   ]
+  },
+  "emak": {
+   "nama": "EMAK",
+   "peran": "Ibunya Stiko. Galak tapi sayang. Senjata legendaris: sandal jepit.",
+   "ciri": "Hijab & gamis ungu (#7E57C2), alis tegas, sedikit lebih pendek.",
+   "master": "karakter/karakter_emak_master.png",
+   "tinggi_px": 736,
+   "rasio_tinggi_vs_stiko": 1.025,
+   "kepala": null,
+   "bbox": [
+    359,
+    191,
+    721,
+    926
+   ]
+  },
+  "pakbos": {
+   "nama": "PAK BOS",
+   "peran": "Bos kantor / guru. Tegas, gampang darah tinggi.",
+   "ciri": "Paling tinggi, kacamata bulat, kumis tebal, dasi biru dongker (#1E3A8A).",
+   "master": "karakter/karakter_pakbos_master.png",
+   "tinggi_px": 818,
+   "rasio_tinggi_vs_stiko": 1.139,
+   "kepala": null,
+   "bbox": [
+    414,
+    110,
+    666,
+    927
+   ]
+  },
+  "adik": {
+   "nama": "ADIK",
+   "peran": "Adiknya Stiko. Bocil polos, iseng, tukang ngemil.",
+   "ciri": "Kecil (2/3 tinggi Stiko), kepala besar, kaos kuning (#FDD835), sehelai rambut keriting.",
+   "master": "karakter/karakter_adik_master.png",
+   "tinggi_px": 465,
+   "rasio_tinggi_vs_stiko": 0.647,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 593.5,
+    "w": 176
+   },
+   "bbox": [
+    393,
+    462,
+    686,
+    925
+   ]
+  }
+ },
+ "background": [
+  {
+   "id": "B01",
+   "slug": "kamar_pagi",
+   "judul": "Kamar tidur (pagi)",
+   "file": "backgrounds/bg_01_kamar_pagi.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "pagi",
+   "floor_top_y": 1240,
+   "stand_y": 1546,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B02",
+   "slug": "kamar_malam",
+   "judul": "Kamar tidur (malam)",
+   "file": "backgrounds/bg_02_kamar_malam.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "malam",
+   "floor_top_y": 1200,
+   "stand_y": 1524,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B03",
+   "slug": "ruang_tamu",
+   "judul": "Ruang tamu",
+   "file": "backgrounds/bg_03_ruang_tamu.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1160,
+   "stand_y": 1502,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B04",
+   "slug": "dapur",
+   "judul": "Dapur rumah",
+   "file": "backgrounds/bg_04_dapur.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1300,
+   "stand_y": 1579,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B05",
+   "slug": "ruang_makan_malam",
+   "judul": "Ruang makan (malam / sahur)",
+   "file": "backgrounds/bg_05_ruang_makan_malam.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "malam",
+   "floor_top_y": 1250,
+   "stand_y": 1552,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B06",
+   "slug": "teras_kampung",
+   "judul": "Teras rumah kampung",
+   "file": "backgrounds/bg_06_teras_kampung.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": null,
+   "floor_top_y": 1260,
+   "stand_y": 1557,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B07",
+   "slug": "kelas",
+   "judul": "Ruang kelas",
+   "file": "backgrounds/bg_07_kelas.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1000,
+   "stand_y": 1414,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B08",
+   "slug": "kantor",
+   "judul": "Kantor (kubikel)",
+   "file": "backgrounds/bg_08_kantor.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1200,
+   "stand_y": 1524,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B09",
+   "slug": "ruang_bos",
+   "judul": "Ruang bos",
+   "file": "backgrounds/bg_09_ruang_bos.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1150,
+   "stand_y": 1496,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B10",
+   "slug": "jalan_kota",
+   "judul": "Jalan kota (siang)",
+   "file": "backgrounds/bg_10_jalan_kota.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "siang",
+   "floor_top_y": 1260,
+   "stand_y": 1450,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B11",
+   "slug": "jalan_malam",
+   "judul": "Jalan kota (malam)",
+   "file": "backgrounds/bg_11_jalan_malam.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "malam",
+   "floor_top_y": 1250,
+   "stand_y": 1552,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B12",
+   "slug": "macet",
+   "judul": "Macet di jalan raya",
+   "file": "backgrounds/bg_12_macet.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "siang",
+   "floor_top_y": 1300,
+   "stand_y": 1579,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B13",
+   "slug": "warung",
+   "judul": "Warung makan pinggir jalan",
+   "file": "backgrounds/bg_13_warung.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "siang",
+   "floor_top_y": 1200,
+   "stand_y": 1524,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B14",
+   "slug": "minimarket",
+   "judul": "Minimarket",
+   "file": "backgrounds/bg_14_minimarket.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1290,
+   "stand_y": 1574,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B15",
+   "slug": "taman",
+   "judul": "Taman kota",
+   "file": "backgrounds/bg_15_taman.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "pagi",
+   "floor_top_y": 1300,
+   "stand_y": 1579,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B16",
+   "slug": "desa_sawah",
+   "judul": "Desa & sawah",
+   "file": "backgrounds/bg_16_desa_sawah.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "pagi",
+   "floor_top_y": 1300,
+   "stand_y": 1579,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B17",
+   "slug": "pantai",
+   "judul": "Pantai",
+   "file": "backgrounds/bg_17_pantai.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "pagi",
+   "floor_top_y": 1320,
+   "stand_y": 1590,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B18",
+   "slug": "puncak_gunung",
+   "judul": "Puncak gunung saat matahari terbit",
+   "file": "backgrounds/bg_18_puncak_gunung.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "sore",
+   "floor_top_y": 1320,
+   "stand_y": 1590,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B19",
+   "slug": "masjid_senja",
+   "judul": "Masjid saat senja (Ramadan)",
+   "file": "backgrounds/bg_19_masjid_senja.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "sore",
+   "floor_top_y": 1290,
+   "stand_y": 1574,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B20",
+   "slug": "rumah_sakit",
+   "judul": "Kamar rumah sakit",
+   "file": "backgrounds/bg_20_rumah_sakit.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1220,
+   "stand_y": 1535,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B21",
+   "slug": "gym",
+   "judul": "Gym",
+   "file": "backgrounds/bg_21_gym.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1220,
+   "stand_y": 1535,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B22",
+   "slug": "kamar_gamer",
+   "judul": "Kamar gamer (malam)",
+   "file": "backgrounds/bg_22_kamar_gamer.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "malam",
+   "floor_top_y": 1230,
+   "stand_y": 1540,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B23",
+   "slug": "halte",
+   "judul": "Halte bus",
+   "file": "backgrounds/bg_23_halte.png",
+   "abstrak": false,
+   "luar_ruangan": true,
+   "waktu": "siang",
+   "floor_top_y": 1360,
+   "stand_y": 1520,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B24",
+   "slug": "lorong_horor",
+   "judul": "Lorong rumah (horor ringan)",
+   "file": "backgrounds/bg_24_lorong_horor.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "malam",
+   "floor_top_y": 1100,
+   "stand_y": 1469,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B25",
+   "slug": "jendela_hujan",
+   "judul": "Jendela saat hujan (sedih)",
+   "file": "backgrounds/bg_25_jendela_hujan.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "malam",
+   "floor_top_y": 1420,
+   "stand_y": 1645,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B26",
+   "slug": "panggung_spotlight",
+   "judul": "Panggung gelap + spotlight",
+   "file": "backgrounds/bg_26_panggung_spotlight.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": null,
+   "floor_top_y": 1100,
+   "stand_y": 1260,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B27",
+   "slug": "polos_edukasi",
+   "judul": "Studio polos (konten edukasi)",
+   "file": "backgrounds/bg_27_polos_edukasi.png",
+   "abstrak": false,
+   "luar_ruangan": false,
+   "waktu": "siang",
+   "floor_top_y": 1280,
+   "stand_y": 1568,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B28",
+   "slug": "garis_kecepatan",
+   "judul": "Garis kecepatan (momen kaget)",
+   "file": "backgrounds/bg_28_garis_kecepatan.png",
+   "abstrak": true,
+   "luar_ruangan": false,
+   "waktu": null,
+   "floor_top_y": null,
+   "stand_y": 1600,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B29",
+   "slug": "khayalan",
+   "judul": "Latar khayalan / mimpi",
+   "file": "backgrounds/bg_29_khayalan.png",
+   "abstrak": true,
+   "luar_ruangan": false,
+   "waktu": null,
+   "floor_top_y": null,
+   "stand_y": 1650,
+   "char_scale": 1.0
+  },
+  {
+   "id": "B30",
+   "slug": "ekspektasi_realita",
+   "judul": "Split ekspektasi vs realita",
+   "file": "backgrounds/bg_30_ekspektasi_realita.png",
+   "abstrak": true,
+   "luar_ruangan": false,
+   "waktu": null,
+   "floor_top_y": null,
+   "stand_y": null,
+   "char_scale": 0.5,
+   "wilayah": [
+    {
+     "nama": "ekspektasi (atas)",
+     "y0": 0,
+     "y1": 955,
+     "stand_y": 900,
+     "char_scale": 0.5
+    },
+    {
+     "nama": "realita (bawah)",
+     "y0": 964,
+     "y1": 1919,
+     "stand_y": 1860,
+     "char_scale": 0.5
+    }
+   ]
+  }
+ ],
+ "pose": [
+  {
+   "id": "P01",
+   "slug": "berdiri_santai",
+   "judul": "Berdiri santai",
+   "file": "pose/pose_01_berdiri_santai.png",
+   "tokoh": "stiko",
+   "emosi": "netral",
+   "tag": [
+    "diam",
+    "santai",
+    "berdiri"
+   ],
+   "tag_en": [
+    "idle",
+    "standing",
+    "neutral"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    395,
+    209,
+    684,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P02",
+   "slug": "melambai",
+   "judul": "Melambai (halo!)",
+   "file": "pose/pose_02_melambai.png",
+   "tokoh": "stiko",
+   "emosi": "senang",
+   "tag": [
+    "sapa",
+    "halo",
+    "dadah"
+   ],
+   "tag_en": [
+    "wave",
+    "hello",
+    "greeting"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    326,
+    209,
+    684,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P03",
+   "slug": "menunjuk_samping",
+   "judul": "Menunjuk ke samping (presentasi)",
+   "file": "pose/pose_03_menunjuk_samping.png",
+   "tokoh": "stiko",
+   "emosi": "netral",
+   "tag": [
+    "tunjuk",
+    "jelaskan",
+    "lihat itu"
+   ],
+   "tag_en": [
+    "point side",
+    "explain"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    431,
+    209,
+    793,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P04",
+   "slug": "menunjuk_atas",
+   "judul": "Menunjuk ke atas",
+   "file": "pose/pose_04_menunjuk_atas.png",
+   "tokoh": "stiko",
+   "emosi": "semangat",
+   "tag": [
+    "ide",
+    "penting",
+    "tunjuk atas"
+   ],
+   "tag_en": [
+    "point up",
+    "idea",
+    "important"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    405,
+    173,
+    709,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P05",
+   "slug": "menunjuk_penonton",
+   "judul": "Menunjuk ke penonton",
+   "file": "pose/pose_05_menunjuk_penonton.png",
+   "tokoh": "stiko",
+   "emosi": "semangat",
+   "tag": [
+    "kamu",
+    "penonton",
+    "ajakan"
+   ],
+   "tag_en": [
+    "point at viewer",
+    "you",
+    "call to action"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    393,
+    209,
+    684,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P06",
+   "slug": "berpikir",
+   "judul": "Berpikir",
+   "file": "pose/pose_06_berpikir.png",
+   "tokoh": "stiko",
+   "emosi": "bingung",
+   "tag": [
+    "mikir",
+    "ragu",
+    "hmm"
+   ],
+   "tag_en": [
+    "think",
+    "wonder"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    431,
+    209,
+    648,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P07",
+   "slug": "facepalm",
+   "judul": "Facepalm",
+   "file": "pose/pose_07_facepalm.png",
+   "tokoh": "stiko",
+   "emosi": "kecewa",
+   "tag": [
+    "duh",
+    "malu",
+    "capek"
+   ],
+   "tag_en": [
+    "facepalm",
+    "disappointed"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    403,
+    209,
+    647,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P08",
+   "slug": "tangan_pinggang",
+   "judul": "Tangan di pinggang (pede)",
+   "file": "pose/pose_08_tangan_pinggang.png",
+   "tokoh": "stiko",
+   "emosi": "percaya_diri",
+   "tag": [
+    "pede",
+    "menantang",
+    "nunggu jawaban"
+   ],
+   "tag_en": [
+    "hands on hips",
+    "confident"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    402,
+    209,
+    677,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P09",
+   "slug": "tangan_bersilang",
+   "judul": "Tangan bersilang (kesal)",
+   "file": "pose/pose_09_tangan_bersilang.png",
+   "tokoh": "stiko",
+   "emosi": "kesal",
+   "tag": [
+    "cuek",
+    "nggak setuju",
+    "ngambek"
+   ],
+   "tag_en": [
+    "arms crossed",
+    "annoyed"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    427,
+    209,
+    651,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P10",
+   "slug": "angkat_bahu",
+   "judul": "Angkat bahu (nggak tahu)",
+   "file": "pose/pose_10_angkat_bahu.png",
+   "tokoh": "stiko",
+   "emosi": "bingung",
+   "tag": [
+    "entahlah",
+    "bodo amat",
+    "nggak tahu"
+   ],
+   "tag_en": [
+    "shrug",
+    "dunno"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    342,
+    209,
+    737,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P11",
+   "slug": "jalan",
+   "judul": "Berjalan",
+   "file": "pose/pose_11_jalan.png",
+   "tokoh": "stiko",
+   "emosi": "netral",
+   "tag": [
+    "jalan",
+    "pergi",
+    "datang"
+   ],
+   "tag_en": [
+    "walk"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 318.5,
+    "w": 192
+   },
+   "bbox": [
+    381,
+    210,
+    711,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P12",
+   "slug": "lari",
+   "judul": "Berlari kencang",
+   "file": "pose/pose_12_lari.png",
+   "tokoh": "stiko",
+   "emosi": "panik",
+   "tag": [
+    "lari",
+    "buru-buru",
+    "telat",
+    "kabur"
+   ],
+   "tag_en": [
+    "run",
+    "hurry",
+    "late"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 593.5,
+    "cy": 407.0,
+    "w": 192
+   },
+   "bbox": [
+    295,
+    299,
+    784,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P13",
+   "slug": "lompat_senang",
+   "judul": "Melompat kegirangan",
+   "file": "pose/pose_13_lompat_senang.png",
+   "tokoh": "stiko",
+   "emosi": "senang",
+   "tag": [
+    "girang",
+    "hore",
+    "menang"
+   ],
+   "tag_en": [
+    "jump",
+    "joy",
+    "celebrate"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": false,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    311,
+    209,
+    768,
+    807
+   ],
+   "boleh_dibalik": true,
+   "catatan": "Pose melayang (kaki tidak di lantai): taruh sedikit di atas garis lantai."
+  },
+  {
+   "id": "P14",
+   "slug": "duduk_kursi",
+   "judul": "Duduk di kursi",
+   "file": "pose/pose_14_duduk_kursi.png",
+   "tokoh": "stiko",
+   "emosi": "netral",
+   "tag": [
+    "duduk",
+    "nunggu"
+   ],
+   "tag_en": [
+    "sit",
+    "chair"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 316.5,
+    "w": 192
+   },
+   "bbox": [
+    353,
+    208,
+    732,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P15",
+   "slug": "duduk_bersila",
+   "judul": "Duduk bersila",
+   "file": "pose/pose_15_duduk_bersila.png",
+   "tokoh": "stiko",
+   "emosi": "netral",
+   "tag": [
+    "duduk",
+    "lesehan",
+    "santai"
+   ],
+   "tag_en": [
+    "sit cross-legged"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 373.5,
+    "w": 192
+   },
+   "bbox": [
+    312,
+    265,
+    767,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P16",
+   "slug": "tidur",
+   "judul": "Tidur telentang",
+   "file": "pose/pose_16_tidur.png",
+   "tokoh": "stiko",
+   "emosi": "ngantuk",
+   "tag": [
+    "tidur",
+    "molor",
+    "mager"
+   ],
+   "tag_en": [
+    "sleep",
+    "lazy"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 269.5,
+    "cy": 815.0,
+    "w": 190
+   },
+   "bbox": [
+    163,
+    709,
+    915,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P17",
+   "slug": "tersandung",
+   "judul": "Tersandung jatuh",
+   "file": "pose/pose_17_tersandung.png",
+   "tokoh": "stiko",
+   "emosi": "kaget",
+   "tag": [
+    "sial",
+    "ceroboh",
+    "jatuh"
+   ],
+   "tag_en": [
+    "trip",
+    "stumble",
+    "clumsy"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": false,
+   "kepala": {
+    "cx": 641.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    251,
+    209,
+    853,
+    870
+   ],
+   "boleh_dibalik": true,
+   "catatan": "Pose melayang (kaki tidak di lantai): taruh sedikit di atas garis lantai."
+  },
+  {
+   "id": "P18",
+   "slug": "terkapar",
+   "judul": "Terkapar (kalah total)",
+   "file": "pose/pose_18_terkapar.png",
+   "tokoh": "stiko",
+   "emosi": "capek",
+   "tag": [
+    "KO",
+    "tepar",
+    "pingsan",
+    "kalah"
+   ],
+   "tag_en": [
+    "knocked out",
+    "exhausted",
+    "defeated"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 773.5,
+    "cy": 790.0,
+    "w": 194
+   },
+   "bbox": [
+    105,
+    681,
+    974,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P19",
+   "slug": "berlutut_sedih",
+   "judul": "Berlutut sedih",
+   "file": "pose/pose_19_berlutut_sedih.png",
+   "tokoh": "stiko",
+   "emosi": "sedih",
+   "tag": [
+    "galau",
+    "menyesal",
+    "putus asa"
+   ],
+   "tag_en": [
+    "kneel",
+    "regret",
+    "despair"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 594.5,
+    "cy": 444.5,
+    "w": 190
+   },
+   "bbox": [
+    378,
+    339,
+    700,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P20",
+   "slug": "menangis",
+   "judul": "Menangis",
+   "file": "pose/pose_20_menangis.png",
+   "tokoh": "stiko",
+   "emosi": "sedih",
+   "tag": [
+    "nangis",
+    "mewek"
+   ],
+   "tag_en": [
+    "cry",
+    "sad"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": null,
+   "bbox": [
+    309,
+    209,
+    770,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P21",
+   "slug": "tertawa",
+   "judul": "Tertawa terbahak-bahak",
+   "file": "pose/pose_21_tertawa.png",
+   "tokoh": "stiko",
+   "emosi": "senang",
+   "tag": [
+    "ngakak",
+    "lucu",
+    "ketawa"
+   ],
+   "tag_en": [
+    "laugh",
+    "funny"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": null,
+   "bbox": [
+    366,
+    212,
+    718,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P22",
+   "slug": "marah",
+   "judul": "Marah (menghentak)",
+   "file": "pose/pose_22_marah.png",
+   "tokoh": "stiko",
+   "emosi": "marah",
+   "tag": [
+    "kesal",
+    "ngamuk"
+   ],
+   "tag_en": [
+    "angry",
+    "mad"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": null,
+   "bbox": [
+    395,
+    209,
+    684,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P23",
+   "slug": "kaget",
+   "judul": "Kaget",
+   "file": "pose/pose_23_kaget.png",
+   "tokoh": "stiko",
+   "emosi": "kaget",
+   "tag": [
+    "syok",
+    "terkejut",
+    "hah"
+   ],
+   "tag_en": [
+    "surprised",
+    "shock"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": false,
+   "kepala": null,
+   "bbox": [
+    337,
+    209,
+    742,
+    909
+   ],
+   "boleh_dibalik": true,
+   "catatan": "Pose melayang (kaki tidak di lantai): taruh sedikit di atas garis lantai."
+  },
+  {
+   "id": "P24",
+   "slug": "takut",
+   "judul": "Ketakutan",
+   "file": "pose/pose_24_takut.png",
+   "tokoh": "stiko",
+   "emosi": "takut",
+   "tag": [
+    "merinding",
+    "gemetar",
+    "horor"
+   ],
+   "tag_en": [
+    "scared",
+    "afraid"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    392,
+    209,
+    687,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P25",
+   "slug": "juara",
+   "judul": "Pose juara",
+   "file": "pose/pose_25_juara.png",
+   "tokoh": "stiko",
+   "emosi": "bangga",
+   "tag": [
+    "menang",
+    "sukses",
+    "juara"
+   ],
+   "tag_en": [
+    "victory",
+    "win",
+    "success"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    362,
+    204,
+    708,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P26",
+   "slug": "jempol",
+   "judul": "Kasih jempol",
+   "file": "pose/pose_26_jempol.png",
+   "tokoh": "stiko",
+   "emosi": "senang",
+   "tag": [
+    "oke",
+    "setuju",
+    "mantap"
+   ],
+   "tag_en": [
+    "thumbs up",
+    "ok",
+    "approve"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    335,
+    209,
+    684,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P27",
+   "slug": "menyerah",
+   "judul": "Menyerah (angkat tangan)",
+   "file": "pose/pose_27_menyerah.png",
+   "tokoh": "stiko",
+   "emosi": "pasrah",
+   "tag": [
+    "nyerah",
+    "ampun",
+    "pasrah"
+   ],
+   "tag_en": [
+    "give up",
+    "surrender"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    374,
+    209,
+    705,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P28",
+   "slug": "mengetik_laptop",
+   "judul": "Mengetik di laptop",
+   "file": "pose/pose_28_mengetik_laptop.png",
+   "tokoh": "stiko",
+   "emosi": "fokus",
+   "tag": [
+    "kerja",
+    "tugas",
+    "lembur",
+    "ngetik"
+   ],
+   "tag_en": [
+    "work",
+    "typing",
+    "laptop"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 490.5,
+    "cy": 389.0,
+    "w": 190
+   },
+   "bbox": [
+    269,
+    282,
+    825,
+    927
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P29",
+   "slug": "main_hp",
+   "judul": "Main HP sambil berdiri",
+   "file": "pose/pose_29_main_hp.png",
+   "tokoh": "stiko",
+   "emosi": "santai",
+   "tag": [
+    "scroll",
+    "chat",
+    "main hp"
+   ],
+   "tag_en": [
+    "phone",
+    "scrolling",
+    "texting"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 543.0,
+    "cy": 316.5,
+    "w": 193
+   },
+   "bbox": [
+    435,
+    208,
+    691,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P30",
+   "slug": "rebahan_hp",
+   "judul": "Rebahan tengkurap main HP",
+   "file": "pose/pose_30_rebahan_hp.png",
+   "tokoh": "stiko",
+   "emosi": "santai",
+   "tag": [
+    "rebahan",
+    "mager",
+    "scroll"
+   ],
+   "tag_en": [
+    "lying down",
+    "phone",
+    "lazy"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 697.5,
+    "cy": 659.0,
+    "w": 190
+   },
+   "bbox": [
+    187,
+    554,
+    893,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P31",
+   "slug": "makan",
+   "judul": "Makan",
+   "file": "pose/pose_31_makan.png",
+   "tokoh": "stiko",
+   "emosi": "senang",
+   "tag": [
+    "makan",
+    "lapar",
+    "enak"
+   ],
+   "tag_en": [
+    "eat",
+    "food"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 527.5,
+    "cy": 510.5,
+    "w": 190
+   },
+   "bbox": [
+    378,
+    404,
+    741,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P32",
+   "slug": "minum_kopi",
+   "judul": "Minum kopi",
+   "file": "pose/pose_32_minum_kopi.png",
+   "tokoh": "stiko",
+   "emosi": "santai",
+   "tag": [
+    "ngopi",
+    "pagi",
+    "nyantai"
+   ],
+   "tag_en": [
+    "coffee",
+    "drink",
+    "morning"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    418,
+    209,
+    715,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P33",
+   "slug": "baca_buku",
+   "judul": "Membaca buku",
+   "file": "pose/pose_33_baca_buku.png",
+   "tokoh": "stiko",
+   "emosi": "fokus",
+   "tag": [
+    "belajar",
+    "baca",
+    "ujian"
+   ],
+   "tag_en": [
+    "read",
+    "study",
+    "book"
+   ],
+   "sudut": "seen from a three-quarter view, facing slightly to the right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    431,
+    209,
+    760,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P34",
+   "slug": "pushup",
+   "judul": "Push-up",
+   "file": "pose/pose_34_pushup.png",
+   "tokoh": "stiko",
+   "emosi": "capek",
+   "tag": [
+    "olahraga",
+    "diet",
+    "pushup"
+   ],
+   "tag_en": [
+    "exercise",
+    "pushup",
+    "fitness"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 756.5,
+    "cy": 572.5,
+    "w": 190
+   },
+   "bbox": [
+    212,
+    466,
+    863,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P35",
+   "slug": "angkat_barbel",
+   "judul": "Angkat barbel (berat!)",
+   "file": "pose/pose_35_angkat_barbel.png",
+   "tokoh": "stiko",
+   "emosi": "capek",
+   "tag": [
+    "gym",
+    "olahraga",
+    "kuat"
+   ],
+   "tag_en": [
+    "gym",
+    "lift",
+    "strong"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 334.5,
+    "w": 192
+   },
+   "bbox": [
+    128,
+    155,
+    951,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P36",
+   "slug": "menendang",
+   "judul": "Tendangan tinggi",
+   "file": "pose/pose_36_menendang.png",
+   "tokoh": "stiko",
+   "emosi": "marah",
+   "tag": [
+    "tendang",
+    "berantem",
+    "aksi"
+   ],
+   "tag_en": [
+    "kick",
+    "fight",
+    "action"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 391.5,
+    "cy": 315.5,
+    "w": 192
+   },
+   "bbox": [
+    284,
+    207,
+    788,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P37",
+   "slug": "meninju",
+   "judul": "Meninju",
+   "file": "pose/pose_37_meninju.png",
+   "tokoh": "stiko",
+   "emosi": "marah",
+   "tag": [
+    "tinju",
+    "berantem",
+    "aksi"
+   ],
+   "tag_en": [
+    "punch",
+    "fight",
+    "action"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 329.5,
+    "w": 192
+   },
+   "bbox": [
+    246,
+    221,
+    832,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P38",
+   "slug": "angkat_kardus",
+   "judul": "Angkat kardus berat",
+   "file": "pose/pose_38_angkat_kardus.png",
+   "tokoh": "stiko",
+   "emosi": "capek",
+   "tag": [
+    "pindahan",
+    "berat",
+    "kerja"
+   ],
+   "tag_en": [
+    "carry",
+    "box",
+    "heavy"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 417.0,
+    "cy": 338.0,
+    "w": 187
+   },
+   "bbox": [
+    258,
+    215,
+    816,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P39",
+   "slug": "mengendap",
+   "judul": "Mengendap-endap",
+   "file": "pose/pose_39_mengendap.png",
+   "tokoh": "stiko",
+   "emosi": "waspada",
+   "tag": [
+    "diam-diam",
+    "ngendap",
+    "sembunyi"
+   ],
+   "tag_en": [
+    "sneak",
+    "stealth"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 553.5,
+    "cy": 311.5,
+    "w": 192
+   },
+   "bbox": [
+    401,
+    204,
+    721,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P40",
+   "slug": "mengintip",
+   "judul": "Mengintip dari balik tembok",
+   "file": "pose/pose_40_mengintip.png",
+   "tokoh": "stiko",
+   "emosi": "waspada",
+   "tag": [
+    "ngintip",
+    "kepo",
+    "sembunyi"
+   ],
+   "tag_en": [
+    "peek",
+    "hide",
+    "curious"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 318.5,
+    "w": 192
+   },
+   "bbox": [
+    385,
+    210,
+    648,
+    926
+   ],
+   "boleh_dibalik": true,
+   "catatan": "Badan terpotong lurus di x=419 (tembok sudah dibuang). Tempel tepi itu ke kusen pintu/tembok/benda di background."
+  },
+  {
+   "id": "P41",
+   "slug": "berdoa",
+   "judul": "Berdoa (menengadahkan tangan)",
+   "file": "pose/pose_41_berdoa.png",
+   "tokoh": "stiko",
+   "emosi": "berharap",
+   "tag": [
+    "doa",
+    "mohon",
+    "semoga"
+   ],
+   "tag_en": [
+    "pray",
+    "hope",
+    "please"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    427,
+    209,
+    652,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P42",
+   "slug": "naik_motor",
+   "judul": "Naik motor skuter",
+   "file": "pose/pose_42_naik_motor.png",
+   "tokoh": "stiko",
+   "emosi": "senang",
+   "tag": [
+    "naik motor",
+    "berangkat",
+    "ojek"
+   ],
+   "tag_en": [
+    "ride",
+    "scooter",
+    "commute"
+   ],
+   "sudut": "seen from the side, facing right",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 321.5,
+    "w": 192
+   },
+   "bbox": [
+    145,
+    213,
+    866,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P43",
+   "slug": "menguap",
+   "judul": "Ngantuk menguap",
+   "file": "pose/pose_43_menguap.png",
+   "tokoh": "stiko",
+   "emosi": "ngantuk",
+   "tag": [
+    "ngantuk",
+    "bosan",
+    "bangun tidur"
+   ],
+   "tag_en": [
+    "yawn",
+    "sleepy"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    374,
+    170,
+    705,
+    926
+   ],
+   "boleh_dibalik": true
+  },
+  {
+   "id": "P44",
+   "slug": "menunggu",
+   "judul": "Bosan menunggu",
+   "file": "pose/pose_44_menunggu.png",
+   "tokoh": "stiko",
+   "emosi": "bosan",
+   "tag": [
+    "nunggu",
+    "lama",
+    "bosan"
+   ],
+   "tag_en": [
+    "waiting",
+    "bored"
+   ],
+   "sudut": "seen from the front",
+   "napak_lantai": true,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192
+   },
+   "bbox": [
+    431,
+    209,
+    663,
+    926
+   ],
+   "boleh_dibalik": true
+  }
+ ],
+ "ekspresi": [
+  {
+   "id": "E01",
+   "slug": "netral",
+   "judul": "Netral",
+   "file": "ekspresi/ekspresi_01_netral.png",
+   "emosi": "netral",
+   "tag": [
+    "biasa",
+    "diam"
+   ],
+   "tag_en": [
+    "neutral"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E02",
+   "slug": "senyum",
+   "judul": "Senyum",
+   "file": "ekspresi/ekspresi_02_senyum.png",
+   "emosi": "senang",
+   "tag": [
+    "senyum",
+    "ramah"
+   ],
+   "tag_en": [
+    "smile",
+    "friendly"
+   ],
+   "kepala": {
+    "cx": 539.0,
+    "cy": 387.5,
+    "w": 409
+   },
+   "bbox": [
+    234,
+    159,
+    845,
+    1079
+   ]
+  },
+  {
+   "id": "E03",
+   "slug": "senang_banget",
+   "judul": "Senang banget",
+   "file": "ekspresi/ekspresi_03_senang_banget.png",
+   "emosi": "senang",
+   "tag": [
+    "girang",
+    "bahagia"
+   ],
+   "tag_en": [
+    "very happy",
+    "joy"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 493.0,
+    "w": 410
+   },
+   "bbox": [
+    261,
+    259,
+    818,
+    1079
+   ]
+  },
+  {
+   "id": "E04",
+   "slug": "tertawa",
+   "judul": "Ngakak",
+   "file": "ekspresi/ekspresi_04_tertawa.png",
+   "emosi": "senang",
+   "tag": [
+    "ngakak",
+    "lucu"
+   ],
+   "tag_en": [
+    "laugh",
+    "funny"
+   ],
+   "kepala": null,
+   "bbox": [
+    177,
+    211,
+    902,
+    1079
+   ]
+  },
+  {
+   "id": "E05",
+   "slug": "sedih",
+   "judul": "Sedih",
+   "file": "ekspresi/ekspresi_05_sedih.png",
+   "emosi": "sedih",
+   "tag": [
+    "galau",
+    "kecewa"
+   ],
+   "tag_en": [
+    "sad"
+   ],
+   "kepala": {
+    "cx": 539.0,
+    "cy": 412.5,
+    "w": 403
+   },
+   "bbox": [
+    243,
+    185,
+    836,
+    1079
+   ]
+  },
+  {
+   "id": "E06",
+   "slug": "nangis_kejer",
+   "judul": "Nangis kejer",
+   "file": "ekspresi/ekspresi_06_nangis_kejer.png",
+   "emosi": "sedih",
+   "tag": [
+    "mewek",
+    "nangis"
+   ],
+   "tag_en": [
+    "crying",
+    "sobbing"
+   ],
+   "kepala": null,
+   "bbox": [
+    255,
+    216,
+    824,
+    1079
+   ]
+  },
+  {
+   "id": "E07",
+   "slug": "marah",
+   "judul": "Marah",
+   "file": "ekspresi/ekspresi_07_marah.png",
+   "emosi": "marah",
+   "tag": [
+    "kesal",
+    "geram"
+   ],
+   "tag_en": [
+    "angry"
+   ],
+   "kepala": null,
+   "bbox": [
+    217,
+    139,
+    862,
+    1079
+   ]
+  },
+  {
+   "id": "E08",
+   "slug": "murka",
+   "judul": "Murka (marah besar)",
+   "file": "ekspresi/ekspresi_08_murka.png",
+   "emosi": "marah",
+   "tag": [
+    "ngamuk",
+    "meledak"
+   ],
+   "tag_en": [
+    "furious",
+    "rage"
+   ],
+   "kepala": null,
+   "bbox": [
+    270,
+    70,
+    809,
+    1079
+   ]
+  },
+  {
+   "id": "E09",
+   "slug": "kaget",
+   "judul": "Kaget",
+   "file": "ekspresi/ekspresi_09_kaget.png",
+   "emosi": "kaget",
+   "tag": [
+    "terkejut",
+    "hah"
+   ],
+   "tag_en": [
+    "surprised"
+   ],
+   "kepala": {
+    "cx": 632.0,
+    "cy": 436.5,
+    "w": 103
+   },
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E10",
+   "slug": "syok",
+   "judul": "Syok berat",
+   "file": "ekspresi/ekspresi_10_syok.png",
+   "emosi": "kaget",
+   "tag": [
+    "syok",
+    "nggak percaya"
+   ],
+   "tag_en": [
+    "shocked",
+    "terrified"
+   ],
+   "kepala": {
+    "cx": 442.5,
+    "cy": 421.5,
+    "w": 122
+   },
+   "bbox": [
+    244,
+    82,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E11",
+   "slug": "bingung",
+   "judul": "Bingung",
+   "file": "ekspresi/ekspresi_11_bingung.png",
+   "emosi": "bingung",
+   "tag": [
+    "hah",
+    "nggak ngerti"
+   ],
+   "tag_en": [
+    "confused"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E12",
+   "slug": "curiga",
+   "judul": "Curiga / sinis",
+   "file": "ekspresi/ekspresi_12_curiga.png",
+   "emosi": "curiga",
+   "tag": [
+    "sinis",
+    "nggak percaya"
+   ],
+   "tag_en": [
+    "suspicious",
+    "side eye"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E13",
+   "slug": "malu",
+   "judul": "Malu",
+   "file": "ekspresi/ekspresi_13_malu.png",
+   "emosi": "malu",
+   "tag": [
+    "salting",
+    "tersipu"
+   ],
+   "tag_en": [
+    "embarrassed",
+    "blush"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E14",
+   "slug": "jatuh_cinta",
+   "judul": "Jatuh cinta",
+   "file": "ekspresi/ekspresi_14_jatuh_cinta.png",
+   "emosi": "senang",
+   "tag": [
+    "naksir",
+    "bucin",
+    "cinta"
+   ],
+   "tag_en": [
+    "in love",
+    "crush"
+   ],
+   "kepala": null,
+   "bbox": [
+    201,
+    128,
+    878,
+    1079
+   ]
+  },
+  {
+   "id": "E15",
+   "slug": "ngantuk",
+   "judul": "Ngantuk",
+   "file": "ekspresi/ekspresi_15_ngantuk.png",
+   "emosi": "ngantuk",
+   "tag": [
+    "capek",
+    "mager"
+   ],
+   "tag_en": [
+    "sleepy",
+    "tired"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E16",
+   "slug": "takut",
+   "judul": "Takut",
+   "file": "ekspresi/ekspresi_16_takut.png",
+   "emosi": "takut",
+   "tag": [
+    "merinding",
+    "cemas"
+   ],
+   "tag_en": [
+    "scared",
+    "nervous"
+   ],
+   "kepala": {
+    "cx": 447.5,
+    "cy": 434.5,
+    "w": 88
+   },
+   "bbox": [
+    233,
+    207,
+    846,
+    1079
+   ]
+  },
+  {
+   "id": "E17",
+   "slug": "jijik",
+   "judul": "Jijik",
+   "file": "ekspresi/ekspresi_17_jijik.png",
+   "emosi": "jijik",
+   "tag": [
+    "ih",
+    "geli"
+   ],
+   "tag_en": [
+    "disgusted",
+    "gross"
+   ],
+   "kepala": null,
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E18",
+   "slug": "sombong",
+   "judul": "Sombong / bangga",
+   "file": "ekspresi/ekspresi_18_sombong.png",
+   "emosi": "percaya_diri",
+   "tag": [
+    "songong",
+    "pamer"
+   ],
+   "tag_en": [
+    "smug",
+    "arrogant"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    207,
+    875,
+    1079
+   ]
+  },
+  {
+   "id": "E19",
+   "slug": "lapar",
+   "judul": "Lapar (ngiler)",
+   "file": "ekspresi/ekspresi_19_lapar.png",
+   "emosi": "senang",
+   "tag": [
+    "ngiler",
+    "lapar"
+   ],
+   "tag_en": [
+    "hungry",
+    "drooling"
+   ],
+   "kepala": null,
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E20",
+   "slug": "pusing",
+   "judul": "Pusing",
+   "file": "ekspresi/ekspresi_20_pusing.png",
+   "emosi": "bingung",
+   "tag": [
+    "mumet",
+    "puyeng"
+   ],
+   "tag_en": [
+    "dizzy",
+    "overwhelmed"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    76,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E21",
+   "slug": "datar",
+   "judul": "Datar / bete",
+   "file": "ekspresi/ekspresi_21_datar.png",
+   "emosi": "netral",
+   "tag": [
+    "datar",
+    "garing",
+    "krik krik"
+   ],
+   "tag_en": [
+    "deadpan",
+    "unamused"
+   ],
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E22",
+   "slug": "licik",
+   "judul": "Senyum licik",
+   "file": "ekspresi/ekspresi_22_licik.png",
+   "emosi": "licik",
+   "tag": [
+    "iseng",
+    "ada rencana"
+   ],
+   "tag_en": [
+    "sly",
+    "scheming"
+   ],
+   "kepala": null,
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E23",
+   "slug": "semangat",
+   "judul": "Semangat membara",
+   "file": "ekspresi/ekspresi_23_semangat.png",
+   "emosi": "semangat",
+   "tag": [
+    "membara",
+    "gas"
+   ],
+   "tag_en": [
+    "fired up",
+    "motivated"
+   ],
+   "kepala": null,
+   "bbox": [
+    244,
+    49,
+    835,
+    1079
+   ]
+  },
+  {
+   "id": "E24",
+   "slug": "tahan_tawa",
+   "judul": "Menahan tawa",
+   "file": "ekspresi/ekspresi_24_tahan_tawa.png",
+   "emosi": "senang",
+   "tag": [
+    "nahan ketawa",
+    "ngikik"
+   ],
+   "tag_en": [
+    "holding laugh"
+   ],
+   "kepala": null,
+   "bbox": [
+    244,
+    207,
+    835,
+    1079
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "PR01",
+   "slug": "hp",
+   "judul": "Smartphone",
+   "file": "props/props_01_hp.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 90,
+   "bbox": [
+    297,
+    136,
+    782,
+    953
+   ]
+  },
+  {
+   "id": "PR02",
+   "slug": "laptop",
+   "judul": "Laptop",
+   "file": "props/props_02_laptop.png",
+   "dipakai": "meja",
+   "tinggi_saran_px": 170,
+   "bbox": [
+    162,
+    260,
+    917,
+    819
+   ]
+  },
+  {
+   "id": "PR03",
+   "slug": "kopi",
+   "judul": "Gelas kopi",
+   "file": "props/props_03_kopi.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 85,
+   "bbox": [
+    352,
+    211,
+    818,
+    874
+   ]
+  },
+  {
+   "id": "PR04",
+   "slug": "mi_instan",
+   "judul": "Mangkok mi instan",
+   "file": "props/props_04_mi_instan.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 110,
+   "bbox": [
+    283,
+    251,
+    797,
+    835
+   ]
+  },
+  {
+   "id": "PR05",
+   "slug": "nasi",
+   "judul": "Piring nasi & lauk",
+   "file": "props/props_05_nasi.png",
+   "dipakai": "meja",
+   "tinggi_saran_px": 100,
+   "bbox": [
+    191,
+    308,
+    888,
+    777
+   ]
+  },
+  {
+   "id": "PR06",
+   "slug": "gorengan",
+   "judul": "Gorengan",
+   "file": "props/props_06_gorengan.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 90,
+   "bbox": [
+    167,
+    324,
+    912,
+    760
+   ]
+  },
+  {
+   "id": "PR07",
+   "slug": "uang",
+   "judul": "Tumpukan uang",
+   "file": "props/props_07_uang.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 80,
+   "bbox": [
+    105,
+    239,
+    979,
+    844
+   ]
+  },
+  {
+   "id": "PR08",
+   "slug": "dompet_kosong",
+   "judul": "Dompet kosong",
+   "file": "props/props_08_dompet_kosong.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 90,
+   "bbox": [
+    204,
+    172,
+    842,
+    905
+   ]
+  },
+  {
+   "id": "PR09",
+   "slug": "sandal",
+   "judul": "Sandal jepit (senjata Emak)",
+   "file": "props/props_09_sandal.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 90,
+   "bbox": [
+    361,
+    192,
+    719,
+    892
+   ]
+  },
+  {
+   "id": "PR10",
+   "slug": "jam_weker",
+   "judul": "Jam weker berbunyi",
+   "file": "props/props_10_jam_weker.png",
+   "dipakai": "meja",
+   "tinggi_saran_px": 120,
+   "bbox": [
+    197,
+    194,
+    882,
+    885
+   ]
+  },
+  {
+   "id": "PR11",
+   "slug": "tas",
+   "judul": "Tas ransel",
+   "file": "props/props_11_tas.png",
+   "dipakai": "punggung",
+   "tinggi_saran_px": 200,
+   "bbox": [
+    296,
+    269,
+    783,
+    810
+   ]
+  },
+  {
+   "id": "PR12",
+   "slug": "buku",
+   "judul": "Buku",
+   "file": "props/props_12_buku.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 110,
+   "bbox": [
+    133,
+    255,
+    946,
+    835
+   ]
+  },
+  {
+   "id": "PR13",
+   "slug": "bohlam",
+   "judul": "Bohlam ide",
+   "file": "props/props_13_bohlam.png",
+   "dipakai": "atas_kepala",
+   "tinggi_saran_px": 150,
+   "bbox": [
+    184,
+    125,
+    894,
+    954
+   ]
+  },
+  {
+   "id": "PR14",
+   "slug": "piala",
+   "judul": "Piala",
+   "file": "props/props_14_piala.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 200,
+   "bbox": [
+    323,
+    264,
+    756,
+    815
+   ]
+  },
+  {
+   "id": "PR15",
+   "slug": "bola",
+   "judul": "Bola sepak",
+   "file": "props/props_15_bola.png",
+   "dipakai": "lantai",
+   "tinggi_saran_px": 120,
+   "bbox": [
+    237,
+    237,
+    842,
+    842
+   ]
+  },
+  {
+   "id": "PR16",
+   "slug": "kardus",
+   "judul": "Kardus",
+   "file": "props/props_16_kardus.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 220,
+   "bbox": [
+    257,
+    284,
+    822,
+    811
+   ]
+  },
+  {
+   "id": "PR17",
+   "slug": "skuter",
+   "judul": "Motor skuter",
+   "file": "props/props_17_skuter.png",
+   "dipakai": "lantai",
+   "tinggi_saran_px": 480,
+   "bbox": [
+    203,
+    322,
+    877,
+    766
+   ]
+  },
+  {
+   "id": "PR18",
+   "slug": "kursi",
+   "judul": "Kursi",
+   "file": "props/props_18_kursi.png",
+   "dipakai": "lantai",
+   "tinggi_saran_px": 430,
+   "bbox": [
+    265,
+    150,
+    814,
+    967
+   ]
+  },
+  {
+   "id": "PR19",
+   "slug": "meja",
+   "judul": "Meja",
+   "file": "props/props_19_meja.png",
+   "dipakai": "lantai",
+   "tinggi_saran_px": 360,
+   "bbox": [
+    158,
+    368,
+    920,
+    714
+   ]
+  },
+  {
+   "id": "PR20",
+   "slug": "sapu",
+   "judul": "Sapu",
+   "file": "props/props_20_sapu.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 560,
+   "bbox": [
+    237,
+    203,
+    819,
+    878
+   ]
+  },
+  {
+   "id": "PR21",
+   "slug": "senter",
+   "judul": "Senter",
+   "file": "props/props_21_senter.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 110,
+   "bbox": [
+    140,
+    367,
+    936,
+    775
+   ]
+  },
+  {
+   "id": "PR22",
+   "slug": "kalender",
+   "judul": "Kalender dinding",
+   "file": "props/props_22_kalender.png",
+   "dipakai": "dinding",
+   "tinggi_saran_px": 260,
+   "bbox": [
+    124,
+    191,
+    955,
+    891
+   ]
+  },
+  {
+   "id": "PR23",
+   "slug": "panci_sendok",
+   "judul": "Panci & sendok sayur",
+   "file": "props/props_23_panci_sendok.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 170,
+   "bbox": [
+    177,
+    335,
+    902,
+    744
+   ]
+  },
+  {
+   "id": "PR24",
+   "slug": "hp_notif",
+   "judul": "HP penuh notifikasi",
+   "file": "props/props_24_hp_notif.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 100,
+   "bbox": [
+    160,
+    170,
+    905,
+    879
+   ]
+  },
+  {
+   "id": "PR25",
+   "slug": "belanjaan",
+   "judul": "Kantong belanja",
+   "file": "props/props_25_belanjaan.png",
+   "dipakai": "tangan",
+   "tinggi_saran_px": 220,
+   "bbox": [
+    221,
+    319,
+    858,
+    760
+   ]
+  }
+ ],
+ "efek": [
+  {
+   "id": "FX01",
+   "slug": "balon_kata",
+   "judul": "Balon kata (kosong)",
+   "file": "efek/efek_01_balon_kata.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 420,
+   "bbox": [
+    173,
+    239,
+    906,
+    840
+   ]
+  },
+  {
+   "id": "FX02",
+   "slug": "balon_pikiran",
+   "judul": "Balon pikiran (kosong)",
+   "file": "efek/efek_02_balon_pikiran.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 420,
+   "bbox": [
+    194,
+    216,
+    885,
+    872
+   ]
+  },
+  {
+   "id": "FX03",
+   "slug": "balon_teriak",
+   "judul": "Balon teriak (kosong)",
+   "file": "efek/efek_03_balon_teriak.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 460,
+   "bbox": [
+    113,
+    172,
+    966,
+    906
+   ]
+  },
+  {
+   "id": "FX04",
+   "slug": "tanda_seru",
+   "judul": "Tanda seru",
+   "file": "efek/efek_04_tanda_seru.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 110,
+   "bbox": [
+    412,
+    156,
+    667,
+    923
+   ]
+  },
+  {
+   "id": "FX05",
+   "slug": "tanda_tanya",
+   "judul": "Tanda tanya",
+   "file": "efek/efek_05_tanda_tanya.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 110,
+   "bbox": [
+    321,
+    216,
+    758,
+    871
+   ]
+  },
+  {
+   "id": "FX06",
+   "slug": "tiga_tanya",
+   "judul": "Tiga tanda tanya",
+   "file": "efek/efek_06_tiga_tanya.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 220,
+   "bbox": [
+    260,
+    293,
+    815,
+    791
+   ]
+  },
+  {
+   "id": "FX07",
+   "slug": "keringat",
+   "judul": "Tetes keringat",
+   "file": "efek/efek_07_keringat.png",
+   "posisi": "samping_kepala",
+   "lebar_saran_px": 70,
+   "bbox": [
+    329,
+    215,
+    743,
+    864
+   ]
+  },
+  {
+   "id": "FX08",
+   "slug": "urat_marah",
+   "judul": "Simbol urat marah",
+   "file": "efek/efek_08_urat_marah.png",
+   "posisi": "pojok_kepala",
+   "lebar_saran_px": 90,
+   "bbox": [
+    135,
+    135,
+    944,
+    944
+   ]
+  },
+  {
+   "id": "FX09",
+   "slug": "uap_marah",
+   "judul": "Uap marah",
+   "file": "efek/efek_09_uap_marah.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 260,
+   "bbox": [
+    81,
+    338,
+    998,
+    739
+   ]
+  },
+  {
+   "id": "FX10",
+   "slug": "garis_gerak",
+   "judul": "Garis gerak",
+   "file": "efek/efek_10_garis_gerak.png",
+   "posisi": "belakang_badan",
+   "lebar_saran_px": 300,
+   "bbox": [
+    162,
+    389,
+    917,
+    690
+   ]
+  },
+  {
+   "id": "FX11",
+   "slug": "awan_debu",
+   "judul": "Awan debu lari",
+   "file": "efek/efek_11_awan_debu.png",
+   "posisi": "kaki",
+   "lebar_saran_px": 360,
+   "bbox": [
+    191,
+    312,
+    854,
+    774
+   ]
+  },
+  {
+   "id": "FX12",
+   "slug": "ledakan_pow",
+   "judul": "Ledakan benturan (POW)",
+   "file": "efek/efek_12_ledakan_pow.png",
+   "posisi": "titik_tabrakan",
+   "lebar_saran_px": 380,
+   "bbox": [
+    140,
+    163,
+    940,
+    916
+   ]
+  },
+  {
+   "id": "FX13",
+   "slug": "bintang_pusing",
+   "judul": "Bintang pusing",
+   "file": "efek/efek_13_bintang_pusing.png",
+   "posisi": "keliling_kepala",
+   "lebar_saran_px": 300,
+   "bbox": [
+    177,
+    358,
+    902,
+    738
+   ]
+  },
+  {
+   "id": "FX14",
+   "slug": "hati",
+   "judul": "Hati melayang",
+   "file": "efek/efek_14_hati.png",
+   "posisi": "keliling_kepala",
+   "lebar_saran_px": 260,
+   "bbox": [
+    301,
+    237,
+    783,
+    847
+   ]
+  },
+  {
+   "id": "FX15",
+   "slug": "kilau",
+   "judul": "Kilau / sparkle",
+   "file": "efek/efek_15_kilau.png",
+   "posisi": "dekat_objek",
+   "lebar_saran_px": 160,
+   "bbox": [
+    271,
+    273,
+    808,
+    807
+   ]
+  },
+  {
+   "id": "FX16",
+   "slug": "zzz",
+   "judul": "Zzz (tidur)",
+   "file": "efek/efek_16_zzz.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 160,
+   "bbox": [
+    163,
+    190,
+    916,
+    889
+   ]
+  },
+  {
+   "id": "FX17",
+   "slug": "gelembung_tidur",
+   "judul": "Gelembung ingus tidur",
+   "file": "efek/efek_17_gelembung_tidur.png",
+   "posisi": "samping_kepala",
+   "lebar_saran_px": 100,
+   "bbox": [
+    242,
+    238,
+    837,
+    880
+   ]
+  },
+  {
+   "id": "FX18",
+   "slug": "air_mata",
+   "judul": "Air mata",
+   "file": "efek/efek_18_air_mata.png",
+   "posisi": "mata",
+   "lebar_saran_px": 220,
+   "bbox": [
+    289,
+    287,
+    790,
+    792
+   ]
+  },
+  {
+   "id": "FX19",
+   "slug": "petir",
+   "judul": "Petir",
+   "file": "efek/efek_19_petir.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 220,
+   "bbox": [
+    348,
+    119,
+    735,
+    978
+   ]
+  },
+  {
+   "id": "FX20",
+   "slug": "konfeti",
+   "judul": "Konfeti",
+   "file": "efek/efek_20_konfeti.png",
+   "posisi": "layar_penuh",
+   "lebar_saran_px": 1080,
+   "bbox": [
+    130,
+    155,
+    949,
+    952
+   ]
+  },
+  {
+   "id": "FX21",
+   "slug": "aura_gelap",
+   "judul": "Aura gelap",
+   "file": "efek/efek_21_aura_gelap.png",
+   "posisi": "belakang_badan",
+   "lebar_saran_px": 600,
+   "bbox": [
+    104,
+    75,
+    975,
+    961
+   ]
+  },
+  {
+   "id": "FX22",
+   "slug": "api_semangat",
+   "judul": "Api semangat",
+   "file": "efek/efek_22_api_semangat.png",
+   "posisi": "belakang_badan",
+   "lebar_saran_px": 520,
+   "bbox": [
+    302,
+    229,
+    777,
+    851
+   ]
+  },
+  {
+   "id": "FX23",
+   "slug": "garis_suara",
+   "judul": "Garis suara",
+   "file": "efek/efek_23_garis_suara.png",
+   "posisi": "samping_mulut",
+   "lebar_saran_px": 160,
+   "bbox": [
+    348,
+    212,
+    731,
+    867
+   ]
+  },
+  {
+   "id": "FX24",
+   "slug": "kepala_meledak",
+   "judul": "Asap mind-blown",
+   "file": "efek/efek_24_kepala_meledak.png",
+   "posisi": "atas_kepala",
+   "lebar_saran_px": 420,
+   "bbox": [
+    215,
+    138,
+    839,
+    942
+   ]
+  },
+  {
+   "id": "FX25",
+   "slug": "benar_salah",
+   "judul": "Centang & silang",
+   "file": "efek/efek_25_benar_salah.png",
+   "posisi": "samping_tokoh",
+   "lebar_saran_px": 200,
+   "bbox": [
+    74,
+    326,
+    1005,
+    753
+   ]
+  },
+  {
+   "id": "FX26",
+   "slug": "panah",
+   "judul": "Panah penunjuk",
+   "file": "efek/efek_26_panah.png",
+   "posisi": "penunjuk",
+   "lebar_saran_px": 220,
+   "bbox": [
+    111,
+    129,
+    968,
+    950
+   ]
+  }
+ ],
+ "animasi": [
+  {
+   "id": "A01",
+   "slug": "jalan",
+   "judul": "Siklus jalan 8 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_01_jalan/frame_01.png",
+    "anim/anim_01_jalan/frame_02.png",
+    "anim/anim_01_jalan/frame_03.png",
+    "anim/anim_01_jalan/frame_04.png",
+    "anim/anim_01_jalan/frame_05.png",
+    "anim/anim_01_jalan/frame_06.png",
+    "anim/anim_01_jalan/frame_07.png",
+    "anim/anim_01_jalan/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "right leg forward touching the ground, left leg back, left arm forward",
+    "body slightly lower, weight on the right leg",
+    "left leg passing beside the right leg, arms close to the body",
+    "body slightly higher, rising on the right leg",
+    "left leg forward touching the ground, right leg back, right arm forward",
+    "body slightly lower, weight on the left leg",
+    "right leg passing beside the left leg, arms close to the body",
+    "body slightly higher, rising on the left leg"
+   ],
+   "ms_per_frame": 100,
+   "loop": true,
+   "skala_dari_mentah": 0.877,
+   "gerak_px_per_siklus": 558,
+   "kecepatan_px_per_detik": 698,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "A02",
+   "slug": "lari",
+   "judul": "Siklus lari 6 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_02_lari/frame_01.png",
+    "anim/anim_02_lari/frame_02.png",
+    "anim/anim_02_lari/frame_03.png",
+    "anim/anim_02_lari/frame_04.png",
+    "anim/anim_02_lari/frame_05.png",
+    "anim/anim_02_lari/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "right leg reaching forward, left leg pushing off behind",
+    "right foot landing under the body, knees bent",
+    "body pushing up and forward, left knee driving forward",
+    "both feet off the ground, left leg reaching forward",
+    "left foot landing under the body, knees bent",
+    "body pushing up, right knee driving forward"
+   ],
+   "ms_per_frame": 70,
+   "loop": true,
+   "skala_dari_mentah": 0.792,
+   "gerak_px_per_siklus": 842,
+   "kecepatan_px_per_detik": 2005,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "A03",
+   "slug": "lompat",
+   "judul": "Lompat 5 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_03_lompat/frame_01.png",
+    "anim/anim_03_lompat/frame_02.png",
+    "anim/anim_03_lompat/frame_03.png",
+    "anim/anim_03_lompat/frame_04.png",
+    "anim/anim_03_lompat/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "crouching down low, arms swung back, preparing",
+    "launching upward, legs straightening, arms swinging up",
+    "at the peak in mid-air, legs tucked, arms up, happy",
+    "falling down, legs reaching toward the ground",
+    "landing in a squat, knees bent, arms out for balance"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "skala_dari_mentah": 1.073
+  },
+  {
+   "id": "A04",
+   "slug": "melambai",
+   "judul": "Melambai 4 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_04_melambai/frame_01.png",
+    "anim/anim_04_melambai/frame_02.png",
+    "anim/anim_04_melambai/frame_03.png",
+    "anim/anim_04_melambai/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing, arm down by his side, smiling",
+    "arm raised up, the forearm tilted to the left",
+    "arm raised up, the forearm tilted to the right",
+    "arm raised up, the forearm tilted to the left again"
+   ],
+   "ms_per_frame": 160,
+   "loop": true,
+   "intro": [
+    1
+   ],
+   "sequence": [
+    2,
+    3,
+    4,
+    3
+   ],
+   "outro": [
+    1
+   ],
+   "note": "Gaya garis lebih tebal dari pose (perlu dibuat ulang, prompt A04 v2 di paket prompt).",
+   "skala_dari_mentah": 0.911
+  },
+  {
+   "id": "A05",
+   "slug": "bicara_gestur",
+   "judul": "Gestur saat bicara 4 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_05_bicara_gestur/frame_01.png",
+    "anim/anim_05_bicara_gestur/frame_02.png",
+    "anim/anim_05_bicara_gestur/frame_03.png",
+    "anim/anim_05_bicara_gestur/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "one arm raised with the forearm open to the side, explaining",
+    "both arms spread wide open, enthusiastic",
+    "pointing forward at the viewer with one arm",
+    "both arms down, calm, small smile"
+   ],
+   "ms_per_frame": 400,
+   "loop": true,
+   "note": "Ganti frame tiap ~0,4 detik selama tokoh bicara.",
+   "skala_dari_mentah": 0.805
+  },
+  {
+   "id": "A06",
+   "slug": "tinju",
+   "judul": "Tinju 4 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_06_tinju/frame_01.png",
+    "anim/anim_06_tinju/frame_02.png",
+    "anim/anim_06_tinju/frame_03.png",
+    "anim/anim_06_tinju/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "fighting guard stance, both arms up",
+    "winding up, punching arm pulled back, body twisting",
+    "punching arm fully extended forward, with short motion lines",
+    "recovering back toward the guard stance"
+   ],
+   "ms_per_frame": 90,
+   "loop": false,
+   "skala_dari_mentah": 0.836
+  },
+  {
+   "id": "A07",
+   "slug": "jatuh",
+   "judul": "Terpeleset jatuh 5 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_07_jatuh/frame_01.png",
+    "anim/anim_07_jatuh/frame_02.png",
+    "anim/anim_07_jatuh/frame_03.png",
+    "anim/anim_07_jatuh/frame_04.png",
+    "anim/anim_07_jatuh/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "walking normally, then one foot slipping forward",
+    "both feet flying up, arms flailing, shocked face",
+    "body horizontal in mid-air",
+    "hitting the ground on his back, a small impact burst",
+    "lying flat on the ground, dizzy"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "hold_last_ms": 800,
+   "skala_dari_mentah": 0.927
+  },
+  {
+   "id": "A08",
+   "slug": "duduk",
+   "judul": "Duduk ke kursi 4 frame",
+   "jenis": "badan",
+   "frames": [
+    "anim/anim_08_duduk/frame_01.png",
+    "anim/anim_08_duduk/frame_02.png",
+    "anim/anim_08_duduk/frame_03.png",
+    "anim/anim_08_duduk/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing in front of the chair",
+    "knees bending, leaning slightly forward",
+    "lowering toward the seat",
+    "seated comfortably on the chair"
+   ],
+   "ms_per_frame": 140,
+   "loop": false,
+   "skala_dari_mentah": 0.87
+  },
+  {
+   "id": "A09",
+   "slug": "mulut",
+   "judul": "Bentuk mulut lip-sync 6 frame",
+   "jenis": "overlay_kepala",
+   "frames": [
+    "anim/anim_09_mulut/frame_01.png",
+    "anim/anim_09_mulut/frame_02.png",
+    "anim/anim_09_mulut/frame_03.png",
+    "anim/anim_09_mulut/frame_04.png",
+    "anim/anim_09_mulut/frame_05.png",
+    "anim/anim_09_mulut/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "mouth closed, a flat line (for M, B, P sounds)",
+    "mouth slightly open, a small relaxed opening (rest position)",
+    "mouth wide open, a tall oval (for A sounds)",
+    "mouth a small round circle (for O and U sounds)",
+    "mouth a wide open smile (for E and I sounds)",
+    "mouth a small flat opening with the upper edge pressed down (for F and V sounds)"
+   ],
+   "ms_per_frame": null,
+   "loop": false,
+   "visemes": {
+    "MBP": 1,
+    "diam": 2,
+    "A": 3,
+    "OU": 4,
+    "EI": 5,
+    "FV": 6
+   },
+   "note": "Lip-sync: pilih frame per bunyi. Ini overlay kepala, tempel di atas ekspresi_01 / pose.",
+   "skala_dari_mentah": 0.836,
+   "kepala_acuan": {
+    "file": "ekspresi/ekspresi_01_netral.png",
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "cara_tempel_ke_pose": "skala = kepala_pose.w / kepala_acuan.w; geser supaya (kepala_acuan.cx, kepala_acuan.cy) jatuh di (kepala_pose.cx, kepala_pose.cy)"
+  },
+  {
+   "id": "A10",
+   "slug": "kedip",
+   "judul": "Kedip mata 3 frame",
+   "jenis": "overlay_kepala",
+   "frames": [
+    "anim/anim_10_kedip/frame_01.png",
+    "anim/anim_10_kedip/frame_02.png",
+    "anim/anim_10_kedip/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "eyes fully open",
+    "eyes half closed",
+    "eyes fully closed as short curved lines"
+   ],
+   "ms_per_frame": 50,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "note": "Kedip tiap 2-4 detik secara acak. Overlay kepala.",
+   "skala_dari_mentah": 0.786,
+   "kepala_acuan": {
+    "file": "ekspresi/ekspresi_01_netral.png",
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434
+   },
+   "cara_tempel_ke_pose": "skala = kepala_pose.w / kepala_acuan.w; geser supaya (kepala_acuan.cx, kepala_acuan.cy) jatuh di (kepala_pose.cx, kepala_pose.cy)"
+  }
+ ],
+ "belum_ada": [
+  "Pose tokoh pendukung (Emak, Bimo, Pak Bos, Adik, Mira) baru 1 master: prompt pose tambahan ada di paket prompt bagian 10_tambahan.",
+  "Animasi melambai (A04) gayanya beda (garis tebal): prompt A04 v2 ada di 10_tambahan."
+ ],
+ "build": {
+  "sumber": "assets_src/",
+  "perintah": [
+   "python3 asset_pipeline/build_assets.py",
+   "python3 asset_pipeline/build_manifest.py"
+  ]
+ }
+}

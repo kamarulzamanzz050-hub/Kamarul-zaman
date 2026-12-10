@@ -78,6 +78,13 @@ SECTIONS = {
         "Sepertiga atas sengaja dikosongkan untuk judul besar yang kamu tambahkan\n"
         "sendiri di Canva / CapCut.",
     ),
+    "10_tambahan": (
+        "10 - TAMBAHAN v1.1 (pose tokoh pendukung + pose cerita + melambai v2)",
+        "Hasil cek aset: tokoh pendukung baru punya 1 gambar master, dan beberapa adegan\n"
+        "cerita butuh pose Stiko yang belum ada. Upload master tokohnya dulu, tempel\n"
+        "KALIMAT REFERENSI + prompt. Simpan hasilnya di assets_src/02_pose/ (A04B di\n"
+        "assets_src/06_frames/anim_04_melambai/), lalu jalankan pipeline aset.",
+    ),
 }
 
 
@@ -180,8 +187,15 @@ ISI PAKET
   07_storyboard.txt          -> {n_story} cerita lengkap = {counts['07_storyboard']} adegan 9:16
   08_thumbnail.txt           -> {counts['08_thumbnail']} cover / thumbnail
   09_prompt_perbaikan.txt    -> prompt buat benerin hasil yang meleset
+  10_tambahan.txt            -> {counts['10_tambahan']} prompt baru v1.1: pose Emak/Bimo/Pak Bos/Adik/Mira,
+                                pose cerita Stiko, melambai v2
   prompts.json / prompts.csv -> semua prompt dalam format data (buat mesin / otomasi
                                 tahap berikutnya; CSV bisa dibuka di Excel / Sheets)
+
+BARU DI v1.1
+  - 10_tambahan.txt: {sum(1 for i in sections['10_tambahan'] if i['tokoh'] != ['STIKO'])} pose tokoh pendukung (Emak 7, Bimo 5, Pak Bos 4, Adik 4,
+    Mira 3), {sum(1 for i in sections['10_tambahan'] if i['tokoh'] == ['STIKO'] and i['kategori'] == 'pose_tambahan')} pose Stiko untuk cerita S1-S8, dan A04B (melambai v2, gaya garis
+    disamakan dengan master).
 
 LANGKAH CEPAT
   1. Buka Gemini (gemini.google.com atau aplikasinya) lalu minta buat gambar, atau

@@ -1,0 +1,363 @@
+"""Bikin assets/manifest.json: satu katalog semua aset untuk mesin video.
+
+Jalankan setelah build_assets.py:  python3 asset_pipeline/build_manifest.py
+Judul & deskripsi diambil dari prompt_pack/data.py, ukuran & titik jangkar dari build_log.json.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+OUT = REPO / "assets"
+sys.path.insert(0, str(REPO / "prompt_pack"))
+import data as D  # noqa: E402
+
+LOG = json.loads((HERE / "build_log.json").read_text())
+A = LOG["assets"]
+C = LOG["conventions"]
+
+# ------------------------------------------------------------------ tabel tag
+# pose: (emosi utama, tag Indonesia, tag Inggris)
+POSE_TAGS = {
+    "berdiri_santai": ("netral", ["diam", "santai", "berdiri"], ["idle", "standing", "neutral"]),
+    "melambai": ("senang", ["sapa", "halo", "dadah"], ["wave", "hello", "greeting"]),
+    "menunjuk_samping": ("netral", ["tunjuk", "jelaskan", "lihat itu"], ["point side", "explain"]),
+    "menunjuk_atas": ("semangat", ["ide", "penting", "tunjuk atas"], ["point up", "idea", "important"]),
+    "menunjuk_penonton": ("semangat", ["kamu", "penonton", "ajakan"], ["point at viewer", "you", "call to action"]),
+    "berpikir": ("bingung", ["mikir", "ragu", "hmm"], ["think", "wonder"]),
+    "facepalm": ("kecewa", ["duh", "malu", "capek"], ["facepalm", "disappointed"]),
+    "tangan_pinggang": ("percaya_diri", ["pede", "menantang", "nunggu jawaban"], ["hands on hips", "confident"]),
+    "tangan_bersilang": ("kesal", ["cuek", "nggak setuju", "ngambek"], ["arms crossed", "annoyed"]),
+    "angkat_bahu": ("bingung", ["entahlah", "bodo amat", "nggak tahu"], ["shrug", "dunno"]),
+    "jalan": ("netral", ["jalan", "pergi", "datang"], ["walk"]),
+    "lari": ("panik", ["lari", "buru-buru", "telat", "kabur"], ["run", "hurry", "late"]),
+    "lompat_senang": ("senang", ["girang", "hore", "menang"], ["jump", "joy", "celebrate"]),
+    "duduk_kursi": ("netral", ["duduk", "nunggu"], ["sit", "chair"]),
+    "duduk_bersila": ("netral", ["duduk", "lesehan", "santai"], ["sit cross-legged"]),
+    "tidur": ("ngantuk", ["tidur", "molor", "mager"], ["sleep", "lazy"]),
+    "tersandung": ("kaget", ["sial", "ceroboh", "jatuh"], ["trip", "stumble", "clumsy"]),
+    "terkapar": ("capek", ["KO", "tepar", "pingsan", "kalah"], ["knocked out", "exhausted", "defeated"]),
+    "berlutut_sedih": ("sedih", ["galau", "menyesal", "putus asa"], ["kneel", "regret", "despair"]),
+    "menangis": ("sedih", ["nangis", "mewek"], ["cry", "sad"]),
+    "tertawa": ("senang", ["ngakak", "lucu", "ketawa"], ["laugh", "funny"]),
+    "marah": ("marah", ["kesal", "ngamuk"], ["angry", "mad"]),
+    "kaget": ("kaget", ["syok", "terkejut", "hah"], ["surprised", "shock"]),
+    "takut": ("takut", ["merinding", "gemetar", "horor"], ["scared", "afraid"]),
+    "juara": ("bangga", ["menang", "sukses", "juara"], ["victory", "win", "success"]),
+    "jempol": ("senang", ["oke", "setuju", "mantap"], ["thumbs up", "ok", "approve"]),
+    "menyerah": ("pasrah", ["nyerah", "ampun", "pasrah"], ["give up", "surrender"]),
+    "mengetik_laptop": ("fokus", ["kerja", "tugas", "lembur", "ngetik"], ["work", "typing", "laptop"]),
+    "main_hp": ("santai", ["scroll", "chat", "main hp"], ["phone", "scrolling", "texting"]),
+    "rebahan_hp": ("santai", ["rebahan", "mager", "scroll"], ["lying down", "phone", "lazy"]),
+    "makan": ("senang", ["makan", "lapar", "enak"], ["eat", "food"]),
+    "minum_kopi": ("santai", ["ngopi", "pagi", "nyantai"], ["coffee", "drink", "morning"]),
+    "baca_buku": ("fokus", ["belajar", "baca", "ujian"], ["read", "study", "book"]),
+    "pushup": ("capek", ["olahraga", "diet", "pushup"], ["exercise", "pushup", "fitness"]),
+    "angkat_barbel": ("capek", ["gym", "olahraga", "kuat"], ["gym", "lift", "strong"]),
+    "menendang": ("marah", ["tendang", "berantem", "aksi"], ["kick", "fight", "action"]),
+    "meninju": ("marah", ["tinju", "berantem", "aksi"], ["punch", "fight", "action"]),
+    "angkat_kardus": ("capek", ["pindahan", "berat", "kerja"], ["carry", "box", "heavy"]),
+    "mengendap": ("waspada", ["diam-diam", "ngendap", "sembunyi"], ["sneak", "stealth"]),
+    "mengintip": ("waspada", ["ngintip", "kepo", "sembunyi"], ["peek", "hide", "curious"]),
+    "berdoa": ("berharap", ["doa", "mohon", "semoga"], ["pray", "hope", "please"]),
+    "naik_motor": ("senang", ["naik motor", "berangkat", "ojek"], ["ride", "scooter", "commute"]),
+    "menguap": ("ngantuk", ["ngantuk", "bosan", "bangun tidur"], ["yawn", "sleepy"]),
+    "menunggu": ("bosan", ["nunggu", "lama", "bosan"], ["waiting", "bored"]),
+}
+
+EXPR_TAGS = {
+    "netral": ("netral", ["biasa", "diam"], ["neutral"]),
+    "senyum": ("senang", ["senyum", "ramah"], ["smile", "friendly"]),
+    "senang_banget": ("senang", ["girang", "bahagia"], ["very happy", "joy"]),
+    "tertawa": ("senang", ["ngakak", "lucu"], ["laugh", "funny"]),
+    "sedih": ("sedih", ["galau", "kecewa"], ["sad"]),
+    "nangis_kejer": ("sedih", ["mewek", "nangis"], ["crying", "sobbing"]),
+    "marah": ("marah", ["kesal", "geram"], ["angry"]),
+    "murka": ("marah", ["ngamuk", "meledak"], ["furious", "rage"]),
+    "kaget": ("kaget", ["terkejut", "hah"], ["surprised"]),
+    "syok": ("kaget", ["syok", "nggak percaya"], ["shocked", "terrified"]),
+    "bingung": ("bingung", ["hah", "nggak ngerti"], ["confused"]),
+    "curiga": ("curiga", ["sinis", "nggak percaya"], ["suspicious", "side eye"]),
+    "malu": ("malu", ["salting", "tersipu"], ["embarrassed", "blush"]),
+    "jatuh_cinta": ("senang", ["naksir", "bucin", "cinta"], ["in love", "crush"]),
+    "ngantuk": ("ngantuk", ["capek", "mager"], ["sleepy", "tired"]),
+    "takut": ("takut", ["merinding", "cemas"], ["scared", "nervous"]),
+    "jijik": ("jijik", ["ih", "geli"], ["disgusted", "gross"]),
+    "sombong": ("percaya_diri", ["songong", "pamer"], ["smug", "arrogant"]),
+    "lapar": ("senang", ["ngiler", "lapar"], ["hungry", "drooling"]),
+    "pusing": ("bingung", ["mumet", "puyeng"], ["dizzy", "overwhelmed"]),
+    "datar": ("netral", ["datar", "garing", "krik krik"], ["deadpan", "unamused"]),
+    "licik": ("licik", ["iseng", "ada rencana"], ["sly", "scheming"]),
+    "semangat": ("semangat", ["membara", "gas"], ["fired up", "motivated"]),
+    "tahan_tawa": ("senang", ["nahan ketawa", "ngikik"], ["holding laugh"]),
+}
+
+EXTRA_EMO = {
+    "memanggil_sendok": "marah", "angkat_sandal": "marah", "tangan_bersilang_puas": "bangga", "facepalm": "kecewa",
+    "tertawa": "senang", "pukul_panci": "marah", "mengaduk_masak": "santai", "makan_pipi_penuh": "senang",
+    "mind_blown": "kaget", "melambai": "senang", "jempol": "senang", "kaget": "kaget", "bersilang_marah": "marah",
+    "senyum_palsu": "licik", "menunjuk_marah": "marah", "berdiri_tegas": "netral", "tidur": "ngantuk",
+    "berdiri_bangku_ngemil": "licik", "duduk_ngemil": "senang", "menasihati": "netral", "pegang_buku": "senang",
+    "tidur_selimut": "ngantuk", "bangun_panik": "panik", "lari_roti_tas": "panik", "jalan_zombie": "ngantuk",
+    "tidur_meja": "ngantuk", "memanjat": "semangat", "bangkit": "semangat", "minum_panik": "panik",
+    "kacamata_kipas_uang": "bangga", "bawa_belanjaan": "capek", "mengendap_senter_sapu": "takut",
+}
+
+# props: (cara pakai, tinggi saran dalam piksel skala-Stiko)
+PROP_USE = {
+    "hp": ("tangan", 90), "laptop": ("meja", 170), "kopi": ("tangan", 85), "mi_instan": ("tangan", 110),
+    "nasi": ("meja", 100), "gorengan": ("tangan", 90), "uang": ("tangan", 80), "dompet_kosong": ("tangan", 90),
+    "sandal": ("tangan", 90), "jam_weker": ("meja", 120), "tas": ("punggung", 200), "buku": ("tangan", 110),
+    "bohlam": ("atas_kepala", 150), "piala": ("tangan", 200), "bola": ("lantai", 120), "kardus": ("tangan", 220),
+    "skuter": ("lantai", 480), "kursi": ("lantai", 430), "meja": ("lantai", 360), "sapu": ("tangan", 560),
+    "senter": ("tangan", 110), "kalender": ("dinding", 260), "panci_sendok": ("tangan", 170),
+    "hp_notif": ("tangan", 100), "belanjaan": ("tangan", 220),
+}
+
+# efek: (posisi, lebar saran dalam piksel skala-Stiko)
+FX_PLACE = {
+    "balon_kata": ("atas_kepala", 420), "balon_pikiran": ("atas_kepala", 420), "balon_teriak": ("atas_kepala", 460),
+    "tanda_seru": ("atas_kepala", 110), "tanda_tanya": ("atas_kepala", 110), "tiga_tanya": ("atas_kepala", 220),
+    "keringat": ("samping_kepala", 70), "urat_marah": ("pojok_kepala", 90), "uap_marah": ("atas_kepala", 260),
+    "garis_gerak": ("belakang_badan", 300), "awan_debu": ("kaki", 360), "ledakan_pow": ("titik_tabrakan", 380),
+    "bintang_pusing": ("keliling_kepala", 300), "hati": ("keliling_kepala", 260), "kilau": ("dekat_objek", 160),
+    "zzz": ("atas_kepala", 160), "gelembung_tidur": ("samping_kepala", 100), "air_mata": ("mata", 220),
+    "petir": ("atas_kepala", 220), "konfeti": ("layar_penuh", 1080), "aura_gelap": ("belakang_badan", 600),
+    "api_semangat": ("belakang_badan", 520), "garis_suara": ("samping_mulut", 160), "kepala_meledak": ("atas_kepala", 420),
+    "benar_salah": ("samping_tokoh", 200), "panah": ("penunjuk", 220),
+}
+
+ANIM_PLAY = {
+    # ms per frame, loop, urutan putar (kalau beda dari 1..n), catatan
+    "jalan": dict(ms_per_frame=100, loop=True),
+    "lari": dict(ms_per_frame=70, loop=True),
+    "lompat": dict(ms_per_frame=110, loop=False),
+    "melambai": dict(ms_per_frame=160, loop=True, intro=[1], sequence=[2, 3, 4, 3], outro=[1],
+                     note="Gaya garis lebih tebal dari pose (perlu dibuat ulang, prompt A04 v2 di paket prompt)."),
+    "bicara_gestur": dict(ms_per_frame=400, loop=True, note="Ganti frame tiap ~0,4 detik selama tokoh bicara."),
+    "tinju": dict(ms_per_frame=90, loop=False),
+    "jatuh": dict(ms_per_frame=110, loop=False, hold_last_ms=800),
+    "duduk": dict(ms_per_frame=140, loop=False),
+    "mulut": dict(ms_per_frame=None, loop=False,
+                  visemes={"MBP": 1, "diam": 2, "A": 3, "OU": 4, "EI": 5, "FV": 6},
+                  note="Lip-sync: pilih frame per bunyi. Ini overlay kepala, tempel di atas ekspresi_01 / pose."),
+    "kedip": dict(ms_per_frame=50, loop=False, sequence=[1, 2, 3, 2, 1],
+                  note="Kedip tiap 2-4 detik secara acak. Overlay kepala."),
+}
+
+# lantai background (kanvas 1080x1920): floor_top_y = awal lantai, stand_y = garis telapak kaki yang disarankan
+BG_FLOOR = {
+    1: (1240, 1546), 2: (1200, 1524), 3: (1160, 1502), 4: (1300, 1579), 5: (1250, 1552), 6: (1260, 1557),
+    7: (1000, 1414), 8: (1200, 1524), 9: (1150, 1496), 10: (1260, 1450), 11: (1250, 1552), 12: (1300, 1579),
+    13: (1200, 1524), 14: (1290, 1574), 15: (1300, 1579), 16: (1300, 1579), 17: (1320, 1590), 18: (1320, 1590),
+    19: (1290, 1574), 20: (1220, 1535), 21: (1220, 1535), 22: (1230, 1540), 23: (1360, 1520), 24: (1100, 1469),
+    25: (1420, 1645), 26: (1100, 1260), 27: (1280, 1568), 28: (None, 1600), 29: (None, 1650), 30: (None, None),
+}
+BG_REGIONS = {30: [dict(nama="ekspektasi (atas)", y0=0, y1=955, stand_y=900, char_scale=0.5),
+                   dict(nama="realita (bawah)", y0=964, y1=1919, stand_y=1860, char_scale=0.5)]}
+BG_TIME = {"pagi": [1, 15, 16, 17], "siang": [3, 4, 7, 8, 9, 10, 12, 13, 14, 20, 21, 23, 27],
+           "sore": [18, 19], "malam": [2, 5, 11, 22, 24, 25]}
+BG_OUTDOOR = {6, 10, 11, 12, 13, 15, 16, 17, 18, 19, 23}
+
+
+# ------------------------------------------------------------------ helper
+
+def rel(p):
+    return str(p.relative_to(OUT)).replace("\\", "/")
+
+
+def head_anchor(meta):
+    h = meta.get("head")
+    if not h:
+        return None
+    return dict(cx=round(h["cx"], 1), cy=round(h["cy"], 1), w=h["w"])
+
+
+def stride_px(files):
+    """Perkiraan panjang langkah: sebaran kaki terlebar di 35% bawah badan, dikurangi 1 telapak."""
+    best = 0
+    for f in files:
+        a = np.array(Image.open(f).convert("RGBA"))[..., 3] > 128
+        ys, xs = np.where(a)
+        y0, y1 = ys.min(), ys.max()
+        band = xs[ys >= y1 - 0.35 * (y1 - y0)]
+        best = max(best, int(band.max() - band.min()))
+    return max(0, best - 60)
+
+
+# ------------------------------------------------------------------ bagian manifest
+
+def characters():
+    out = {}
+    for key in D.CHARACTER_ORDER:
+        ch = D.CHARACTERS[key]
+        f = f"karakter/karakter_{key}_master.png"
+        m = A[f]
+        out[key] = dict(nama=ch["nama"], peran=ch["peran"], ciri=ch["ciri"], master=f,
+                        tinggi_px=m["height_px"], rasio_tinggi_vs_stiko=m["cast_ratio"],
+                        kepala=head_anchor(m), bbox=m["bbox"])
+    out["stiko"]["turnaround"] = "karakter/karakter_stiko_turnaround.png"
+    return out
+
+
+def poses():
+    out = []
+    for i, (slug, title, view, desc) in enumerate(D.POSES, start=1):
+        f = f"pose/pose_{i:02d}_{slug}.png"
+        m = A[f]
+        emo, tid, ten = POSE_TAGS[slug]
+        item = dict(id=f"P{i:02d}", slug=slug, judul=title, file=f, tokoh="stiko", emosi=emo,
+                    tag=tid, tag_en=ten, sudut=view, napak_lantai=m["grounded"],
+                    kepala=head_anchor(m), bbox=m["bbox"], boleh_dibalik=True)
+        if m.get("cut_edge_x"):
+            item["catatan"] = (f"Badan terpotong lurus di x={m['cut_edge_x']} (tembok sudah dibuang). "
+                               "Tempel tepi itu ke kusen pintu/tembok/benda di background.")
+        if not m["grounded"]:
+            item["catatan"] = "Pose melayang (kaki tidak di lantai): taruh sedikit di atas garis lantai."
+        out.append(item)
+    # pose tambahan v1.1 (10_tambahan): masuk otomatis kalau filenya sudah ada
+    for n, (key, slug, title, view, desc, fname) in enumerate(D.extra_pose_entries(), 1):
+        f = f"pose/{fname}"
+        if f not in A:
+            continue
+        m = A[f]
+        out.append(dict(id=f"X{n:02d}", slug=slug, judul=title, file=f, tokoh=key, emosi=EXTRA_EMO.get(slug, "netral"),
+                        tag=slug.split("_"), tag_en=[], sudut=view, napak_lantai=m["grounded"],
+                        kepala=head_anchor(m), bbox=m["bbox"], boleh_dibalik=True))
+    return out
+
+
+def expressions():
+    out = []
+    for i, (slug, title, en, desc) in enumerate(D.EXPRESSIONS, start=1):
+        f = f"ekspresi/ekspresi_{i:02d}_{slug}.png"
+        m = A[f]
+        emo, tid, ten = EXPR_TAGS[slug]
+        out.append(dict(id=f"E{i:02d}", slug=slug, judul=title, file=f, emosi=emo, tag=tid, tag_en=ten,
+                        kepala=head_anchor(m), bbox=m["bbox"]))
+    return out
+
+
+def props():
+    out = []
+    for i, (slug, title, desc) in enumerate(D.PROPS, start=1):
+        f = f"props/props_{i:02d}_{slug}.png"
+        m = A[f]
+        use, h = PROP_USE[slug]
+        out.append(dict(id=f"PR{i:02d}", slug=slug, judul=title, file=f, dipakai=use,
+                        tinggi_saran_px=h, bbox=m["bbox"]))
+    return out
+
+
+def effects():
+    out = []
+    for i, (slug, title, desc) in enumerate(D.EFFECTS, start=1):
+        f = f"efek/efek_{i:02d}_{slug}.png"
+        m = A[f]
+        pos, w = FX_PLACE[slug]
+        out.append(dict(id=f"FX{i:02d}", slug=slug, judul=title, file=f, posisi=pos,
+                        lebar_saran_px=w, bbox=m["bbox"]))
+    return out
+
+
+def animations():
+    out = []
+    for i, an in enumerate(D.ANIMATIONS, start=1):
+        slug, title, kind = an[0], an[1], an[2]
+        d = OUT / "anim" / f"anim_{i:02d}_{slug}"
+        files = sorted(d.glob("frame_*.png"))
+        play = dict(ANIM_PLAY[slug])
+        frames = [rel(f) for f in files]
+        item = dict(id=f"A{i:02d}", slug=slug, judul=title, jenis="badan" if kind == "body" else "overlay_kepala",
+                    frames=frames, jumlah_frame=len(frames), keterangan_frame=an[4], **play)
+        m0 = A[frames[0]]
+        item["skala_dari_mentah"] = m0["scale"]
+        if slug in ("jalan", "lari"):
+            st = stride_px(files)
+            cycle_s = len(files) * play["ms_per_frame"] / 1000
+            item["gerak_px_per_siklus"] = 2 * st
+            item["kecepatan_px_per_detik"] = round(2 * st / cycle_s)
+            item["arah_hadap"] = "kanan"
+            item["catatan_gerak"] = "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+        if kind == "head":
+            e01 = A["ekspresi/ekspresi_01_netral.png"]["head"]
+            item["kepala_acuan"] = dict(file="ekspresi/ekspresi_01_netral.png", cx=round(e01["cx"], 1),
+                                        cy=round(e01["cy"], 1), w=e01["w"])
+            item["cara_tempel_ke_pose"] = ("skala = kepala_pose.w / kepala_acuan.w; geser supaya "
+                                          "(kepala_acuan.cx, kepala_acuan.cy) jatuh di (kepala_pose.cx, kepala_pose.cy)")
+        out.append(item)
+    return out
+
+
+def backgrounds():
+    out = []
+    items = {it["nama_file"]: it for it in D.build_background()}
+    for i, (slug, title, desc, abstract) in enumerate(D.BACKGROUNDS, start=1):
+        f = f"backgrounds/bg_{i:02d}_{slug}.png"
+        assert (OUT / f).exists(), f
+        top, stand = BG_FLOOR[i]
+        waktu = next((k for k, v in BG_TIME.items() if i in v), None)
+        it = dict(id=f"B{i:02d}", slug=slug, judul=title, file=f, abstrak=abstract,
+                  luar_ruangan=i in BG_OUTDOOR, waktu=waktu, floor_top_y=top, stand_y=stand, char_scale=1.0)
+        if i in BG_REGIONS:
+            it["wilayah"] = BG_REGIONS[i]
+            it["char_scale"] = 0.5
+        out.append(it)
+    assert len(items) == len(out)
+    return out
+
+
+def main():
+    man = dict(
+        nama="Aset Mesin Video Shorts Stickman",
+        versi="1.0",
+        konvensi=dict(
+            video=dict(lebar=1080, tinggi=1920, fps=30),
+            kanvas_tokoh=dict(lebar=C["canvas"], tinggi=C["canvas"], ground_y=C["ground_y"], center_x=C["center_x"],
+                              lebar_kepala_stiko=C["head_w"], tinggi_stiko=C["stiko_h"]),
+            koordinat="piksel, (0,0) = kiri atas",
+            cara_menaruh_tokoh=("Semua gambar tokoh (karakter, pose, frame animasi badan) berkanvas 1080x1080 dengan "
+                                "telapak kaki di y=926 dan badan di tengah x=540. Untuk menaruh di background pada "
+                                "titik kaki (X, stand_y) dengan skala k: gambar diperbesar k lalu pojok kiri-atasnya "
+                                "di (X - 540*k, stand_y - 926*k). k standar = char_scale background (1.0 = Stiko "
+                                "setinggi 718 px di video 1920)."),
+            ruang_teks=dict(atas_y0=0, atas_y1=384, catatan="Seperlima atas layar dikosongkan untuk teks/caption."),
+            ekspresi="Ekspresi = close-up kepala+bahu, kanvas 1080x1080, untuk shot dekat (zoom).",
+            props_efek=("Kanvas 1080x1080 (efek layar penuh 1920x1080). Ukur pakai tinggi_saran_px / lebar_saran_px "
+                        "di skala Stiko lalu kalikan char_scale background."),
+            balik_kiri_kanan="Pose & frame boleh di-mirror horizontal untuk menghadap kiri.",
+        ),
+        tokoh=characters(),
+        background=backgrounds(),
+        pose=poses(),
+        ekspresi=expressions(),
+        props=props(),
+        efek=effects(),
+        animasi=animations(),
+        belum_ada=[
+            "Pose tokoh pendukung (Emak, Bimo, Pak Bos, Adik, Mira) baru 1 master: prompt pose tambahan ada di "
+            "paket prompt bagian 10_tambahan.",
+            "Animasi melambai (A04) gayanya beda (garis tebal): prompt A04 v2 ada di 10_tambahan.",
+        ],
+        build=dict(sumber="assets_src/", perintah=["python3 asset_pipeline/build_assets.py",
+                                                    "python3 asset_pipeline/build_manifest.py"]),
+    )
+    # cek semua file ada
+    missing = []
+    for sec in ("pose", "ekspresi", "props", "efek", "background"):
+        missing += [it["file"] for it in man[sec] if not (OUT / it["file"]).exists()]
+    for an in man["animasi"]:
+        missing += [f for f in an["frames"] if not (OUT / f).exists()]
+    assert not missing, missing
+    (OUT / "manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
+    n = sum(len(man[s]) for s in ("pose", "ekspresi", "props", "efek", "background")) + \
+        sum(len(a["frames"]) for a in man["animasi"]) + len(man["tokoh"]) + 2
+    print(f"manifest: {n} file tercatat")
+
+
+if __name__ == "__main__":
+    main()

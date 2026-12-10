@@ -1,7 +1,7 @@
 {
   "nama_paket": "Stickman Shorts - Paket Prompt Gambar Gemini",
-  "versi": "1.0",
-  "jumlah_prompt": 223,
+  "versi": "1.1",
+  "jumlah_prompt": 258,
   "kalimat_referensi": "Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.",
   "gaya": {
     "aset": "Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.",
@@ -2698,6 +2698,426 @@
       "rasio": "9:16",
       "nama_file": "thumb_06_edukasi.png",
       "prompt": "Create a vertical 9:16 eye-catching cover image (thumbnail) for a stickman animation short video: STIKO pointing excitedly at a giant glowing yellow light bulb next to him on a bright yellow background with soft radial rays, with an amazed face.\n\nBold, high-contrast, saturated flat colors and big simple shapes that read well even at a tiny size. Leave the top third of the image as a clean, simple flat-colored area with nothing important in it, reserved for a big title that will be added later in the editor.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nDo not include: any text, letters, numbers, logos or watermark; realistic anatomy or detailed hands and feet; any characters other than the ones listed."
+    },
+    {
+      "id": "X01",
+      "kategori": "pose_tambahan",
+      "judul": "Emak memanggil sambil pegang sendok sayur",
+      "tokoh": [
+        "EMAK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_emak_01_memanggil_sendok.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character EMAK, seen from the front.\nPose: calling out loudly: one hand cupped beside her open mouth, the other hand holding a big soup ladle, eyebrows raised.\n\nCharacter: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master EMAK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X02",
+      "kategori": "pose_tambahan",
+      "judul": "Emak angkat sandal (aura galak)",
+      "tokoh": [
+        "EMAK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_emak_02_angkat_sandal.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character EMAK, seen from a three-quarter view, facing slightly to the right.\nPose: raising a flip-flop sandal high above her head in one hand, the other hand on her hip, furious narrowed eyes, a dark purple angry aura glowing around her whole body.\n\nCharacter: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master EMAK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X03",
+      "kategori": "pose_tambahan",
+      "judul": "Emak tangan bersilang, puas",
+      "tokoh": [
+        "EMAK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_emak_03_tangan_bersilang_puas.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character EMAK, seen from the front.\nPose: arms crossed over her chest, chin raised, eyes half closed with a satisfied smug smile.\n\nCharacter: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master EMAK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X04",
+      "kategori": "pose_tambahan",
+      "judul": "Emak facepalm",
+      "tokoh": [
+        "EMAK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_emak_04_facepalm.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character EMAK, seen from the front.\nPose: one hand covering her face, head tilted down, sighing, the other arm hanging loosely.\n\nCharacter: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master EMAK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X05",
+      "kategori": "pose_tambahan",
+      "judul": "Emak tertawa",
+      "tokoh": [
+        "EMAK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_emak_05_tertawa.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character EMAK, seen from the front.\nPose: laughing heartily, one hand covering her mouth, eyes closed as happy arcs, body leaning back slightly.\n\nCharacter: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master EMAK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X06",
+      "kategori": "pose_tambahan",
+      "judul": "Emak memukul panci (bangunin)",
+      "tokoh": [
+        "EMAK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_emak_06_pukul_panci.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character EMAK, seen from the front.\nPose: banging a small cooking pot held in one hand with a metal spoon in the other hand, mouth wide open shouting, determined eyes.\n\nCharacter: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master EMAK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X07",
+      "kategori": "pose_tambahan",
+      "judul": "Emak memasak (mengaduk)",
+      "tokoh": [
+        "EMAK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_emak_07_mengaduk_masak.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character EMAK, seen from the side, facing right.\nPose: cooking: holding a cooking pot at waist height with one hand and stirring it with a long wooden spoon in the other, calm content face, a little steam rising from the pot.\n\nCharacter: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master EMAK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X08",
+      "kategori": "pose_tambahan",
+      "judul": "Bimo makan, pipi penuh",
+      "tokoh": [
+        "BIMO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_bimo_01_makan_pipi_penuh.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character BIMO, seen from the front.\nPose: eating greedily: both cheeks stuffed full and round, a fried snack held in each hand, happy squinting eyes.\n\nCharacter: BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master BIMO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X09",
+      "kategori": "pose_tambahan",
+      "judul": "Bimo takjub (mind-blown)",
+      "tokoh": [
+        "BIMO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_bimo_02_mind_blown.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character BIMO, seen from the front.\nPose: amazed: both hands on the sides of his head, eyes wide open, mouth a big open O, small burst lines around his head.\n\nCharacter: BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master BIMO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X10",
+      "kategori": "pose_tambahan",
+      "judul": "Bimo melambai",
+      "tokoh": [
+        "BIMO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_bimo_03_melambai.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character BIMO, seen from the front.\nPose: waving hello with one arm raised high, big open grin.\n\nCharacter: BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master BIMO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X11",
+      "kategori": "pose_tambahan",
+      "judul": "Bimo dua jempol",
+      "tokoh": [
+        "BIMO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_bimo_04_jempol.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character BIMO, seen from the front.\nPose: giving two thumbs up with both arms forward, wide grin, one eye winking.\n\nCharacter: BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master BIMO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X12",
+      "kategori": "pose_tambahan",
+      "judul": "Bimo kaget",
+      "tokoh": [
+        "BIMO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_bimo_05_kaget.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character BIMO, seen from the front.\nPose: jumping back in shock: both arms raised, eyes huge, mouth a big O, his cap popping slightly up off his head.\n\nCharacter: BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master BIMO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X13",
+      "kategori": "pose_tambahan",
+      "judul": "Pak Bos tangan bersilang, marah",
+      "tokoh": [
+        "PAK BOS"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_pakbos_01_bersilang_marah.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character PAK BOS, seen from the front.\nPose: arms crossed, deep frown, eyebrows angled down, mustache bristling, tapping one foot.\n\nCharacter: PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master PAK BOS dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X14",
+      "kategori": "pose_tambahan",
+      "judul": "Pak Bos senyum palsu",
+      "tokoh": [
+        "PAK BOS"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_pakbos_02_senyum_palsu.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character PAK BOS, seen from a three-quarter view, facing slightly to the right.\nPose: leaning forward slightly with a fake wide smile, hands clasped together in front of his chest, eyes not smiling.\n\nCharacter: PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master PAK BOS dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X15",
+      "kategori": "pose_tambahan",
+      "judul": "Pak Bos menunjuk sambil marah",
+      "tokoh": [
+        "PAK BOS"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_pakbos_03_menunjuk_marah.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character PAK BOS, seen from a three-quarter view, facing slightly to the right.\nPose: pointing forward angrily with one arm fully extended, face tinted red, mouth open shouting, a small anger vein mark on his forehead.\n\nCharacter: PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master PAK BOS dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X16",
+      "kategori": "pose_tambahan",
+      "judul": "Pak Bos berdiri tegas",
+      "tokoh": [
+        "PAK BOS"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_pakbos_04_berdiri_tegas.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character PAK BOS, seen from the front.\nPose: standing straight and stiff with both hands behind his back, serious face, chin up.\n\nCharacter: PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master PAK BOS dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X17",
+      "kategori": "pose_tambahan",
+      "judul": "Adik tidur",
+      "tokoh": [
+        "ADIK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_adik_01_tidur.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character ADIK, seen from the side, facing right.\nPose: sleeping lying on his side on the floor, hugging a small pillow, mouth open, a little drool, peaceful closed eyes.\n\nCharacter: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master ADIK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X18",
+      "kategori": "pose_tambahan",
+      "judul": "Adik berdiri di bangku ambil camilan",
+      "tokoh": [
+        "ADIK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_adik_02_berdiri_bangku_ngemil.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character ADIK, seen from a three-quarter view, facing slightly to the right.\nPose: standing on tiptoes on a small wooden stool, one arm reaching up high, the other hand already holding a bag of chips, mischievous grin.\n\nCharacter: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master ADIK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X19",
+      "kategori": "pose_tambahan",
+      "judul": "Adik duduk ngemil",
+      "tokoh": [
+        "ADIK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_adik_03_duduk_ngemil.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character ADIK, seen from the front.\nPose: sitting cross-legged on the floor eating chips from a bag on his lap, cheeks full, a few crumbs around him, happy eyes.\n\nCharacter: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master ADIK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X20",
+      "kategori": "pose_tambahan",
+      "judul": "Adik tertawa",
+      "tokoh": [
+        "ADIK"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_adik_04_tertawa.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character ADIK, seen from the front.\nPose: laughing loudly, both hands holding his belly, eyes squeezed shut, mouth wide open.\n\nCharacter: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master ADIK dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X21",
+      "kategori": "pose_tambahan",
+      "judul": "Mira melambai",
+      "tokoh": [
+        "MIRA"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_mira_01_melambai.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character MIRA, seen from the front.\nPose: waving hello with one arm raised, gentle warm smile.\n\nCharacter: MIRA, Stiko's friend, a young woman: the same classic stickman construction as Stiko (perfectly round white head with a thick black outline, single thick black lines for torso, arms and legs, small rounded tips instead of hands and feet); two solid black oval eyes with two short eyelash strokes each and a small gentle smile; she wears a soft pink hijab (#F48FB1) drawn as a simple flat rounded shape that frames her round face and drapes over her shoulders, and a simple flat pink A-line dress shape over the line torso, with black line legs visible below the hem.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master MIRA dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X22",
+      "kategori": "pose_tambahan",
+      "judul": "Mira menasihati",
+      "tokoh": [
+        "MIRA"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_mira_02_menasihati.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character MIRA, seen from a three-quarter view, facing slightly to the right.\nPose: giving advice: one arm raised with its rounded tip pointing up as if making a point, the other hand on her hip, calm wise expression with eyebrows slightly raised.\n\nCharacter: MIRA, Stiko's friend, a young woman: the same classic stickman construction as Stiko (perfectly round white head with a thick black outline, single thick black lines for torso, arms and legs, small rounded tips instead of hands and feet); two solid black oval eyes with two short eyelash strokes each and a small gentle smile; she wears a soft pink hijab (#F48FB1) drawn as a simple flat rounded shape that frames her round face and drapes over her shoulders, and a simple flat pink A-line dress shape over the line torso, with black line legs visible below the hem.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master MIRA dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X23",
+      "kategori": "pose_tambahan",
+      "judul": "Mira memegang buku",
+      "tokoh": [
+        "MIRA"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_mira_03_pegang_buku.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character MIRA, seen from the front.\nPose: holding an open book in front of her chest with both hands, looking at the viewer with a soft smile.\n\nCharacter: MIRA, Stiko's friend, a young woman: the same classic stickman construction as Stiko (perfectly round white head with a thick black outline, single thick black lines for torso, arms and legs, small rounded tips instead of hands and feet); two solid black oval eyes with two short eyelash strokes each and a small gentle smile; she wears a soft pink hijab (#F48FB1) drawn as a simple flat rounded shape that frames her round face and drapes over her shoulders, and a simple flat pink A-line dress shape over the line torso, with black line legs visible below the hem.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master MIRA dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X24",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko tidur berselimut, tangan keluar",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_45_tidur_selimut.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from the side, facing right.\nPose: sleeping on his back under a simple blue blanket, only his head and one arm sticking out of the blanket, mouth open snoring, eyes closed.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X25",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko bangun panik",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_46_bangun_panik.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from the front.\nPose: sitting bolt upright on the floor in panic, the blue blanket sliding off his legs, eyes huge, mouth open screaming, hands on his cheeks.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X26",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko lari bawa roti + tas",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_47_lari_roti_tas.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from the side, facing right.\nPose: running fast to the right, a slice of toast held in his mouth, a backpack hanging from one shoulder, panicked eyes, arms pumping.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X27",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko jalan zombie (ngantuk)",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_48_jalan_zombie.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from a three-quarter view, facing slightly to the right.\nPose: walking like a zombie: both arms stretched forward, half-closed tired eyes, slumped shoulders, dragging his feet.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X28",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko tidur di meja",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_49_tidur_meja.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from the side, facing right.\nPose: asleep sitting on a simple chair, his head resting on his folded arms on a small desk in front of him, a little drool.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X29",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko memanjat tangga",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_50_memanjat.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from a three-quarter view, facing slightly to the right.\nPose: climbing a short wooden ladder, one hand gripping a higher rung, one knee raised, determined face.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X30",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko bangkit dari tanah",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_51_bangkit.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from a three-quarter view, facing slightly to the right.\nPose: getting back up from the ground: one knee on the floor, one hand pushing on the other knee, looking up with a determined face.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X31",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko minum air panik (kepedesan)",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_52_minum_panik.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from the front.\nPose: gulping water from a big glass in panic, face tinted red, eyes watering, small sweat drops, as if he just ate something very spicy.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X32",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko pakai kacamata hitam, kipas uang",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_53_kacamata_kipas_uang.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from a three-quarter view, facing slightly to the right.\nPose: wearing black sunglasses, fanning himself with a fan of plain green paper money (no numbers, no text) in one hand, smug grin, leaning back.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X33",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko bawa belanjaan",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_54_bawa_belanjaan.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from the front.\nPose: walking while carrying several colorful shopping bags in both hands, arms pulled down by the weight, tired but proud face.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "X34",
+      "kategori": "pose_tambahan",
+      "judul": "Stiko mengendap bawa senter + sapu",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "1:1",
+      "nama_file": "pose_55_mengendap_senter_sapu.png",
+      "prompt": "Create a square 1:1 image: a full-body illustration of the stickman character STIKO, seen from a three-quarter view, facing slightly to the right.\nPose: sneaking on tiptoes, holding a flashlight in one hand and a broom raised like a weapon in the other, scared but brave face.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nKeep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.\n\nDo not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.",
+      "catatan": "Upload master STIKO dulu. Hasilnya taruh di assets_src/02_pose/."
+    },
+    {
+      "id": "A04B",
+      "kategori": "animasi",
+      "judul": "Melambai 4 frame (v2, gaya garis disamakan)",
+      "tokoh": [
+        "STIKO"
+      ],
+      "rasio": "16:9",
+      "nama_file": "anim_04_melambai.png",
+      "prompt": "Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, all standing on the same invisible baseline, each frame clearly separated by empty space. The sequence shows a friendly wave, front view:\nFrame 1: standing, arm down by his side, smiling.\nFrame 2: arm raised up, the forearm tilted to the left.\nFrame 3: arm raised up, the forearm tilted to the right.\nFrame 4: arm raised up, the forearm tilted to the left again.\n\nIMPORTANT style match: draw him exactly like the uploaded STIKO master: the body, arm and leg lines are exactly as thick as the head outline (no thicker), the head outline is not heavier than in the master, and the red scarf is wrapped around the neck with ONE short end hanging down (not a bib, not a cape). Only the waving arm changes between frames; the head, body, legs and scarf stay in exactly the same place in every frame.\n\nCharacter: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.\n\nArt style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.\n\nBackground: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.\n\nDo not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.",
+      "catatan": "Pengganti A04 yang garisnya tebal. Upload master STIKO dulu."
     }
   ],
   "prompt_perbaikan": [
