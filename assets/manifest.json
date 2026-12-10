@@ -1,6 +1,6 @@
 {
  "nama": "Aset Mesin Video Shorts Stickman",
- "versi": "1.0",
+ "versi": "2.0",
  "konvensi": {
   "video": {
    "lebar": 1080,
@@ -39,6 +39,12 @@
     "cy": 317.5,
     "w": 192
    },
+   "wajah": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192,
+    "h": 192
+   },
    "bbox": [
     395,
     209,
@@ -56,9 +62,14 @@
    "rasio_tinggi_vs_stiko": 0.96,
    "kepala": {
     "cx": 540.0,
+    "cy": 335.0,
+    "w": 209
+   },
+   "wajah": {
+    "cx": 540.0,
     "cy": 362.5,
     "w": 143,
-    "perkiraan": true
+    "h": 140
    },
    "bbox": [
     375,
@@ -75,17 +86,24 @@
    "tinggi_px": 648,
    "rasio_tinggi_vs_stiko": 0.903,
    "kepala": {
+    "cx": 550.5,
+    "cy": 406.5,
+    "w": 260
+   },
+   "wajah": {
     "cx": 533.5,
     "cy": 460.5,
     "w": 206,
-    "perkiraan": true
+    "h": 148
    },
    "bbox": [
     391,
     279,
     690,
     926
-   ]
+   ],
+   "turnaround": "karakter/karakter_bimo_turnaround.png",
+   "mata": 1.0
   },
   "emak": {
    "nama": "EMAK",
@@ -96,16 +114,23 @@
    "rasio_tinggi_vs_stiko": 1.025,
    "kepala": {
     "cx": 539.5,
+    "cy": 299.8,
+    "w": 232
+   },
+   "wajah": {
+    "cx": 539.5,
     "cy": 327.0,
     "w": 166,
-    "perkiraan": true
+    "h": 163
    },
    "bbox": [
     359,
     191,
     721,
     926
-   ]
+   ],
+   "turnaround": "karakter/karakter_emak_turnaround.png",
+   "mata": 1.03
   },
   "pakbos": {
    "nama": "PAK BOS",
@@ -116,16 +141,23 @@
    "rasio_tinggi_vs_stiko": 1.139,
    "kepala": {
     "cx": 540.0,
+    "cy": 210.5,
+    "w": 213
+   },
+   "wajah": {
+    "cx": 540.0,
     "cy": 215.5,
     "w": 189,
-    "perkiraan": true
+    "h": 190
    },
    "bbox": [
     414,
     110,
     666,
     927
-   ]
+   ],
+   "turnaround": "karakter/karakter_pakbos_turnaround.png",
+   "mata": 1.3
   },
   "adik": {
    "nama": "ADIK",
@@ -136,15 +168,23 @@
    "rasio_tinggi_vs_stiko": 0.647,
    "kepala": {
     "cx": 539.5,
+    "cy": 588.5,
+    "w": 196
+   },
+   "wajah": {
+    "cx": 539.5,
     "cy": 593.5,
-    "w": 176
+    "w": 176,
+    "h": 170
    },
    "bbox": [
     393,
     462,
     686,
     925
-   ]
+   ],
+   "turnaround": "karakter/karakter_adik_turnaround.png",
+   "mata": 0.61
   }
  },
  "background": [
@@ -3278,8 +3318,10 @@
   {
    "id": "A01",
    "slug": "jalan",
+   "tokoh": "stiko",
    "judul": "Siklus jalan 8 frame",
    "jenis": "badan",
+   "tipe": "siklus",
    "frames": [
     "anim/anim_01_jalan/frame_01.png",
     "anim/anim_01_jalan/frame_02.png",
@@ -3303,6 +3345,8 @@
    ],
    "ms_per_frame": 100,
    "loop": true,
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 0.877,
    "kepala_per_frame": [
     {
@@ -3354,8 +3398,10 @@
   {
    "id": "A02",
    "slug": "lari",
+   "tokoh": "stiko",
    "judul": "Siklus lari 6 frame",
    "jenis": "badan",
+   "tipe": "siklus",
    "frames": [
     "anim/anim_02_lari/frame_01.png",
     "anim/anim_02_lari/frame_02.png",
@@ -3375,6 +3421,8 @@
    ],
    "ms_per_frame": 70,
    "loop": true,
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 0.792,
    "kepala_per_frame": [
     {
@@ -3416,8 +3464,10 @@
   {
    "id": "A03",
    "slug": "lompat",
+   "tokoh": "stiko",
    "judul": "Lompat 5 frame",
    "jenis": "badan",
+   "tipe": "sekali",
    "frames": [
     "anim/anim_03_lompat/frame_01.png",
     "anim/anim_03_lompat/frame_02.png",
@@ -3435,6 +3485,8 @@
    ],
    "ms_per_frame": 110,
    "loop": false,
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 1.073,
    "kepala_per_frame": [
     {
@@ -3467,8 +3519,10 @@
   {
    "id": "A04",
    "slug": "melambai",
+   "tokoh": "stiko",
    "judul": "Melambai 4 frame",
    "jenis": "badan",
+   "tipe": "gestur",
    "frames": [
     "anim/anim_04_melambai/frame_01.png",
     "anim/anim_04_melambai/frame_02.png",
@@ -3497,6 +3551,8 @@
     1
    ],
    "note": "Gaya garis lebih tebal dari pose (perlu dibuat ulang, prompt A04 v2 di paket prompt).",
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 0.911,
    "kepala_per_frame": [
     {
@@ -3524,8 +3580,10 @@
   {
    "id": "A05",
    "slug": "bicara_gestur",
+   "tokoh": "stiko",
    "judul": "Gestur saat bicara 4 frame",
    "jenis": "badan",
+   "tipe": "gestur",
    "frames": [
     "anim/anim_05_bicara_gestur/frame_01.png",
     "anim/anim_05_bicara_gestur/frame_02.png",
@@ -3542,6 +3600,8 @@
    "ms_per_frame": 400,
    "loop": true,
    "note": "Ganti frame tiap ~0,4 detik selama tokoh bicara.",
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 0.805,
    "kepala_per_frame": [
     {
@@ -3565,8 +3625,10 @@
   {
    "id": "A06",
    "slug": "tinju",
+   "tokoh": "stiko",
    "judul": "Tinju 4 frame",
    "jenis": "badan",
+   "tipe": "sekali",
    "frames": [
     "anim/anim_06_tinju/frame_01.png",
     "anim/anim_06_tinju/frame_02.png",
@@ -3582,6 +3644,8 @@
    ],
    "ms_per_frame": 90,
    "loop": false,
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 0.836,
    "kepala_per_frame": [
     {
@@ -3609,8 +3673,10 @@
   {
    "id": "A07",
    "slug": "jatuh",
+   "tokoh": "stiko",
    "judul": "Terpeleset jatuh 5 frame",
    "jenis": "badan",
+   "tipe": "sekali",
    "frames": [
     "anim/anim_07_jatuh/frame_01.png",
     "anim/anim_07_jatuh/frame_02.png",
@@ -3629,6 +3695,8 @@
    "ms_per_frame": 110,
    "loop": false,
    "hold_last_ms": 800,
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 0.927,
    "kepala_per_frame": [
     {
@@ -3649,8 +3717,10 @@
   {
    "id": "A08",
    "slug": "duduk",
+   "tokoh": "stiko",
    "judul": "Duduk ke kursi 4 frame",
    "jenis": "badan",
+   "tipe": "sekali",
    "frames": [
     "anim/anim_08_duduk/frame_01.png",
     "anim/anim_08_duduk/frame_02.png",
@@ -3666,6 +3736,8 @@
    ],
    "ms_per_frame": 140,
    "loop": false,
+   "mulut_overlay": true,
+   "kedip_overlay": true,
    "skala_dari_mentah": 0.87,
    "kepala_per_frame": [
     {
@@ -3693,8 +3765,10 @@
   {
    "id": "A09",
    "slug": "mulut",
+   "tokoh": "stiko",
    "judul": "Bentuk mulut lip-sync 6 frame",
    "jenis": "overlay_kepala",
+   "tipe": "kepala",
    "frames": [
     "anim/anim_09_mulut/frame_01.png",
     "anim/anim_09_mulut/frame_02.png",
@@ -3763,8 +3837,10 @@
   {
    "id": "A10",
    "slug": "kedip",
+   "tokoh": "stiko",
    "judul": "Kedip mata 3 frame",
    "jenis": "overlay_kepala",
+   "tipe": "kepala",
    "frames": [
     "anim/anim_10_kedip/frame_01.png",
     "anim/anim_10_kedip/frame_02.png",
@@ -3811,13 +3887,8549 @@
     "w": 434
    },
    "cara_tempel_ke_pose": "skala = kepala_pose.w / kepala_acuan.w; geser supaya (kepala_acuan.cx, kepala_acuan.cy) jatuh di (kepala_pose.cx, kepala_pose.cy)"
+  },
+  {
+   "id": "ST11",
+   "slug": "balik_badan",
+   "tokoh": "stiko",
+   "judul": "Balik badan 5 frame (depan ke samping ke belakang)",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "rotating in place",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_11_balik_badan/frame_01.png",
+    "anim/anim_11_balik_badan/frame_02.png",
+    "anim/anim_11_balik_badan/frame_03.png",
+    "anim/anim_11_balik_badan/frame_04.png",
+    "anim/anim_11_balik_badan/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "front view, standing in the neutral pose",
+    "three-quarter view facing slightly to the right",
+    "side profile facing right",
+    "three-quarter back view (the face is no longer visible)",
+    "back view"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 319.5,
+     "w": 193,
+     "h": 194
+    },
+    {
+     "cx": 548.5,
+     "cy": 319.5,
+     "w": 194,
+     "h": 194
+    },
+    {
+     "cx": 535.5,
+     "cy": 319.5,
+     "w": 194,
+     "h": 194
+    },
+    {
+     "cx": 512.5,
+     "cy": 320.0,
+     "w": 194,
+     "h": 195
+    },
+    {
+     "cx": 539.5,
+     "cy": 318.0,
+     "w": 194,
+     "h": 191
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 319.5,
+     "w": 193
+    },
+    {
+     "cx": 548.5,
+     "cy": 319.5,
+     "w": 194
+    },
+    {
+     "cx": 535.5,
+     "cy": 319.5,
+     "w": 194
+    },
+    {
+     "cx": 512.5,
+     "cy": 320.0,
+     "w": 194
+    },
+    {
+     "cx": 539.5,
+     "cy": 318.0,
+     "w": 194
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST12",
+   "slug": "kaget",
+   "tokoh": "stiko",
+   "judul": "Kaget 5 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_12_kaget/frame_01.png",
+    "anim/anim_12_kaget/frame_02.png",
+    "anim/anim_12_kaget/frame_03.png",
+    "anim/anim_12_kaget/frame_04.png",
+    "anim/anim_12_kaget/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "a tiny anticipation: shoulders dropping slightly, eyes starting to widen",
+    "jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open",
+    "landing with knees bent, arms still up, shocked face",
+    "standing frozen in shock, arms raised at the sides, mouth open (hold pose)"
+   ],
+   "ms_per_frame": 90,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.912,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 314.5,
+     "w": 185,
+     "h": 184
+    },
+    {
+     "cx": 539.5,
+     "cy": 327.5,
+     "w": 184,
+     "h": 184
+    },
+    {
+     "cx": 539.5,
+     "cy": 230.5,
+     "w": 184,
+     "h": 184
+    },
+    {
+     "cx": 539.5,
+     "cy": 430.5,
+     "w": 184,
+     "h": 184
+    },
+    {
+     "cx": 540.5,
+     "cy": 315.0,
+     "w": 184,
+     "h": 183
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 314.5,
+     "w": 185
+    },
+    {
+     "cx": 539.5,
+     "cy": 327.5,
+     "w": 184
+    },
+    {
+     "cx": 539.5,
+     "cy": 223.5,
+     "w": 212
+    },
+    {
+     "cx": 539.5,
+     "cy": 423.5,
+     "w": 212
+    },
+    {
+     "cx": 541.0,
+     "cy": 308.2,
+     "w": 213
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST13",
+   "slug": "menunjuk",
+   "tokoh": "stiko",
+   "judul": "Menunjuk ke samping 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_13_menunjuk/frame_01.png",
+    "anim/anim_13_menunjuk/frame_02.png",
+    "anim/anim_13_menunjuk/frame_03.png",
+    "anim/anim_13_menunjuk/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "turning the head to the right, the arm starting to rise",
+    "the arm stretched straight out to the right side, pointing",
+    "holding the pointing pose, a small confident smile (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 317.5,
+     "w": 188,
+     "h": 188
+    },
+    {
+     "cx": 539.0,
+     "cy": 318.0,
+     "w": 189,
+     "h": 189
+    },
+    {
+     "cx": 539.0,
+     "cy": 318.0,
+     "w": 189,
+     "h": 189
+    },
+    {
+     "cx": 539.5,
+     "cy": 318.0,
+     "w": 188,
+     "h": 189
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 317.5,
+     "w": 188
+    },
+    {
+     "cx": 539.0,
+     "cy": 318.0,
+     "w": 189
+    },
+    {
+     "cx": 539.0,
+     "cy": 318.0,
+     "w": 189
+    },
+    {
+     "cx": 539.5,
+     "cy": 318.0,
+     "w": 188
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST14",
+   "slug": "berpikir",
+   "tokoh": "stiko",
+   "judul": "Berpikir 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_14_berpikir/frame_01.png",
+    "anim/anim_14_berpikir/frame_02.png",
+    "anim/anim_14_berpikir/frame_03.png",
+    "anim/anim_14_berpikir/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising toward the chin, eyes looking up",
+    "the arm tip touching the chin, head tilted, eyes looking up to the side",
+    "holding the thinking pose, eyebrows raised (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 325.0,
+     "w": 202,
+     "h": 201
+    },
+    {
+     "cx": 539.5,
+     "cy": 325.0,
+     "w": 202,
+     "h": 201
+    },
+    {
+     "cx": 542.5,
+     "cy": 325.0,
+     "w": 202,
+     "h": 201
+    },
+    {
+     "cx": 544.5,
+     "cy": 326.0,
+     "w": 202,
+     "h": 201
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 325.0,
+     "w": 202
+    },
+    {
+     "cx": 539.5,
+     "cy": 325.0,
+     "w": 202
+    },
+    {
+     "cx": 542.5,
+     "cy": 325.0,
+     "w": 202
+    },
+    {
+     "cx": 544.5,
+     "cy": 326.0,
+     "w": 202
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST15",
+   "slug": "tangan_pinggang",
+   "tokoh": "stiko",
+   "judul": "Tangan di pinggang 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_15_tangan_pinggang/frame_01.png",
+    "anim/anim_15_tangan_pinggang/frame_02.png",
+    "anim/anim_15_tangan_pinggang/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "both arms bending, the tips moving toward the hips",
+    "both hands on the hips, elbows out, confident (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.819,
+   "wajah_per_frame": [
+    {
+     "cx": 541.0,
+     "cy": 311.5,
+     "w": 177,
+     "h": 176
+    },
+    {
+     "cx": 541.0,
+     "cy": 311.5,
+     "w": 177,
+     "h": 176
+    },
+    {
+     "cx": 540.0,
+     "cy": 311.5,
+     "w": 177,
+     "h": 176
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 541.0,
+     "cy": 311.5,
+     "w": 177
+    },
+    {
+     "cx": 541.0,
+     "cy": 311.5,
+     "w": 177
+    },
+    {
+     "cx": 540.0,
+     "cy": 311.5,
+     "w": 177
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST16",
+   "slug": "tangan_bersilang",
+   "tokoh": "stiko",
+   "judul": "Tangan bersilang 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_16_tangan_bersilang/frame_01.png",
+    "anim/anim_16_tangan_bersilang/frame_02.png",
+    "anim/anim_16_tangan_bersilang/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "both arms rising and moving toward the chest",
+    "arms crossed firmly over the chest (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.818,
+   "wajah_per_frame": [
+    {
+     "cx": 541.5,
+     "cy": 315.5,
+     "w": 184,
+     "h": 182
+    },
+    {
+     "cx": 540.5,
+     "cy": 315.5,
+     "w": 184,
+     "h": 182
+    },
+    {
+     "cx": 538.5,
+     "cy": 315.5,
+     "w": 184,
+     "h": 182
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 541.5,
+     "cy": 315.5,
+     "w": 184
+    },
+    {
+     "cx": 540.5,
+     "cy": 315.5,
+     "w": 184
+    },
+    {
+     "cx": 538.5,
+     "cy": 315.5,
+     "w": 184
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST17",
+   "slug": "facepalm",
+   "tokoh": "stiko",
+   "judul": "Facepalm 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_17_facepalm/frame_01.png",
+    "anim/anim_17_facepalm/frame_02.png",
+    "anim/anim_17_facepalm/frame_03.png",
+    "anim/anim_17_facepalm/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising, head starting to tilt down, eyes half closed",
+    "the arm tip covering the face, head bowed",
+    "holding the facepalm, shoulders slumped, a small sigh mark (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 311.5,
+     "w": 183,
+     "h": 184
+    },
+    {
+     "cx": 527.0,
+     "cy": 325.0,
+     "w": 183,
+     "h": 183
+    },
+    {
+     "cx": 538.5,
+     "cy": 327.0,
+     "w": 182,
+     "h": 183
+    },
+    {
+     "cx": 582.0,
+     "cy": 341.5,
+     "w": 183,
+     "h": 184
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 311.5,
+     "w": 183
+    },
+    {
+     "cx": 527.0,
+     "cy": 325.0,
+     "w": 183
+    },
+    {
+     "cx": 538.5,
+     "cy": 321.2,
+     "w": 208
+    },
+    {
+     "cx": 582.5,
+     "cy": 336.0,
+     "w": 208
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST18",
+   "slug": "jempol",
+   "tokoh": "stiko",
+   "judul": "Jempol 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_18_jempol/frame_01.png",
+    "anim/anim_18_jempol/frame_02.png",
+    "anim/anim_18_jempol/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising forward, a big smile starting",
+    "the arm forward giving a thumbs up (a tiny thumb shape on the rounded tip), winking (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 312.5,
+     "w": 188,
+     "h": 188
+    },
+    {
+     "cx": 541.5,
+     "cy": 312.5,
+     "w": 188,
+     "h": 188
+    },
+    {
+     "cx": 540.0,
+     "cy": 312.5,
+     "w": 187,
+     "h": 188
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 312.5,
+     "w": 188
+    },
+    {
+     "cx": 541.5,
+     "cy": 312.5,
+     "w": 188
+    },
+    {
+     "cx": 540.0,
+     "cy": 312.5,
+     "w": 187
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST19",
+   "slug": "tertawa",
+   "tokoh": "stiko",
+   "judul": "Ketawa 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_19_tertawa/frame_01.png",
+    "anim/anim_19_tertawa/frame_02.png",
+    "anim/anim_19_tertawa/frame_03.png",
+    "anim/anim_19_tertawa/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly",
+    "bending forward a little, laughing, one arm holding the belly",
+    "leaning back again, laughing harder, head tilted up",
+    "bending forward a little, laughing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 140,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.811,
+   "wajah_per_frame": [
+    {
+     "cx": 510.5,
+     "cy": 316.5,
+     "w": 176,
+     "h": 176
+    },
+    {
+     "cx": 642.0,
+     "cy": 346.5,
+     "w": 179,
+     "h": 180
+    },
+    {
+     "cx": 503.5,
+     "cy": 311.0,
+     "w": 176,
+     "h": 177
+    },
+    {
+     "cx": 644.5,
+     "cy": 351.0,
+     "w": 180,
+     "h": 179
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 510.5,
+     "cy": 312.0,
+     "w": 194
+    },
+    {
+     "cx": 642.0,
+     "cy": 346.5,
+     "w": 179
+    },
+    {
+     "cx": 504.0,
+     "cy": 306.8,
+     "w": 195
+    },
+    {
+     "cx": 644.5,
+     "cy": 351.0,
+     "w": 180
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "ST20",
+   "slug": "menangis",
+   "tokoh": "stiko",
+   "judul": "Nangis 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_20_menangis/frame_01.png",
+    "anim/anim_20_menangis/frame_02.png",
+    "anim/anim_20_menangis/frame_03.png",
+    "anim/anim_20_menangis/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "shoulders slumped, head down, eyes shut tight, small tear drops falling",
+    "shoulders shaking up slightly, sobbing, one arm wiping an eye",
+    "shoulders down again, mouth wobbling, tears falling",
+    "shoulders shaking up slightly, sobbing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 220,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.814,
+   "wajah_per_frame": [
+    {
+     "cx": 571.0,
+     "cy": 338.5,
+     "w": 189,
+     "h": 188
+    },
+    {
+     "cx": 557.0,
+     "cy": 317.0,
+     "w": 189,
+     "h": 189
+    },
+    {
+     "cx": 548.0,
+     "cy": 336.5,
+     "w": 189,
+     "h": 188
+    },
+    {
+     "cx": 551.0,
+     "cy": 317.5,
+     "w": 189,
+     "h": 188
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 571.0,
+     "cy": 338.5,
+     "w": 189
+    },
+    {
+     "cx": 557.0,
+     "cy": 311.8,
+     "w": 213
+    },
+    {
+     "cx": 548.0,
+     "cy": 336.5,
+     "w": 189
+    },
+    {
+     "cx": 551.0,
+     "cy": 317.5,
+     "w": 189
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "ST21",
+   "slug": "marah_hentak",
+   "tokoh": "stiko",
+   "judul": "Marah hentak kaki 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_21_marah_hentak/frame_01.png",
+    "anim/anim_21_marah_hentak/frame_02.png",
+    "anim/anim_21_marah_hentak/frame_03.png",
+    "anim/anim_21_marah_hentak/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing angrily, fists clenched at the sides",
+    "lifting one leg up high, ready to stomp",
+    "stomping that foot down hard, a small impact burst at the foot",
+    "lifting the other leg up, ready to stomp (loops back to frame 2 for repeated stomps)"
+   ],
+   "ms_per_frame": 160,
+   "loop": true,
+   "intro": [
+    1
+   ],
+   "sequence": [
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.815,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 317.0,
+     "w": 190,
+     "h": 189
+    },
+    {
+     "cx": 567.0,
+     "cy": 324.0,
+     "w": 191,
+     "h": 189
+    },
+    {
+     "cx": 549.5,
+     "cy": 355.0,
+     "w": 190,
+     "h": 189
+    },
+    {
+     "cx": 515.5,
+     "cy": 319.0,
+     "w": 190,
+     "h": 189
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 317.0,
+     "w": 190
+    },
+    {
+     "cx": 567.0,
+     "cy": 324.0,
+     "w": 191
+    },
+    {
+     "cx": 549.5,
+     "cy": 355.0,
+     "w": 190
+    },
+    {
+     "cx": 515.5,
+     "cy": 319.0,
+     "w": 190
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "ST22",
+   "slug": "tepuk_tangan",
+   "tokoh": "stiko",
+   "judul": "Tepuk tangan 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "BONUS",
+   "frames": [
+    "anim/anim_22_tepuk_tangan/frame_01.png",
+    "anim/anim_22_tepuk_tangan/frame_02.png",
+    "anim/anim_22_tepuk_tangan/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "both arms in front of the chest, apart",
+    "both arm tips meeting in a clap, a tiny clap burst",
+    "both arms apart again (loops back to frame 2)"
+   ],
+   "ms_per_frame": 130,
+   "loop": true,
+   "intro": [
+    1
+   ],
+   "sequence": [
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.812,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 323.0,
+     "w": 198,
+     "h": 199
+    },
+    {
+     "cx": 540.0,
+     "cy": 323.0,
+     "w": 199,
+     "h": 199
+    },
+    {
+     "cx": 540.5,
+     "cy": 323.0,
+     "w": 198,
+     "h": 199
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 323.0,
+     "w": 198
+    },
+    {
+     "cx": 540.0,
+     "cy": 323.0,
+     "w": 199
+    },
+    {
+     "cx": 540.5,
+     "cy": 323.0,
+     "w": 198
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "ST23",
+   "slug": "bangun_dari_jatuh",
+   "tokoh": "stiko",
+   "judul": "Bangun dari jatuh 5 frame",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kotak",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_23_bangun_dari_jatuh/frame_01.png",
+    "anim/anim_23_bangun_dari_jatuh/frame_02.png",
+    "anim/anim_23_bangun_dari_jatuh/frame_03.png",
+    "anim/anim_23_bangun_dari_jatuh/frame_04.png",
+    "anim/anim_23_bangun_dari_jatuh/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "lying flat on his back on the ground, dizzy",
+    "rolling onto one side, one arm pushing on the ground",
+    "on one knee, pushing up with one arm",
+    "rising, legs straightening, a little wobbly",
+    "standing upright again, shaking off the dizziness"
+   ],
+   "ms_per_frame": 160,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.812,
+   "wajah_per_frame": [
+    {
+     "cx": 771.0,
+     "cy": 766.5,
+     "w": 163,
+     "h": 162
+    },
+    {
+     "cx": 734.0,
+     "cy": 617.0,
+     "w": 163,
+     "h": 163
+    },
+    {
+     "cx": 661.0,
+     "cy": 537.0,
+     "w": 163,
+     "h": 163
+    },
+    {
+     "cx": 577.0,
+     "cy": 365.0,
+     "w": 163,
+     "h": 163
+    },
+    {
+     "cx": 576.5,
+     "cy": 305.0,
+     "w": 162,
+     "h": 163
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 757.0,
+     "cy": 761.5,
+     "w": 213
+    },
+    {
+     "cx": 734.0,
+     "cy": 617.0,
+     "w": 163
+    },
+    {
+     "cx": 661.0,
+     "cy": 537.0,
+     "w": 163
+    },
+    {
+     "cx": 577.0,
+     "cy": 365.0,
+     "w": 163
+    },
+    {
+     "cx": 576.5,
+     "cy": 305.0,
+     "w": 162
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "arah_hadap": "kanan",
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST24",
+   "slug": "berdiri_dari_duduk",
+   "tokoh": "stiko",
+   "judul": "Berdiri dari kursi 4 frame",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "side view facing right",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_24_berdiri_dari_duduk/frame_01.png",
+    "anim/anim_24_berdiri_dari_duduk/frame_02.png",
+    "anim/anim_24_berdiri_dari_duduk/frame_03.png",
+    "anim/anim_24_berdiri_dari_duduk/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "seated comfortably on the chair",
+    "leaning forward, hands on the knees",
+    "pushing up, legs straightening, the body leaving the seat",
+    "standing upright in front of the chair"
+   ],
+   "ms_per_frame": 160,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.812,
+   "wajah_per_frame": [
+    {
+     "cx": 432.0,
+     "cy": 406.5,
+     "w": 137,
+     "h": 138
+    },
+    {
+     "cx": 570.5,
+     "cy": 410.5,
+     "w": 138,
+     "h": 138
+    },
+    {
+     "cx": 660.5,
+     "cy": 345.0,
+     "w": 138,
+     "h": 137
+    },
+    {
+     "cx": 631.0,
+     "cy": 292.5,
+     "w": 137,
+     "h": 138
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 432.0,
+     "cy": 406.5,
+     "w": 137
+    },
+    {
+     "cx": 570.5,
+     "cy": 410.5,
+     "w": 138
+    },
+    {
+     "cx": 660.5,
+     "cy": 345.0,
+     "w": 138
+    },
+    {
+     "cx": 631.0,
+     "cy": 292.5,
+     "w": 137
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "arah_hadap": "kanan",
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "ST25",
+   "slug": "mengendap",
+   "tokoh": "stiko",
+   "judul": "Jalan mengendap 6 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_25_mengendap/frame_01.png",
+    "anim/anim_25_mengendap/frame_02.png",
+    "anim/anim_25_mengendap/frame_03.png",
+    "anim/anim_25_mengendap/frame_04.png",
+    "anim/anim_25_mengendap/frame_05.png",
+    "anim/anim_25_mengendap/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "crouched, right leg stepping far forward on tiptoe",
+    "weight moving onto the right leg, body lowest",
+    "left leg lifting high and passing, tiptoe",
+    "crouched, left leg stepping far forward on tiptoe",
+    "weight moving onto the left leg, body lowest",
+    "right leg lifting high and passing, tiptoe (loops back to frame 1)"
+   ],
+   "ms_per_frame": 120,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.829,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 341.5,
+     "w": 185,
+     "h": 186
+    },
+    {
+     "cx": 540.0,
+     "cy": 436.5,
+     "w": 185,
+     "h": 186
+    },
+    {
+     "cx": 540.5,
+     "cy": 304.5,
+     "w": 184,
+     "h": 186
+    },
+    {
+     "cx": 540.0,
+     "cy": 345.5,
+     "w": 185,
+     "h": 186
+    },
+    {
+     "cx": 540.0,
+     "cy": 439.0,
+     "w": 185,
+     "h": 185
+    },
+    {
+     "cx": 539.5,
+     "cy": 304.5,
+     "w": 184,
+     "h": 186
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 541.0,
+     "cy": 335.0,
+     "w": 213
+    },
+    {
+     "cx": 540.5,
+     "cy": 429.5,
+     "w": 212
+    },
+    {
+     "cx": 540.5,
+     "cy": 298.0,
+     "w": 212
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.5,
+     "w": 213
+    },
+    {
+     "cx": 540.0,
+     "cy": 432.8,
+     "w": 213
+    },
+    {
+     "cx": 539.5,
+     "cy": 298.0,
+     "w": 212
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 660,
+   "kecepatan_px_per_detik": 917,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "ST26",
+   "slug": "jalan_lesu",
+   "tokoh": "stiko",
+   "judul": "Jalan lesu 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "BONUS",
+   "frames": [
+    "anim/anim_26_jalan_lesu/frame_01.png",
+    "anim/anim_26_jalan_lesu/frame_02.png",
+    "anim/anim_26_jalan_lesu/frame_03.png",
+    "anim/anim_26_jalan_lesu/frame_04.png",
+    "anim/anim_26_jalan_lesu/frame_05.png",
+    "anim/anim_26_jalan_lesu/frame_06.png",
+    "anim/anim_26_jalan_lesu/frame_07.png",
+    "anim/anim_26_jalan_lesu/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "contact: right foot forward, head low",
+    "down: weight on the right leg, body sagging",
+    "passing: left foot dragging past the right",
+    "up: body barely rising",
+    "contact: left foot forward, head low",
+    "down: weight on the left leg, body sagging",
+    "passing: right foot dragging past the left",
+    "up: body barely rising (loops back to frame 1)"
+   ],
+   "ms_per_frame": 140,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.814,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 313.0,
+     "w": 173,
+     "h": 173
+    },
+    {
+     "cx": 540.5,
+     "cy": 381.0,
+     "w": 172,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 342.0,
+     "w": 173,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 311.0,
+     "w": 173,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 319.5,
+     "w": 173,
+     "h": 174
+    },
+    {
+     "cx": 539.5,
+     "cy": 381.5,
+     "w": 172,
+     "h": 174
+    },
+    {
+     "cx": 539.5,
+     "cy": 342.0,
+     "w": 174,
+     "h": 173
+    },
+    {
+     "cx": 539.0,
+     "cy": 309.5,
+     "w": 173,
+     "h": 174
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 313.0,
+     "w": 173
+    },
+    {
+     "cx": 540.5,
+     "cy": 381.0,
+     "w": 172
+    },
+    {
+     "cx": 540.0,
+     "cy": 342.0,
+     "w": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 311.0,
+     "w": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 319.5,
+     "w": 173
+    },
+    {
+     "cx": 539.5,
+     "cy": 381.5,
+     "w": 172
+    },
+    {
+     "cx": 539.5,
+     "cy": 342.0,
+     "w": 174
+    },
+    {
+     "cx": 539.0,
+     "cy": 309.5,
+     "w": 173
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 398,
+   "kecepatan_px_per_detik": 355,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "ST27",
+   "slug": "main_hp_scroll",
+   "tokoh": "stiko",
+   "judul": "Main HP scroll 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "three-quarter view facing slightly to the right",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_27_main_hp_scroll/frame_01.png",
+    "anim/anim_27_main_hp_scroll/frame_02.png",
+    "anim/anim_27_main_hp_scroll/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "the thumb tip at the bottom of the phone screen",
+    "the thumb tip sliding up the screen",
+    "the thumb tip at the top of the screen (loops back to frame 1)"
+   ],
+   "ms_per_frame": 350,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.811,
+   "wajah_per_frame": [
+    {
+     "cx": 583.5,
+     "cy": 317.5,
+     "w": 188,
+     "h": 188
+    },
+    {
+     "cx": 584.5,
+     "cy": 317.5,
+     "w": 188,
+     "h": 188
+    },
+    {
+     "cx": 583.5,
+     "cy": 317.5,
+     "w": 188,
+     "h": 188
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 583.5,
+     "cy": 317.5,
+     "w": 188
+    },
+    {
+     "cx": 584.5,
+     "cy": 317.5,
+     "w": 188
+    },
+    {
+     "cx": 583.5,
+     "cy": 317.5,
+     "w": 188
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "ST28",
+   "slug": "mengetik",
+   "tokoh": "stiko",
+   "judul": "Ngetik laptop 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "side view facing right",
+   "prioritas": "BONUS",
+   "frames": [
+    "anim/anim_28_mengetik/frame_01.png",
+    "anim/anim_28_mengetik/frame_02.png",
+    "anim/anim_28_mengetik/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "both arm tips on the keyboard, the left one pressing",
+    "both arm tips on the keyboard, the right one pressing",
+    "both arm tips slightly raised, focused face (loops back to frame 1)"
+   ],
+   "ms_per_frame": 110,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.703,
+   "wajah_per_frame": [
+    {
+     "cx": 470.5,
+     "cy": 412.0,
+     "w": 184,
+     "h": 185
+    },
+    {
+     "cx": 473.0,
+     "cy": 412.0,
+     "w": 185,
+     "h": 185
+    },
+    {
+     "cx": 473.0,
+     "cy": 412.0,
+     "w": 185,
+     "h": 185
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 470.5,
+     "cy": 412.0,
+     "w": 184
+    },
+    {
+     "cx": 473.0,
+     "cy": 412.0,
+     "w": 185
+    },
+    {
+     "cx": 473.0,
+     "cy": 412.0,
+     "w": 185
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "arah_hadap": "kanan"
+  },
+  {
+   "id": "ST29",
+   "slug": "makan",
+   "tokoh": "stiko",
+   "judul": "Makan 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "side view facing right",
+   "prioritas": "BONUS",
+   "frames": [
+    "anim/anim_29_makan/frame_01.png",
+    "anim/anim_29_makan/frame_02.png",
+    "anim/anim_29_makan/frame_03.png",
+    "anim/anim_29_makan/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "the spoon in the plate",
+    "the spoon rising with food",
+    "the spoon in the mouth, cheeks puffed, eyes closed happily",
+    "chewing with puffed cheeks, the spoon lowering (loops back to frame 1)"
+   ],
+   "ms_per_frame": 260,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.698,
+   "wajah_per_frame": [
+    {
+     "cx": 497.0,
+     "cy": 418.0,
+     "w": 187,
+     "h": 185
+    },
+    {
+     "cx": 492.0,
+     "cy": 415.0,
+     "w": 187,
+     "h": 185
+    },
+    {
+     "cx": 491.5,
+     "cy": 415.0,
+     "w": 186,
+     "h": 185
+    },
+    {
+     "cx": 492.0,
+     "cy": 415.0,
+     "w": 189,
+     "h": 185
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 497.0,
+     "cy": 418.0,
+     "w": 187
+    },
+    {
+     "cx": 492.0,
+     "cy": 415.0,
+     "w": 187
+    },
+    {
+     "cx": 491.5,
+     "cy": 415.0,
+     "w": 186
+    },
+    {
+     "cx": 492.0,
+     "cy": 415.0,
+     "w": 189
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "arah_hadap": "kanan"
+  },
+  {
+   "id": "EM01",
+   "slug": "mulut",
+   "tokoh": "emak",
+   "judul": "Bentuk mulut lip-sync 6 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_01_mulut/frame_01.png",
+    "anim/anim_emak_01_mulut/frame_02.png",
+    "anim/anim_emak_01_mulut/frame_03.png",
+    "anim/anim_emak_01_mulut/frame_04.png",
+    "anim/anim_emak_01_mulut/frame_05.png",
+    "anim/anim_emak_01_mulut/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "mouth closed, a flat line (for M, B, P sounds)",
+    "mouth slightly open, a small relaxed opening (rest position)",
+    "mouth wide open, a tall oval (for A sounds)",
+    "mouth a small round circle (for O and U sounds)",
+    "mouth a wide open smile (for E and I sounds)",
+    "mouth a small flat opening with the upper edge pressed down (for F and V sounds)"
+   ],
+   "kepala_acuan": {
+    "cx": 539.0,
+    "cy": 472.0,
+    "w": 421,
+    "h": 383
+   },
+   "area_ganti": [
+    454,
+    500,
+    624,
+    632
+   ],
+   "ms_per_frame": null,
+   "loop": false,
+   "visemes": {
+    "MBP": 1,
+    "diam": 2,
+    "A": 3,
+    "OU": 4,
+    "EI": 5,
+    "FV": 6
+   },
+   "note": "Lip-sync: overlay area_ganti (kotak mulut) ke wajah pose/frame, diskalakan lewat lebar wajah.",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target."
+  },
+  {
+   "id": "EM02",
+   "slug": "kedip",
+   "tokoh": "emak",
+   "judul": "Kedip mata 3 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_02_kedip/frame_01.png",
+    "anim/anim_emak_02_kedip/frame_02.png",
+    "anim/anim_emak_02_kedip/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "eyes fully open",
+    "eyes half closed",
+    "eyes fully closed as short curved lines"
+   ],
+   "kepala_acuan": {
+    "cx": 539.0,
+    "cy": 493.0,
+    "w": 471,
+    "h": 437
+   },
+   "area_ganti": [
+    372,
+    424,
+    707,
+    512
+   ],
+   "ms_per_frame": 50,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "note": "Kedip tiap 2-4 detik. Overlay area_ganti (kotak mata) ke wajah pose/frame. Dilewati kalau mata_per_frame < 0.5 (mata frame itu sedang merem).",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target.",
+   "_gelap": 7281
+  },
+  {
+   "id": "EM03",
+   "slug": "jalan",
+   "tokoh": "emak",
+   "judul": "Siklus jalan 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_03_jalan/frame_01.png",
+    "anim/anim_emak_03_jalan/frame_02.png",
+    "anim/anim_emak_03_jalan/frame_03.png",
+    "anim/anim_emak_03_jalan/frame_04.png",
+    "anim/anim_emak_03_jalan/frame_05.png",
+    "anim/anim_emak_03_jalan/frame_06.png",
+    "anim/anim_emak_03_jalan/frame_07.png",
+    "anim/anim_emak_03_jalan/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "contact: right leg forward with the heel touching the ground, left leg back, left arm swung forward",
+    "down: body slightly lower, weight settling on the right leg, knees bent a little",
+    "passing: left leg swinging past the right leg, arms close to the body",
+    "up: body slightly higher, rising on the straight right leg",
+    "contact: left leg forward with the heel touching the ground, right leg back, right arm swung forward",
+    "down: body slightly lower, weight settling on the left leg",
+    "passing: right leg swinging past the left leg, arms close to the body",
+    "up: body slightly higher, rising on the straight left leg (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 100,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.807,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 365.5,
+     "w": 113,
+     "h": 118
+    },
+    {
+     "cx": 539.5,
+     "cy": 407.0,
+     "w": 114,
+     "h": 117
+    },
+    {
+     "cx": 540.0,
+     "cy": 357.0,
+     "w": 113,
+     "h": 119
+    },
+    {
+     "cx": 540.0,
+     "cy": 320.0,
+     "w": 113,
+     "h": 119
+    },
+    {
+     "cx": 540.0,
+     "cy": 367.0,
+     "w": 113,
+     "h": 119
+    },
+    {
+     "cx": 540.5,
+     "cy": 403.0,
+     "w": 114,
+     "h": 119
+    },
+    {
+     "cx": 540.5,
+     "cy": 356.0,
+     "w": 114,
+     "h": 119
+    },
+    {
+     "cx": 540.0,
+     "cy": 320.0,
+     "w": 113,
+     "h": 119
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 523.5,
+     "cy": 336.5,
+     "w": 162
+    },
+    {
+     "cx": 524.0,
+     "cy": 377.2,
+     "w": 163
+    },
+    {
+     "cx": 524.0,
+     "cy": 328.2,
+     "w": 163
+    },
+    {
+     "cx": 523.5,
+     "cy": 291.2,
+     "w": 162
+    },
+    {
+     "cx": 523.5,
+     "cy": 338.2,
+     "w": 162
+    },
+    {
+     "cx": 524.0,
+     "cy": 373.8,
+     "w": 163
+    },
+    {
+     "cx": 523.5,
+     "cy": 327.2,
+     "w": 162
+    },
+    {
+     "cx": 524.0,
+     "cy": 291.2,
+     "w": 163
+    }
+   ],
+   "mata_per_frame": [
+    0.41,
+    0.5,
+    0.39,
+    0.4,
+    0.39,
+    0.47,
+    0.47,
+    0.4
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 486,
+   "kecepatan_px_per_detik": 608,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "EM04",
+   "slug": "lari",
+   "tokoh": "emak",
+   "judul": "Siklus lari 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_04_lari/frame_01.png",
+    "anim/anim_emak_04_lari/frame_02.png",
+    "anim/anim_emak_04_lari/frame_03.png",
+    "anim/anim_emak_04_lari/frame_04.png",
+    "anim/anim_emak_04_lari/frame_05.png",
+    "anim/anim_emak_04_lari/frame_06.png",
+    "anim/anim_emak_04_lari/frame_07.png",
+    "anim/anim_emak_04_lari/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "right foot striking the ground in front, left leg stretched behind, arms swinging opposite",
+    "right foot under the body, right knee bent absorbing the landing, body lowest",
+    "pushing off the right foot, left knee driving forward and up",
+    "flight: both feet off the ground, left leg reaching forward, right leg trailing behind",
+    "left foot striking the ground in front, right leg stretched behind",
+    "left foot under the body, left knee bent absorbing the landing, body lowest",
+    "pushing off the left foot, right knee driving forward and up",
+    "flight: both feet off the ground, right leg reaching forward (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 70,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.813,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 387.5,
+     "w": 130,
+     "h": 130
+    },
+    {
+     "cx": 541.0,
+     "cy": 430.5,
+     "w": 129,
+     "h": 130
+    },
+    {
+     "cx": 540.0,
+     "cy": 373.5,
+     "w": 129,
+     "h": 130
+    },
+    {
+     "cx": 539.5,
+     "cy": 326.5,
+     "w": 130,
+     "h": 130
+    },
+    {
+     "cx": 540.0,
+     "cy": 387.5,
+     "w": 129,
+     "h": 130
+    },
+    {
+     "cx": 540.5,
+     "cy": 430.5,
+     "w": 130,
+     "h": 130
+    },
+    {
+     "cx": 540.0,
+     "cy": 373.0,
+     "w": 129,
+     "h": 131
+    },
+    {
+     "cx": 541.0,
+     "cy": 326.5,
+     "w": 129,
+     "h": 130
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 521.0,
+     "cy": 355.5,
+     "w": 185
+    },
+    {
+     "cx": 522.5,
+     "cy": 398.0,
+     "w": 184
+    },
+    {
+     "cx": 521.5,
+     "cy": 341.5,
+     "w": 184
+    },
+    {
+     "cx": 521.5,
+     "cy": 294.0,
+     "w": 186
+    },
+    {
+     "cx": 521.5,
+     "cy": 355.5,
+     "w": 184
+    },
+    {
+     "cx": 521.5,
+     "cy": 398.0,
+     "w": 186
+    },
+    {
+     "cx": 521.0,
+     "cy": 341.2,
+     "w": 183
+    },
+    {
+     "cx": 522.5,
+     "cy": 294.5,
+     "w": 184
+    }
+   ],
+   "mata_per_frame": [
+    0.81,
+    0.74,
+    0.73,
+    0.8,
+    0.75,
+    0.82,
+    0.71,
+    0.78
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 754,
+   "kecepatan_px_per_detik": 1346,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "EM05",
+   "slug": "bicara_gestur",
+   "tokoh": "emak",
+   "judul": "Gestur ngobrol 6 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_05_bicara_gestur/frame_01.png",
+    "anim/anim_emak_05_bicara_gestur/frame_02.png",
+    "anim/anim_emak_05_bicara_gestur/frame_03.png",
+    "anim/anim_emak_05_bicara_gestur/frame_04.png",
+    "anim/anim_emak_05_bicara_gestur/frame_05.png",
+    "anim/anim_emak_05_bicara_gestur/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference, mouth slightly open",
+    "one forearm lifting up to chest height, palm side open",
+    "the same arm opening outward to the side, explaining",
+    "both arms slightly open at waist height, shrugging lightly",
+    "one arm pointing forward at the viewer",
+    "arms lowering back toward the neutral pose (loops back to frame 1)"
+   ],
+   "ms_per_frame": 380,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 332.5,
+     "w": 152,
+     "h": 142
+    },
+    {
+     "cx": 540.5,
+     "cy": 332.5,
+     "w": 152,
+     "h": 142
+    },
+    {
+     "cx": 539.5,
+     "cy": 332.5,
+     "w": 152,
+     "h": 142
+    },
+    {
+     "cx": 539.5,
+     "cy": 332.5,
+     "w": 152,
+     "h": 142
+    },
+    {
+     "cx": 539.0,
+     "cy": 332.5,
+     "w": 151,
+     "h": 142
+    },
+    {
+     "cx": 539.5,
+     "cy": 332.5,
+     "w": 152,
+     "h": 142
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 297.5,
+     "w": 220
+    },
+    {
+     "cx": 540.5,
+     "cy": 297.5,
+     "w": 220
+    },
+    {
+     "cx": 539.5,
+     "cy": 297.5,
+     "w": 218
+    },
+    {
+     "cx": 539.5,
+     "cy": 297.5,
+     "w": 220
+    },
+    {
+     "cx": 539.0,
+     "cy": 297.5,
+     "w": 219
+    },
+    {
+     "cx": 539.5,
+     "cy": 297.5,
+     "w": 220
+    }
+   ],
+   "mata_per_frame": [
+    0.98,
+    0.99,
+    0.98,
+    0.99,
+    1.0,
+    0.99
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "EM06",
+   "slug": "melambai",
+   "tokoh": "emak",
+   "judul": "Melambai 6 frame",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_06_melambai/frame_01.png",
+    "anim/anim_emak_06_melambai/frame_02.png",
+    "anim/anim_emak_06_melambai/frame_03.png",
+    "anim/anim_emak_06_melambai/frame_04.png",
+    "anim/anim_emak_06_melambai/frame_05.png",
+    "anim/anim_emak_06_melambai/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising up beside the head",
+    "the raised forearm tilted to the left",
+    "the raised forearm upright",
+    "the raised forearm tilted to the right",
+    "the raised forearm upright again (frames 3-6 loop for a continuous wave)"
+   ],
+   "ms_per_frame": 150,
+   "loop": true,
+   "intro": [
+    1,
+    2
+   ],
+   "sequence": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 339.5,
+     "w": 154,
+     "h": 146
+    },
+    {
+     "cx": 539.5,
+     "cy": 339.5,
+     "w": 154,
+     "h": 146
+    },
+    {
+     "cx": 540.5,
+     "cy": 339.5,
+     "w": 154,
+     "h": 146
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.5,
+     "w": 155,
+     "h": 146
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.5,
+     "w": 155,
+     "h": 146
+    },
+    {
+     "cx": 540.5,
+     "cy": 339.5,
+     "w": 154,
+     "h": 146
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 302.5,
+     "w": 218
+    },
+    {
+     "cx": 539.5,
+     "cy": 302.5,
+     "w": 218
+    },
+    {
+     "cx": 540.5,
+     "cy": 302.5,
+     "w": 218
+    },
+    {
+     "cx": 540.0,
+     "cy": 302.5,
+     "w": 219
+    },
+    {
+     "cx": 540.0,
+     "cy": 302.5,
+     "w": 217
+    },
+    {
+     "cx": 540.5,
+     "cy": 302.5,
+     "w": 218
+    }
+   ],
+   "mata_per_frame": [
+    1.05,
+    1.04,
+    1.04,
+    1.03,
+    1.03,
+    1.04
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "EM07",
+   "slug": "balik_badan",
+   "tokoh": "emak",
+   "judul": "Balik badan 5 frame (depan ke samping ke belakang)",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "rotating in place",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_emak_07_balik_badan/frame_01.png",
+    "anim/anim_emak_07_balik_badan/frame_02.png",
+    "anim/anim_emak_07_balik_badan/frame_03.png",
+    "anim/anim_emak_07_balik_badan/frame_04.png",
+    "anim/anim_emak_07_balik_badan/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "front view, standing in the neutral pose",
+    "three-quarter view facing slightly to the right",
+    "side profile facing right",
+    "three-quarter back view (the face is no longer visible)",
+    "back view"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 335.5,
+     "w": 158,
+     "h": 146
+    },
+    {
+     "cx": 570.5,
+     "cy": 336.5,
+     "w": 142,
+     "h": 146
+    },
+    {
+     "cx": 599.0,
+     "cy": 338.0,
+     "w": 91,
+     "h": 143
+    },
+    {
+     "cx": 602.5,
+     "cy": 343.5,
+     "w": 20,
+     "h": 82
+    },
+    null
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 300.5,
+     "w": 222
+    },
+    {
+     "cx": 556.0,
+     "cy": 301.5,
+     "w": 215
+    },
+    {
+     "cx": 587.0,
+     "cy": 306.2,
+     "w": 133
+    },
+    {
+     "cx": 602.0,
+     "cy": 337.0,
+     "w": 35
+    },
+    null
+   ],
+   "mata_per_frame": [
+    1.03,
+    0.56,
+    0.04,
+    2.59,
+    null
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "EM08",
+   "slug": "kaget",
+   "tokoh": "emak",
+   "judul": "Kaget 5 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_08_kaget/frame_01.png",
+    "anim/anim_emak_08_kaget/frame_02.png",
+    "anim/anim_emak_08_kaget/frame_03.png",
+    "anim/anim_emak_08_kaget/frame_04.png",
+    "anim/anim_emak_08_kaget/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "a tiny anticipation: shoulders dropping slightly, eyes starting to widen",
+    "jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open",
+    "landing with knees bent, arms still up, shocked face",
+    "standing frozen in shock, arms raised at the sides, mouth open (hold pose)"
+   ],
+   "ms_per_frame": 90,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.897,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 324.0,
+     "w": 147,
+     "h": 133
+    },
+    {
+     "cx": 547.0,
+     "cy": 355.5,
+     "w": 147,
+     "h": 134
+    },
+    {
+     "cx": 540.0,
+     "cy": 251.5,
+     "w": 147,
+     "h": 134
+    },
+    {
+     "cx": 540.0,
+     "cy": 405.5,
+     "w": 147,
+     "h": 134
+    },
+    {
+     "cx": 540.5,
+     "cy": 325.5,
+     "w": 146,
+     "h": 134
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 291.2,
+     "w": 207
+    },
+    {
+     "cx": 547.0,
+     "cy": 323.5,
+     "w": 205
+    },
+    {
+     "cx": 539.5,
+     "cy": 219.5,
+     "w": 206
+    },
+    {
+     "cx": 540.0,
+     "cy": 373.0,
+     "w": 207
+    },
+    {
+     "cx": 540.5,
+     "cy": 293.0,
+     "w": 206
+    }
+   ],
+   "mata_per_frame": [
+    0.85,
+    0.96,
+    0.93,
+    0.94,
+    1.0
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "EM09",
+   "slug": "tertawa",
+   "tokoh": "emak",
+   "judul": "Ketawa 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_09_tertawa/frame_01.png",
+    "anim/anim_emak_09_tertawa/frame_02.png",
+    "anim/anim_emak_09_tertawa/frame_03.png",
+    "anim/anim_emak_09_tertawa/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly",
+    "bending forward a little, laughing, one arm holding the belly",
+    "leaning back again, laughing harder, head tilted up",
+    "bending forward a little, laughing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 140,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.787,
+   "wajah_per_frame": [
+    {
+     "cx": 529.5,
+     "cy": 355.5,
+     "w": 156,
+     "h": 168
+    },
+    {
+     "cx": 641.5,
+     "cy": 399.0,
+     "w": 158,
+     "h": 151
+    },
+    {
+     "cx": 520.0,
+     "cy": 346.0,
+     "w": 155,
+     "h": 169
+    },
+    {
+     "cx": 641.5,
+     "cy": 399.5,
+     "w": 158,
+     "h": 150
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 507.0,
+     "cy": 333.5,
+     "w": 221
+    },
+    {
+     "cx": 618.0,
+     "cy": 364.2,
+     "w": 221
+    },
+    {
+     "cx": 497.0,
+     "cy": 326.2,
+     "w": 219
+    },
+    {
+     "cx": 618.0,
+     "cy": 365.0,
+     "w": 221
+    }
+   ],
+   "mata_per_frame": [
+    0.87,
+    0.49,
+    1.85,
+    0.53
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "EM10",
+   "slug": "facepalm",
+   "tokoh": "emak",
+   "judul": "Facepalm 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_emak_10_facepalm/frame_01.png",
+    "anim/anim_emak_10_facepalm/frame_02.png",
+    "anim/anim_emak_10_facepalm/frame_03.png",
+    "anim/anim_emak_10_facepalm/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising, head starting to tilt down, eyes half closed",
+    "the arm tip covering the face, head bowed",
+    "holding the facepalm, shoulders slumped, a small sigh mark (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 538.5,
+     "cy": 333.5,
+     "w": 164,
+     "h": 146
+    },
+    {
+     "cx": 522.5,
+     "cy": 341.5,
+     "w": 158,
+     "h": 138
+    },
+    {
+     "cx": 510.0,
+     "cy": 359.5,
+     "w": 153,
+     "h": 122
+    },
+    {
+     "cx": 494.0,
+     "cy": 371.0,
+     "w": 151,
+     "h": 119
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 538.5,
+     "cy": 299.5,
+     "w": 222
+    },
+    {
+     "cx": 531.5,
+     "cy": 304.0,
+     "w": 220
+    },
+    {
+     "cx": 521.0,
+     "cy": 314.5,
+     "w": 215
+    },
+    {
+     "cx": 506.0,
+     "cy": 324.8,
+     "w": 213
+    }
+   ],
+   "mata_per_frame": [
+    0.97,
+    0.8,
+    1.03,
+    0.72
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "EM11",
+   "slug": "tangan_pinggang",
+   "tokoh": "emak",
+   "judul": "Tangan di pinggang 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_emak_11_tangan_pinggang/frame_01.png",
+    "anim/anim_emak_11_tangan_pinggang/frame_02.png",
+    "anim/anim_emak_11_tangan_pinggang/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "both arms bending, the tips moving toward the hips",
+    "both hands on the hips, elbows out, confident (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 329.0,
+     "w": 152,
+     "h": 139
+    },
+    {
+     "cx": 539.0,
+     "cy": 329.0,
+     "w": 153,
+     "h": 139
+    },
+    {
+     "cx": 539.5,
+     "cy": 329.0,
+     "w": 152,
+     "h": 139
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 295.2,
+     "w": 218
+    },
+    {
+     "cx": 539.0,
+     "cy": 295.2,
+     "w": 219
+    },
+    {
+     "cx": 539.5,
+     "cy": 295.2,
+     "w": 218
+    }
+   ],
+   "mata_per_frame": [
+    1.21,
+    1.25,
+    1.21
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "EM12",
+   "slug": "marah_hentak",
+   "tokoh": "emak",
+   "judul": "Marah hentak kaki 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_emak_12_marah_hentak/frame_01.png",
+    "anim/anim_emak_12_marah_hentak/frame_02.png",
+    "anim/anim_emak_12_marah_hentak/frame_03.png",
+    "anim/anim_emak_12_marah_hentak/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing angrily, fists clenched at the sides",
+    "lifting one leg up high, ready to stomp",
+    "stomping that foot down hard, a small impact burst at the foot",
+    "lifting the other leg up, ready to stomp (loops back to frame 2 for repeated stomps)"
+   ],
+   "ms_per_frame": 160,
+   "loop": true,
+   "intro": [
+    1
+   ],
+   "sequence": [
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.826,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 333.0,
+     "w": 164,
+     "h": 141
+    },
+    {
+     "cx": 540.5,
+     "cy": 332.0,
+     "w": 164,
+     "h": 141
+    },
+    {
+     "cx": 541.0,
+     "cy": 338.0,
+     "w": 165,
+     "h": 141
+    },
+    {
+     "cx": 540.5,
+     "cy": 332.0,
+     "w": 164,
+     "h": 141
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 294.8,
+     "w": 228
+    },
+    {
+     "cx": 540.5,
+     "cy": 293.2,
+     "w": 228
+    },
+    {
+     "cx": 540.5,
+     "cy": 299.8,
+     "w": 228
+    },
+    {
+     "cx": 540.5,
+     "cy": 293.8,
+     "w": 228
+    }
+   ],
+   "mata_per_frame": [
+    1.38,
+    1.36,
+    1.36,
+    1.38
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "EM13",
+   "slug": "ngomel",
+   "tokoh": "emak",
+   "judul": "Ngomel sambil nunjuk 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_13_ngomel/frame_01.png",
+    "anim/anim_emak_13_ngomel/frame_02.png",
+    "anim/anim_emak_13_ngomel/frame_03.png",
+    "anim/anim_emak_13_ngomel/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "pointing forward with one arm, mouth wide open shouting",
+    "the pointing arm jabbing forward, head pushed forward",
+    "the arm pulled back slightly, mouth open, other hand on the hip",
+    "jabbing forward again (loops back to frame 1)"
+   ],
+   "ms_per_frame": 200,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.808,
+   "wajah_per_frame": [
+    {
+     "cx": 553.0,
+     "cy": 327.0,
+     "w": 139,
+     "h": 133
+    },
+    {
+     "cx": 620.0,
+     "cy": 356.5,
+     "w": 135,
+     "h": 128
+    },
+    {
+     "cx": 549.0,
+     "cy": 327.0,
+     "w": 139,
+     "h": 133
+    },
+    {
+     "cx": 615.5,
+     "cy": 356.5,
+     "w": 136,
+     "h": 128
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 296.8,
+     "w": 211
+    },
+    {
+     "cx": 606.0,
+     "cy": 324.5,
+     "w": 203
+    },
+    {
+     "cx": 535.0,
+     "cy": 296.8,
+     "w": 211
+    },
+    {
+     "cx": 601.5,
+     "cy": 324.5,
+     "w": 204
+    }
+   ],
+   "mata_per_frame": [
+    0.67,
+    0.58,
+    0.67,
+    0.6
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "EM14",
+   "slug": "lempar_sandal",
+   "tokoh": "emak",
+   "judul": "Lempar sandal 5 frame",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_14_lempar_sandal/frame_01.png",
+    "anim/anim_emak_14_lempar_sandal/frame_02.png",
+    "anim/anim_emak_14_lempar_sandal/frame_03.png",
+    "anim/anim_emak_14_lempar_sandal/frame_04.png",
+    "anim/anim_emak_14_lempar_sandal/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing, holding one blue flip-flop sandal in one hand",
+    "winding up: the sandal arm pulled far back, body twisting, one leg lifted",
+    "stepping forward, the arm whipping over the shoulder",
+    "release: the arm fully extended forward, the sandal just leaving the hand with motion lines",
+    "follow-through: body leaning forward, arm down across the body, satisfied face"
+   ],
+   "ms_per_frame": 100,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.838,
+   "wajah_per_frame": [
+    {
+     "cx": 567.5,
+     "cy": 339.5,
+     "w": 146,
+     "h": 146
+    },
+    {
+     "cx": 562.0,
+     "cy": 338.0,
+     "w": 141,
+     "h": 153
+    },
+    {
+     "cx": 703.0,
+     "cy": 338.0,
+     "w": 145,
+     "h": 145
+    },
+    {
+     "cx": 655.5,
+     "cy": 367.0,
+     "w": 144,
+     "h": 143
+    },
+    {
+     "cx": 580.5,
+     "cy": 385.0,
+     "w": 146,
+     "h": 141
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 546.0,
+     "cy": 306.0,
+     "w": 207
+    },
+    {
+     "cx": 542.0,
+     "cy": 309.8,
+     "w": 201
+    },
+    {
+     "cx": 681.5,
+     "cy": 304.2,
+     "w": 206
+    },
+    {
+     "cx": 634.5,
+     "cy": 331.8,
+     "w": 204
+    },
+    {
+     "cx": 558.5,
+     "cy": 347.8,
+     "w": 208
+    }
+   ],
+   "mata_per_frame": [
+    0.52,
+    0.25,
+    0.48,
+    0.43,
+    0.59
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "arah_hadap": "kanan",
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "EM15",
+   "slug": "ambil_sandal",
+   "tokoh": "emak",
+   "judul": "Ambil sandal 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_emak_15_ambil_sandal/frame_01.png",
+    "anim/anim_emak_15_ambil_sandal/frame_02.png",
+    "anim/anim_emak_15_ambil_sandal/frame_03.png",
+    "anim/anim_emak_15_ambil_sandal/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "bending down, one arm reaching toward the floor",
+    "standing back up holding a blue flip-flop sandal, eyes narrowed",
+    "the sandal raised beside her head, a menacing smile (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.817,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 334.5,
+     "w": 159,
+     "h": 142
+    },
+    {
+     "cx": 561.5,
+     "cy": 471.0,
+     "w": 154,
+     "h": 129
+    },
+    {
+     "cx": 540.0,
+     "cy": 334.5,
+     "w": 159,
+     "h": 142
+    },
+    {
+     "cx": 541.0,
+     "cy": 334.0,
+     "w": 159,
+     "h": 143
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 298.5,
+     "w": 225
+    },
+    {
+     "cx": 577.0,
+     "cy": 428.8,
+     "w": 231
+    },
+    {
+     "cx": 540.5,
+     "cy": 298.5,
+     "w": 226
+    },
+    {
+     "cx": 540.5,
+     "cy": 298.8,
+     "w": 226
+    }
+   ],
+   "mata_per_frame": [
+    1.04,
+    0.53,
+    1.35,
+    1.5
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "EM16",
+   "slug": "mengaduk",
+   "tokoh": "emak",
+   "judul": "Ngaduk masakan 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "three-quarter view facing slightly to the right",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_emak_16_mengaduk/frame_01.png",
+    "anim/anim_emak_16_mengaduk/frame_02.png",
+    "anim/anim_emak_16_mengaduk/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "the ladle at the left side of the pot",
+    "the ladle at the back of the pot",
+    "the ladle at the right side of the pot (loops back to frame 1)"
+   ],
+   "ms_per_frame": 260,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.819,
+   "wajah_per_frame": [
+    {
+     "cx": 467.0,
+     "cy": 334.5,
+     "w": 149,
+     "h": 146
+    },
+    {
+     "cx": 467.5,
+     "cy": 334.5,
+     "w": 150,
+     "h": 146
+    },
+    {
+     "cx": 467.0,
+     "cy": 334.5,
+     "w": 149,
+     "h": 146
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 445.5,
+     "cy": 299.0,
+     "w": 212
+    },
+    {
+     "cx": 445.5,
+     "cy": 299.0,
+     "w": 212
+    },
+    {
+     "cx": 445.0,
+     "cy": 299.0,
+     "w": 211
+    }
+   ],
+   "mata_per_frame": [
+    0.99,
+    1.03,
+    1.0
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "EM17",
+   "slug": "pukul_panci",
+   "tokoh": "emak",
+   "judul": "Pukul panci 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_emak_17_pukul_panci/frame_01.png",
+    "anim/anim_emak_17_pukul_panci/frame_02.png",
+    "anim/anim_emak_17_pukul_panci/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "the pot held up in one hand, the ladle raised high in the other",
+    "the ladle hitting the pot, a small clang burst",
+    "the ladle bouncing back up (loops back to frame 2)"
+   ],
+   "ms_per_frame": 150,
+   "loop": true,
+   "intro": [
+    1
+   ],
+   "sequence": [
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.85,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 331.0,
+     "w": 154,
+     "h": 139
+    },
+    {
+     "cx": 538.5,
+     "cy": 331.0,
+     "w": 154,
+     "h": 139
+    },
+    {
+     "cx": 538.5,
+     "cy": 331.0,
+     "w": 154,
+     "h": 139
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 538.5,
+     "cy": 297.2,
+     "w": 222
+    },
+    {
+     "cx": 539.0,
+     "cy": 297.2,
+     "w": 221
+    },
+    {
+     "cx": 538.5,
+     "cy": 297.2,
+     "w": 222
+    }
+   ],
+   "mata_per_frame": [
+    0.81,
+    0.82,
+    0.81
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "BI01",
+   "slug": "mulut",
+   "tokoh": "bimo",
+   "judul": "Bentuk mulut lip-sync 6 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_01_mulut/frame_01.png",
+    "anim/anim_bimo_01_mulut/frame_02.png",
+    "anim/anim_bimo_01_mulut/frame_03.png",
+    "anim/anim_bimo_01_mulut/frame_04.png",
+    "anim/anim_bimo_01_mulut/frame_05.png",
+    "anim/anim_bimo_01_mulut/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "mouth closed, a flat line (for M, B, P sounds)",
+    "mouth slightly open, a small relaxed opening (rest position)",
+    "mouth wide open, a tall oval (for A sounds)",
+    "mouth a small round circle (for O and U sounds)",
+    "mouth a wide open smile (for E and I sounds)",
+    "mouth a small flat opening with the upper edge pressed down (for F and V sounds)"
+   ],
+   "kepala_acuan": {
+    "cx": 508.0,
+    "cy": 414.0,
+    "w": 331,
+    "h": 269
+   },
+   "area_ganti": [
+    437,
+    415,
+    579,
+    522
+   ],
+   "ms_per_frame": null,
+   "loop": false,
+   "visemes": {
+    "MBP": 1,
+    "diam": 2,
+    "A": 3,
+    "OU": 4,
+    "EI": 5,
+    "FV": 6
+   },
+   "note": "Lip-sync: overlay area_ganti (kotak mulut) ke wajah pose/frame, diskalakan lewat lebar wajah.",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target."
+  },
+  {
+   "id": "BI02",
+   "slug": "kedip",
+   "tokoh": "bimo",
+   "judul": "Kedip mata 3 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_02_kedip/frame_01.png",
+    "anim/anim_bimo_02_kedip/frame_02.png",
+    "anim/anim_bimo_02_kedip/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "eyes fully open",
+    "eyes half closed",
+    "eyes fully closed as short curved lines"
+   ],
+   "kepala_acuan": {
+    "cx": 497.5,
+    "cy": 462.5,
+    "w": 436,
+    "h": 310
+   },
+   "area_ganti": [
+    343,
+    366,
+    620,
+    425
+   ],
+   "ms_per_frame": 50,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "note": "Kedip tiap 2-4 detik. Overlay area_ganti (kotak mata) ke wajah pose/frame. Dilewati kalau mata_per_frame < 0.5 (mata frame itu sedang merem).",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target.",
+   "_gelap": 3937
+  },
+  {
+   "id": "BI03",
+   "slug": "jalan",
+   "tokoh": "bimo",
+   "judul": "Siklus jalan 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_03_jalan/frame_01.png",
+    "anim/anim_bimo_03_jalan/frame_02.png",
+    "anim/anim_bimo_03_jalan/frame_03.png",
+    "anim/anim_bimo_03_jalan/frame_04.png",
+    "anim/anim_bimo_03_jalan/frame_05.png",
+    "anim/anim_bimo_03_jalan/frame_06.png",
+    "anim/anim_bimo_03_jalan/frame_07.png",
+    "anim/anim_bimo_03_jalan/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "contact: right leg forward with the heel touching the ground, left leg back, left arm swung forward",
+    "down: body slightly lower, weight settling on the right leg, knees bent a little",
+    "passing: left leg swinging past the right leg, arms close to the body",
+    "up: body slightly higher, rising on the straight right leg",
+    "contact: left leg forward with the heel touching the ground, right leg back, right arm swung forward",
+    "down: body slightly lower, weight settling on the left leg",
+    "passing: right leg swinging past the left leg, arms close to the body",
+    "up: body slightly higher, rising on the straight left leg (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 100,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.714,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 461.5,
+     "w": 171,
+     "h": 120
+    },
+    {
+     "cx": 539.5,
+     "cy": 479.0,
+     "w": 172,
+     "h": 119
+    },
+    {
+     "cx": 539.5,
+     "cy": 453.5,
+     "w": 172,
+     "h": 120
+    },
+    {
+     "cx": 540.5,
+     "cy": 438.5,
+     "w": 172,
+     "h": 120
+    },
+    {
+     "cx": 540.5,
+     "cy": 461.0,
+     "w": 172,
+     "h": 119
+    },
+    {
+     "cx": 540.0,
+     "cy": 479.0,
+     "w": 171,
+     "h": 119
+    },
+    {
+     "cx": 540.5,
+     "cy": 453.0,
+     "w": 172,
+     "h": 119
+    },
+    {
+     "cx": 540.5,
+     "cy": 437.0,
+     "w": 172,
+     "h": 119
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 424.5,
+     "w": 190
+    },
+    {
+     "cx": 539.0,
+     "cy": 441.8,
+     "w": 191
+    },
+    {
+     "cx": 540.0,
+     "cy": 416.5,
+     "w": 191
+    },
+    {
+     "cx": 540.5,
+     "cy": 401.0,
+     "w": 190
+    },
+    {
+     "cx": 540.0,
+     "cy": 423.8,
+     "w": 191
+    },
+    {
+     "cx": 540.0,
+     "cy": 441.8,
+     "w": 189
+    },
+    {
+     "cx": 540.5,
+     "cy": 415.8,
+     "w": 190
+    },
+    {
+     "cx": 540.0,
+     "cy": 399.8,
+     "w": 191
+    }
+   ],
+   "mata_per_frame": [
+    0.5,
+    0.52,
+    0.51,
+    0.51,
+    0.52,
+    0.52,
+    0.52,
+    0.53
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 466,
+   "kecepatan_px_per_detik": 582,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "BI04",
+   "slug": "lari",
+   "tokoh": "bimo",
+   "judul": "Siklus lari 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_04_lari/frame_01.png",
+    "anim/anim_bimo_04_lari/frame_02.png",
+    "anim/anim_bimo_04_lari/frame_03.png",
+    "anim/anim_bimo_04_lari/frame_04.png",
+    "anim/anim_bimo_04_lari/frame_05.png",
+    "anim/anim_bimo_04_lari/frame_06.png",
+    "anim/anim_bimo_04_lari/frame_07.png",
+    "anim/anim_bimo_04_lari/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "right foot striking the ground in front, left leg stretched behind, arms swinging opposite",
+    "right foot under the body, right knee bent absorbing the landing, body lowest",
+    "pushing off the right foot, left knee driving forward and up",
+    "flight: both feet off the ground, left leg reaching forward, right leg trailing behind",
+    "left foot striking the ground in front, right leg stretched behind",
+    "left foot under the body, left knee bent absorbing the landing, body lowest",
+    "pushing off the left foot, right knee driving forward and up",
+    "flight: both feet off the ground, right leg reaching forward (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 70,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.731,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 478.0,
+     "w": 189,
+     "h": 129
+    },
+    {
+     "cx": 539.5,
+     "cy": 496.0,
+     "w": 188,
+     "h": 129
+    },
+    {
+     "cx": 540.0,
+     "cy": 465.0,
+     "w": 189,
+     "h": 129
+    },
+    {
+     "cx": 540.0,
+     "cy": 443.0,
+     "w": 189,
+     "h": 129
+    },
+    {
+     "cx": 540.0,
+     "cy": 479.0,
+     "w": 189,
+     "h": 129
+    },
+    {
+     "cx": 540.0,
+     "cy": 496.0,
+     "w": 189,
+     "h": 129
+    },
+    {
+     "cx": 540.0,
+     "cy": 457.0,
+     "w": 189,
+     "h": 129
+    },
+    {
+     "cx": 539.5,
+     "cy": 442.0,
+     "w": 188,
+     "h": 129
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 436.2,
+     "w": 209
+    },
+    {
+     "cx": 539.5,
+     "cy": 453.8,
+     "w": 208
+    },
+    {
+     "cx": 539.5,
+     "cy": 422.8,
+     "w": 208
+    },
+    {
+     "cx": 539.5,
+     "cy": 400.8,
+     "w": 208
+    },
+    {
+     "cx": 540.0,
+     "cy": 436.8,
+     "w": 207
+    },
+    {
+     "cx": 540.5,
+     "cy": 454.2,
+     "w": 208
+    },
+    {
+     "cx": 539.5,
+     "cy": 415.2,
+     "w": 208
+    },
+    {
+     "cx": 539.5,
+     "cy": 400.2,
+     "w": 208
+    }
+   ],
+   "mata_per_frame": [
+    0.55,
+    0.51,
+    0.54,
+    0.54,
+    0.55,
+    0.54,
+    0.54,
+    0.53
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 760,
+   "kecepatan_px_per_detik": 1357,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "BI05",
+   "slug": "bicara_gestur",
+   "tokoh": "bimo",
+   "judul": "Gestur ngobrol 6 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_05_bicara_gestur/frame_01.png",
+    "anim/anim_bimo_05_bicara_gestur/frame_02.png",
+    "anim/anim_bimo_05_bicara_gestur/frame_03.png",
+    "anim/anim_bimo_05_bicara_gestur/frame_04.png",
+    "anim/anim_bimo_05_bicara_gestur/frame_05.png",
+    "anim/anim_bimo_05_bicara_gestur/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference, mouth slightly open",
+    "one forearm lifting up to chest height, palm side open",
+    "the same arm opening outward to the side, explaining",
+    "both arms slightly open at waist height, shrugging lightly",
+    "one arm pointing forward at the viewer",
+    "arms lowering back toward the neutral pose (loops back to frame 1)"
+   ],
+   "ms_per_frame": 380,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.738,
+   "wajah_per_frame": [
+    {
+     "cx": 538.5,
+     "cy": 414.5,
+     "w": 160,
+     "h": 122
+    },
+    {
+     "cx": 540.0,
+     "cy": 414.5,
+     "w": 159,
+     "h": 122
+    },
+    {
+     "cx": 540.5,
+     "cy": 414.5,
+     "w": 160,
+     "h": 122
+    },
+    {
+     "cx": 541.0,
+     "cy": 415.0,
+     "w": 159,
+     "h": 121
+    },
+    {
+     "cx": 539.0,
+     "cy": 415.5,
+     "w": 159,
+     "h": 122
+    },
+    {
+     "cx": 539.0,
+     "cy": 415.0,
+     "w": 159,
+     "h": 121
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 558.0,
+     "cy": 376.5,
+     "w": 219
+    },
+    {
+     "cx": 559.5,
+     "cy": 376.5,
+     "w": 220
+    },
+    {
+     "cx": 560.5,
+     "cy": 376.5,
+     "w": 220
+    },
+    {
+     "cx": 560.0,
+     "cy": 376.8,
+     "w": 217
+    },
+    {
+     "cx": 556.5,
+     "cy": 378.0,
+     "w": 214
+    },
+    {
+     "cx": 558.5,
+     "cy": 376.8,
+     "w": 218
+    }
+   ],
+   "mata_per_frame": [
+    1.01,
+    0.91,
+    0.96,
+    1.08,
+    1.09,
+    1.0
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "BI06",
+   "slug": "melambai",
+   "tokoh": "bimo",
+   "judul": "Melambai 6 frame",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_06_melambai/frame_01.png",
+    "anim/anim_bimo_06_melambai/frame_02.png",
+    "anim/anim_bimo_06_melambai/frame_03.png",
+    "anim/anim_bimo_06_melambai/frame_04.png",
+    "anim/anim_bimo_06_melambai/frame_05.png",
+    "anim/anim_bimo_06_melambai/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising up beside the head",
+    "the raised forearm tilted to the left",
+    "the raised forearm upright",
+    "the raised forearm tilted to the right",
+    "the raised forearm upright again (frames 3-6 loop for a continuous wave)"
+   ],
+   "ms_per_frame": 150,
+   "loop": true,
+   "intro": [
+    1,
+    2
+   ],
+   "sequence": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.738,
+   "wajah_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 447.0,
+     "w": 187,
+     "h": 137
+    },
+    {
+     "cx": 539.5,
+     "cy": 446.5,
+     "w": 186,
+     "h": 138
+    },
+    {
+     "cx": 539.0,
+     "cy": 446.0,
+     "w": 187,
+     "h": 139
+    },
+    {
+     "cx": 539.0,
+     "cy": 447.0,
+     "w": 187,
+     "h": 137
+    },
+    {
+     "cx": 540.0,
+     "cy": 447.0,
+     "w": 187,
+     "h": 137
+    },
+    {
+     "cx": 539.5,
+     "cy": 447.0,
+     "w": 186,
+     "h": 137
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 514.0,
+     "cy": 399.2,
+     "w": 257
+    },
+    {
+     "cx": 514.5,
+     "cy": 399.5,
+     "w": 258
+    },
+    {
+     "cx": 514.0,
+     "cy": 402.2,
+     "w": 257
+    },
+    {
+     "cx": 514.5,
+     "cy": 399.2,
+     "w": 258
+    },
+    {
+     "cx": 514.0,
+     "cy": 399.8,
+     "w": 257
+    },
+    {
+     "cx": 514.0,
+     "cy": 399.8,
+     "w": 257
+    }
+   ],
+   "mata_per_frame": [
+    1.02,
+    1.04,
+    1.01,
+    1.03,
+    1.03,
+    1.04
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "BI07",
+   "slug": "balik_badan",
+   "tokoh": "bimo",
+   "judul": "Balik badan 5 frame (depan ke samping ke belakang)",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "rotating in place",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_bimo_07_balik_badan/frame_01.png",
+    "anim/anim_bimo_07_balik_badan/frame_02.png",
+    "anim/anim_bimo_07_balik_badan/frame_03.png",
+    "anim/anim_bimo_07_balik_badan/frame_04.png",
+    "anim/anim_bimo_07_balik_badan/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "front view, standing in the neutral pose",
+    "three-quarter view facing slightly to the right",
+    "side profile facing right",
+    "three-quarter back view (the face is no longer visible)",
+    "back view"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.738,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 439.0,
+     "w": 182,
+     "h": 131
+    },
+    {
+     "cx": 574.0,
+     "cy": 438.0,
+     "w": 183,
+     "h": 133
+    },
+    {
+     "cx": 544.0,
+     "cy": 438.0,
+     "w": 183,
+     "h": 133
+    },
+    {
+     "cx": 497.5,
+     "cy": 443.0,
+     "w": 174,
+     "h": 123
+    },
+    {
+     "cx": 540.5,
+     "cy": 618.5,
+     "w": 152,
+     "h": 220
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 391.8,
+     "w": 200
+    },
+    {
+     "cx": 547.0,
+     "cy": 396.2,
+     "w": 253
+    },
+    {
+     "cx": 543.5,
+     "cy": 396.8,
+     "w": 200
+    },
+    {
+     "cx": 470.5,
+     "cy": 396.8,
+     "w": 242
+    },
+    {
+     "cx": 540.5,
+     "cy": 564.5,
+     "w": 166
+    }
+   ],
+   "mata_per_frame": [
+    0.81,
+    0.43,
+    0.2,
+    1.1,
+    0.0
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "BI08",
+   "slug": "kaget",
+   "tokoh": "bimo",
+   "judul": "Kaget 5 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_08_kaget/frame_01.png",
+    "anim/anim_bimo_08_kaget/frame_02.png",
+    "anim/anim_bimo_08_kaget/frame_03.png",
+    "anim/anim_bimo_08_kaget/frame_04.png",
+    "anim/anim_bimo_08_kaget/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "a tiny anticipation: shoulders dropping slightly, eyes starting to widen",
+    "jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open",
+    "landing with knees bent, arms still up, shocked face",
+    "standing frozen in shock, arms raised at the sides, mouth open (hold pose)"
+   ],
+   "ms_per_frame": 90,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.808,
+   "wajah_per_frame": [
+    {
+     "cx": 549.5,
+     "cy": 450.0,
+     "w": 196,
+     "h": 145
+    },
+    {
+     "cx": 539.5,
+     "cy": 448.0,
+     "w": 196,
+     "h": 145
+    },
+    {
+     "cx": 539.5,
+     "cy": 387.0,
+     "w": 196,
+     "h": 145
+    },
+    {
+     "cx": 540.0,
+     "cy": 478.5,
+     "w": 197,
+     "h": 146
+    },
+    {
+     "cx": 538.5,
+     "cy": 450.5,
+     "w": 196,
+     "h": 146
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 529.5,
+     "cy": 400.8,
+     "w": 256
+    },
+    {
+     "cx": 519.0,
+     "cy": 398.8,
+     "w": 257
+    },
+    {
+     "cx": 512.5,
+     "cy": 337.8,
+     "w": 270
+    },
+    {
+     "cx": 510.0,
+     "cy": 429.5,
+     "w": 277
+    },
+    {
+     "cx": 518.0,
+     "cy": 401.0,
+     "w": 257
+    }
+   ],
+   "mata_per_frame": [
+    0.98,
+    0.8,
+    0.9,
+    0.89,
+    0.88
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "BI09",
+   "slug": "tertawa",
+   "tokoh": "bimo",
+   "judul": "Ketawa 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_09_tertawa/frame_01.png",
+    "anim/anim_bimo_09_tertawa/frame_02.png",
+    "anim/anim_bimo_09_tertawa/frame_03.png",
+    "anim/anim_bimo_09_tertawa/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly",
+    "bending forward a little, laughing, one arm holding the belly",
+    "leaning back again, laughing harder, head tilted up",
+    "bending forward a little, laughing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 140,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.687,
+   "wajah_per_frame": [
+    {
+     "cx": 542.5,
+     "cy": 450.5,
+     "w": 166,
+     "h": 138
+    },
+    {
+     "cx": 625.5,
+     "cy": 484.5,
+     "w": 164,
+     "h": 116
+    },
+    {
+     "cx": 550.0,
+     "cy": 447.0,
+     "w": 165,
+     "h": 139
+    },
+    {
+     "cx": 625.0,
+     "cy": 485.0,
+     "w": 165,
+     "h": 117
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 531.5,
+     "cy": 423.0,
+     "w": 204
+    },
+    {
+     "cx": 626.0,
+     "cy": 447.0,
+     "w": 177
+    },
+    {
+     "cx": 539.0,
+     "cy": 419.8,
+     "w": 205
+    },
+    {
+     "cx": 626.0,
+     "cy": 448.2,
+     "w": 177
+    }
+   ],
+   "mata_per_frame": [
+    0.15,
+    0.29,
+    0.66,
+    0.46
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "BI10",
+   "slug": "jempol",
+   "tokoh": "bimo",
+   "judul": "Jempol 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_bimo_10_jempol/frame_01.png",
+    "anim/anim_bimo_10_jempol/frame_02.png",
+    "anim/anim_bimo_10_jempol/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising forward, a big smile starting",
+    "the arm forward giving a thumbs up (a tiny thumb shape on the rounded tip), winking (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.738,
+   "wajah_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 454.5,
+     "w": 201,
+     "h": 142
+    },
+    {
+     "cx": 540.5,
+     "cy": 454.0,
+     "w": 202,
+     "h": 143
+    },
+    {
+     "cx": 537.0,
+     "cy": 454.5,
+     "w": 201,
+     "h": 144
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 508.5,
+     "cy": 405.5,
+     "w": 282
+    },
+    {
+     "cx": 509.0,
+     "cy": 405.8,
+     "w": 283
+    },
+    {
+     "cx": 506.5,
+     "cy": 406.0,
+     "w": 282
+    }
+   ],
+   "mata_per_frame": [
+    0.54,
+    0.52,
+    0.52
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "BI11",
+   "slug": "menunjuk",
+   "tokoh": "bimo",
+   "judul": "Menunjuk ke samping 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_11_menunjuk/frame_01.png",
+    "anim/anim_bimo_11_menunjuk/frame_02.png",
+    "anim/anim_bimo_11_menunjuk/frame_03.png",
+    "anim/anim_bimo_11_menunjuk/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "turning the head to the right, the arm starting to rise",
+    "the arm stretched straight out to the right side, pointing",
+    "holding the pointing pose, a small confident smile (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.737,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 435.5,
+     "w": 176,
+     "h": 126
+    },
+    {
+     "cx": 534.0,
+     "cy": 434.0,
+     "w": 177,
+     "h": 129
+    },
+    {
+     "cx": 534.0,
+     "cy": 435.0,
+     "w": 177,
+     "h": 129
+    },
+    {
+     "cx": 533.0,
+     "cy": 435.0,
+     "w": 177,
+     "h": 129
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 389.0,
+     "w": 192
+    },
+    {
+     "cx": 507.0,
+     "cy": 393.8,
+     "w": 249
+    },
+    {
+     "cx": 506.5,
+     "cy": 394.8,
+     "w": 248
+    },
+    {
+     "cx": 506.0,
+     "cy": 394.8,
+     "w": 249
+    }
+   ],
+   "mata_per_frame": [
+    1.03,
+    0.51,
+    0.51,
+    0.54
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "BI12",
+   "slug": "makan_lahap",
+   "tokoh": "bimo",
+   "judul": "Makan lahap 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_12_makan_lahap/frame_01.png",
+    "anim/anim_bimo_12_makan_lahap/frame_02.png",
+    "anim/anim_bimo_12_makan_lahap/frame_03.png",
+    "anim/anim_bimo_12_makan_lahap/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "the snack raised toward the mouth, mouth wide open",
+    "biting the snack, eyes closed happily",
+    "chewing with both cheeks stuffed and puffed out",
+    "swallowing, a happy grin, the snack lowering (loops back to frame 1)"
+   ],
+   "ms_per_frame": 260,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.745,
+   "wajah_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 458.0,
+     "w": 215,
+     "h": 161
+    },
+    {
+     "cx": 539.0,
+     "cy": 458.0,
+     "w": 215,
+     "h": 161
+    },
+    {
+     "cx": 539.0,
+     "cy": 458.0,
+     "w": 237,
+     "h": 161
+    },
+    {
+     "cx": 540.0,
+     "cy": 458.0,
+     "w": 215,
+     "h": 161
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 560.5,
+     "cy": 405.8,
+     "w": 278
+    },
+    {
+     "cx": 561.0,
+     "cy": 405.8,
+     "w": 277
+    },
+    {
+     "cx": 555.0,
+     "cy": 405.8,
+     "w": 285
+    },
+    {
+     "cx": 558.5,
+     "cy": 405.2,
+     "w": 272
+    }
+   ],
+   "mata_per_frame": [
+    0.99,
+    0.68,
+    0.8,
+    0.88
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "BI13",
+   "slug": "mind_blown",
+   "tokoh": "bimo",
+   "judul": "Mind blown 5 frame",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_bimo_13_mind_blown/frame_01.png",
+    "anim/anim_bimo_13_mind_blown/frame_02.png",
+    "anim/anim_bimo_13_mind_blown/frame_03.png",
+    "anim/anim_bimo_13_mind_blown/frame_04.png",
+    "anim/anim_bimo_13_mind_blown/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "eyes widening, mouth dropping open",
+    "both arms rising to the sides of the head, eyes bulging",
+    "a cartoon smoke puff exploding from the top of his head, jaw dropped",
+    "standing frozen, smoke drifting up, spiral eyes (hold pose)"
+   ],
+   "ms_per_frame": 160,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 1.0,
+   "wajah_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 461.5,
+     "w": 213,
+     "h": 162
+    },
+    {
+     "cx": 539.5,
+     "cy": 461.5,
+     "w": 214,
+     "h": 162
+    },
+    {
+     "cx": 540.0,
+     "cy": 461.5,
+     "w": 213,
+     "h": 162
+    },
+    {
+     "cx": 535.0,
+     "cy": 165.5,
+     "w": 243,
+     "h": 222
+    },
+    {
+     "cx": 539.5,
+     "cy": 463.5,
+     "w": 214,
+     "h": 162
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 412.0,
+     "w": 233
+    },
+    {
+     "cx": 539.5,
+     "cy": 412.0,
+     "w": 234
+    },
+    {
+     "cx": 540.0,
+     "cy": 412.0,
+     "w": 265
+    },
+    {
+     "cx": 538.5,
+     "cy": 162.0,
+     "w": 266
+    },
+    {
+     "cx": 539.5,
+     "cy": 414.0,
+     "w": 234
+    }
+   ],
+   "mata_per_frame": [
+    0.88,
+    1.02,
+    0.67,
+    0.08,
+    1.62
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "BI14",
+   "slug": "joget",
+   "tokoh": "bimo",
+   "judul": "Joget 6 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_bimo_14_joget/frame_01.png",
+    "anim/anim_bimo_14_joget/frame_02.png",
+    "anim/anim_bimo_14_joget/frame_03.png",
+    "anim/anim_bimo_14_joget/frame_04.png",
+    "anim/anim_bimo_14_joget/frame_05.png",
+    "anim/anim_bimo_14_joget/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "leaning left, left arm up, right arm down, right knee bent",
+    "centered, both arms up, bouncing",
+    "leaning right, right arm up, left arm down, left knee bent",
+    "centered, both arms down, bouncing",
+    "leaning left, both arms pointing up to the left",
+    "leaning right, both arms pointing up to the right (loops back to frame 1)"
+   ],
+   "ms_per_frame": 220,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.742,
+   "wajah_per_frame": [
+    {
+     "cx": 590.0,
+     "cy": 472.0,
+     "w": 197,
+     "h": 153
+    },
+    {
+     "cx": 539.5,
+     "cy": 447.0,
+     "w": 198,
+     "h": 139
+    },
+    {
+     "cx": 489.0,
+     "cy": 471.5,
+     "w": 197,
+     "h": 154
+    },
+    {
+     "cx": 539.0,
+     "cy": 481.5,
+     "w": 197,
+     "h": 138
+    },
+    {
+     "cx": 601.5,
+     "cy": 470.5,
+     "w": 196,
+     "h": 154
+    },
+    {
+     "cx": 479.0,
+     "cy": 471.5,
+     "w": 197,
+     "h": 154
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 602.0,
+     "cy": 434.2,
+     "w": 245
+    },
+    {
+     "cx": 539.0,
+     "cy": 396.2,
+     "w": 217
+    },
+    {
+     "cx": 476.5,
+     "cy": 434.0,
+     "w": 244
+    },
+    {
+     "cx": 539.0,
+     "cy": 431.0,
+     "w": 217
+    },
+    {
+     "cx": 613.0,
+     "cy": 433.0,
+     "w": 243
+    },
+    {
+     "cx": 466.5,
+     "cy": 434.0,
+     "w": 244
+    }
+   ],
+   "mata_per_frame": [
+    0.75,
+    1.06,
+    0.64,
+    1.07,
+    0.75,
+    0.64
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "PB01",
+   "slug": "mulut",
+   "tokoh": "pakbos",
+   "judul": "Bentuk mulut lip-sync 6 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_01_mulut/frame_01.png",
+    "anim/anim_pakbos_01_mulut/frame_02.png",
+    "anim/anim_pakbos_01_mulut/frame_03.png",
+    "anim/anim_pakbos_01_mulut/frame_04.png",
+    "anim/anim_pakbos_01_mulut/frame_05.png",
+    "anim/anim_pakbos_01_mulut/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "mouth closed, a flat line (for M, B, P sounds)",
+    "mouth slightly open, a small relaxed opening (rest position)",
+    "mouth wide open, a tall oval (for A sounds)",
+    "mouth a small round circle (for O and U sounds)",
+    "mouth a wide open smile (for E and I sounds)",
+    "mouth a small flat opening with the upper edge pressed down (for F and V sounds)"
+   ],
+   "kepala_acuan": {
+    "cx": 538.5,
+    "cy": 341.5,
+    "w": 394,
+    "h": 398
+   },
+   "area_ganti": [
+    465,
+    434,
+    612,
+    525
+   ],
+   "ms_per_frame": null,
+   "loop": false,
+   "visemes": {
+    "MBP": 1,
+    "diam": 2,
+    "A": 3,
+    "OU": 4,
+    "EI": 5,
+    "FV": 6
+   },
+   "note": "Lip-sync: overlay area_ganti (kotak mulut) ke wajah pose/frame, diskalakan lewat lebar wajah.",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target."
+  },
+  {
+   "id": "PB02",
+   "slug": "kedip",
+   "tokoh": "pakbos",
+   "judul": "Kedip mata 3 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_02_kedip/frame_01.png",
+    "anim/anim_pakbos_02_kedip/frame_02.png",
+    "anim/anim_pakbos_02_kedip/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "eyes fully open",
+    "eyes half closed",
+    "eyes fully closed as short curved lines"
+   ],
+   "kepala_acuan": {
+    "cx": 539.0,
+    "cy": 328.5,
+    "w": 357,
+    "h": 330
+   },
+   "area_ganti": [
+    401,
+    281,
+    678,
+    328
+   ],
+   "ms_per_frame": 50,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "note": "Kedip tiap 2-4 detik. Overlay area_ganti (kotak mata) ke wajah pose/frame. Dilewati kalau mata_per_frame < 0.5 (mata frame itu sedang merem).",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target.",
+   "_gelap": 3887
+  },
+  {
+   "id": "PB03",
+   "slug": "jalan",
+   "tokoh": "pakbos",
+   "judul": "Siklus jalan 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_03_jalan/frame_01.png",
+    "anim/anim_pakbos_03_jalan/frame_02.png",
+    "anim/anim_pakbos_03_jalan/frame_03.png",
+    "anim/anim_pakbos_03_jalan/frame_04.png",
+    "anim/anim_pakbos_03_jalan/frame_05.png",
+    "anim/anim_pakbos_03_jalan/frame_06.png",
+    "anim/anim_pakbos_03_jalan/frame_07.png",
+    "anim/anim_pakbos_03_jalan/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "contact: right leg forward with the heel touching the ground, left leg back, left arm swung forward",
+    "down: body slightly lower, weight settling on the right leg, knees bent a little",
+    "passing: left leg swinging past the right leg, arms close to the body",
+    "up: body slightly higher, rising on the straight right leg",
+    "contact: left leg forward with the heel touching the ground, right leg back, right arm swung forward",
+    "down: body slightly lower, weight settling on the left leg",
+    "passing: right leg swinging past the left leg, arms close to the body",
+    "up: body slightly higher, rising on the straight left leg (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 100,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.926,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 241.0,
+     "w": 173,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 273.5,
+     "w": 173,
+     "h": 174
+    },
+    {
+     "cx": 539.5,
+     "cy": 244.0,
+     "w": 174,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 220.0,
+     "w": 173,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 241.0,
+     "w": 173,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 274.0,
+     "w": 173,
+     "h": 173
+    },
+    {
+     "cx": 540.0,
+     "cy": 244.5,
+     "w": 173,
+     "h": 174
+    },
+    {
+     "cx": 539.5,
+     "cy": 220.5,
+     "w": 174,
+     "h": 174
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 230.8,
+     "w": 198
+    },
+    {
+     "cx": 540.0,
+     "cy": 264.0,
+     "w": 197
+    },
+    {
+     "cx": 539.5,
+     "cy": 234.2,
+     "w": 198
+    },
+    {
+     "cx": 540.0,
+     "cy": 209.8,
+     "w": 197
+    },
+    {
+     "cx": 540.0,
+     "cy": 230.8,
+     "w": 197
+    },
+    {
+     "cx": 540.0,
+     "cy": 264.2,
+     "w": 197
+    },
+    {
+     "cx": 540.0,
+     "cy": 234.5,
+     "w": 197
+    },
+    {
+     "cx": 539.5,
+     "cy": 210.5,
+     "w": 198
+    }
+   ],
+   "mata_per_frame": [
+    0.67,
+    0.66,
+    0.78,
+    0.64,
+    0.7,
+    0.73,
+    0.63,
+    0.68
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 518,
+   "kecepatan_px_per_detik": 648,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "PB04",
+   "slug": "lari",
+   "tokoh": "pakbos",
+   "judul": "Siklus lari 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_04_lari/frame_01.png",
+    "anim/anim_pakbos_04_lari/frame_02.png",
+    "anim/anim_pakbos_04_lari/frame_03.png",
+    "anim/anim_pakbos_04_lari/frame_04.png",
+    "anim/anim_pakbos_04_lari/frame_05.png",
+    "anim/anim_pakbos_04_lari/frame_06.png",
+    "anim/anim_pakbos_04_lari/frame_07.png",
+    "anim/anim_pakbos_04_lari/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "right foot striking the ground in front, left leg stretched behind, arms swinging opposite",
+    "right foot under the body, right knee bent absorbing the landing, body lowest",
+    "pushing off the right foot, left knee driving forward and up",
+    "flight: both feet off the ground, left leg reaching forward, right leg trailing behind",
+    "left foot striking the ground in front, right leg stretched behind",
+    "left foot under the body, left knee bent absorbing the landing, body lowest",
+    "pushing off the left foot, right knee driving forward and up",
+    "flight: both feet off the ground, right leg reaching forward (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 70,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.934,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 282.0,
+     "w": 194,
+     "h": 195
+    },
+    {
+     "cx": 540.0,
+     "cy": 342.5,
+     "w": 195,
+     "h": 194
+    },
+    {
+     "cx": 540.5,
+     "cy": 283.0,
+     "w": 194,
+     "h": 193
+    },
+    {
+     "cx": 540.5,
+     "cy": 231.5,
+     "w": 194,
+     "h": 194
+    },
+    {
+     "cx": 540.5,
+     "cy": 282.0,
+     "w": 194,
+     "h": 195
+    },
+    {
+     "cx": 540.5,
+     "cy": 342.5,
+     "w": 194,
+     "h": 194
+    },
+    {
+     "cx": 540.0,
+     "cy": 282.5,
+     "w": 193,
+     "h": 194
+    },
+    {
+     "cx": 540.5,
+     "cy": 231.5,
+     "w": 194,
+     "h": 194
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 269.2,
+     "w": 220
+    },
+    {
+     "cx": 539.5,
+     "cy": 329.0,
+     "w": 222
+    },
+    {
+     "cx": 540.0,
+     "cy": 269.2,
+     "w": 221
+    },
+    {
+     "cx": 540.5,
+     "cy": 218.0,
+     "w": 222
+    },
+    {
+     "cx": 540.0,
+     "cy": 269.2,
+     "w": 221
+    },
+    {
+     "cx": 540.5,
+     "cy": 329.0,
+     "w": 222
+    },
+    {
+     "cx": 539.5,
+     "cy": 269.0,
+     "w": 222
+    },
+    {
+     "cx": 541.0,
+     "cy": 218.0,
+     "w": 221
+    }
+   ],
+   "mata_per_frame": [
+    0.82,
+    0.83,
+    0.82,
+    0.83,
+    0.82,
+    0.83,
+    0.81,
+    0.82
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 966,
+   "kecepatan_px_per_detik": 1725,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "PB05",
+   "slug": "bicara_gestur",
+   "tokoh": "pakbos",
+   "judul": "Gestur ngobrol 6 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_05_bicara_gestur/frame_01.png",
+    "anim/anim_pakbos_05_bicara_gestur/frame_02.png",
+    "anim/anim_pakbos_05_bicara_gestur/frame_03.png",
+    "anim/anim_pakbos_05_bicara_gestur/frame_04.png",
+    "anim/anim_pakbos_05_bicara_gestur/frame_05.png",
+    "anim/anim_pakbos_05_bicara_gestur/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference, mouth slightly open",
+    "one forearm lifting up to chest height, palm side open",
+    "the same arm opening outward to the side, explaining",
+    "both arms slightly open at waist height, shrugging lightly",
+    "one arm pointing forward at the viewer",
+    "arms lowering back toward the neutral pose (loops back to frame 1)"
+   ],
+   "ms_per_frame": 380,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.929,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 227.0,
+     "w": 181,
+     "h": 189
+    },
+    {
+     "cx": 539.5,
+     "cy": 227.0,
+     "w": 182,
+     "h": 189
+    },
+    {
+     "cx": 539.5,
+     "cy": 227.0,
+     "w": 182,
+     "h": 189
+    },
+    {
+     "cx": 539.5,
+     "cy": 227.0,
+     "w": 182,
+     "h": 189
+    },
+    {
+     "cx": 537.5,
+     "cy": 227.0,
+     "w": 182,
+     "h": 189
+    },
+    {
+     "cx": 540.0,
+     "cy": 227.0,
+     "w": 181,
+     "h": 189
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 216.2,
+     "w": 203
+    },
+    {
+     "cx": 539.5,
+     "cy": 216.2,
+     "w": 204
+    },
+    {
+     "cx": 539.5,
+     "cy": 216.2,
+     "w": 204
+    },
+    {
+     "cx": 539.0,
+     "cy": 216.2,
+     "w": 203
+    },
+    {
+     "cx": 537.5,
+     "cy": 216.2,
+     "w": 204
+    },
+    {
+     "cx": 539.5,
+     "cy": 216.2,
+     "w": 204
+    }
+   ],
+   "mata_per_frame": [
+    0.95,
+    1.01,
+    0.99,
+    1.0,
+    1.0,
+    0.96
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "PB06",
+   "slug": "melambai",
+   "tokoh": "pakbos",
+   "judul": "Melambai 6 frame",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_06_melambai/frame_01.png",
+    "anim/anim_pakbos_06_melambai/frame_02.png",
+    "anim/anim_pakbos_06_melambai/frame_03.png",
+    "anim/anim_pakbos_06_melambai/frame_04.png",
+    "anim/anim_pakbos_06_melambai/frame_05.png",
+    "anim/anim_pakbos_06_melambai/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising up beside the head",
+    "the raised forearm tilted to the left",
+    "the raised forearm upright",
+    "the raised forearm tilted to the right",
+    "the raised forearm upright again (frames 3-6 loop for a continuous wave)"
+   ],
+   "ms_per_frame": 150,
+   "loop": true,
+   "intro": [
+    1,
+    2
+   ],
+   "sequence": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.93,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 220.5,
+     "w": 170,
+     "h": 174
+    },
+    {
+     "cx": 540.5,
+     "cy": 220.5,
+     "w": 170,
+     "h": 174
+    },
+    {
+     "cx": 540.0,
+     "cy": 220.5,
+     "w": 169,
+     "h": 174
+    },
+    {
+     "cx": 540.0,
+     "cy": 220.5,
+     "w": 169,
+     "h": 174
+    },
+    {
+     "cx": 541.0,
+     "cy": 220.5,
+     "w": 169,
+     "h": 174
+    },
+    {
+     "cx": 541.0,
+     "cy": 220.5,
+     "w": 169,
+     "h": 174
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 208.5,
+     "w": 193
+    },
+    {
+     "cx": 540.0,
+     "cy": 208.5,
+     "w": 193
+    },
+    {
+     "cx": 540.0,
+     "cy": 208.5,
+     "w": 193
+    },
+    {
+     "cx": 539.5,
+     "cy": 208.5,
+     "w": 194
+    },
+    {
+     "cx": 541.0,
+     "cy": 208.5,
+     "w": 193
+    },
+    {
+     "cx": 541.0,
+     "cy": 208.5,
+     "w": 193
+    }
+   ],
+   "mata_per_frame": [
+    1.19,
+    1.18,
+    1.13,
+    1.13,
+    1.13,
+    1.13
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "PB07",
+   "slug": "balik_badan",
+   "tokoh": "pakbos",
+   "judul": "Balik badan 5 frame (depan ke samping ke belakang)",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "rotating in place",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_pakbos_07_balik_badan/frame_01.png",
+    "anim/anim_pakbos_07_balik_badan/frame_02.png",
+    "anim/anim_pakbos_07_balik_badan/frame_03.png",
+    "anim/anim_pakbos_07_balik_badan/frame_04.png",
+    "anim/anim_pakbos_07_balik_badan/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "front view, standing in the neutral pose",
+    "three-quarter view facing slightly to the right",
+    "side profile facing right",
+    "three-quarter back view (the face is no longer visible)",
+    "back view"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.93,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 228.0,
+     "w": 192,
+     "h": 191
+    },
+    {
+     "cx": 567.5,
+     "cy": 227.5,
+     "w": 186,
+     "h": 192
+    },
+    {
+     "cx": 540.5,
+     "cy": 227.0,
+     "w": 192,
+     "h": 193
+    },
+    {
+     "cx": 494.5,
+     "cy": 227.5,
+     "w": 192,
+     "h": 192
+    },
+    {
+     "cx": 539.5,
+     "cy": 227.0,
+     "w": 192,
+     "h": 193
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 541.0,
+     "cy": 216.2,
+     "w": 215
+    },
+    {
+     "cx": 577.5,
+     "cy": 217.0,
+     "w": 230
+    },
+    {
+     "cx": 541.0,
+     "cy": 218.8,
+     "w": 215
+    },
+    {
+     "cx": 495.0,
+     "cy": 217.5,
+     "w": 215
+    },
+    {
+     "cx": 540.0,
+     "cy": 221.8,
+     "w": 215
+    }
+   ],
+   "mata_per_frame": [
+    0.91,
+    1.03,
+    0.77,
+    0.0,
+    0.0
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "PB08",
+   "slug": "kaget",
+   "tokoh": "pakbos",
+   "judul": "Kaget 5 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_08_kaget/frame_01.png",
+    "anim/anim_pakbos_08_kaget/frame_02.png",
+    "anim/anim_pakbos_08_kaget/frame_03.png",
+    "anim/anim_pakbos_08_kaget/frame_04.png",
+    "anim/anim_pakbos_08_kaget/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "a tiny anticipation: shoulders dropping slightly, eyes starting to widen",
+    "jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open",
+    "landing with knees bent, arms still up, shocked face",
+    "standing frozen in shock, arms raised at the sides, mouth open (hold pose)"
+   ],
+   "ms_per_frame": 90,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.985,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 245.5,
+     "w": 190,
+     "h": 190
+    },
+    {
+     "cx": 540.5,
+     "cy": 262.5,
+     "w": 190,
+     "h": 190
+    },
+    {
+     "cx": 540.5,
+     "cy": 198.5,
+     "w": 190,
+     "h": 190
+    },
+    {
+     "cx": 540.5,
+     "cy": 312.5,
+     "w": 190,
+     "h": 190
+    },
+    {
+     "cx": 540.0,
+     "cy": 245.5,
+     "w": 189,
+     "h": 190
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 229.0,
+     "w": 214
+    },
+    {
+     "cx": 541.0,
+     "cy": 246.0,
+     "w": 213
+    },
+    {
+     "cx": 540.5,
+     "cy": 181.5,
+     "w": 214
+    },
+    {
+     "cx": 540.5,
+     "cy": 295.5,
+     "w": 214
+    },
+    {
+     "cx": 540.0,
+     "cy": 230.0,
+     "w": 213
+    }
+   ],
+   "mata_per_frame": [
+    1.11,
+    1.09,
+    0.88,
+    0.88,
+    0.89
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "PB09",
+   "slug": "tertawa",
+   "tokoh": "pakbos",
+   "judul": "Ketawa 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_09_tertawa/frame_01.png",
+    "anim/anim_pakbos_09_tertawa/frame_02.png",
+    "anim/anim_pakbos_09_tertawa/frame_03.png",
+    "anim/anim_pakbos_09_tertawa/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly",
+    "bending forward a little, laughing, one arm holding the belly",
+    "leaning back again, laughing harder, head tilted up",
+    "bending forward a little, laughing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 140,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.943,
+   "wajah_per_frame": [
+    {
+     "cx": 509.5,
+     "cy": 242.0,
+     "w": 206,
+     "h": 207
+    },
+    {
+     "cx": 633.0,
+     "cy": 277.5,
+     "w": 203,
+     "h": 208
+    },
+    {
+     "cx": 513.5,
+     "cy": 237.5,
+     "w": 206,
+     "h": 208
+    },
+    {
+     "cx": 633.0,
+     "cy": 278.5,
+     "w": 203,
+     "h": 208
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 509.0,
+     "cy": 236.8,
+     "w": 227
+    },
+    {
+     "cx": 638.0,
+     "cy": 271.0,
+     "w": 235
+    },
+    {
+     "cx": 513.0,
+     "cy": 232.5,
+     "w": 227
+    },
+    {
+     "cx": 637.0,
+     "cy": 271.5,
+     "w": 233
+    }
+   ],
+   "mata_per_frame": [
+    0.96,
+    0.74,
+    1.58,
+    0.75
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "PB10",
+   "slug": "tangan_bersilang",
+   "tokoh": "pakbos",
+   "judul": "Tangan bersilang 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_pakbos_10_tangan_bersilang/frame_01.png",
+    "anim/anim_pakbos_10_tangan_bersilang/frame_02.png",
+    "anim/anim_pakbos_10_tangan_bersilang/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "both arms rising and moving toward the chest",
+    "arms crossed firmly over the chest (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.931,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 206.0,
+     "w": 169,
+     "h": 167
+    },
+    {
+     "cx": 540.5,
+     "cy": 206.5,
+     "w": 168,
+     "h": 166
+    },
+    {
+     "cx": 540.5,
+     "cy": 206.0,
+     "w": 168,
+     "h": 167
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 199.2,
+     "w": 195
+    },
+    {
+     "cx": 540.5,
+     "cy": 199.0,
+     "w": 194
+    },
+    {
+     "cx": 540.0,
+     "cy": 199.2,
+     "w": 195
+    }
+   ],
+   "mata_per_frame": [
+    0.72,
+    0.7,
+    0.71
+   ],
+   "wajah_kosong": [
+    1,
+    2,
+    3
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "PB11",
+   "slug": "berpikir",
+   "tokoh": "pakbos",
+   "judul": "Berpikir 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_pakbos_11_berpikir/frame_01.png",
+    "anim/anim_pakbos_11_berpikir/frame_02.png",
+    "anim/anim_pakbos_11_berpikir/frame_03.png",
+    "anim/anim_pakbos_11_berpikir/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising toward the chin, eyes looking up",
+    "the arm tip touching the chin, head tilted, eyes looking up to the side",
+    "holding the thinking pose, eyebrows raised (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.93,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 225.0,
+     "w": 183,
+     "h": 181
+    },
+    {
+     "cx": 541.0,
+     "cy": 225.0,
+     "w": 183,
+     "h": 181
+    },
+    {
+     "cx": 526.5,
+     "cy": 226.0,
+     "w": 182,
+     "h": 183
+    },
+    {
+     "cx": 541.0,
+     "cy": 226.5,
+     "w": 183,
+     "h": 182
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 218.8,
+     "w": 207
+    },
+    {
+     "cx": 541.0,
+     "cy": 218.8,
+     "w": 207
+    },
+    {
+     "cx": 526.5,
+     "cy": 220.2,
+     "w": 206
+    },
+    {
+     "cx": 541.0,
+     "cy": 214.0,
+     "w": 207
+    }
+   ],
+   "mata_per_frame": [
+    1.21,
+    1.11,
+    0.93,
+    0.91
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "PB12",
+   "slug": "menunjuk_marah",
+   "tokoh": "pakbos",
+   "judul": "Nunjuk marah 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_pakbos_12_menunjuk_marah/frame_01.png",
+    "anim/anim_pakbos_12_menunjuk_marah/frame_02.png",
+    "anim/anim_pakbos_12_menunjuk_marah/frame_03.png",
+    "anim/anim_pakbos_12_menunjuk_marah/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "eyebrows lowering into an angry frown, the arm starting to rise",
+    "the arm stretched forward pointing, mouth open shouting, glasses glinting",
+    "holding the angry pointing pose, an anger vein on his forehead (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.93,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 242.0,
+     "w": 206,
+     "h": 207
+    },
+    {
+     "cx": 540.5,
+     "cy": 242.0,
+     "w": 206,
+     "h": 207
+    },
+    {
+     "cx": 541.0,
+     "cy": 242.0,
+     "w": 207,
+     "h": 207
+    },
+    {
+     "cx": 540.0,
+     "cy": 242.0,
+     "w": 207,
+     "h": 207
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 235.2,
+     "w": 230
+    },
+    {
+     "cx": 540.5,
+     "cy": 235.2,
+     "w": 230
+    },
+    {
+     "cx": 540.5,
+     "cy": 235.2,
+     "w": 230
+    },
+    {
+     "cx": 539.5,
+     "cy": 234.8,
+     "w": 230
+    }
+   ],
+   "mata_per_frame": [
+    1.03,
+    1.2,
+    0.93,
+    1.43
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "PB13",
+   "slug": "senyum_ke_marah",
+   "tokoh": "pakbos",
+   "judul": "Senyum palsu jadi marah 4 frame",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_pakbos_13_senyum_ke_marah/frame_01.png",
+    "anim/anim_pakbos_13_senyum_ke_marah/frame_02.png",
+    "anim/anim_pakbos_13_senyum_ke_marah/frame_03.png",
+    "anim/anim_pakbos_13_senyum_ke_marah/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing with a wide fake polite smile, eyes closed",
+    "the smile stiffening, one eye opening",
+    "the smile gone, eyes open with a dark stare",
+    "full fury: angry eyebrows, mouth open shouting, fists clenched (hold pose)"
+   ],
+   "ms_per_frame": 300,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.945,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 237.0,
+     "w": 221,
+     "h": 205
+    },
+    {
+     "cx": 540.5,
+     "cy": 236.5,
+     "w": 220,
+     "h": 206
+    },
+    {
+     "cx": 540.0,
+     "cy": 236.5,
+     "w": 221,
+     "h": 206
+    },
+    {
+     "cx": 540.0,
+     "cy": 244.5,
+     "w": 221,
+     "h": 206
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 218.2,
+     "w": 242
+    },
+    {
+     "cx": 541.0,
+     "cy": 218.0,
+     "w": 241
+    },
+    {
+     "cx": 540.0,
+     "cy": 218.0,
+     "w": 241
+    },
+    {
+     "cx": 540.5,
+     "cy": 225.5,
+     "w": 242
+    }
+   ],
+   "mata_per_frame": [
+    0.96,
+    0.94,
+    0.98,
+    1.04
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "PB14",
+   "slug": "lihat_jam",
+   "tokoh": "pakbos",
+   "judul": "Lihat jam tangan 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_pakbos_14_lihat_jam/frame_01.png",
+    "anim/anim_pakbos_14_lihat_jam/frame_02.png",
+    "anim/anim_pakbos_14_lihat_jam/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "raising one arm in front of the chest, the other arm tip pulling back the sleeve",
+    "looking down at a small round wristwatch on the raised arm, eyebrows lowered (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.93,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 220.0,
+     "w": 185,
+     "h": 185
+    },
+    {
+     "cx": 552.5,
+     "cy": 220.5,
+     "w": 184,
+     "h": 186
+    },
+    {
+     "cx": 569.0,
+     "cy": 236.0,
+     "w": 185,
+     "h": 187
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 211.2,
+     "w": 207
+    },
+    {
+     "cx": 555.5,
+     "cy": 213.5,
+     "w": 210
+    },
+    {
+     "cx": 569.5,
+     "cy": 230.8,
+     "w": 206
+    }
+   ],
+   "mata_per_frame": [
+    1.03,
+    0.72,
+    1.0
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "PB15",
+   "slug": "marah_hentak",
+   "tokoh": "pakbos",
+   "judul": "Marah hentak kaki 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_pakbos_15_marah_hentak/frame_01.png",
+    "anim/anim_pakbos_15_marah_hentak/frame_02.png",
+    "anim/anim_pakbos_15_marah_hentak/frame_03.png",
+    "anim/anim_pakbos_15_marah_hentak/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing angrily, fists clenched at the sides",
+    "lifting one leg up high, ready to stomp",
+    "stomping that foot down hard, a small impact burst at the foot",
+    "lifting the other leg up, ready to stomp (loops back to frame 2 for repeated stomps)"
+   ],
+   "ms_per_frame": 160,
+   "loop": true,
+   "intro": [
+    1
+   ],
+   "sequence": [
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.928,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 240.5,
+     "w": 206,
+     "h": 198
+    },
+    {
+     "cx": 546.0,
+     "cy": 238.0,
+     "w": 207,
+     "h": 207
+    },
+    {
+     "cx": 541.0,
+     "cy": 276.5,
+     "w": 207,
+     "h": 198
+    },
+    {
+     "cx": 537.5,
+     "cy": 237.0,
+     "w": 206,
+     "h": 207
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 230.0,
+     "w": 232
+    },
+    {
+     "cx": 546.5,
+     "cy": 227.2,
+     "w": 230
+    },
+    {
+     "cx": 541.5,
+     "cy": 266.0,
+     "w": 232
+    },
+    {
+     "cx": 537.0,
+     "cy": 226.2,
+     "w": 231
+    }
+   ],
+   "mata_per_frame": [
+    1.28,
+    1.33,
+    1.42,
+    1.26
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "AD01",
+   "slug": "mulut",
+   "tokoh": "adik",
+   "judul": "Bentuk mulut lip-sync 6 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_01_mulut/frame_01.png",
+    "anim/anim_adik_01_mulut/frame_02.png",
+    "anim/anim_adik_01_mulut/frame_03.png",
+    "anim/anim_adik_01_mulut/frame_04.png",
+    "anim/anim_adik_01_mulut/frame_05.png",
+    "anim/anim_adik_01_mulut/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "mouth closed, a flat line (for M, B, P sounds)",
+    "mouth slightly open, a small relaxed opening (rest position)",
+    "mouth wide open, a tall oval (for A sounds)",
+    "mouth a small round circle (for O and U sounds)",
+    "mouth a wide open smile (for E and I sounds)",
+    "mouth a small flat opening with the upper edge pressed down (for F and V sounds)"
+   ],
+   "kepala_acuan": {
+    "cx": 539.5,
+    "cy": 455.0,
+    "w": 430,
+    "h": 425
+   },
+   "area_ganti": [
+    428,
+    495,
+    650,
+    633
+   ],
+   "ms_per_frame": null,
+   "loop": false,
+   "visemes": {
+    "MBP": 1,
+    "diam": 2,
+    "A": 3,
+    "OU": 4,
+    "EI": 5,
+    "FV": 6
+   },
+   "note": "Lip-sync: overlay area_ganti (kotak mulut) ke wajah pose/frame, diskalakan lewat lebar wajah.",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target."
+  },
+  {
+   "id": "AD02",
+   "slug": "kedip",
+   "tokoh": "adik",
+   "judul": "Kedip mata 3 frame",
+   "jenis": "overlay_kepala",
+   "tipe": "kepala",
+   "kunci": "kepala_close",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_02_kedip/frame_01.png",
+    "anim/anim_adik_02_kedip/frame_02.png",
+    "anim/anim_adik_02_kedip/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "eyes fully open",
+    "eyes half closed",
+    "eyes fully closed as short curved lines"
+   ],
+   "kepala_acuan": {
+    "cx": 539.0,
+    "cy": 419.5,
+    "w": 425,
+    "h": 424
+   },
+   "area_ganti": [
+    367,
+    367,
+    712,
+    503
+   ],
+   "ms_per_frame": 50,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "note": "Kedip tiap 2-4 detik. Overlay area_ganti (kotak mata) ke wajah pose/frame. Dilewati kalau mata_per_frame < 0.5 (mata frame itu sedang merem).",
+   "cara_tempel": "skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu (cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target.",
+   "_gelap": 16350
+  },
+  {
+   "id": "AD03",
+   "slug": "jalan",
+   "tokoh": "adik",
+   "judul": "Siklus jalan 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_03_jalan/frame_01.png",
+    "anim/anim_adik_03_jalan/frame_02.png",
+    "anim/anim_adik_03_jalan/frame_03.png",
+    "anim/anim_adik_03_jalan/frame_04.png",
+    "anim/anim_adik_03_jalan/frame_05.png",
+    "anim/anim_adik_03_jalan/frame_06.png",
+    "anim/anim_adik_03_jalan/frame_07.png",
+    "anim/anim_adik_03_jalan/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "contact: right leg forward with the heel touching the ground, left leg back, left arm swung forward",
+    "down: body slightly lower, weight settling on the right leg, knees bent a little",
+    "passing: left leg swinging past the right leg, arms close to the body",
+    "up: body slightly higher, rising on the straight right leg",
+    "contact: left leg forward with the heel touching the ground, right leg back, right arm swung forward",
+    "down: body slightly lower, weight settling on the left leg",
+    "passing: right leg swinging past the left leg, arms close to the body",
+    "up: body slightly higher, rising on the straight left leg (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 100,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.508,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 618.0,
+     "w": 178,
+     "h": 169
+    },
+    {
+     "cx": 539.5,
+     "cy": 647.0,
+     "w": 178,
+     "h": 169
+    },
+    {
+     "cx": 539.0,
+     "cy": 619.5,
+     "w": 177,
+     "h": 168
+    },
+    {
+     "cx": 539.5,
+     "cy": 606.5,
+     "w": 178,
+     "h": 168
+    },
+    {
+     "cx": 539.5,
+     "cy": 618.0,
+     "w": 178,
+     "h": 169
+    },
+    {
+     "cx": 539.0,
+     "cy": 647.0,
+     "w": 177,
+     "h": 169
+    },
+    {
+     "cx": 539.5,
+     "cy": 619.0,
+     "w": 178,
+     "h": 169
+    },
+    {
+     "cx": 539.5,
+     "cy": 606.0,
+     "w": 178,
+     "h": 169
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 613.2,
+     "w": 199
+    },
+    {
+     "cx": 540.0,
+     "cy": 642.2,
+     "w": 199
+    },
+    {
+     "cx": 539.0,
+     "cy": 614.5,
+     "w": 199
+    },
+    {
+     "cx": 539.0,
+     "cy": 601.0,
+     "w": 199
+    },
+    {
+     "cx": 539.5,
+     "cy": 613.2,
+     "w": 200
+    },
+    {
+     "cx": 539.0,
+     "cy": 642.2,
+     "w": 199
+    },
+    {
+     "cx": 539.0,
+     "cy": 613.8,
+     "w": 199
+    },
+    {
+     "cx": 539.0,
+     "cy": 600.8,
+     "w": 199
+    }
+   ],
+   "mata_per_frame": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.59,
+    0.6
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 348,
+   "kecepatan_px_per_detik": 435,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "AD04",
+   "slug": "lari",
+   "tokoh": "adik",
+   "judul": "Siklus lari 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_04_lari/frame_01.png",
+    "anim/anim_adik_04_lari/frame_02.png",
+    "anim/anim_adik_04_lari/frame_03.png",
+    "anim/anim_adik_04_lari/frame_04.png",
+    "anim/anim_adik_04_lari/frame_05.png",
+    "anim/anim_adik_04_lari/frame_06.png",
+    "anim/anim_adik_04_lari/frame_07.png",
+    "anim/anim_adik_04_lari/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "right foot striking the ground in front, left leg stretched behind, arms swinging opposite",
+    "right foot under the body, right knee bent absorbing the landing, body lowest",
+    "pushing off the right foot, left knee driving forward and up",
+    "flight: both feet off the ground, left leg reaching forward, right leg trailing behind",
+    "left foot striking the ground in front, right leg stretched behind",
+    "left foot under the body, left knee bent absorbing the landing, body lowest",
+    "pushing off the left foot, right knee driving forward and up",
+    "flight: both feet off the ground, right leg reaching forward (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 70,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.515,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 621.5,
+     "w": 167,
+     "h": 162
+    },
+    {
+     "cx": 540.0,
+     "cy": 657.0,
+     "w": 167,
+     "h": 163
+    },
+    {
+     "cx": 540.0,
+     "cy": 617.5,
+     "w": 167,
+     "h": 162
+    },
+    {
+     "cx": 539.5,
+     "cy": 602.5,
+     "w": 168,
+     "h": 162
+    },
+    {
+     "cx": 539.5,
+     "cy": 621.5,
+     "w": 166,
+     "h": 162
+    },
+    {
+     "cx": 540.0,
+     "cy": 657.5,
+     "w": 167,
+     "h": 162
+    },
+    {
+     "cx": 540.0,
+     "cy": 617.0,
+     "w": 167,
+     "h": 163
+    },
+    {
+     "cx": 539.5,
+     "cy": 602.5,
+     "w": 166,
+     "h": 162
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 621.5,
+     "w": 167
+    },
+    {
+     "cx": 540.0,
+     "cy": 657.0,
+     "w": 167
+    },
+    {
+     "cx": 540.0,
+     "cy": 617.5,
+     "w": 167
+    },
+    {
+     "cx": 539.5,
+     "cy": 602.5,
+     "w": 168
+    },
+    {
+     "cx": 539.5,
+     "cy": 621.5,
+     "w": 166
+    },
+    {
+     "cx": 540.0,
+     "cy": 657.5,
+     "w": 167
+    },
+    {
+     "cx": 540.0,
+     "cy": 617.0,
+     "w": 167
+    },
+    {
+     "cx": 539.5,
+     "cy": 602.5,
+     "w": 166
+    }
+   ],
+   "mata_per_frame": [
+    0.51,
+    0.52,
+    0.51,
+    0.51,
+    0.51,
+    0.51,
+    0.51,
+    0.51
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 366,
+   "kecepatan_px_per_detik": 654,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "AD05",
+   "slug": "bicara_gestur",
+   "tokoh": "adik",
+   "judul": "Gestur ngobrol 6 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_05_bicara_gestur/frame_01.png",
+    "anim/anim_adik_05_bicara_gestur/frame_02.png",
+    "anim/anim_adik_05_bicara_gestur/frame_03.png",
+    "anim/anim_adik_05_bicara_gestur/frame_04.png",
+    "anim/anim_adik_05_bicara_gestur/frame_05.png",
+    "anim/anim_adik_05_bicara_gestur/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference, mouth slightly open",
+    "one forearm lifting up to chest height, palm side open",
+    "the same arm opening outward to the side, explaining",
+    "both arms slightly open at waist height, shrugging lightly",
+    "one arm pointing forward at the viewer",
+    "arms lowering back toward the neutral pose (loops back to frame 1)"
+   ],
+   "ms_per_frame": 380,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.529,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 600.5,
+     "w": 161,
+     "h": 160
+    },
+    {
+     "cx": 539.5,
+     "cy": 600.5,
+     "w": 162,
+     "h": 160
+    },
+    {
+     "cx": 540.0,
+     "cy": 600.5,
+     "w": 161,
+     "h": 160
+    },
+    {
+     "cx": 540.0,
+     "cy": 600.5,
+     "w": 161,
+     "h": 160
+    },
+    {
+     "cx": 539.0,
+     "cy": 600.5,
+     "w": 161,
+     "h": 160
+    },
+    {
+     "cx": 540.0,
+     "cy": 600.5,
+     "w": 161,
+     "h": 160
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 595.0,
+     "w": 181
+    },
+    {
+     "cx": 539.0,
+     "cy": 594.5,
+     "w": 181
+    },
+    {
+     "cx": 540.0,
+     "cy": 595.0,
+     "w": 181
+    },
+    {
+     "cx": 540.0,
+     "cy": 595.0,
+     "w": 181
+    },
+    {
+     "cx": 540.0,
+     "cy": 595.0,
+     "w": 181
+    },
+    {
+     "cx": 540.0,
+     "cy": 595.0,
+     "w": 181
+    }
+   ],
+   "mata_per_frame": [
+    0.74,
+    0.73,
+    0.74,
+    0.74,
+    0.74,
+    0.74
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "AD06",
+   "slug": "melambai",
+   "tokoh": "adik",
+   "judul": "Melambai 6 frame",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_06_melambai/frame_01.png",
+    "anim/anim_adik_06_melambai/frame_02.png",
+    "anim/anim_adik_06_melambai/frame_03.png",
+    "anim/anim_adik_06_melambai/frame_04.png",
+    "anim/anim_adik_06_melambai/frame_05.png",
+    "anim/anim_adik_06_melambai/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising up beside the head",
+    "the raised forearm tilted to the left",
+    "the raised forearm upright",
+    "the raised forearm tilted to the right",
+    "the raised forearm upright again (frames 3-6 loop for a continuous wave)"
+   ],
+   "ms_per_frame": 150,
+   "loop": true,
+   "intro": [
+    1,
+    2
+   ],
+   "sequence": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.529,
+   "wajah_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 606.5,
+     "w": 169,
+     "h": 168
+    },
+    {
+     "cx": 539.0,
+     "cy": 606.5,
+     "w": 169,
+     "h": 168
+    },
+    {
+     "cx": 540.0,
+     "cy": 606.5,
+     "w": 169,
+     "h": 168
+    },
+    {
+     "cx": 540.0,
+     "cy": 606.5,
+     "w": 169,
+     "h": 168
+    },
+    {
+     "cx": 540.0,
+     "cy": 606.5,
+     "w": 169,
+     "h": 168
+    },
+    {
+     "cx": 539.5,
+     "cy": 606.5,
+     "w": 170,
+     "h": 168
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 606.5,
+     "w": 169
+    },
+    {
+     "cx": 539.0,
+     "cy": 606.5,
+     "w": 169
+    },
+    {
+     "cx": 540.0,
+     "cy": 606.5,
+     "w": 169
+    },
+    {
+     "cx": 540.0,
+     "cy": 606.5,
+     "w": 169
+    },
+    {
+     "cx": 540.0,
+     "cy": 606.5,
+     "w": 169
+    },
+    {
+     "cx": 539.5,
+     "cy": 606.5,
+     "w": 170
+    }
+   ],
+   "mata_per_frame": [
+    0.62,
+    0.62,
+    0.62,
+    0.62,
+    0.62,
+    0.62
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "AD07",
+   "slug": "balik_badan",
+   "tokoh": "adik",
+   "judul": "Balik badan 5 frame (depan ke samping ke belakang)",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "rotating in place",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_adik_07_balik_badan/frame_01.png",
+    "anim/anim_adik_07_balik_badan/frame_02.png",
+    "anim/anim_adik_07_balik_badan/frame_03.png",
+    "anim/anim_adik_07_balik_badan/frame_04.png",
+    "anim/anim_adik_07_balik_badan/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "front view, standing in the neutral pose",
+    "three-quarter view facing slightly to the right",
+    "side profile facing right",
+    "three-quarter back view (the face is no longer visible)",
+    "back view"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.529,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 616.5,
+     "w": 176,
+     "h": 176
+    },
+    {
+     "cx": 554.5,
+     "cy": 617.0,
+     "w": 176,
+     "h": 177
+    },
+    {
+     "cx": 540.5,
+     "cy": 617.0,
+     "w": 176,
+     "h": 177
+    },
+    {
+     "cx": 510.5,
+     "cy": 616.5,
+     "w": 176,
+     "h": 176
+    },
+    {
+     "cx": 540.5,
+     "cy": 616.5,
+     "w": 176,
+     "h": 176
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 616.5,
+     "w": 176
+    },
+    {
+     "cx": 554.5,
+     "cy": 617.0,
+     "w": 176
+    },
+    {
+     "cx": 540.5,
+     "cy": 617.0,
+     "w": 176
+    },
+    {
+     "cx": 510.5,
+     "cy": 616.5,
+     "w": 176
+    },
+    {
+     "cx": 540.5,
+     "cy": 616.5,
+     "w": 176
+    }
+   ],
+   "mata_per_frame": [
+    0.59,
+    0.48,
+    0.23,
+    0.0,
+    0.0
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "AD08",
+   "slug": "kaget",
+   "tokoh": "adik",
+   "judul": "Kaget 5 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_08_kaget/frame_01.png",
+    "anim/anim_adik_08_kaget/frame_02.png",
+    "anim/anim_adik_08_kaget/frame_03.png",
+    "anim/anim_adik_08_kaget/frame_04.png",
+    "anim/anim_adik_08_kaget/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "a tiny anticipation: shoulders dropping slightly, eyes starting to widen",
+    "jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open",
+    "landing with knees bent, arms still up, shocked face",
+    "standing frozen in shock, arms raised at the sides, mouth open (hold pose)"
+   ],
+   "ms_per_frame": 90,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.584,
+   "wajah_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 593.5,
+     "w": 153,
+     "h": 152
+    },
+    {
+     "cx": 549.5,
+     "cy": 613.0,
+     "w": 152,
+     "h": 151
+    },
+    {
+     "cx": 539.5,
+     "cy": 544.5,
+     "w": 152,
+     "h": 152
+    },
+    {
+     "cx": 539.5,
+     "cy": 634.5,
+     "w": 152,
+     "h": 152
+    },
+    {
+     "cx": 539.5,
+     "cy": 593.5,
+     "w": 152,
+     "h": 152
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 593.5,
+     "w": 153
+    },
+    {
+     "cx": 549.5,
+     "cy": 613.0,
+     "w": 152
+    },
+    {
+     "cx": 540.0,
+     "cy": 540.0,
+     "w": 171
+    },
+    {
+     "cx": 540.0,
+     "cy": 630.0,
+     "w": 171
+    },
+    {
+     "cx": 539.5,
+     "cy": 589.5,
+     "w": 172
+    }
+   ],
+   "mata_per_frame": [
+    0.57,
+    0.57,
+    0.73,
+    0.72,
+    0.68
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "AD09",
+   "slug": "tertawa",
+   "tokoh": "adik",
+   "judul": "Ketawa 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_09_tertawa/frame_01.png",
+    "anim/anim_adik_09_tertawa/frame_02.png",
+    "anim/anim_adik_09_tertawa/frame_03.png",
+    "anim/anim_adik_09_tertawa/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly",
+    "bending forward a little, laughing, one arm holding the belly",
+    "leaning back again, laughing harder, head tilted up",
+    "bending forward a little, laughing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 140,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.526,
+   "wajah_per_frame": [
+    {
+     "cx": 516.0,
+     "cy": 607.0,
+     "w": 165,
+     "h": 165
+    },
+    {
+     "cx": 583.5,
+     "cy": 621.0,
+     "w": 166,
+     "h": 165
+    },
+    {
+     "cx": 519.0,
+     "cy": 603.5,
+     "w": 165,
+     "h": 164
+    },
+    {
+     "cx": 584.5,
+     "cy": 622.0,
+     "w": 166,
+     "h": 165
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 515.5,
+     "cy": 579.2,
+     "w": 184
+    },
+    {
+     "cx": 583.5,
+     "cy": 621.0,
+     "w": 166
+    },
+    {
+     "cx": 519.0,
+     "cy": 578.0,
+     "w": 183
+    },
+    {
+     "cx": 584.5,
+     "cy": 622.0,
+     "w": 166
+    }
+   ],
+   "mata_per_frame": [
+    0.53,
+    0.23,
+    0.8,
+    0.23
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "AD10",
+   "slug": "menangis",
+   "tokoh": "adik",
+   "judul": "Nangis 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_adik_10_menangis/frame_01.png",
+    "anim/anim_adik_10_menangis/frame_02.png",
+    "anim/anim_adik_10_menangis/frame_03.png",
+    "anim/anim_adik_10_menangis/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "shoulders slumped, head down, eyes shut tight, small tear drops falling",
+    "shoulders shaking up slightly, sobbing, one arm wiping an eye",
+    "shoulders down again, mouth wobbling, tears falling",
+    "shoulders shaking up slightly, sobbing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 220,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.505,
+   "wajah_per_frame": [
+    {
+     "cx": 552.5,
+     "cy": 621.5,
+     "w": 188,
+     "h": 186
+    },
+    {
+     "cx": 539.5,
+     "cy": 615.0,
+     "w": 188,
+     "h": 185
+    },
+    {
+     "cx": 540.0,
+     "cy": 620.0,
+     "w": 189,
+     "h": 185
+    },
+    {
+     "cx": 539.0,
+     "cy": 614.0,
+     "w": 189,
+     "h": 185
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 552.5,
+     "cy": 621.5,
+     "w": 188
+    },
+    {
+     "cx": 539.5,
+     "cy": 615.0,
+     "w": 188
+    },
+    {
+     "cx": 540.0,
+     "cy": 620.0,
+     "w": 189
+    },
+    {
+     "cx": 539.0,
+     "cy": 614.0,
+     "w": 189
+    }
+   ],
+   "mata_per_frame": [
+    0.2,
+    0.35,
+    0.24,
+    0.31
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "AD11",
+   "slug": "lompat_senang",
+   "tokoh": "adik",
+   "judul": "Lompat senang 5 frame",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "pusat",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_adik_11_lompat_senang/frame_01.png",
+    "anim/anim_adik_11_lompat_senang/frame_02.png",
+    "anim/anim_adik_11_lompat_senang/frame_03.png",
+    "anim/anim_adik_11_lompat_senang/frame_04.png",
+    "anim/anim_adik_11_lompat_senang/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "crouching slightly, arms down, excited",
+    "springing up, legs straightening, both arms swinging up",
+    "at the peak in mid-air, both arms raised high, legs tucked, eyes closed happily",
+    "coming down, legs reaching for the ground",
+    "landing in a small squat, arms still up, big smile"
+   ],
+   "ms_per_frame": 100,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.641,
+   "wajah_per_frame": [
+    {
+     "cx": 545.5,
+     "cy": 631.5,
+     "w": 168,
+     "h": 164
+    },
+    {
+     "cx": 542.5,
+     "cy": 566.5,
+     "w": 168,
+     "h": 164
+    },
+    {
+     "cx": 539.5,
+     "cy": 502.5,
+     "w": 168,
+     "h": 164
+    },
+    {
+     "cx": 538.5,
+     "cy": 569.5,
+     "w": 168,
+     "h": 164
+    },
+    {
+     "cx": 539.0,
+     "cy": 634.5,
+     "w": 167,
+     "h": 164
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 545.5,
+     "cy": 627.0,
+     "w": 188
+    },
+    {
+     "cx": 542.5,
+     "cy": 561.5,
+     "w": 188
+    },
+    {
+     "cx": 539.5,
+     "cy": 497.5,
+     "w": 188
+    },
+    {
+     "cx": 538.5,
+     "cy": 565.0,
+     "w": 188
+    },
+    {
+     "cx": 539.0,
+     "cy": 629.5,
+     "w": 187
+    }
+   ],
+   "mata_per_frame": [
+    0.74,
+    0.75,
+    0.62,
+    0.74,
+    0.73
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "AD12",
+   "slug": "ngemil",
+   "tokoh": "adik",
+   "judul": "Ngemil 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_adik_12_ngemil/frame_01.png",
+    "anim/anim_adik_12_ngemil/frame_02.png",
+    "anim/anim_adik_12_ngemil/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "one hand inside the snack bag",
+    "the hand putting a snack into his open mouth",
+    "chewing happily with puffed cheeks, crumbs flying (loops back to frame 1)"
+   ],
+   "ms_per_frame": 260,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.531,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 615.5,
+     "w": 194,
+     "h": 186
+    },
+    {
+     "cx": 540.0,
+     "cy": 614.5,
+     "w": 193,
+     "h": 186
+    },
+    {
+     "cx": 540.5,
+     "cy": 615.0,
+     "w": 212,
+     "h": 187
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 615.5,
+     "w": 194
+    },
+    {
+     "cx": 540.0,
+     "cy": 610.0,
+     "w": 213
+    },
+    {
+     "cx": 540.5,
+     "cy": 615.0,
+     "w": 212
+    }
+   ],
+   "mata_per_frame": [
+    0.71,
+    0.83,
+    0.6
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "AD13",
+   "slug": "tantrum",
+   "tokoh": "adik",
+   "judul": "Ngamuk guling-guling 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kotak",
+   "tampak": "side view facing right",
+   "prioritas": "BONUS",
+   "frames": [
+    "anim/anim_adik_13_tantrum/frame_01.png",
+    "anim/anim_adik_13_tantrum/frame_02.png",
+    "anim/anim_adik_13_tantrum/frame_03.png",
+    "anim/anim_adik_13_tantrum/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "lying on his back, both legs up kicking, mouth wide open crying",
+    "legs down, arms flailing up, big tears flying",
+    "legs up kicking again, fists pounding the floor",
+    "arms flailing, tears flying (loops back to frame 1)"
+   ],
+   "ms_per_frame": 150,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.368,
+   "wajah_per_frame": [
+    {
+     "cx": 440.5,
+     "cy": 772.5,
+     "w": 164,
+     "h": 164
+    },
+    {
+     "cx": 438.5,
+     "cy": 772.5,
+     "w": 164,
+     "h": 164
+    },
+    {
+     "cx": 439.0,
+     "cy": 772.5,
+     "w": 165,
+     "h": 164
+    },
+    {
+     "cx": 445.0,
+     "cy": 772.5,
+     "w": 165,
+     "h": 164
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 459.0,
+     "cy": 768.0,
+     "w": 217
+    },
+    {
+     "cx": 455.5,
+     "cy": 768.5,
+     "w": 214
+    },
+    {
+     "cx": 439.5,
+     "cy": 768.0,
+     "w": 180
+    },
+    {
+     "cx": 462.0,
+     "cy": 768.5,
+     "w": 215
+    }
+   ],
+   "mata_per_frame": [
+    1.15,
+    1.17,
+    1.13,
+    1.16
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "arah_hadap": "kanan"
+  },
+  {
+   "id": "MR04",
+   "slug": "lari",
+   "tokoh": "mira",
+   "judul": "Siklus lari 8 frame",
+   "jenis": "badan",
+   "tipe": "siklus",
+   "kunci": "kepala",
+   "tampak": "side view facing right",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_mira_04_lari/frame_01.png",
+    "anim/anim_mira_04_lari/frame_02.png",
+    "anim/anim_mira_04_lari/frame_03.png",
+    "anim/anim_mira_04_lari/frame_04.png",
+    "anim/anim_mira_04_lari/frame_05.png",
+    "anim/anim_mira_04_lari/frame_06.png",
+    "anim/anim_mira_04_lari/frame_07.png",
+    "anim/anim_mira_04_lari/frame_08.png"
+   ],
+   "jumlah_frame": 8,
+   "keterangan_frame": [
+    "right foot striking the ground in front, left leg stretched behind, arms swinging opposite",
+    "right foot under the body, right knee bent absorbing the landing, body lowest",
+    "pushing off the right foot, left knee driving forward and up",
+    "flight: both feet off the ground, left leg reaching forward, right leg trailing behind",
+    "left foot striking the ground in front, right leg stretched behind",
+    "left foot under the body, left knee bent absorbing the landing, body lowest",
+    "pushing off the left foot, right knee driving forward and up",
+    "flight: both feet off the ground, right leg reaching forward (the next frame loops back to frame 1)"
+   ],
+   "ms_per_frame": 70,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "skala_dari_mentah": 0.794,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 404.0,
+     "w": 109,
+     "h": 139
+    },
+    {
+     "cx": 540.5,
+     "cy": 421.5,
+     "w": 110,
+     "h": 138
+    },
+    {
+     "cx": 540.0,
+     "cy": 399.0,
+     "w": 109,
+     "h": 139
+    },
+    {
+     "cx": 540.0,
+     "cy": 377.0,
+     "w": 109,
+     "h": 139
+    },
+    {
+     "cx": 540.5,
+     "cy": 404.0,
+     "w": 110,
+     "h": 139
+    },
+    {
+     "cx": 540.5,
+     "cy": 421.5,
+     "w": 110,
+     "h": 138
+    },
+    {
+     "cx": 540.0,
+     "cy": 399.5,
+     "w": 109,
+     "h": 138
+    },
+    {
+     "cx": 540.0,
+     "cy": 377.0,
+     "w": 109,
+     "h": 139
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 526.0,
+     "cy": 369.2,
+     "w": 159
+    },
+    {
+     "cx": 525.0,
+     "cy": 387.0,
+     "w": 159
+    },
+    {
+     "cx": 525.5,
+     "cy": 364.8,
+     "w": 158
+    },
+    {
+     "cx": 525.5,
+     "cy": 342.2,
+     "w": 158
+    },
+    {
+     "cx": 525.0,
+     "cy": 369.2,
+     "w": 159
+    },
+    {
+     "cx": 525.5,
+     "cy": 387.0,
+     "w": 160
+    },
+    {
+     "cx": 525.0,
+     "cy": 365.0,
+     "w": 157
+    },
+    {
+     "cx": 526.0,
+     "cy": 342.2,
+     "w": 159
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "gerak_px_per_siklus": 734,
+   "kecepatan_px_per_detik": 1311,
+   "arah_hadap": "kanan",
+   "catatan_gerak": "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+  },
+  {
+   "id": "MR05",
+   "slug": "bicara_gestur",
+   "tokoh": "mira",
+   "judul": "Gestur ngobrol 6 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_mira_05_bicara_gestur/frame_01.png",
+    "anim/anim_mira_05_bicara_gestur/frame_02.png",
+    "anim/anim_mira_05_bicara_gestur/frame_03.png",
+    "anim/anim_mira_05_bicara_gestur/frame_04.png",
+    "anim/anim_mira_05_bicara_gestur/frame_05.png",
+    "anim/anim_mira_05_bicara_gestur/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference, mouth slightly open",
+    "one forearm lifting up to chest height, palm side open",
+    "the same arm opening outward to the side, explaining",
+    "both arms slightly open at waist height, shrugging lightly",
+    "one arm pointing forward at the viewer",
+    "arms lowering back toward the neutral pose (loops back to frame 1)"
+   ],
+   "ms_per_frame": 380,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.784,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 373.5,
+     "w": 152,
+     "h": 134
+    },
+    {
+     "cx": 540.0,
+     "cy": 373.5,
+     "w": 153,
+     "h": 134
+    },
+    {
+     "cx": 539.5,
+     "cy": 373.5,
+     "w": 152,
+     "h": 134
+    },
+    {
+     "cx": 539.5,
+     "cy": 373.5,
+     "w": 152,
+     "h": 134
+    },
+    {
+     "cx": 540.0,
+     "cy": 373.5,
+     "w": 153,
+     "h": 134
+    },
+    {
+     "cx": 539.5,
+     "cy": 373.5,
+     "w": 152,
+     "h": 134
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.0,
+     "cy": 339.0,
+     "w": 211
+    },
+    {
+     "cx": 540.5,
+     "cy": 339.0,
+     "w": 212
+    },
+    {
+     "cx": 539.0,
+     "cy": 339.0,
+     "w": 211
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.0,
+     "w": 211
+    },
+    {
+     "cx": 539.5,
+     "cy": 339.0,
+     "w": 212
+    },
+    {
+     "cx": 539.5,
+     "cy": 339.0,
+     "w": 212
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "MR06",
+   "slug": "melambai",
+   "tokoh": "mira",
+   "judul": "Melambai 6 frame",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_mira_06_melambai/frame_01.png",
+    "anim/anim_mira_06_melambai/frame_02.png",
+    "anim/anim_mira_06_melambai/frame_03.png",
+    "anim/anim_mira_06_melambai/frame_04.png",
+    "anim/anim_mira_06_melambai/frame_05.png",
+    "anim/anim_mira_06_melambai/frame_06.png"
+   ],
+   "jumlah_frame": 6,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising up beside the head",
+    "the raised forearm tilted to the left",
+    "the raised forearm upright",
+    "the raised forearm tilted to the right",
+    "the raised forearm upright again (frames 3-6 loop for a continuous wave)"
+   ],
+   "ms_per_frame": 150,
+   "loop": true,
+   "intro": [
+    1,
+    2
+   ],
+   "sequence": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "skala_dari_mentah": 0.785,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 374.5,
+     "w": 145,
+     "h": 132
+    },
+    {
+     "cx": 540.0,
+     "cy": 374.5,
+     "w": 145,
+     "h": 132
+    },
+    {
+     "cx": 540.0,
+     "cy": 374.5,
+     "w": 145,
+     "h": 132
+    },
+    {
+     "cx": 540.0,
+     "cy": 374.5,
+     "w": 145,
+     "h": 132
+    },
+    {
+     "cx": 540.5,
+     "cy": 374.5,
+     "w": 146,
+     "h": 132
+    },
+    {
+     "cx": 540.0,
+     "cy": 374.5,
+     "w": 145,
+     "h": 132
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 339.0,
+     "w": 209
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.0,
+     "w": 209
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.0,
+     "w": 209
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.0,
+     "w": 209
+    },
+    {
+     "cx": 540.5,
+     "cy": 339.0,
+     "w": 210
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.0,
+     "w": 209
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": true
+  },
+  {
+   "id": "MR07",
+   "slug": "balik_badan",
+   "tokoh": "mira",
+   "judul": "Balik badan 5 frame (depan ke samping ke belakang)",
+   "jenis": "badan",
+   "tipe": "sekali",
+   "kunci": "kaki",
+   "tampak": "rotating in place",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_mira_07_balik_badan/frame_01.png",
+    "anim/anim_mira_07_balik_badan/frame_02.png",
+    "anim/anim_mira_07_balik_badan/frame_03.png",
+    "anim/anim_mira_07_balik_badan/frame_04.png",
+    "anim/anim_mira_07_balik_badan/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "front view, standing in the neutral pose",
+    "three-quarter view facing slightly to the right",
+    "side profile facing right",
+    "three-quarter back view (the face is no longer visible)",
+    "back view"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.784,
+   "wajah_per_frame": [
+    {
+     "cx": 540.5,
+     "cy": 377.5,
+     "w": 152,
+     "h": 134
+    },
+    {
+     "cx": 582.0,
+     "cy": 378.0,
+     "w": 135,
+     "h": 135
+    },
+    {
+     "cx": 595.0,
+     "cy": 378.0,
+     "w": 87,
+     "h": 131
+    },
+    {
+     "cx": 594.5,
+     "cy": 382.0,
+     "w": 24,
+     "h": 87
+    },
+    null
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 341.0,
+     "w": 217
+    },
+    {
+     "cx": 568.0,
+     "cy": 343.2,
+     "w": 203
+    },
+    {
+     "cx": 583.5,
+     "cy": 347.2,
+     "w": 126
+    },
+    {
+     "cx": 593.0,
+     "cy": 373.2,
+     "w": 41
+    },
+    null
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "MR08",
+   "slug": "kaget",
+   "tokoh": "mira",
+   "judul": "Kaget 5 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kotak",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_mira_08_kaget/frame_01.png",
+    "anim/anim_mira_08_kaget/frame_02.png",
+    "anim/anim_mira_08_kaget/frame_03.png",
+    "anim/anim_mira_08_kaget/frame_04.png",
+    "anim/anim_mira_08_kaget/frame_05.png"
+   ],
+   "jumlah_frame": 5,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "a tiny anticipation: shoulders dropping slightly, eyes starting to widen",
+    "jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open",
+    "landing with knees bent, arms still up, shocked face",
+    "standing frozen in shock, arms raised at the sides, mouth open (hold pose)"
+   ],
+   "ms_per_frame": 90,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.902,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 365.5,
+     "w": 140,
+     "h": 130
+    },
+    {
+     "cx": 554.5,
+     "cy": 399.0,
+     "w": 138,
+     "h": 131
+    },
+    {
+     "cx": 541.0,
+     "cy": 262.0,
+     "w": 139,
+     "h": 131
+    },
+    {
+     "cx": 536.5,
+     "cy": 435.5,
+     "w": 138,
+     "h": 130
+    },
+    {
+     "cx": 539.5,
+     "cy": 366.0,
+     "w": 140,
+     "h": 131
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 334.5,
+     "w": 196
+    },
+    {
+     "cx": 550.5,
+     "cy": 367.8,
+     "w": 196
+    },
+    {
+     "cx": 540.5,
+     "cy": 230.8,
+     "w": 196
+    },
+    {
+     "cx": 539.5,
+     "cy": 404.5,
+     "w": 196
+    },
+    {
+     "cx": 539.5,
+     "cy": 335.2,
+     "w": 196
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "MR09",
+   "slug": "tertawa",
+   "tokoh": "mira",
+   "judul": "Ketawa 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_mira_09_tertawa/frame_01.png",
+    "anim/anim_mira_09_tertawa/frame_02.png",
+    "anim/anim_mira_09_tertawa/frame_03.png",
+    "anim/anim_mira_09_tertawa/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly",
+    "bending forward a little, laughing, one arm holding the belly",
+    "leaning back again, laughing harder, head tilted up",
+    "bending forward a little, laughing (loops back to frame 1)"
+   ],
+   "ms_per_frame": 140,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.747,
+   "wajah_per_frame": [
+    {
+     "cx": 525.0,
+     "cy": 386.0,
+     "w": 131,
+     "h": 139
+    },
+    {
+     "cx": 588.5,
+     "cy": 446.0,
+     "w": 142,
+     "h": 119
+    },
+    {
+     "cx": 562.0,
+     "cy": 377.5,
+     "w": 133,
+     "h": 142
+    },
+    {
+     "cx": 476.0,
+     "cy": 460.5,
+     "w": 141,
+     "h": 116
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 508.0,
+     "cy": 368.2,
+     "w": 191
+    },
+    {
+     "cx": 582.5,
+     "cy": 409.2,
+     "w": 194
+    },
+    {
+     "cx": 578.5,
+     "cy": 360.0,
+     "w": 194
+    },
+    {
+     "cx": 485.5,
+     "cy": 421.0,
+     "w": 196
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
+  },
+  {
+   "id": "MR10",
+   "slug": "berpikir",
+   "tokoh": "mira",
+   "judul": "Berpikir 4 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_mira_10_berpikir/frame_01.png",
+    "anim/anim_mira_10_berpikir/frame_02.png",
+    "anim/anim_mira_10_berpikir/frame_03.png",
+    "anim/anim_mira_10_berpikir/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising toward the chin, eyes looking up",
+    "the arm tip touching the chin, head tilted, eyes looking up to the side",
+    "holding the thinking pose, eyebrows raised (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.784,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 378.5,
+     "w": 160,
+     "h": 144
+    },
+    {
+     "cx": 540.0,
+     "cy": 377.5,
+     "w": 159,
+     "h": 144
+    },
+    {
+     "cx": 543.0,
+     "cy": 375.5,
+     "w": 153,
+     "h": 152
+    },
+    {
+     "cx": 541.5,
+     "cy": 373.5,
+     "w": 152,
+     "h": 154
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 344.0,
+     "w": 220
+    },
+    {
+     "cx": 540.0,
+     "cy": 343.5,
+     "w": 219
+    },
+    {
+     "cx": 527.0,
+     "cy": 346.5,
+     "w": 229
+    },
+    {
+     "cx": 525.5,
+     "cy": 345.5,
+     "w": 228
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "MR11",
+   "slug": "tepuk_tangan",
+   "tokoh": "mira",
+   "judul": "Tepuk tangan 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "BONUS",
+   "frames": [
+    "anim/anim_mira_11_tepuk_tangan/frame_01.png",
+    "anim/anim_mira_11_tepuk_tangan/frame_02.png",
+    "anim/anim_mira_11_tepuk_tangan/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "both arms in front of the chest, apart",
+    "both arm tips meeting in a clap, a tiny clap burst",
+    "both arms apart again (loops back to frame 2)"
+   ],
+   "ms_per_frame": 130,
+   "loop": true,
+   "intro": [
+    1
+   ],
+   "sequence": [
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.786,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 374.5,
+     "w": 158,
+     "h": 136
+    },
+    {
+     "cx": 539.5,
+     "cy": 374.5,
+     "w": 158,
+     "h": 136
+    },
+    {
+     "cx": 540.0,
+     "cy": 374.5,
+     "w": 159,
+     "h": 136
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 339.0,
+     "w": 222
+    },
+    {
+     "cx": 539.0,
+     "cy": 339.0,
+     "w": 221
+    },
+    {
+     "cx": 540.0,
+     "cy": 339.0,
+     "w": 221
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "MR12",
+   "slug": "jempol",
+   "tokoh": "mira",
+   "judul": "Jempol 3 frame (transisi)",
+   "jenis": "badan",
+   "tipe": "transisi",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_mira_12_jempol/frame_01.png",
+    "anim/anim_mira_12_jempol/frame_02.png",
+    "anim/anim_mira_12_jempol/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "standing still in the neutral relaxed front-facing pose exactly like the master reference",
+    "one arm rising forward, a big smile starting",
+    "the arm forward giving a thumbs up (a tiny thumb shape on the rounded tip), winking (hold pose)"
+   ],
+   "ms_per_frame": 110,
+   "loop": false,
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "tahan_akhir": true,
+   "skala_dari_mentah": 0.784,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 397.0,
+     "w": 185,
+     "h": 161
+    },
+    {
+     "cx": 540.0,
+     "cy": 397.0,
+     "w": 185,
+     "h": 161
+    },
+    {
+     "cx": 540.0,
+     "cy": 397.0,
+     "w": 185,
+     "h": 161
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 357.8,
+     "w": 260
+    },
+    {
+     "cx": 539.5,
+     "cy": 357.8,
+     "w": 260
+    },
+    {
+     "cx": 540.0,
+     "cy": 357.8,
+     "w": 259
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false,
+   "catatan_putar": "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+  },
+  {
+   "id": "MR13",
+   "slug": "menasihati",
+   "tokoh": "mira",
+   "judul": "Menasihati 4 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "WAJIB",
+   "frames": [
+    "anim/anim_mira_13_menasihati/frame_01.png",
+    "anim/anim_mira_13_menasihati/frame_02.png",
+    "anim/anim_mira_13_menasihati/frame_03.png",
+    "anim/anim_mira_13_menasihati/frame_04.png"
+   ],
+   "jumlah_frame": 4,
+   "keterangan_frame": [
+    "one arm raised with the index tip up, explaining",
+    "the raised arm tilting slightly to the side, head tilted",
+    "the other arm open at waist height, palm up",
+    "the raised arm upright again (loops back to frame 1)"
+   ],
+   "ms_per_frame": 380,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "skala_dari_mentah": 0.777,
+   "wajah_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 369.0,
+     "w": 140,
+     "h": 125
+    },
+    {
+     "cx": 516.0,
+     "cy": 375.5,
+     "w": 137,
+     "h": 122
+    },
+    {
+     "cx": 540.0,
+     "cy": 369.0,
+     "w": 141,
+     "h": 125
+    },
+    {
+     "cx": 540.0,
+     "cy": 369.0,
+     "w": 141,
+     "h": 125
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 337.2,
+     "w": 196
+    },
+    {
+     "cx": 524.5,
+     "cy": 342.0,
+     "w": 198
+    },
+    {
+     "cx": 540.0,
+     "cy": 337.2,
+     "w": 197
+    },
+    {
+     "cx": 540.0,
+     "cy": 337.2,
+     "w": 197
+    }
+   ],
+   "mulut_overlay": true,
+   "kedip_overlay": false
+  },
+  {
+   "id": "MR14",
+   "slug": "baca_buku",
+   "tokoh": "mira",
+   "judul": "Baca buku 3 frame (loop)",
+   "jenis": "badan",
+   "tipe": "gestur",
+   "kunci": "kaki",
+   "tampak": "front view",
+   "prioritas": "PENTING",
+   "frames": [
+    "anim/anim_mira_14_baca_buku/frame_01.png",
+    "anim/anim_mira_14_baca_buku/frame_02.png",
+    "anim/anim_mira_14_baca_buku/frame_03.png"
+   ],
+   "jumlah_frame": 3,
+   "keterangan_frame": [
+    "the book open, eyes on the left page",
+    "eyes on the right page",
+    "one hand turning a page (loops back to frame 1)"
+   ],
+   "ms_per_frame": 700,
+   "loop": true,
+   "intro": [],
+   "sequence": [
+    1,
+    2,
+    3
+   ],
+   "skala_dari_mentah": 0.805,
+   "wajah_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 368.5,
+     "w": 157,
+     "h": 124
+    },
+    {
+     "cx": 540.0,
+     "cy": 368.5,
+     "w": 157,
+     "h": 124
+    },
+    {
+     "cx": 539.5,
+     "cy": 368.5,
+     "w": 158,
+     "h": 124
+    }
+   ],
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 324.0,
+     "w": 221
+    },
+    {
+     "cx": 540.0,
+     "cy": 324.0,
+     "w": 221
+    },
+    {
+     "cx": 539.0,
+     "cy": 324.0,
+     "w": 221
+    }
+   ],
+   "mulut_overlay": false,
+   "kedip_overlay": false
   }
  ],
  "belum_ada": [
   "Pose tokoh pendukung (Emak, Bimo, Pak Bos, Adik, Mira) baru 1 master: prompt pose tambahan ada di paket prompt bagian 10_tambahan.",
   "Animasi melambai (A04) gayanya beda (garis tebal): prompt A04 v2 ada di 10_tambahan.",
   "Latar jalur_gunung (S3), mall & restoran (S4), lorong_rumah (S7), props papan_presentasi (S6), efek bayangan_monster (S8): prompt ada di 11_tambahan_v12.",
-  "Set animasi lengkap v2.0 (turnaround, jalan/lari, gestur, transisi pose, mulut & kedip) untuk semua tokoh: prompt ada di 12_animasi_<tokoh>.",
+  "Set animasi v2.0 Mira: sheet 01_mulut, 02_kedip, 03_jalan dan turnaround belum ada (prompt di 12_animasi_mira). Sampai ada, Mira belum bisa lip-sync/kedip dan belum punya animasi jalan.",
+  "Ekspresi close-up (zoom wajah) baru ada untuk Stiko.",
   "Musik latar: belum ada file; isi 'musik:' di naskah dengan file milikmu sendiri."
  ],
  "build": {

@@ -62,6 +62,7 @@ adegan:
     tokoh:
       - id: stiko
         animasi: jalan_lesu
+        kecepatan: 0.7
         x: -150
         gerak: [{ke_x: 560, mulai: 0.0, durasi: 3.0, gaya: linear}]
     efek:

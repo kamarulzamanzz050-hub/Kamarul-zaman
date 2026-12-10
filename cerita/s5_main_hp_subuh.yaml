@@ -116,7 +116,8 @@ adegan:
         x: 360
         ganti:
           - t: 1.6
-            animasi: kaget
+            animasi: mengetik
+            kecepatan: 4
       - id: pakbos
         animasi: senyum_ke_marah
         x: 760
@@ -132,6 +133,10 @@ adegan:
       - nama: aura_gelap
         nempel: pakbos
         mulai: 1.4
+      - nama: tanda_seru
+        nempel: stiko
+        mulai: 1.6
+        selesai: 2.4
       - nama: keringat
         nempel: stiko
         mulai: 1.8
