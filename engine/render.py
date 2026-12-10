@@ -616,6 +616,18 @@ class Suasana:
         return self.cache[nama]
 
 
+def tendangan(sc, t):
+    """Pengali zoom gaya editor Shorts: 'punch' kecil tiap ganti adegan dan tiap kata sorotan diucapkan."""
+    k = 1.0
+    if t < 0.22:
+        k *= 1 + 0.07 * (1 - ease_out(t / 0.22))
+    for tk in sc.get("sorot_t", ()):
+        dt = t - tk
+        if 0 <= dt < 0.4:
+            k *= 1 + 0.075 * (dt / 0.06 if dt < 0.06 else (1 - (dt - 0.06) / 0.34) ** 2)
+    return k
+
+
 class Kamera:
     """Hasil hitungan kamera untuk satu frame: crop + rotasi. Bisa memetakan titik dunia -> layar."""
 
@@ -624,6 +636,8 @@ class Kamera:
         dur = sc["durasi"]
         z0, z1 = kam["zoom"]
         z = z0 + (z1 - z0) * ease(kam["gaya"], t / max(dur, 1e-3))
+        if sc.get("dinamis"):
+            z *= tendangan(sc, t)
         ox = oy = 0.0
         for g in kam["goyang"]:
             if g["t"] <= t <= g["t"] + g["durasi"]:
@@ -732,12 +746,13 @@ class Penyusun:
         sub = sc.get("subtitle_cfg")
         for p in sc["subtitle"]:
             if p["t0"] <= t < p["t1"]:
-                img = T.subtitle(p["kata"], sub["ukuran"], sub["kapital"])
+                aktif = max(i for i, w in enumerate(p["waktu"]) if w <= t + 1e-6) if sub["kotak"] else -1
+                img = T.subtitle(p["kata"], sub["ukuran"], sub["kapital"], aktif=aktif, warna_kotak=sub["kotak"])
                 lt = t - p["t0"]
                 if lt < 0.12:
                     s = 0.82 + 0.18 * ease_back(lt / 0.12)
                     img = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
-                paste(out, img, W / 2 - img.width / 2, sub["y"] - img.height / 2)
+                paste(out, img, W / 2 - img.width / 2, sc.get("subtitle_y", sub["y"]) - img.height / 2)
         if sc["transisi"] == "hitam" and t < 0.35:
             out.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * (1 - t / 0.35)))))
         elif sc["transisi"] == "putih" and t < 0.2:
@@ -774,6 +789,8 @@ def peristiwa_suara(cer):
         for tx in sc["teks"]:
             if tx["gaya"] == "besar":
                 ev.append((t0 + tx["mulai"], "pop", 0.7, None))
+        if sc.get("dinamis") and t0 > 0:  # desir halus di tiap potongan adegan
+            ev.append((max(0.0, t0 - 0.12), "whoosh", 0.22, 0.3))
         t0 += sc["durasi"]
     return ev
 

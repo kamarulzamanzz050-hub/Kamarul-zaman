@@ -123,9 +123,10 @@ KUNING = (255, 214, 0, 255)  # #FFD600, kata yang ditandai **kata** di narasi
 
 
 @lru_cache(maxsize=256)
-def subtitle(kata, ukuran=84, kapital=False, lebar_max=960):
+def subtitle(kata, ukuran=84, kapital=False, lebar_max=960, aktif=-1, warna_kotak=None):
     """Subtitle gaya Shorts: kata putih bergaris hitam tebal, kata sorotan kuning.
-    kata: tuple (teks, sorot). Kalau kepanjangan dipecah jadi 2 baris, ukuran dikecilkan kalau perlu."""
+    kata: tuple (teks, sorot). Kalau kepanjangan dipecah jadi 2 baris, ukuran dikecilkan kalau perlu.
+    aktif: indeks kata yang sedang diucapkan, diberi kotak warna_kotak di belakangnya."""
     kata = [((t.upper() if kapital else t), s) for t, s in kata]
     size = ukuran
     while True:
@@ -147,17 +148,24 @@ def subtitle(kata, ukuran=84, kapital=False, lebar_max=960):
     asc, desc = f.getmetrics()
     tb = int((asc + desc) * 1.05)
     lebar_b = [sum(x[2] for x in b) + spasi * (len(b) - 1) for b in baris]
-    Wd = int(max(lebar_b)) + 2 * tebal + 8
-    Hd = tb * len(baris) + 2 * tebal + 8
+    M = 12  # ruang untuk kotak kata aktif
+    Wd = int(max(lebar_b)) + 2 * tebal + 8 + 2 * M
+    Hd = tb * len(baris) + 2 * tebal + 8 + 2 * M
     im = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
+    k = 0
     for i, (b, lb) in enumerate(zip(baris, lebar_b)):
         x = (Wd - lb) / 2
-        y = tebal + 4 + i * tb
+        y = tebal + 4 + M + i * tb
         for t, s, lw in b:
+            if k == aktif and warna_kotak:
+                x0, y0, x1, y1 = d.textbbox((x, y), t, font=f, stroke_width=tebal)
+                d.rounded_rectangle((x0 - 6, y0 - 2, x1 + 6, y1 + 2), radius=int(size * 0.22), fill=warna_kotak,
+                                    outline=(0, 0, 0, 255), width=max(3, tebal // 2))
             d.text((x, y), t, font=f, fill=KUNING if s else (255, 255, 255, 255), stroke_width=tebal,
                    stroke_fill=(0, 0, 0, 255))
             x += lw + spasi
+            k += 1
     sh = im.getchannel("A").point(lambda v: int(v * 0.5))
     out = Image.new("RGBA", (Wd + 8, Hd + 10), (0, 0, 0, 0))
     out.paste(Image.new("RGBA", im.size, (0, 0, 0, 255)), (5, 8), sh)

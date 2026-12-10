@@ -177,7 +177,7 @@ def _teks(d, dur, where):
     return out
 
 
-KUNCI_NARATOR = {"penyedia", "suara", "model", "kecepatan", "stabil", "mirip", "gaya", "pembicara", "jeda"}
+KUNCI_NARATOR = {"penyedia", "suara", "model", "kecepatan", "stabil", "mirip", "gaya", "pembicara", "jeda", "rapat"}
 
 
 def _narator(d):
@@ -192,13 +192,17 @@ def _narator(d):
     for k in ("penyedia", "suara", "model"):
         if k in d:
             cfg[k] = str(d[k])
+    if "stabil" not in d and not N.v3(cfg["model"]):
+        cfg["stabil"] = 0.5  # model lama terlalu liar di 0
     for k in ("kecepatan", "stabil", "mirip", "gaya"):
         if k in d:
             cfg[k] = _num(d[k], k, "narator")
+    if "rapat" in d:
+        cfg["rapat"] = False if d["rapat"] in (False, None, 0) else _num(d["rapat"], "rapat", "narator")
     _pilih(cfg["penyedia"], N.PENYEDIA, "penyedia", "narator")
     if not 0.7 <= cfg["kecepatan"] <= 1.2:
         raise NaskahError("narator: kecepatan suara harus antara 0.7 dan 1.2 (1 = normal).")
-    return cfg, d.get("pembicara"), _num(d.get("jeda"), "jeda", "narator", 0.35)
+    return cfg, d.get("pembicara"), _num(d.get("jeda"), "jeda", "narator", 0.2)
 
 
 def _narasi_mentah(s, base, where):
@@ -216,7 +220,10 @@ def _narasi_mentah(s, base, where):
         f = x.get("file")
         if f is not None:
             f = (base / f) if not Path(f).is_absolute() else Path(f)
-        out.append(dict(teks=str(x["teks"]).strip(), file=f, suara=x.get("suara"), w=w,
+        take = int(x.get("take", 1))
+        if take < 1:
+            raise NaskahError(f"{w}: take mulai dari 1.")
+        out.append(dict(teks=str(x["teks"]).strip(), file=f, suara=x.get("suara"), w=w, take=take,
                         pembicara=x.get("pembicara", s.get("pembicara", "_bawaan")),
                         mulai=None if x.get("mulai") is None else _num(x["mulai"], "mulai", w)))
     return out
@@ -231,10 +238,11 @@ def _siapkan_narasi(data, base, cfg, boleh_buat, log):
         c = dict(cfg, suara=str(n["suara"])) if n["suara"] else cfg
         if n["file"] is None and c["penyedia"] == "file":
             raise NaskahError(f"{n['w']}: penyedia 'file' butuh 'file: path/audio.mp3' di tiap narasi.")
-        sebelum = N.pisah_sorot(semua[k - 1]["teks"])[0] if k else ""
-        sesudah = N.pisah_sorot(semua[k + 1]["teks"])[0] if k + 1 < len(semua) else ""
+        sebelum = N.teks_konteks(semua[k - 1]["teks"]) if k else ""
+        sesudah = N.teks_konteks(semua[k + 1]["teks"]) if k + 1 < len(semua) else ""
         try:
-            n.update(N.siapkan(n["teks"], c, sebelum, sesudah, file=n["file"], boleh_buat=boleh_buat, log=log))
+            n.update(N.siapkan(n["teks"], c, sebelum, sesudah, file=n["file"], boleh_buat=boleh_buat, log=log,
+                               take=n["take"]))
         except N.NarasiError as e:
             raise NaskahError(f"{n['w']}: {e}")
     return per
@@ -244,8 +252,35 @@ def _subtitle_cfg(v):
     if v is False:
         return None
     d = v if isinstance(v, dict) else {}
+    kotak = d.get("kotak", "#E8352E")  # kotak di belakang kata yang sedang diucapkan (warna syal Stiko)
     return dict(y=float(d.get("y", 1300)), ukuran=int(d.get("ukuran", 84)), kapital=bool(d.get("kapital", False)),
-                maks_kata=int(d.get("maks_kata", 3)), maks_huruf=int(d.get("maks_huruf", 18)))
+                maks_kata=int(d.get("maks_kata", 3)), maks_huruf=int(d.get("maks_huruf", 18)),
+                kotak=_warna(kotak) if kotak else None)
+
+
+def _warna(v):
+    v = str(v).lstrip("#")
+    if len(v) != 6:
+        raise NaskahError(f"warna '{v}' harus format #RRGGBB.")
+    return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+
+
+def _kamera_otomatis(tokoh, sc, no, benda=()):
+    """Kamera untuk adegan bernarasi tanpa 'kamera': framing lebih dekat ke tokoh, pelan maju / mundur
+    bergantian tiap adegan supaya gambar tidak diam."""
+    if not tokoh:
+        return dict(zoom=[1.0, 1.06] if no % 2 else [1.06, 1.0], fokus=None, goyang=[], miring=0.0, gaya="halus")
+    xs = [t["x"] for t in tokoh] + [g["ke_x"] for t in tokoh for g in t["gerak"]]
+    xs += [float(x) for x in benda if x is not None and 0 <= float(x) <= 1080]  # props / efek berposisi tetap
+    tinggi = 718 * sc["char_scale"] * max(t["skala"] for t in tokoh)
+    lebar = max(xs) - min(xs) + 0.55 * tinggi
+    z = max(1.0, min(1.35, 0.9 * 1080 / lebar))
+    if any(v["jenis"] == "ekspresi" for t in tokoh for _, v in t["visual"]):
+        z = min(z, 1.06)
+    zoom = [max(1.0, z * 0.9), z] if no % 2 else [z, max(1.0, z * 0.9)]
+    y_kaki = min(float(t["y"]) if t["y"] is not None else sc["stand_y"] for t in tokoh)
+    fokus = [(max(xs) + min(xs)) / 2, y_kaki - 0.5 * tinggi + 80]
+    return dict(zoom=zoom, fokus=fokus, goyang=[], miring=0.0, gaya="halus")
 
 
 def _subtitle(segs, dur, cfg):
@@ -254,7 +289,8 @@ def _subtitle(segs, dur, cfg):
     for n in segs:
         for c in N.potong_subtitle(n["kata"], cfg["maks_kata"], cfg["maks_huruf"]):
             pot.append(dict(t0=n["mulai"] + c[0]["t0"], akhir_kata=n["mulai"] + c[-1]["t1"],
-                            kata=tuple((k["teks"], k["sorot"]) for k in c)))
+                            kata=tuple((k["teks"], k["sorot"]) for k in c),
+                            waktu=tuple(n["mulai"] + k["t0"] for k in c)))
     pot.sort(key=lambda p: p["t0"])
     for i, p in enumerate(pot):
         nxt = pot[i + 1]["t0"] if i + 1 < len(pot) else dur
@@ -313,16 +349,17 @@ def muat(path, A, boleh_buat=True, log=print):
     narasi = _siapkan_narasi(data, path.parent, cfg, boleh_buat, log)
     ada_narasi = any(narasi)
     sub = _subtitle_cfg(data.get("subtitle", True)) if ada_narasi else None
+    dinamis = bool(data.get("dinamis", ada_narasi))
     out = dict(judul=data.get("judul", path.stem), musik=musik, vol_musik=float(data.get("vol_musik", 0.22)),
                vol_narasi=float(data.get("vol_narasi", 1.0)), fps=int(data.get("fps", 30)), adegan=[],
-               narator=cfg, subtitle=sub)
+               narator=cfg, subtitle=sub, dinamis=dinamis)
     for i, s in enumerate(data["adegan"], 1):
         where = f"Adegan {i}"
         segs = narasi[i - 1]
-        t = 0.05
+        t = 0.03
         for n in segs:  # potongan narasi berurutan, kecuali diberi 'mulai'
             n["mulai"] = t if n["mulai"] is None else n["mulai"]
-            t = n["mulai"] + n["bicara_akhir"] + 0.25
+            t = n["mulai"] + n["bicara_akhir"] + 0.2
         akhir = max((n["mulai"] + n["bicara_akhir"] for n in segs), default=0.0)
         if s.get("durasi") in (None, "auto"):
             if not segs:
@@ -353,7 +390,11 @@ def muat(path, A, boleh_buat=True, log=print):
                   kamera=_kamera(s.get("kamera"), ids, where),
                   suasana=_pilih(s.get("suasana", "normal"), SUASANA, "suasana", where),
                   transisi=_pilih(s.get("transisi", "potong"), TRANSISI, "transisi", where),
-                  suara=_suara(s.get("suara"), where), narasi=[], subtitle=[], subtitle_cfg=sub)
+                  suara=_suara(s.get("suara"), where), narasi=[], subtitle=[], subtitle_cfg=sub,
+                  dinamis=dinamis and s.get("dinamis", True) is not False, sorot_t=[])
+        if sc["dinamis"] and "kamera" not in s:
+            benda = [b["x"] for b in sc["props"] + sc["efek"] if not b["nempel"] and b.get("posisi") != "layar_penuh"]
+            sc["kamera"] = _kamera_otomatis(tokoh, sc, i, benda)
         for n in segs:
             pb = n["pembicara"]
             if pb == "_bawaan":
@@ -368,6 +409,15 @@ def muat(path, A, boleh_buat=True, log=print):
                                      kata=n["kata"], pembicara=pb, teks=n["teks"]))
         if sub and s.get("subtitle", True) is not False and segs:
             sc["subtitle"] = _subtitle(segs, dur, sub)
+            sc["subtitle_y"] = sub["y"]
+            if isinstance(s.get("subtitle"), dict) and "y" in s["subtitle"]:
+                sc["subtitle_y"] = _num(s["subtitle"]["y"], "subtitle y", where)
+            elif any(v["jenis"] == "ekspresi" for t in tokoh for _, v in t["visual"]):
+                sc["subtitle_y"] = max(sub["y"], 1610)  # close-up: jangan menutupi mulut
+        for n in segs:  # awal tiap kelompok kata **sorotan**: kamera 'nendang' sedikit
+            for a, b in zip([None] + n["kata"][:-1], n["kata"]):
+                if b["sorot"] and not (a and a["sorot"]):
+                    sc["sorot_t"].append(n["mulai"] + b["t0"])
         for j, b in enumerate(_list(s.get("balon")), 1):
             w = f"{where} balon #{j}"
             if b.get("tokoh") not in ids:

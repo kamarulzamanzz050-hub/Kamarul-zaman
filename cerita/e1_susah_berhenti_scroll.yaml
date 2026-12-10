@@ -1,17 +1,20 @@
 # Contoh naskah EDUKASI dengan narasi suara (voice-over) + subtitle otomatis.
 # Niche: psikologi / fakta otak. Durasi tiap adegan otomatis mengikuti panjang narasinya.
+# Gaya "dinamis" (otomatis untuk video bernarasi): kamera bergerak, punch zoom di tiap potongan &
+# kata **sorotan**, kotak di kata yang sedang diucapkan, desir di tiap potongan.
+# Tag emosi [excited] [gasps] [sighs] [laughs] [whispers] dibaca model eleven_v3, tidak tampil di subtitle.
 # Render:  python3 engine/render.py cerita/e1_susah_berhenti_scroll.yaml
 # Format lengkap: cerita/FORMAT.md (bagian "Narasi & subtitle")
 judul: Kenapa Kamu Susah Berhenti Scroll
 
 narator:
   suara: denas            # denas | dera | saos | beeard (atau voice_id ElevenLabs)
-  kecepatan: 1.05         # 0.7 - 1.2
+  kecepatan: 1.1          # 0.7 - 1.2
 
 adegan:
   # 1 — hook
   - background: kamar_malam
-    narasi: "Kamu pernah nggak, buka HP cuma mau lihat **jam**..."
+    narasi: "[excited] Kamu pernah nggak, buka HP cuma mau lihat **jam**..."
     tokoh:
       - id: stiko
         animasi: main_hp_scroll
@@ -20,80 +23,99 @@ adegan:
         nempel: stiko
         posisi: dekat_objek
         mulai: 0.4
-    kamera:
-      zoom: [1.1, 1.3]
-      fokus: stiko
 
-  # 2 — tahu-tahu sejam
+  # 2 — reaksi close-up
   - background: kamar_malam
     suasana: gelap
-    narasi: "eh, tahu-tahu udah **satu jam** scroll?"
-    jeda: 0.5
+    narasi: "[gasps] eh, tahu-tahu udah **satu jam**!"
     tokoh:
       - id: stiko
-        animasi: main_hp_scroll
-        kecepatan: 2.5
-        ganti:
-          - t: 1.4
-            animasi: kaget
-    efek:
-      - nama: tanda_seru
-        nempel: stiko
-        mulai: 1.5
+        ekspresi: kaget
     teks:
       isi: "+1 JAM"
       gaya: besar
-      mulai: 0.9
+      mulai: 0.5
     kamera:
-      zoom: 1.2
-      fokus: stiko
-      goyang: [{t: 1.45, kuat: 18, durasi: 0.35}]
+      goyang: [{t: 0.5, kuat: 16, durasi: 0.3}]
 
   # 3 — bukan salah kamu
   - background: polos_edukasi
-    narasi: "Tenang, itu bukan karena kamu lemah. Otak kamu emang lagi **dikerjain**."
+    narasi: "Tenang, itu bukan karena kamu lemah."
     pembicara: stiko
     tokoh:
       - id: stiko
         animasi: bicara_gestur
+
+  # 4 — otak dikerjain
+  - background: khayalan
+    narasi: "Otak kamu emang lagi **dikerjain**."
+    tokoh:
+      - id: stiko
+        ekspresi: curiga
     efek:
       - nama: tanda_tanya
-        nempel: stiko
-        mulai: 2.4
+        x: 820
+        y: 760
+        mulai: 0.6
 
-  # 4 — dopamin
+  # 5 — hadiah kecil
   - background: khayalan
-    narasi: "Tiap nemu video yang seru, otak ngasih hadiah kecil namanya **dopamin**."
+    narasi: "Tiap nemu video seru, otak ngasih hadiah kecil..."
     tokoh:
       - id: stiko
         animasi: berpikir
     props:
       - nama: bohlam
         nempel: stiko
-        mulai: 2.2
+        mulai: 1.2
+
+  # 6 — dopamin
+  - background: garis_kecepatan
+    narasi: "[excited] namanya **dopamin**!"
+    tokoh:
+      - id: stiko
+        ekspresi: senang_banget
+    efek:
+      - nama: kilau
+        x: 250
+        y: 900
+        mulai: 0.3
+      - nama: kilau
+        x: 840
+        y: 820
+        mulai: 0.5
     teks:
       isi: "DOPAMIN"
       gaya: besar
-      mulai: 2.6
+      mulai: 0.4
 
-  # 5 — hadiahnya untung-untungan
+  # 7 — tapi untung-untungan
   - background: kamar_malam
-    narasi: "Tapi hadiahnya nggak selalu datang. Kadang lucu, kadang **garing**."
+    narasi: "Tapi hadiahnya nggak selalu datang."
     tokoh:
       - id: stiko
         animasi: main_hp_scroll
     efek:
       - nama: hati
         nempel: stiko
-        mulai: 1.6
-        selesai: 2.6
-      - nama: keringat
-        nempel: stiko
-        mulai: 2.9
+        mulai: 0.5
+        selesai: 1.4
 
-  # 6 — ketidakpastian
+  # 8 — garing
+  - background: kamar_malam
+    narasi: "Kadang lucu... [sighs] kadang **garing**."
+    tokoh:
+      - id: stiko
+        ekspresi: datar
+    efek:
+      - nama: keringat
+        x: 760
+        y: 900
+        mulai: 1.0
+
+  # 9 — ketidakpastian
   - background: polos_edukasi
-    narasi: "Justru karena **nggak pasti** itu, otak kamu penasaran terus."
+    narasi: "Justru karena **nggak pasti**, otak makin penasaran."
     pembicara: stiko
     tokoh:
       - id: stiko
@@ -101,11 +123,11 @@ adegan:
     efek:
       - nama: tanda_seru
         nempel: stiko
-        mulai: 0.4
+        mulai: 0.3
 
-  # 7 — mesin slot
+  # 10 — mesin slot
   - background: panggung_spotlight
-    narasi: "Ini trik yang sama kayak **mesin slot** di kasino."
+    narasi: "Ini trik yang sama kayak **mesin slot** di kasino!"
     pembicara: stiko
     tokoh:
       - id: stiko
@@ -115,28 +137,32 @@ adegan:
         animasi: mind_blown
         x: 760
         hadap: kiri
-        mulai: 1.2
+        mulai: 0.9
         masuk: pop
     teks:
       isi: "MESIN SLOT"
       gaya: besar
-      mulai: 1.0
+      mulai: 0.8
 
-  # 8 — nungguin yang seru
+  # 11 — nungguin yang seru
   - background: kamar_malam
-    narasi: "Jadi kamu scroll bukan karena seru, tapi karena **nungguin** yang seru."
+    narasi: "Jadi kamu scroll bukan karena seru..."
     tokoh:
       - id: stiko
         animasi: facepalm
-    kamera:
-      zoom: [1.0, 1.15]
-      fokus: stiko
 
-  # 9 — masuk ke tips
+  # 12 — tapi nungguin
+  - background: kamar_malam
+    suasana: gelap
+    narasi: "tapi karena **nungguin** yang seru."
+    tokoh:
+      - id: stiko
+        ekspresi: pusing
+
+  # 13 — masuk ke tips
   - background: garis_kecepatan
-    narasi: "Cara lawannya gampang."
+    narasi: "[excited] Cara lawannya gampang!"
     pembicara: stiko
-    jeda: 0.5
     tokoh:
       - id: stiko
         animasi: tangan_pinggang
@@ -145,24 +171,24 @@ adegan:
       gaya: besar
       mulai: 0.2
 
-  # 10 — tips 1
+  # 14 — tips 1
   - background: kamar_malam
-    narasi: "Satu, taruh HP **jauh dari kasur** sebelum tidur."
+    narasi: "Satu, taruh HP **jauh dari kasur**."
     tokoh:
       - id: stiko
         animasi: melambai
-        x: 420
+        x: 440
     props:
       - nama: hp
-        x: 560
+        x: 580
         y: 1150
         masuk: tidak
-        gerak: {ke: [1180, 760], mulai: 0.6, durasi: 1.0, lengkung: 180, putar: 540}
+        gerak: {ke: [1180, 760], mulai: 0.5, durasi: 0.9, lengkung: 180, putar: 540}
     teks:
       isi: "1"
       gaya: besar
 
-  # 11 — tips 2
+  # 15 — tips 2
   - background: polos_edukasi
     narasi: "Dua, pasang **batas waktu** di aplikasinya."
     pembicara: stiko
@@ -172,17 +198,17 @@ adegan:
         x: 460
     props:
       - nama: jam_weker
-        x: 820
-        y: 1180
-        mulai: 0.8
+        x: 790
+        y: 1200
+        mulai: 0.7
         goyang: true
     teks:
       isi: "2"
       gaya: besar
 
-  # 12 — tips 3
+  # 16 — tips 3
   - background: taman
-    narasi: "Tiga, tiap sadar lagi scroll, **berhenti**, tarik napas tiga kali."
+    narasi: "Tiga, tiap sadar lagi scroll... **berhenti**, tarik napas."
     tokoh:
       - id: stiko
         pose: duduk_bersila
@@ -190,12 +216,12 @@ adegan:
       - nama: kilau
         nempel: stiko
         posisi: keliling_kepala
-        mulai: 2.0
+        mulai: 1.6
     teks:
       isi: "3"
       gaya: besar
 
-  # 13 — penutup + ajakan simpan
+  # 17 — penutup + ajakan simpan
   - background: polos_edukasi
     narasi: "Simpan video ini. Kamu yang pegang HP, bukan HP yang **pegang kamu**."
     pembicara: stiko
@@ -208,11 +234,11 @@ adegan:
         animasi: tepuk_tangan
         x: 780
         hadap: kiri
-        mulai: 1.5
+        mulai: 1.2
         masuk: pop
     efek:
       - nama: konfeti
         x: 540
         y: 560
         ukuran: 0.75
-        mulai: 2.8
+        mulai: 2.6

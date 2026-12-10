@@ -40,8 +40,10 @@ SUARA = {
     "beeard": "1k39YpzqXZn52BgyLyGO",  # cowok dewasa, jelas edukatif (agak lambat)
     "liam": "TX3LPaxmHKxFdv7VOQHJ",    # premade (bisa di paket gratis), logat bule
 }
-BAWAAN = dict(penyedia="elevenlabs", suara="denas", model="eleven_multilingual_v2", kecepatan=1.0,
-              stabil=0.5, mirip=0.75, gaya=0.0)
+# eleven_v3: paling ekspresif, paham tag emosi [excited] [laughs] [whispers] [gasps] ... di dalam teks.
+# eleven_multilingual_v2: lebih datar tapi stabil (tag dibuang otomatis supaya tidak ikut dibaca).
+BAWAAN = dict(penyedia="elevenlabs", suara="denas", model="eleven_v3", kecepatan=1.0,
+              stabil=0.0, mirip=0.75, gaya=0.0, rapat=0.2)
 PENYEDIA = {"elevenlabs", "file"}
 
 
@@ -78,15 +80,55 @@ def pisah_sorot(teks):
     return "".join(out_s), out_m
 
 
+def topeng_tag(teks):
+    """True untuk huruf yang termasuk tag emosi [ ... ] (dibacakan sebagai ekspresi, tidak tampil di subtitle)."""
+    out, di = [], False
+    for c in teks:
+        if c == "[":
+            di = True
+        out.append(di)
+        if c == "]":
+            di = False
+    return out
+
+
+def buang_tag(teks, sorot=None):
+    """Hapus tag [ ... ] (dan spasi sisanya). Kalau sorot diberikan, penandanya ikut dirapikan."""
+    sorot = sorot if sorot is not None else [False] * len(teks)
+    tg = topeng_tag(teks)
+    s = [(c, m) for c, m, t in zip(teks, sorot, tg) if not t]
+    out_s, out_m, prev_sp = [], [], True
+    for c, m in s:
+        sp = c.isspace()
+        if sp and prev_sp:
+            continue
+        out_s.append(c)
+        out_m.append(m)
+        prev_sp = sp
+    while out_s and out_s[-1].isspace():
+        out_s.pop()
+        out_m.pop()
+    return "".join(out_s), out_m
+
+
+def teks_konteks(teks):
+    """Teks polos tanpa ** dan tag, untuk dikirim sebagai konteks (kalimat sebelum / sesudah)."""
+    return buang_tag(pisah_sorot(teks)[0])[0]
+
+
 def kata_kata(teks, waktu, sorot):
-    """Pecah teks jadi kata + waktu (dari waktu per huruf). Tanda baca ikut ke kata di depannya."""
+    """Pecah teks jadi kata + waktu (dari waktu per huruf). Tanda baca ikut ke kata di depannya.
+    Tag emosi [ ... ] dilewati."""
+    tg = topeng_tag(teks)
     out = []
     for m in re.finditer(r"\S+", teks):
-        a, b = m.start(), m.end()
-        huruf = [i for i in range(a, b) if teks[i].isalnum()] or list(range(a, b))
+        idx = [i for i in range(m.start(), m.end()) if not tg[i]]
+        if not idx:
+            continue
+        huruf = [i for i in idx if teks[i].isalnum()] or idx
         t0 = waktu[huruf[0]][0]
         t1 = max(waktu[i][1] for i in huruf)
-        out.append(dict(teks=m.group(), t0=float(t0), t1=float(max(t1, t0 + 0.05)),
+        out.append(dict(teks="".join(teks[i] for i in idx), t0=float(t0), t1=float(max(t1, t0 + 0.05)),
                         sorot=any(sorot[i] for i in huruf)))
     return out
 
@@ -138,6 +180,70 @@ def waktu_perkiraan(teks, x):
     return [(ke_detik(kum[i]), ke_detik(kum[i + 1]) + 0.01) for i in range(len(teks))]
 
 
+def rapatkan(x, waktu=(), maks=0.2, awal=0.02, akhir=0.15):
+    """Potong diam yang lebih panjang dari `maks` detik di tengah narasi (gaya jump-cut editor Shorts),
+    diam di awal jadi `awal`, diam di ujung jadi `akhir`. Waktu per huruf ikut digeser.
+    Return (sampel baru, waktu baru)."""
+    env = amplop(x)
+    diam = env < ambang_diam(env)
+    dur = len(x) / SR
+    potong, i, n = [], 0, len(env)
+    while i < n:
+        if not diam[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and diam[j]:
+            j += 1
+        a, b = i * 0.01, (dur if j >= n else j * 0.01)
+        if i == 0:
+            if b - a > awal and j < n:
+                potong.append((a, b - awal))
+        elif j >= n:
+            if b - a > akhir:
+                potong.append((a + akhir, b))
+        elif b - a > maks:
+            potong.append((a + maks / 2, b - maks / 2))
+        i = j
+    if not potong:
+        return x, list(waktu)
+    bagian, k0, f = [], 0, int(SR * 0.004)
+    for a, b in potong:
+        seg = x[k0:int(a * SR)].copy()
+        if len(seg) > 2 * f:
+            seg[:f] *= np.linspace(0, 1, f) if k0 else 1
+            seg[-f:] *= np.linspace(1, 0, f)
+        bagian.append(seg)
+        k0 = int(b * SR)
+    seg = x[k0:].copy()
+    if len(seg) > f:
+        seg[:f] *= np.linspace(0, 1, f)
+    bagian.append(seg)
+
+    def peta(t):
+        geser = 0.0
+        for a, b in potong:
+            if t >= b:
+                geser += b - a
+            elif t > a:
+                return a - geser
+            else:
+                break
+        return t - geser
+
+    return np.concatenate(bagian), [(peta(a), peta(b)) for a, b in waktu]
+
+
+def ubah_tempo(x, waktu, k):
+    """Percepat / perlambat tanpa mengubah nada (ffmpeg atempo). Waktu per huruf ikut dibagi k."""
+    if abs(k - 1) < 1e-3:
+        return x, list(waktu)
+    pr = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                         "-af", f"atempo={k}", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
+                        input=x.astype(np.float32).tobytes(), check=True, capture_output=True)
+    return np.frombuffer(pr.stdout, dtype=np.float32).astype(np.float64), [(a / k, b / k) for a, b in waktu]
+
+
 # ------------------------------------------------------------------ ElevenLabs
 
 def _kunci():
@@ -174,15 +280,21 @@ def voice_id(nama):
     return SUARA.get(nama, nama)
 
 
-def tts_elevenlabs(teks, cfg, sebelum="", sesudah=""):
+def v3(model):
+    return "v3" in model
+
+
+def tts_elevenlabs(teks, cfg, sebelum="", sesudah="", seed=7):
     """Return (bytes mp3, waktu per huruf [(t0, t1)], biaya karakter)."""
-    data = dict(text=teks, model_id=cfg["model"], language_code="id", seed=7,
-                voice_settings=dict(stability=cfg["stabil"], similarity_boost=cfg["mirip"], style=cfg["gaya"],
-                                    speed=cfg["kecepatan"]))
-    if sebelum:
-        data["previous_text"] = sebelum[-600:]
-    if sesudah:
-        data["next_text"] = sesudah[:600]
+    vs = dict(stability=cfg["stabil"], speed=cfg["kecepatan"])
+    if not v3(cfg["model"]):
+        vs.update(similarity_boost=cfg["mirip"], style=cfg["gaya"])
+    data = dict(text=teks, model_id=cfg["model"], language_code="id", seed=seed, voice_settings=vs)
+    if not v3(cfg["model"]):  # v3 belum menerima teks konteks
+        if sebelum:
+            data["previous_text"] = sebelum[-600:]
+        if sesudah:
+            data["next_text"] = sesudah[:600]
     url = f"{API}/text-to-speech/{voice_id(cfg['suara'])}/with-timestamps?output_format=mp3_44100_128"
     d, hdr = _minta("POST", url, data)
     al = d.get("alignment") or {}
@@ -212,33 +324,42 @@ def kuota():
 
 # ------------------------------------------------------------------ satu potong narasi
 
-def _kunci_cache(teks, cfg):
-    k = json.dumps(dict(p=cfg["penyedia"], v=voice_id(cfg["suara"]), m=cfg["model"], s=cfg["kecepatan"],
-                        st=cfg["stabil"], mi=cfg["mirip"], g=cfg["gaya"], t=teks), sort_keys=True)
+def _kunci_cache(teks, cfg, take=1):
+    d = dict(p=cfg["penyedia"], v=voice_id(cfg["suara"]), m=cfg["model"], s=cfg["kecepatan"],
+             st=cfg["stabil"], mi=cfg["mirip"], g=cfg["gaya"], t=teks)
+    if take != 1:
+        d["take"] = take
+    k = json.dumps(d, sort_keys=True)
     return hashlib.sha1(k.encode()).hexdigest()[:16]
 
 
-def siapkan(teks, cfg, sebelum="", sesudah="", file=None, boleh_buat=True, log=print):
+def siapkan(teks, cfg, sebelum="", sesudah="", file=None, boleh_buat=True, log=print, take=1):
     """Pastikan audio + waktu untuk satu potong narasi ada. Return dict: audio (Path), teks (polos),
-    huruf (waktu per huruf), kata (list), durasi, x (sampel mono), vis (viseme 60 Hz)."""
+    huruf (waktu per huruf), kata (list), durasi, x (sampel mono, sudah dirapatkan), vis (viseme 60 Hz).
+    take: ganti angkanya (2, 3, ...) untuk minta versi baca yang lain dari kalimat yang sama."""
     polos, sorot = pisah_sorot(teks)
-    if not polos:
+    if file is not None or not v3(cfg["model"]):  # tag emosi cuma dipahami eleven_v3
+        polos, sorot = buang_tag(polos, sorot)
+    if not buang_tag(polos)[0]:
         raise NarasiError("teks narasi kosong.")
+    rapat = cfg.get("rapat")
     if file is not None:
         path = Path(file)
         if not path.exists():
             raise NarasiError(f"file audio narasi '{file}' tidak ditemukan.")
         x = baca_audio(path)
+        if rapat:
+            x = rapatkan(x, (), rapat)[0]
         waktu = waktu_perkiraan(polos, x)
         audio = path
     else:
         CACHE.mkdir(parents=True, exist_ok=True)
-        key = _kunci_cache(polos, cfg)
+        key = _kunci_cache(polos, cfg, take)
         audio, meta = CACHE / f"{key}.mp3", CACHE / f"{key}.json"
         if not (audio.exists() and meta.exists()):
             if not boleh_buat:
                 raise NarasiError(f"narasi '{polos[:40]}...' belum dibuat (cache {key} tidak ada).")
-            mp3, waktu, biaya = tts_elevenlabs(polos, cfg, sebelum, sesudah)
+            mp3, waktu, biaya = tts_elevenlabs(polos, cfg, sebelum, sesudah, seed=7 + 1000 * (take - 1))
             audio.write_bytes(mp3)
             meta.write_text(json.dumps(dict(teks=polos, suara=cfg["suara"], voice_id=voice_id(cfg["suara"]),
                                             model=cfg["model"], kecepatan=cfg["kecepatan"], biaya=biaya,
@@ -247,7 +368,11 @@ def siapkan(teks, cfg, sebelum="", sesudah="", file=None, boleh_buat=True, log=p
             log(f"  narasi baru ({cfg['suara']}, {biaya} kredit): {polos[:60]}{'...' if len(polos) > 60 else ''}")
         waktu = [tuple(w) for w in json.loads(meta.read_text())["huruf"]]
         x = baca_audio(audio)
+        if rapat:
+            x, waktu = rapatkan(x, waktu, rapat)
     kata = kata_kata(polos, waktu, sorot)
+    if not kata:
+        raise NarasiError("narasi cuma berisi tag, tidak ada kata yang diucapkan.")
     durasi = len(x) / SR
     return dict(audio=audio, teks=polos, huruf=waktu, kata=kata, durasi=durasi, x=x,
                 bicara_akhir=max(k["t1"] for k in kata), vis=jalur_viseme(polos, waktu, x))
@@ -282,14 +407,15 @@ def jalur_viseme(teks, waktu, x, hz=60, tahan=1 / 15):
     thr = ambang_diam(env)
     vis = np.zeros(n, dtype=np.int8)
     slot = max(1, round(tahan * hz))
+    tg = topeng_tag(teks)
     for s in range(0, n, slot):
         t0, t1 = s / hz, (s + slot) / hz
         e = env[int(t0 * 100):max(int(t0 * 100) + 1, int(t1 * 100))]
         if len(e) == 0 or e.max() < thr:
             continue
         terbaik, skor = 0, 0.0
-        for c, (a, b) in zip(teks, waktu):
-            if b <= t0 or a >= t1:
+        for c, (a, b), tag in zip(teks, waktu, tg):
+            if tag or b <= t0 or a >= t1:
                 continue
             v = viseme_huruf(c)
             if not v:
@@ -350,7 +476,8 @@ def main():
             print(f"Paket: {d.get('tier')} ({d.get('status')}), terpakai {d.get('character_count')} / "
                   f"{d.get('character_limit')} kredit, reset {time.strftime('%d %b %Y', time.gmtime(d.get('next_character_count_reset_unix', 0)))}")
         if a.tes:
-            cfg = dict(BAWAAN, suara=a.suara, model=a.model, kecepatan=a.kecepatan)
+            cfg = dict(BAWAAN, suara=a.suara, model=a.model, kecepatan=a.kecepatan,
+                       stabil=BAWAAN["stabil"] if v3(a.model) else 0.5)
             n = siapkan(a.tes, cfg)
             print(f"{n['audio'].relative_to(REPO)}  ({n['durasi']:.2f} detik)")
             print(" ".join(f"{k['teks']}[{k['t0']:.2f}]" for k in n["kata"]))
