@@ -71,8 +71,8 @@ class Overlay:
 
     def __init__(self, A):
         self.A = A
-        mul = A.anim["mulut"]
-        ked = A.anim["kedip"]
+        mul = A.anim[("stiko", "mulut")]
+        ked = A.anim[("stiko", "kedip")]
         ref = mul["kepala_acuan"]
         self.cx, self.cy, self.w = ref["cx"], ref["cy"], ref["w"]
         self.mulut = [self._patch(f, "mulut") for f in mul["frames"]]
@@ -116,6 +116,103 @@ class Overlay:
         paste(canvas, img, px, py)
 
 
+class OverlayWajah:
+    """Mulut & kedip untuk tokoh selain Stiko, dari close-up 01_mulut / 02_kedip set v2.0.
+    Yang ditempel cuma kotak area_ganti (bagian yang berubah antar frame) plus sedikit kulit di sekitarnya.
+    Letaknya dihitung dari kotak wajah putih: lebar wajah untuk skala, dagu (bawah kotak) untuk posisi."""
+
+    def __init__(self, A, tokoh):
+        self.A = A
+        mul, ked = A.anim.get((tokoh, "mulut")), A.anim.get((tokoh, "kedip"))
+        self.mulut = self._patches(mul, 0.6, False) if mul and mul.get("area_ganti") else None
+        self.kedip = self._patches(ked, 0.25, True) if ked and ked.get("area_ganti") else None
+        self.master = self._wajah_master(A.tokoh[tokoh])
+        # tokoh berkumis: garis gelap frame target di atas area mulut (kumis) dijaga, tidak ketiban tempelan
+        self.jaga_kumis = None
+        if tokoh in BERKUMIS and self.mulut:
+            ac = mul["kepala_acuan"]
+            self.jaga_kumis = (mul["area_ganti"][1] - ac["cy"] - ac["h"] / 2) / ac["w"]
+        acuan = (mul or ked or {}).get("kepala_acuan")
+        self.rasio = acuan["h"] / acuan["w"] if acuan else 1.0
+        self.mata_master = A.tokoh[tokoh].get("mata") or 1.0
+
+    def mata_terbuka(self, mata):
+        """mata = gelap area mata frame / close-up mata terbuka (manifest mata_per_frame). Dibanding master
+        tokohnya: jauh lebih kecil = mata sedang merem / sipit / melirik, kedip dilewati."""
+        return mata is None or mata / self.mata_master >= 0.75
+
+    def _wajah_master(self, t):
+        """Seluruh isi wajah master (untuk frame yang gambar aslinya tanpa mata & mulut)."""
+        w = t.get("wajah")
+        if not w:
+            return None
+        a = np.array(self.A.gambar(t["master"])).astype(np.float32)
+        yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+        dw = ((xx - w["cx"]) / (0.47 * w["w"])) ** 2 + ((yy - w["cy"]) / (0.47 * w["h"])) ** 2
+        a[..., 3] *= np.clip((1 - dw) * 12, 0, 1)
+        im = Image.fromarray(a.astype(np.uint8))
+        bb = im.getchannel("A").getbbox()
+        dagu = w["cy"] + w["h"] / 2
+        return im.crop(bb), (bb[0] - w["cx"]) / w["w"], (bb[1] - dagu) / w["w"], w["w"]
+
+    def _patches(self, an, my, buang_tetap):
+        ac, (x0, y0, x1, y1) = an["kepala_acuan"], an["area_ganti"]
+        m = 0.06 * ac["w"]
+        x0, y0, x1, y1 = x0 - m, y0 - my * m, x1 + m, y1 + my * m
+        arr = [np.array(self.A.gambar(f)).astype(np.float32) for f in an["frames"]]
+        yy, xx = np.mgrid[0:arr[0].shape[0], 0:arr[0].shape[1]]
+        ex, ey, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+        d = (np.abs(xx - ex) / rx) ** 4 + (np.abs(yy - ey) / ry) ** 4
+        mask = np.clip((1 - d) * 4, 0, 1)
+        # jangan bawa kerudung / topi / garis kepala dari close-up: potong ke elips wajah sumber
+        dw = ((xx - ac["cx"]) / (0.47 * ac["w"])) ** 2 + ((yy - ac["cy"]) / (0.47 * ac["h"])) ** 2
+        mask *= np.clip((1 - dw) * 12, 0, 1)
+        if buang_tetap:  # mata: garis yang sama di semua frame (bingkai kacamata, alis) pakai milik frame target
+            gelap = [(0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2] < 110) & (a[..., 3] > 128)
+                     for a in arr]
+            mask *= ~np.logical_and.reduce(gelap)
+        dagu = ac["cy"] + ac["h"] / 2
+        out = []
+        for a in arr:
+            a = a.copy()
+            a[..., 3] *= mask
+            im = Image.fromarray(a.astype(np.uint8))
+            bb = im.getchannel("A").getbbox()
+            out.append((im.crop(bb), (bb[0] - ac["cx"]) / ac["w"], (bb[1] - dagu) / ac["w"], ac["w"]))
+        return out
+
+    def cocok(self, waj):
+        return abs(waj["h"] / waj["w"] - self.rasio) < 0.3
+
+    def tempel(self, canvas, patch, waj, flip, kumis=False):
+        """waj: kotak wajah di layar dict(cx, cy, w, h)."""
+        im, ox, oy, wsrc = patch
+        if kumis and self.jaga_kumis is not None:
+            batas = waj["cy"] + waj["h"] / 2 + self.jaga_kumis * waj["w"]
+            x0, y0 = int(waj["cx"] - waj["w"] / 2), int(waj["cy"] - waj["h"] / 2)
+            x1, y1 = int(waj["cx"] + waj["w"] / 2), int(batas)
+            if x1 > x0 and y1 > y0:
+                kotak = (max(0, x0), max(0, y0), min(canvas.width, x1), min(canvas.height, y1))
+                asli = canvas.crop(kotak)
+                gelap = asli.convert("L").point(lambda v: 255 if v < 100 else 0)
+                self.tempel(canvas, patch, waj, flip)
+                canvas.paste(asli, kotak[:2], gelap)
+                return
+        s = waj["w"] / wsrc
+        img = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+        px = waj["cx"] + ox * waj["w"]
+        if flip:
+            img = img.transpose(Image.FLIP_LEFT_RIGHT)
+            px = waj["cx"] - (ox * waj["w"] + img.width)
+        py = waj["cy"] + waj["h"] / 2 + oy * waj["w"]
+        m = Image.new("L", img.size, 0)
+        rx, ry = 0.48 * waj["w"], 0.48 * waj["h"]
+        ImageDraw.Draw(m).ellipse((waj["cx"] - rx - px, waj["cy"] - ry - py, waj["cx"] + rx - px, waj["cy"] + ry - py),
+                                  fill=255)
+        img.putalpha(ImageChops.multiply(img.getchannel("A"), m))
+        paste(canvas, img, px, py)
+
+
 def paste(canvas, img, x, y):
     x, y = int(round(x)), int(round(y))
     if x >= canvas.width or y >= canvas.height or x + img.width <= 0 or y + img.height <= 0:
@@ -134,7 +231,36 @@ def alpha_mul(img, a):
     return img
 
 
+_OV_TOKOH = {}
+BERKUMIS = {"pakbos"}
+
+
+def ov_tokoh(A, tokoh):
+    if tokoh not in _OV_TOKOH:
+        _OV_TOKOH[tokoh] = OverlayWajah(A, tokoh)
+    return _OV_TOKOH[tokoh]
+
+
 # ------------------------------------------------------------------ tokoh
+
+def urutan_frame(ref, lt, kecepatan=1.0, mundur=False, ulang=None):
+    """Nomor frame (mulai 1) yang tampil lt detik sejak animasi mulai.
+    loop: intro sekali lalu sequence berulang. Tidak loop: intro + sequence sekali, lalu tahan frame terakhir.
+    mundur: urutan dibalik (transisi jadi 'balik ke pose netral'); ulang: paksa loop (true) / sekali (false)."""
+    ms = (ref.get("ms_per_frame") or 100) / 1000 / kecepatan
+    intro = list(ref.get("intro") or [])
+    seq = list(ref.get("sequence") or range(1, ref["jumlah_frame"] + 1))
+    loop = ref.get("loop", True) if ulang is None else ulang
+    if mundur:
+        seq = seq[::-1] if loop else (intro + seq)[::-1]
+        intro = []
+    i = int(lt / ms + 1e-6)
+    if i < len(intro):
+        return intro[i]
+    if loop:
+        return seq[(i - len(intro)) % len(seq)]
+    return seq[min(i - len(intro), len(seq) - 1)]
+
 
 class Tokoh:
     def __init__(self, sc, d, A, idx):
@@ -191,32 +317,28 @@ class Tokoh:
         return x, y
 
     def frame(self, t):
-        """(file, kepala_kanvas, anchor_kanvas, k_tampil, emosi, sudut) untuk waktu t."""
+        """(file, kepala_kanvas, anchor_kanvas, k_tampil, emosi, sudut, ref, wajah_kanvas) untuk waktu t."""
         tv, v = self.visual_pada(t)
         ref = v["ref"]
         if v["jenis"] == "pose":
-            return ref["file"], ref.get("kepala"), (540, 926), self.k, ref.get("emosi"), ref.get("sudut", ""), ref
+            return (ref["file"], ref.get("kepala"), (540, 926), self.k, ref.get("emosi"), ref.get("sudut", ""), ref,
+                    ref.get("wajah"))
         if v["jenis"] == "ekspresi":
-            return ref["file"], ref.get("kepala"), (540, 1080), 1.3 * self.d["skala"], ref.get("emosi"), "seen from the front", ref
-        lt = t - tv
-        ms = (ref.get("ms_per_frame") or 100) / 1000
-        intro = ref.get("intro") or []
-        seq = ref.get("sequence") or list(range(1, ref["jumlah_frame"] + 1))
-        i = int(lt / ms)
-        if i < len(intro):
-            n = intro[i]
-        elif ref.get("loop", True):
-            n = seq[(i - len(intro)) % len(seq)]
-        else:
-            n = seq[min(i - len(intro), len(seq) - 1)]
+            return (ref["file"], ref.get("kepala"), (540, 1080), 1.3 * self.d["skala"], ref.get("emosi"),
+                    "seen from the front", ref, None)
+        n = urutan_frame(ref, t - tv, v.get("kecepatan", 1.0), v.get("mundur", False), v.get("ulang"))
         f = ref["frames"][n - 1]
         kep = (ref.get("kepala_per_frame") or [None] * 99)[n - 1]
-        return f, kep, (540, 926), self.k, "animasi", "", ref
+        waj = (ref.get("wajah_per_frame") or [None] * 99)[n - 1]
+        if waj:
+            waj = dict(waj, mata=(ref.get("mata_per_frame") or [None] * 99)[n - 1],
+                       kosong=n in (ref.get("wajah_kosong") or ()))
+        return f, kep, (540, 926), self.k, "animasi", ref.get("tampak", ""), ref, waj
 
     def gambar(self, canvas, t, ov, layar):
         if t < self.d["mulai"]:
             return None
-        file, kep, (ax, ay), k, emosi, sudut, ref = self.frame(t)
+        file, kep, (ax, ay), k, emosi, sudut, ref, waj = self.frame(t)
         flip = self.hadap_pada(t) == "kiri"
         X, Y = self.posisi(t)
         if ay == 1080 and self.d["y"] is None:
@@ -245,24 +367,45 @@ class Tokoh:
             hx, hy, hw = X + (cx - ax) * k * sx, Y + (bb[1] + 0.13 * hgt - ay) * k * sy, 0.27 * hgt * k * sx
         info = dict(hx=hx, hy=hy, hw=hw, X=X, Y=Y, k=k, flip=flip,
                     badan=(left, top, left + img.width, top + img.height))
-        # mulut & kedip (hanya kepala Stiko yang terdeteksi)
-        if self.d["id"] == "stiko" and kep:
-            bicara = any(a <= t <= b for a, b in self.d["bicara"])
-            depan = "front" in (sudut or "") or emosi == "animasi"
+        # mulut & kedip
+        bicara = any(a <= t <= b for a, b in self.d["bicara"])
+        anim = emosi == "animasi"
+        boleh_mulut = ref.get("mulut_overlay", True) if anim else True
+        boleh_kedip = (ref.get("kedip_overlay", True) if anim else
+                       emosi in ("netral", "santai", "senang", "percaya_diri", "fokus"))
+        j = self.kedip_j(t) if self.d["kedip"] and boleh_kedip else 0
+        vi = VISEME_ULANG[int(t / 0.09) % len(VISEME_ULANG)] if bicara and boleh_mulut else 0
+        if self.d["id"] == "stiko" and kep and (vi or j):
+            depan = "front" in (sudut or "") or anim
             gx, gy = self.A.wajah_geser(file, kep)  # diukur di gambar asli; tempel() yang membalik
             geser = (gx - ov.acuan[0], max(-0.1, min(0.15, gy - ov.acuan[1])))
-            if bicara and abs(geser[0]) <= 0.2:
-                vi = VISEME_ULANG[int(t / 0.09) % len(VISEME_ULANG)]
+            if vi and abs(geser[0]) <= 0.2:
                 ov.tempel(canvas, ov.mulut[vi - 1], hx, hy, hw, flip, geser)
-            if self.d["kedip"] and depan and emosi in ("netral", "santai", "senang", "percaya_diri", "fokus", "animasi"):
-                for tk in self.kedip_t:
-                    dt = t - tk
-                    if 0 <= dt < 0.2:
-                        j = [0, 1, 2, 1, 0][min(4, int(dt / 0.04))]
-                        if j:
-                            ov.tempel(canvas, ov.kedip[j], hx, hy, hw, flip, geser)
+            if j and depan:
+                ov.tempel(canvas, ov.kedip[j], hx, hy, hw, flip, geser)
+        elif self.d["id"] != "stiko" and waj and (vi or j or waj.get("kosong")) and ("front" in (sudut or "") or anim):
+            ow = ov_tokoh(self.A, self.d["id"])
+            kosong = waj.get("kosong")  # gambar aslinya tanpa mata & mulut: selalu tempel yang netral
+            if ow.cocok(waj):
+                cx = (CW - waj["cx"]) if flip else waj["cx"]
+                ws = dict(cx=X + (cx - ax) * k * sx, cy=Y + (waj["cy"] - ay) * k * sy, w=waj["w"] * k * sx,
+                          h=waj["h"] * k * sy)
+                if kosong and ow.master:
+                    ow.tempel(canvas, ow.master, ws, flip)
+                if vi and ow.mulut:
+                    ow.tempel(canvas, ow.mulut[vi - 1], ws, flip, kumis=True)
+                if (j or kosong) and ow.kedip and (kosong or ow.mata_terbuka(waj.get("mata"))):
+                    ow.tempel(canvas, ow.kedip[j], ws, flip)
         layar[self.d["id"]] = info
         return info
+
+    def kedip_j(self, t):
+        """Frame kedip (0 = mata terbuka, 1 = setengah, 2 = tertutup) pada waktu t."""
+        for tk in self.kedip_t:
+            dt = t - tk
+            if 0 <= dt < 0.2:
+                return [0, 1, 2, 1, 0][min(4, int(dt / 0.04))]
+        return 0
 
 
 # ------------------------------------------------------------------ efek, props, balon
@@ -684,7 +827,10 @@ def daftar():
         pose = ["master"] + sorted(A.pose.get(t, {})) if t != "stiko" else sorted(A.pose.get(t, {}))
         print(f"POSE {t}:", ", ".join(pose))
     print("EKSPRESI (stiko):", ", ".join(A.ekspresi))
-    print("ANIMASI (stiko):", ", ".join(k for k, v in A.anim.items() if v["jenis"] == "badan"))
+    for t in A.tokoh:
+        badan = [k for k, v in A.anim_tokoh.get(t, {}).items() if v["jenis"] == "badan"]
+        lip = "lip-sync+kedip" if (t, "mulut") in A.anim else "belum ada lip-sync"
+        print(f"ANIMASI {t} ({lip}):", ", ".join(badan) or "-")
     print("PROPS:", ", ".join(A.props))
     print("EFEK:", ", ".join(A.efek))
     print("SUARA:", ", ".join(S.SFX))

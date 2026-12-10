@@ -872,6 +872,3252 @@
      854
     ]
    }
+  ],
+  "06_frames/anim_11_balik_badan/frame_03.png": [
+   {
+    "seed": [
+     555,
+     686
+    ],
+    "area": 1512,
+    "bbox": [
+     529,
+     686,
+     556,
+     939
+    ]
+   }
+  ],
+  "06_frames/anim_14_berpikir/frame_03.png": [
+   {
+    "seed": [
+     473,
+     372
+    ],
+    "area": 1398,
+    "bbox": [
+     437,
+     372,
+     484,
+     459
+    ]
+   }
+  ],
+  "06_frames/anim_14_berpikir/frame_04.png": [
+   {
+    "seed": [
+     472,
+     371
+    ],
+    "area": 1464,
+    "bbox": [
+     435,
+     371,
+     483,
+     459
+    ]
+   }
+  ],
+  "06_frames/anim_15_tangan_pinggang/frame_03.png": [
+   {
+    "seed": [
+     510,
+     391
+    ],
+    "area": 12470,
+    "bbox": [
+     404,
+     391,
+     520,
+     581
+    ]
+   },
+   {
+    "seed": [
+     560,
+     412
+    ],
+    "area": 8384,
+    "bbox": [
+     560,
+     412,
+     676,
+     581
+    ]
+   }
+  ],
+  "06_frames/anim_16_tangan_bersilang/frame_03.png": [
+   {
+    "seed": [
+     503,
+     398
+    ],
+    "area": 4404,
+    "bbox": [
+     440,
+     398,
+     524,
+     513
+    ]
+   },
+   {
+    "seed": [
+     557,
+     413
+    ],
+    "area": 1673,
+    "bbox": [
+     557,
+     413,
+     640,
+     513
+    ]
+   }
+  ],
+  "06_frames/anim_17_facepalm/frame_03.png": [
+   {
+    "seed": [
+     471,
+     356
+    ],
+    "area": 1120,
+    "bbox": [
+     435,
+     356,
+     479,
+     429
+    ]
+   }
+  ],
+  "06_frames/anim_17_facepalm/frame_04.png": [
+   {
+    "seed": [
+     449,
+     401
+    ],
+    "area": 278,
+    "bbox": [
+     423,
+     401,
+     453,
+     453
+    ]
+   }
+  ],
+  "06_frames/anim_19_tertawa/frame_02.png": [
+   {
+    "seed": [
+     492,
+     390
+    ],
+    "area": 9911,
+    "bbox": [
+     393,
+     390,
+     515,
+     540
+    ]
+   }
+  ],
+  "06_frames/anim_19_tertawa/frame_03.png": [
+   {
+    "seed": [
+     507,
+     375
+    ],
+    "area": 13058,
+    "bbox": [
+     451,
+     375,
+     576,
+     531
+    ]
+   }
+  ],
+  "06_frames/anim_20_menangis/frame_02.png": [
+   {
+    "seed": [
+     638,
+     308
+    ],
+    "area": 4637,
+    "bbox": [
+     590,
+     308,
+     682,
+     408
+    ]
+   }
+  ],
+  "06_frames/anim_22_tepuk_tangan/frame_02.png": [
+   {
+    "seed": [
+     486,
+     403
+    ],
+    "area": 9797,
+    "bbox": [
+     412,
+     403,
+     530,
+     550
+    ]
+   },
+   {
+    "seed": [
+     550,
+     411
+    ],
+    "area": 6984,
+    "bbox": [
+     549,
+     411,
+     667,
+     550
+    ]
+   }
+  ],
+  "06_frames/anim_23_bangun_dari_jatuh/frame_01.png": [
+   {
+    "seed": [
+     764,
+     610
+    ],
+    "area": 175,
+    "bbox": [
+     746,
+     610,
+     774,
+     622
+    ]
+   }
+  ],
+  "06_frames/anim_23_bangun_dari_jatuh/frame_03.png": [
+   {
+    "seed": [
+     558,
+     619
+    ],
+    "area": 4674,
+    "bbox": [
+     463,
+     619,
+     558,
+     721
+    ]
+   },
+   {
+    "seed": [
+     568,
+     740
+    ],
+    "area": 884,
+    "bbox": [
+     567,
+     740,
+     591,
+     794
+    ]
+   },
+   {
+    "seed": [
+     588,
+     857
+    ],
+    "area": 660,
+    "bbox": [
+     579,
+     857,
+     613,
+     899
+    ]
+   }
+  ],
+  "06_frames/anim_24_berdiri_dari_duduk/frame_01.png": [
+   {
+    "seed": [
+     436,
+     512
+    ],
+    "area": 8403,
+    "bbox": [
+     436,
+     512,
+     591,
+     697
+    ]
+   },
+   {
+    "seed": [
+     465,
+     533
+    ],
+    "area": 1473,
+    "bbox": [
+     465,
+     533,
+     659,
+     698
+    ]
+   },
+   {
+    "seed": [
+     385,
+     547
+    ],
+    "area": 4785,
+    "bbox": [
+     385,
+     547,
+     449,
+     721
+    ]
+   },
+   {
+    "seed": [
+     598,
+     702
+    ],
+    "area": 256,
+    "bbox": [
+     563,
+     702,
+     638,
+     708
+    ]
+   }
+  ],
+  "06_frames/anim_24_berdiri_dari_duduk/frame_02.png": [
+   {
+    "seed": [
+     548,
+     493
+    ],
+    "area": 11267,
+    "bbox": [
+     485,
+     493,
+     627,
+     694
+    ]
+   },
+   {
+    "seed": [
+     568,
+     508
+    ],
+    "area": 1930,
+    "bbox": [
+     568,
+     508,
+     666,
+     687
+    ]
+   }
+  ],
+  "06_frames/anim_24_berdiri_dari_duduk/frame_03.png": [
+   {
+    "seed": [
+     609,
+     415
+    ],
+    "area": 10749,
+    "bbox": [
+     530,
+     415,
+     638,
+     663
+    ]
+   },
+   {
+    "seed": [
+     627,
+     443
+    ],
+    "area": 2198,
+    "bbox": [
+     622,
+     443,
+     674,
+     686
+    ]
+   },
+   {
+    "seed": [
+     567,
+     642
+    ],
+    "area": 1247,
+    "bbox": [
+     567,
+     642,
+     659,
+     728
+    ]
+   }
+  ],
+  "06_frames/anim_26_jalan_lesu/frame_02.png": [
+   {
+    "seed": [
+     506,
+     475
+    ],
+    "area": 5132,
+    "bbox": [
+     471,
+     475,
+     518,
+     713
+    ]
+   }
+  ],
+  "06_frames/anim_26_jalan_lesu/frame_03.png": [
+   {
+    "seed": [
+     498,
+     440
+    ],
+    "area": 4589,
+    "bbox": [
+     473,
+     440,
+     515,
+     696
+    ]
+   },
+   {
+    "seed": [
+     494,
+     711
+    ],
+    "area": 922,
+    "bbox": [
+     494,
+     711,
+     528,
+     799
+    ]
+   }
+  ],
+  "06_frames/anim_26_jalan_lesu/frame_06.png": [
+   {
+    "seed": [
+     506,
+     477
+    ],
+    "area": 5020,
+    "bbox": [
+     471,
+     477,
+     518,
+     713
+    ]
+   }
+  ],
+  "06_frames/anim_26_jalan_lesu/frame_07.png": [
+   {
+    "seed": [
+     498,
+     441
+    ],
+    "area": 4574,
+    "bbox": [
+     473,
+     441,
+     516,
+     694
+    ]
+   },
+   {
+    "seed": [
+     494,
+     710
+    ],
+    "area": 909,
+    "bbox": [
+     494,
+     710,
+     528,
+     799
+    ]
+   }
+  ],
+  "06_frames/anim_28_mengetik/frame_01.png": [
+   {
+    "seed": [
+     389,
+     419
+    ],
+    "area": 10123,
+    "bbox": [
+     389,
+     419,
+     688,
+     557
+    ]
+   },
+   {
+    "seed": [
+     368,
+     423
+    ],
+    "area": 30721,
+    "bbox": [
+     328,
+     423,
+     576,
+     689
+    ]
+   },
+   {
+    "seed": [
+     256,
+     595
+    ],
+    "area": 1279,
+    "bbox": [
+     247,
+     595,
+     273,
+     715
+    ]
+   },
+   {
+    "seed": [
+     496,
+     705
+    ],
+    "area": 437,
+    "bbox": [
+     496,
+     705,
+     544,
+     725
+    ]
+   },
+   {
+    "seed": [
+     500,
+     732
+    ],
+    "area": 3001,
+    "bbox": [
+     492,
+     732,
+     527,
+     891
+    ]
+   },
+   {
+    "seed": [
+     544,
+     772
+    ],
+    "area": 2383,
+    "bbox": [
+     516,
+     772,
+     544,
+     938
+    ]
+   },
+   {
+    "seed": [
+     270,
+     780
+    ],
+    "area": 723,
+    "bbox": [
+     260,
+     780,
+     277,
+     853
+    ]
+   },
+   {
+    "seed": [
+     312,
+     781
+    ],
+    "area": 9611,
+    "bbox": [
+     302,
+     781,
+     442,
+     853
+    ]
+   }
+  ],
+  "06_frames/anim_28_mengetik/frame_02.png": [
+   {
+    "seed": [
+     389,
+     419
+    ],
+    "area": 4784,
+    "bbox": [
+     389,
+     419,
+     587,
+     557
+    ]
+   },
+   {
+    "seed": [
+     368,
+     424
+    ],
+    "area": 31121,
+    "bbox": [
+     328,
+     424,
+     576,
+     689
+    ]
+   },
+   {
+    "seed": [
+     256,
+     595
+    ],
+    "area": 1269,
+    "bbox": [
+     247,
+     595,
+     272,
+     716
+    ]
+   },
+   {
+    "seed": [
+     496,
+     705
+    ],
+    "area": 432,
+    "bbox": [
+     496,
+     705,
+     543,
+     725
+    ]
+   },
+   {
+    "seed": [
+     499,
+     733
+    ],
+    "area": 3037,
+    "bbox": [
+     492,
+     733,
+     527,
+     892
+    ]
+   },
+   {
+    "seed": [
+     544,
+     769
+    ],
+    "area": 2449,
+    "bbox": [
+     515,
+     769,
+     544,
+     937
+    ]
+   },
+   {
+    "seed": [
+     269,
+     780
+    ],
+    "area": 715,
+    "bbox": [
+     259,
+     780,
+     277,
+     853
+    ]
+   },
+   {
+    "seed": [
+     312,
+     781
+    ],
+    "area": 9615,
+    "bbox": [
+     301,
+     781,
+     441,
+     853
+    ]
+   }
+  ],
+  "06_frames/anim_29_makan/frame_01.png": [
+   {
+    "seed": [
+     375,
+     443
+    ],
+    "area": 54579,
+    "bbox": [
+     337,
+     443,
+     658,
+     941
+    ]
+   }
+  ],
+  "06_frames/anim_29_makan/frame_03.png": [
+   {
+    "seed": [
+     593,
+     320
+    ],
+    "area": 15232,
+    "bbox": [
+     411,
+     320,
+     602,
+     488
+    ]
+   }
+  ],
+  "06_frames/anim_adik_01_mulut/frame_01.png": [
+   {
+    "seed": [
+     549,
+     164
+    ],
+    "area": 719,
+    "bbox": [
+     535,
+     164,
+     573,
+     188
+    ]
+   }
+  ],
+  "06_frames/anim_adik_01_mulut/frame_02.png": [
+   {
+    "seed": [
+     549,
+     164
+    ],
+    "area": 709,
+    "bbox": [
+     535,
+     164,
+     573,
+     188
+    ]
+   }
+  ],
+  "06_frames/anim_adik_01_mulut/frame_03.png": [
+   {
+    "seed": [
+     549,
+     164
+    ],
+    "area": 720,
+    "bbox": [
+     535,
+     164,
+     573,
+     188
+    ]
+   }
+  ],
+  "06_frames/anim_adik_01_mulut/frame_04.png": [
+   {
+    "seed": [
+     549,
+     164
+    ],
+    "area": 706,
+    "bbox": [
+     535,
+     164,
+     572,
+     188
+    ]
+   }
+  ],
+  "06_frames/anim_adik_01_mulut/frame_05.png": [
+   {
+    "seed": [
+     549,
+     164
+    ],
+    "area": 717,
+    "bbox": [
+     535,
+     164,
+     573,
+     188
+    ]
+   }
+  ],
+  "06_frames/anim_adik_01_mulut/frame_06.png": [
+   {
+    "seed": [
+     549,
+     164
+    ],
+    "area": 708,
+    "bbox": [
+     535,
+     164,
+     573,
+     188
+    ]
+   }
+  ],
+  "06_frames/anim_adik_02_kedip/frame_01.png": [
+   {
+    "seed": [
+     563,
+     118
+    ],
+    "area": 1530,
+    "bbox": [
+     532,
+     118,
+     585,
+     156
+    ]
+   }
+  ],
+  "06_frames/anim_adik_02_kedip/frame_02.png": [
+   {
+    "seed": [
+     563,
+     118
+    ],
+    "area": 1540,
+    "bbox": [
+     532,
+     118,
+     586,
+     156
+    ]
+   }
+  ],
+  "06_frames/anim_adik_02_kedip/frame_03.png": [
+   {
+    "seed": [
+     564,
+     118
+    ],
+    "area": 1533,
+    "bbox": [
+     532,
+     118,
+     586,
+     156
+    ]
+   }
+  ],
+  "06_frames/anim_adik_03_jalan/frame_03.png": [
+   {
+    "seed": [
+     459,
+     759
+    ],
+    "area": 322,
+    "bbox": [
+     458,
+     759,
+     514,
+     797
+    ]
+   }
+  ],
+  "06_frames/anim_adik_03_jalan/frame_07.png": [
+   {
+    "seed": [
+     467,
+     760
+    ],
+    "area": 278,
+    "bbox": [
+     466,
+     760,
+     521,
+     797
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_01.png": [
+   {
+    "seed": [
+     603,
+     183
+    ],
+    "area": 227,
+    "bbox": [
+     600,
+     183,
+     622,
+     196
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_02.png": [
+   {
+    "seed": [
+     619,
+     251
+    ],
+    "area": 232,
+    "bbox": [
+     613,
+     251,
+     636,
+     264
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_03.png": [
+   {
+    "seed": [
+     591,
+     173
+    ],
+    "area": 245,
+    "bbox": [
+     587,
+     173,
+     609,
+     187
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_04.png": [
+   {
+    "seed": [
+     596,
+     145
+    ],
+    "area": 244,
+    "bbox": [
+     592,
+     145,
+     615,
+     158
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_05.png": [
+   {
+    "seed": [
+     603,
+     183
+    ],
+    "area": 227,
+    "bbox": [
+     600,
+     183,
+     622,
+     196
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_06.png": [
+   {
+    "seed": [
+     616,
+     252
+    ],
+    "area": 227,
+    "bbox": [
+     613,
+     252,
+     636,
+     264
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_07.png": [
+   {
+    "seed": [
+     594,
+     172
+    ],
+    "area": 243,
+    "bbox": [
+     588,
+     172,
+     611,
+     186
+    ]
+   }
+  ],
+  "06_frames/anim_adik_04_lari/frame_08.png": [
+   {
+    "seed": [
+     597,
+     144
+    ],
+    "area": 247,
+    "bbox": [
+     592,
+     144,
+     615,
+     158
+    ]
+   }
+  ],
+  "06_frames/anim_adik_05_bicara_gestur/frame_01.png": [
+   {
+    "seed": [
+     533,
+     151
+    ],
+    "area": 201,
+    "bbox": [
+     529,
+     151,
+     549,
+     163
+    ]
+   }
+  ],
+  "06_frames/anim_adik_05_bicara_gestur/frame_02.png": [
+   {
+    "seed": [
+     555,
+     151
+    ],
+    "area": 201,
+    "bbox": [
+     552,
+     151,
+     572,
+     163
+    ]
+   }
+  ],
+  "06_frames/anim_adik_05_bicara_gestur/frame_03.png": [
+   {
+    "seed": [
+     593,
+     151
+    ],
+    "area": 201,
+    "bbox": [
+     590,
+     151,
+     610,
+     163
+    ]
+   }
+  ],
+  "06_frames/anim_adik_05_bicara_gestur/frame_04.png": [
+   {
+    "seed": [
+     533,
+     151
+    ],
+    "area": 201,
+    "bbox": [
+     529,
+     151,
+     549,
+     163
+    ]
+   }
+  ],
+  "06_frames/anim_adik_05_bicara_gestur/frame_05.png": [
+   {
+    "seed": [
+     539,
+     151
+    ],
+    "area": 201,
+    "bbox": [
+     536,
+     151,
+     556,
+     163
+    ]
+   },
+   {
+    "seed": [
+     428,
+     570
+    ],
+    "area": 465,
+    "bbox": [
+     395,
+     570,
+     444,
+     622
+    ]
+   }
+  ],
+  "06_frames/anim_adik_05_bicara_gestur/frame_06.png": [
+   {
+    "seed": [
+     556,
+     151
+    ],
+    "area": 201,
+    "bbox": [
+     552,
+     151,
+     572,
+     163
+    ]
+   }
+  ],
+  "06_frames/anim_adik_06_melambai/frame_01.png": [
+   {
+    "seed": [
+     527,
+     151
+    ],
+    "area": 282,
+    "bbox": [
+     521,
+     151,
+     544,
+     166
+    ]
+   }
+  ],
+  "06_frames/anim_adik_06_melambai/frame_02.png": [
+   {
+    "seed": [
+     497,
+     151
+    ],
+    "area": 285,
+    "bbox": [
+     491,
+     151,
+     514,
+     166
+    ]
+   }
+  ],
+  "06_frames/anim_adik_06_melambai/frame_03.png": [
+   {
+    "seed": [
+     491,
+     151
+    ],
+    "area": 282,
+    "bbox": [
+     486,
+     151,
+     508,
+     166
+    ]
+   }
+  ],
+  "06_frames/anim_adik_06_melambai/frame_04.png": [
+   {
+    "seed": [
+     494,
+     151
+    ],
+    "area": 286,
+    "bbox": [
+     488,
+     151,
+     511,
+     166
+    ]
+   }
+  ],
+  "06_frames/anim_adik_06_melambai/frame_05.png": [
+   {
+    "seed": [
+     489,
+     151
+    ],
+    "area": 287,
+    "bbox": [
+     483,
+     151,
+     506,
+     166
+    ]
+   }
+  ],
+  "06_frames/anim_adik_06_melambai/frame_06.png": [
+   {
+    "seed": [
+     494,
+     151
+    ],
+    "area": 283,
+    "bbox": [
+     488,
+     151,
+     511,
+     166
+    ]
+   }
+  ],
+  "06_frames/anim_adik_07_balik_badan/frame_01.png": [
+   {
+    "seed": [
+     548,
+     161
+    ],
+    "area": 601,
+    "bbox": [
+     533,
+     161,
+     569,
+     182
+    ]
+   }
+  ],
+  "06_frames/anim_adik_07_balik_badan/frame_02.png": [
+   {
+    "seed": [
+     548,
+     161
+    ],
+    "area": 592,
+    "bbox": [
+     539,
+     161,
+     575,
+     182
+    ]
+   }
+  ],
+  "06_frames/anim_adik_07_balik_badan/frame_03.png": [
+   {
+    "seed": [
+     549,
+     159
+    ],
+    "area": 599,
+    "bbox": [
+     536,
+     159,
+     572,
+     181
+    ]
+   }
+  ],
+  "06_frames/anim_adik_07_balik_badan/frame_04.png": [
+   {
+    "seed": [
+     530,
+     160
+    ],
+    "area": 584,
+    "bbox": [
+     518,
+     160,
+     554,
+     181
+    ]
+   }
+  ],
+  "06_frames/anim_adik_07_balik_badan/frame_05.png": [
+   {
+    "seed": [
+     520,
+     161
+    ],
+    "area": 601,
+    "bbox": [
+     509,
+     161,
+     545,
+     182
+    ]
+   }
+  ],
+  "06_frames/anim_adik_08_kaget/frame_01.png": [
+   {
+    "seed": [
+     544,
+     229
+    ],
+    "area": 243,
+    "bbox": [
+     530,
+     229,
+     555,
+     241
+    ]
+   }
+  ],
+  "06_frames/anim_adik_08_kaget/frame_02.png": [
+   {
+    "seed": [
+     565,
+     264
+    ],
+    "area": 239,
+    "bbox": [
+     551,
+     264,
+     576,
+     276
+    ]
+   }
+  ],
+  "06_frames/anim_adik_08_kaget/frame_03.png": [
+   {
+    "seed": [
+     546,
+     145
+    ],
+    "area": 241,
+    "bbox": [
+     531,
+     145,
+     556,
+     157
+    ]
+   }
+  ],
+  "06_frames/anim_adik_08_kaget/frame_04.png": [
+   {
+    "seed": [
+     545,
+     300
+    ],
+    "area": 239,
+    "bbox": [
+     531,
+     300,
+     555,
+     312
+    ]
+   }
+  ],
+  "06_frames/anim_adik_08_kaget/frame_05.png": [
+   {
+    "seed": [
+     547,
+     229
+    ],
+    "area": 233,
+    "bbox": [
+     531,
+     229,
+     556,
+     241
+    ]
+   }
+  ],
+  "06_frames/anim_adik_09_tertawa/frame_01.png": [
+   {
+    "seed": [
+     499,
+     157
+    ],
+    "area": 446,
+    "bbox": [
+     491,
+     157,
+     522,
+     175
+    ]
+   },
+   {
+    "seed": [
+     665,
+     614
+    ],
+    "area": 449,
+    "bbox": [
+     660,
+     614,
+     682,
+     650
+    ]
+   }
+  ],
+  "06_frames/anim_adik_09_tertawa/frame_02.png": [
+   {
+    "seed": [
+     596,
+     188
+    ],
+    "area": 452,
+    "bbox": [
+     589,
+     188,
+     618,
+     208
+    ]
+   }
+  ],
+  "06_frames/anim_adik_09_tertawa/frame_03.png": [
+   {
+    "seed": [
+     492,
+     152
+    ],
+    "area": 449,
+    "bbox": [
+     484,
+     152,
+     515,
+     170
+    ]
+   },
+   {
+    "seed": [
+     672,
+     606
+    ],
+    "area": 446,
+    "bbox": [
+     667,
+     606,
+     689,
+     642
+    ]
+   },
+   {
+    "seed": [
+     477,
+     640
+    ],
+    "area": 674,
+    "bbox": [
+     470,
+     640,
+     491,
+     679
+    ]
+   }
+  ],
+  "06_frames/anim_adik_09_tertawa/frame_04.png": [
+   {
+    "seed": [
+     601,
+     190
+    ],
+    "area": 446,
+    "bbox": [
+     594,
+     190,
+     622,
+     210
+    ]
+   },
+   {
+    "seed": [
+     393,
+     629
+    ],
+    "area": 171,
+    "bbox": [
+     380,
+     629,
+     394,
+     657
+    ]
+   }
+  ],
+  "06_frames/anim_adik_10_menangis/frame_01.png": [
+   {
+    "seed": [
+     571,
+     171
+    ],
+    "area": 213,
+    "bbox": [
+     558,
+     171,
+     591,
+     183
+    ]
+   }
+  ],
+  "06_frames/anim_adik_10_menangis/frame_02.png": [
+   {
+    "seed": [
+     526,
+     149
+    ],
+    "area": 478,
+    "bbox": [
+     517,
+     149,
+     556,
+     164
+    ]
+   }
+  ],
+  "06_frames/anim_adik_10_menangis/frame_03.png": [
+   {
+    "seed": [
+     534,
+     164
+    ],
+    "area": 277,
+    "bbox": [
+     523,
+     164,
+     559,
+     174
+    ]
+   }
+  ],
+  "06_frames/anim_adik_10_menangis/frame_04.png": [
+   {
+    "seed": [
+     538,
+     147
+    ],
+    "area": 489,
+    "bbox": [
+     523,
+     147,
+     562,
+     163
+    ]
+   }
+  ],
+  "06_frames/anim_adik_11_lompat_senang/frame_01.png": [
+   {
+    "seed": [
+     552,
+     343
+    ],
+    "area": 284,
+    "bbox": [
+     543,
+     343,
+     568,
+     357
+    ]
+   }
+  ],
+  "06_frames/anim_adik_11_lompat_senang/frame_02.png": [
+   {
+    "seed": [
+     538,
+     242
+    ],
+    "area": 289,
+    "bbox": [
+     530,
+     242,
+     555,
+     256
+    ]
+   }
+  ],
+  "06_frames/anim_adik_11_lompat_senang/frame_03.png": [
+   {
+    "seed": [
+     526,
+     143
+    ],
+    "area": 284,
+    "bbox": [
+     521,
+     143,
+     546,
+     157
+    ]
+   }
+  ],
+  "06_frames/anim_adik_11_lompat_senang/frame_04.png": [
+   {
+    "seed": [
+     537,
+     246
+    ],
+    "area": 282,
+    "bbox": [
+     529,
+     246,
+     553,
+     261
+    ]
+   }
+  ],
+  "06_frames/anim_adik_11_lompat_senang/frame_05.png": [
+   {
+    "seed": [
+     532,
+     348
+    ],
+    "area": 292,
+    "bbox": [
+     526,
+     348,
+     551,
+     362
+    ]
+   }
+  ],
+  "06_frames/anim_adik_12_ngemil/frame_01.png": [
+   {
+    "seed": [
+     541,
+     154
+    ],
+    "area": 432,
+    "bbox": [
+     536,
+     154,
+     562,
+     174
+    ]
+   },
+   {
+    "seed": [
+     391,
+     657
+    ],
+    "area": 731,
+    "bbox": [
+     377,
+     657,
+     400,
+     706
+    ]
+   }
+  ],
+  "06_frames/anim_adik_12_ngemil/frame_02.png": [
+   {
+    "seed": [
+     546,
+     150
+    ],
+    "area": 437,
+    "bbox": [
+     535,
+     150,
+     561,
+     171
+    ]
+   },
+   {
+    "seed": [
+     659,
+     550
+    ],
+    "area": 1214,
+    "bbox": [
+     637,
+     550,
+     709,
+     620
+    ]
+   },
+   {
+    "seed": [
+     388,
+     657
+    ],
+    "area": 609,
+    "bbox": [
+     374,
+     657,
+     394,
+     706
+    ]
+   }
+  ],
+  "06_frames/anim_adik_12_ngemil/frame_03.png": [
+   {
+    "seed": [
+     546,
+     150
+    ],
+    "area": 435,
+    "bbox": [
+     536,
+     150,
+     562,
+     171
+    ]
+   },
+   {
+    "seed": [
+     388,
+     657
+    ],
+    "area": 544,
+    "bbox": [
+     373,
+     657,
+     392,
+     705
+    ]
+   },
+   {
+    "seed": [
+     670,
+     665
+    ],
+    "area": 1120,
+    "bbox": [
+     646,
+     665,
+     681,
+     713
+    ]
+   }
+  ],
+  "06_frames/anim_adik_13_tantrum/frame_01.png": [
+   {
+    "seed": [
+     33,
+     354
+    ],
+    "area": 868,
+    "bbox": [
+     16,
+     354,
+     55,
+     382
+    ]
+   }
+  ],
+  "06_frames/anim_adik_13_tantrum/frame_02.png": [
+   {
+    "seed": [
+     29,
+     354
+    ],
+    "area": 857,
+    "bbox": [
+     11,
+     354,
+     50,
+     382
+    ]
+   }
+  ],
+  "06_frames/anim_adik_13_tantrum/frame_03.png": [
+   {
+    "seed": [
+     607,
+     334
+    ],
+    "area": 301,
+    "bbox": [
+     546,
+     334,
+     609,
+     368
+    ]
+   },
+   {
+    "seed": [
+     31,
+     354
+    ],
+    "area": 871,
+    "bbox": [
+     13,
+     354,
+     52,
+     382
+    ]
+   }
+  ],
+  "06_frames/anim_adik_13_tantrum/frame_04.png": [
+   {
+    "seed": [
+     51,
+     353
+    ],
+    "area": 887,
+    "bbox": [
+     27,
+     353,
+     67,
+     382
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_09_tertawa/frame_01.png": [
+   {
+    "seed": [
+     644,
+     435
+    ],
+    "area": 1503,
+    "bbox": [
+     644,
+     435,
+     698,
+     520
+    ]
+   },
+   {
+    "seed": [
+     477,
+     457
+    ],
+    "area": 2216,
+    "bbox": [
+     443,
+     457,
+     477,
+     557
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_09_tertawa/frame_02.png": [
+   {
+    "seed": [
+     431,
+     458
+    ],
+    "area": 978,
+    "bbox": [
+     393,
+     458,
+     431,
+     534
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_09_tertawa/frame_03.png": [
+   {
+    "seed": [
+     433,
+     457
+    ],
+    "area": 1481,
+    "bbox": [
+     402,
+     457,
+     433,
+     535
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_09_tertawa/frame_04.png": [
+   {
+    "seed": [
+     434,
+     454
+    ],
+    "area": 1141,
+    "bbox": [
+     391,
+     454,
+     434,
+     535
+    ]
+   },
+   {
+    "seed": [
+     603,
+     480
+    ],
+    "area": 1278,
+    "bbox": [
+     601,
+     480,
+     627,
+     586
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_12_makan_lahap/frame_01.png": [
+   {
+    "seed": [
+     451,
+     454
+    ],
+    "area": 2894,
+    "bbox": [
+     354,
+     454,
+     462,
+     561
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_12_makan_lahap/frame_02.png": [
+   {
+    "seed": [
+     406,
+     475
+    ],
+    "area": 2288,
+    "bbox": [
+     359,
+     475,
+     438,
+     549
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_12_makan_lahap/frame_04.png": [
+   {
+    "seed": [
+     637,
+     505
+    ],
+    "area": 2584,
+    "bbox": [
+     637,
+     505,
+     692,
+     611
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_13_mind_blown/frame_03.png": [
+   {
+    "seed": [
+     658,
+     528
+    ],
+    "area": 3075,
+    "bbox": [
+     602,
+     528,
+     691,
+     601
+    ]
+   },
+   {
+    "seed": [
+     429,
+     529
+    ],
+    "area": 3063,
+    "bbox": [
+     396,
+     529,
+     486,
+     601
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_13_mind_blown/frame_04.png": [
+   {
+    "seed": [
+     429,
+     529
+    ],
+    "area": 3115,
+    "bbox": [
+     396,
+     529,
+     486,
+     601
+    ]
+   },
+   {
+    "seed": [
+     658,
+     529
+    ],
+    "area": 3086,
+    "bbox": [
+     602,
+     529,
+     691,
+     601
+    ]
+   }
+  ],
+  "06_frames/anim_bimo_13_mind_blown/frame_05.png": [
+   {
+    "seed": [
+     618,
+     248
+    ],
+    "area": 584,
+    "bbox": [
+     605,
+     248,
+     632,
+     320
+    ]
+   },
+   {
+    "seed": [
+     516,
+     274
+    ],
+    "area": 317,
+    "bbox": [
+     507,
+     274,
+     523,
+     324
+    ]
+   }
+  ],
+  "06_frames/anim_mira_05_bicara_gestur/frame_02.png": [
+   {
+    "seed": [
+     449,
+     461
+    ],
+    "area": 816,
+    "bbox": [
+     426,
+     461,
+     455,
+     515
+    ]
+   }
+  ],
+  "06_frames/anim_mira_07_balik_badan/frame_04.png": [
+   {
+    "seed": [
+     441,
+     492
+    ],
+    "area": 1186,
+    "bbox": [
+     432,
+     492,
+     448,
+     610
+    ]
+   }
+  ],
+  "06_frames/anim_mira_09_tertawa/frame_01.png": [
+   {
+    "seed": [
+     637,
+     416
+    ],
+    "area": 1620,
+    "bbox": [
+     637,
+     416,
+     685,
+     500
+    ]
+   },
+   {
+    "seed": [
+     435,
+     467
+    ],
+    "area": 2455,
+    "bbox": [
+     417,
+     467,
+     464,
+     542
+    ]
+   }
+  ],
+  "06_frames/anim_mira_09_tertawa/frame_02.png": [
+   {
+    "seed": [
+     441,
+     456
+    ],
+    "area": 1455,
+    "bbox": [
+     397,
+     456,
+     441,
+     542
+    ]
+   },
+   {
+    "seed": [
+     644,
+     466
+    ],
+    "area": 2486,
+    "bbox": [
+     625,
+     466,
+     667,
+     566
+    ]
+   }
+  ],
+  "06_frames/anim_mira_09_tertawa/frame_03.png": [
+   {
+    "seed": [
+     438,
+     407
+    ],
+    "area": 1689,
+    "bbox": [
+     389,
+     407,
+     439,
+     492
+    ]
+   },
+   {
+    "seed": [
+     642,
+     460
+    ],
+    "area": 2571,
+    "bbox": [
+     610,
+     460,
+     659,
+     536
+    ]
+   }
+  ],
+  "06_frames/anim_mira_09_tertawa/frame_04.png": [
+   {
+    "seed": [
+     647,
+     463
+    ],
+    "area": 1336,
+    "bbox": [
+     647,
+     463,
+     691,
+     546
+    ]
+   },
+   {
+    "seed": [
+     443,
+     485
+    ],
+    "area": 2387,
+    "bbox": [
+     423,
+     485,
+     465,
+     580
+    ]
+   }
+  ],
+  "06_frames/anim_mira_10_berpikir/frame_02.png": [
+   {
+    "seed": [
+     647,
+     474
+    ],
+    "area": 587,
+    "bbox": [
+     643,
+     474,
+     667,
+     530
+    ]
+   }
+  ],
+  "06_frames/anim_mira_10_berpikir/frame_03.png": [
+   {
+    "seed": [
+     634,
+     427
+    ],
+    "area": 322,
+    "bbox": [
+     632,
+     427,
+     667,
+     486
+    ]
+   }
+  ],
+  "06_frames/anim_mira_10_berpikir/frame_04.png": [
+   {
+    "seed": [
+     640,
+     421
+    ],
+    "area": 580,
+    "bbox": [
+     633,
+     421,
+     671,
+     484
+    ]
+   }
+  ],
+  "06_frames/anim_mira_11_tepuk_tangan/frame_01.png": [
+   {
+    "seed": [
+     438,
+     449
+    ],
+    "area": 1989,
+    "bbox": [
+     399,
+     449,
+     438,
+     552
+    ]
+   },
+   {
+    "seed": [
+     640,
+     450
+    ],
+    "area": 1986,
+    "bbox": [
+     640,
+     450,
+     679,
+     552
+    ]
+   }
+  ],
+  "06_frames/anim_mira_11_tepuk_tangan/frame_02.png": [
+   {
+    "seed": [
+     439,
+     452
+    ],
+    "area": 1638,
+    "bbox": [
+     406,
+     452,
+     439,
+     549
+    ]
+   },
+   {
+    "seed": [
+     641,
+     453
+    ],
+    "area": 1619,
+    "bbox": [
+     641,
+     453,
+     674,
+     549
+    ]
+   }
+  ],
+  "06_frames/anim_mira_11_tepuk_tangan/frame_03.png": [
+   {
+    "seed": [
+     439,
+     448
+    ],
+    "area": 2006,
+    "bbox": [
+     399,
+     448,
+     439,
+     552
+    ]
+   },
+   {
+    "seed": [
+     640,
+     449
+    ],
+    "area": 1996,
+    "bbox": [
+     640,
+     449,
+     679,
+     552
+    ]
+   }
+  ],
+  "06_frames/anim_mira_14_baca_buku/frame_01.png": [
+   {
+    "seed": [
+     437,
+     427
+    ],
+    "area": 2318,
+    "bbox": [
+     376,
+     427,
+     437,
+     540
+    ]
+   },
+   {
+    "seed": [
+     642,
+     428
+    ],
+    "area": 2311,
+    "bbox": [
+     642,
+     428,
+     702,
+     540
+    ]
+   }
+  ],
+  "06_frames/anim_mira_14_baca_buku/frame_02.png": [
+   {
+    "seed": [
+     436,
+     427
+    ],
+    "area": 2324,
+    "bbox": [
+     376,
+     427,
+     436,
+     540
+    ]
+   },
+   {
+    "seed": [
+     641,
+     427
+    ],
+    "area": 2331,
+    "bbox": [
+     641,
+     427,
+     702,
+     540
+    ]
+   }
+  ],
+  "06_frames/anim_mira_14_baca_buku/frame_03.png": [
+   {
+    "seed": [
+     437,
+     427
+    ],
+    "area": 2343,
+    "bbox": [
+     376,
+     427,
+     437,
+     540
+    ]
+   },
+   {
+    "seed": [
+     647,
+     435
+    ],
+    "area": 1437,
+    "bbox": [
+     642,
+     435,
+     703,
+     513
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_01.png": [
+   {
+    "seed": [
+     631,
+     203
+    ],
+    "area": 309,
+    "bbox": [
+     628,
+     203,
+     638,
+     249
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_02.png": [
+   {
+    "seed": [
+     658,
+     240
+    ],
+    "area": 303,
+    "bbox": [
+     656,
+     240,
+     665,
+     285
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_03.png": [
+   {
+    "seed": [
+     639,
+     206
+    ],
+    "area": 305,
+    "bbox": [
+     636,
+     206,
+     645,
+     252
+    ]
+   },
+   {
+    "seed": [
+     548,
+     735
+    ],
+    "area": 314,
+    "bbox": [
+     548,
+     735,
+     563,
+     783
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_04.png": [
+   {
+    "seed": [
+     635,
+     180
+    ],
+    "area": 305,
+    "bbox": [
+     632,
+     180,
+     641,
+     225
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_05.png": [
+   {
+    "seed": [
+     635,
+     203
+    ],
+    "area": 302,
+    "bbox": [
+     632,
+     203,
+     641,
+     249
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_06.png": [
+   {
+    "seed": [
+     657,
+     240
+    ],
+    "area": 291,
+    "bbox": [
+     654,
+     240,
+     663,
+     285
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_07.png": [
+   {
+    "seed": [
+     638,
+     207
+    ],
+    "area": 304,
+    "bbox": [
+     636,
+     207,
+     645,
+     252
+    ]
+   },
+   {
+    "seed": [
+     548,
+     730
+    ],
+    "area": 458,
+    "bbox": [
+     548,
+     730,
+     566,
+     785
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_03_jalan/frame_08.png": [
+   {
+    "seed": [
+     633,
+     181
+    ],
+    "area": 300,
+    "bbox": [
+     631,
+     181,
+     640,
+     226
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_01.png": [
+   {
+    "seed": [
+     661,
+     171
+    ],
+    "area": 180,
+    "bbox": [
+     652,
+     171,
+     683,
+     181
+    ]
+   },
+   {
+    "seed": [
+     743,
+     259
+    ],
+    "area": 312,
+    "bbox": [
+     741,
+     259,
+     750,
+     306
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_02.png": [
+   {
+    "seed": [
+     731,
+     323
+    ],
+    "area": 317,
+    "bbox": [
+     729,
+     323,
+     738,
+     371
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_03.png": [
+   {
+    "seed": [
+     728,
+     260
+    ],
+    "area": 311,
+    "bbox": [
+     727,
+     260,
+     735,
+     307
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_04.png": [
+   {
+    "seed": [
+     666,
+     117
+    ],
+    "area": 171,
+    "bbox": [
+     655,
+     117,
+     686,
+     126
+    ]
+   },
+   {
+    "seed": [
+     745,
+     204
+    ],
+    "area": 310,
+    "bbox": [
+     743,
+     204,
+     752,
+     252
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_05.png": [
+   {
+    "seed": [
+     742,
+     259
+    ],
+    "area": 305,
+    "bbox": [
+     740,
+     259,
+     749,
+     306
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_06.png": [
+   {
+    "seed": [
+     733,
+     323
+    ],
+    "area": 302,
+    "bbox": [
+     731,
+     323,
+     739,
+     371
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_07.png": [
+   {
+    "seed": [
+     730,
+     260
+    ],
+    "area": 289,
+    "bbox": [
+     728,
+     260,
+     736,
+     306
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_04_lari/frame_08.png": [
+   {
+    "seed": [
+     744,
+     205
+    ],
+    "area": 299,
+    "bbox": [
+     743,
+     205,
+     751,
+     252
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_07_balik_badan/frame_05.png": [
+   {
+    "seed": [
+     523,
+     109
+    ],
+    "area": 334,
+    "bbox": [
+     483,
+     109,
+     581,
+     126
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_09_tertawa/frame_02.png": [
+   {
+    "seed": [
+     508,
+     391
+    ],
+    "area": 9365,
+    "bbox": [
+     393,
+     391,
+     518,
+     547
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_09_tertawa/frame_04.png": [
+   {
+    "seed": [
+     505,
+     394
+    ],
+    "area": 9116,
+    "bbox": [
+     391,
+     394,
+     514,
+     549
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_10_tangan_bersilang/frame_03.png": [
+   {
+    "seed": [
+     524,
+     354
+    ],
+    "area": 2526,
+    "bbox": [
+     457,
+     354,
+     526,
+     436
+    ]
+   },
+   {
+    "seed": [
+     554,
+     355
+    ],
+    "area": 2496,
+    "bbox": [
+     553,
+     355,
+     620,
+     434
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_11_berpikir/frame_03.png": [
+   {
+    "seed": [
+     501,
+     335
+    ],
+    "area": 2504,
+    "bbox": [
+     449,
+     335,
+     530,
+     438
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_11_berpikir/frame_04.png": [
+   {
+    "seed": [
+     494,
+     325
+    ],
+    "area": 3796,
+    "bbox": [
+     443,
+     325,
+     534,
+     439
+    ]
+   }
+  ],
+  "06_frames/anim_pakbos_14_lihat_jam/frame_03.png": [
+   {
+    "seed": [
+     491,
+     392
+    ],
+    "area": 7616,
+    "bbox": [
+     410,
+     392,
+     491,
+     585
+    ]
+   }
+  ],
+  "06_frames/anim_emak_05_bicara_gestur/frame_05.png": [
+   {
+    "seed": [
+     453,
+     405
+    ],
+    "area": 621,
+    "bbox": [
+     398,
+     405,
+     458,
+     467
+    ]
+   }
+  ],
+  "06_frames/anim_emak_09_tertawa/frame_01.png": [
+   {
+    "seed": [
+     647,
+     435
+    ],
+    "area": 1487,
+    "bbox": [
+     647,
+     435,
+     694,
+     525
+    ]
+   },
+   {
+    "seed": [
+     460,
+     455
+    ],
+    "area": 3170,
+    "bbox": [
+     427,
+     455,
+     477,
+     558
+    ]
+   }
+  ],
+  "06_frames/anim_emak_09_tertawa/frame_02.png": [
+   {
+    "seed": [
+     421,
+     456
+    ],
+    "area": 1115,
+    "bbox": [
+     378,
+     456,
+     422,
+     528
+    ]
+   },
+   {
+    "seed": [
+     604,
+     496
+    ],
+    "area": 1992,
+    "bbox": [
+     575,
+     496,
+     615,
+     595
+    ]
+   }
+  ],
+  "06_frames/anim_emak_09_tertawa/frame_03.png": [
+   {
+    "seed": [
+     649,
+     420
+    ],
+    "area": 1534,
+    "bbox": [
+     649,
+     420,
+     700,
+     503
+    ]
+   },
+   {
+    "seed": [
+     463,
+     447
+    ],
+    "area": 2450,
+    "bbox": [
+     435,
+     447,
+     479,
+     535
+    ]
+   }
+  ],
+  "06_frames/anim_emak_09_tertawa/frame_04.png": [
+   {
+    "seed": [
+     421,
+     456
+    ],
+    "area": 1130,
+    "bbox": [
+     378,
+     456,
+     422,
+     528
+    ]
+   },
+   {
+    "seed": [
+     605,
+     498
+    ],
+    "area": 1968,
+    "bbox": [
+     576,
+     498,
+     615,
+     595
+    ]
+   }
+  ],
+  "06_frames/anim_emak_10_facepalm/frame_03.png": [
+   {
+    "seed": [
+     440,
+     369
+    ],
+    "area": 1589,
+    "bbox": [
+     403,
+     369,
+     456,
+     449
+    ]
+   }
+  ],
+  "06_frames/anim_emak_10_facepalm/frame_04.png": [
+   {
+    "seed": [
+     460,
+     387
+    ],
+    "area": 1492,
+    "bbox": [
+     432,
+     387,
+     476,
+     474
+    ]
+   }
+  ],
+  "06_frames/anim_emak_11_tangan_pinggang/frame_03.png": [
+   {
+    "seed": [
+     444,
+     411
+    ],
+    "area": 5706,
+    "bbox": [
+     371,
+     411,
+     444,
+     561
+    ]
+   },
+   {
+    "seed": [
+     633,
+     411
+    ],
+    "area": 5676,
+    "bbox": [
+     633,
+     411,
+     706,
+     561
+    ]
+   }
+  ],
+  "06_frames/anim_emak_13_ngomel/frame_03.png": [
+   {
+    "seed": [
+     435,
+     413
+    ],
+    "area": 3373,
+    "bbox": [
+     384,
+     413,
+     439,
+     525
+    ]
+   }
+  ],
+  "06_frames/anim_emak_17_pukul_panci/frame_01.png": [
+   {
+    "seed": [
+     414,
+     426
+    ],
+    "area": 3576,
+    "bbox": [
+     341,
+     426,
+     415,
+     514
+    ]
+   },
+   {
+    "seed": [
+     381,
+     545
+    ],
+    "area": 778,
+    "bbox": [
+     365,
+     545,
+     388,
+     615
+    ]
+   }
+  ],
+  "06_frames/anim_emak_17_pukul_panci/frame_02.png": [
+   {
+    "seed": [
+     634,
+     424
+    ],
+    "area": 4048,
+    "bbox": [
+     634,
+     424,
+     706,
+     524
+    ]
+   },
+   {
+    "seed": [
+     448,
+     426
+    ],
+    "area": 3494,
+    "bbox": [
+     378,
+     426,
+     449,
+     514
+    ]
+   },
+   {
+    "seed": [
+     421,
+     545
+    ],
+    "area": 774,
+    "bbox": [
+     405,
+     545,
+     428,
+     615
+    ]
+   }
+  ],
+  "06_frames/anim_emak_17_pukul_panci/frame_03.png": [
+   {
+    "seed": [
+     385,
+     426
+    ],
+    "area": 3564,
+    "bbox": [
+     312,
+     426,
+     386,
+     514
+    ]
+   },
+   {
+    "seed": [
+     351,
+     545
+    ],
+    "area": 780,
+    "bbox": [
+     335,
+     545,
+     359,
+     615
+    ]
+   }
+  ],
+  "06_frames/anim_emak_04_lari/frame_02.png": [
+   {
+    "seed": [
+     578,
+     621
+    ],
+    "area": 2577,
+    "bbox": [
+     572,
+     621,
+     634,
+     712
+    ]
+   }
+  ],
+  "06_frames/anim_emak_04_lari/frame_06.png": [
+   {
+    "seed": [
+     578,
+     621
+    ],
+    "area": 2588,
+    "bbox": [
+     572,
+     621,
+     635,
+     713
+    ]
+   }
+  ],
+  "06_frames/anim_emak_14_lempar_sandal/frame_01.png": [
+   {
+    "seed": [
+     332,
+     494
+    ],
+    "area": 1662,
+    "bbox": [
+     310,
+     494,
+     332,
+     642
+    ]
+   }
+  ],
+  "06_frames/anim_emak_15_ambil_sandal/frame_03.png": [
+   {
+    "seed": [
+     476,
+     461
+    ],
+    "area": 3548,
+    "bbox": [
+     433,
+     461,
+     476,
+     656
+    ]
+   }
+  ],
+  "06_frames/anim_28_mengetik/frame_03.png": [
+   {
+    "seed": [
+     256,
+     595
+    ],
+    "area": 1273,
+    "bbox": [
+     247,
+     595,
+     273,
+     715
+    ]
+   },
+   {
+    "seed": [
+     496,
+     705
+    ],
+    "area": 434,
+    "bbox": [
+     496,
+     705,
+     544,
+     725
+    ]
+   },
+   {
+    "seed": [
+     499,
+     732
+    ],
+    "area": 3037,
+    "bbox": [
+     492,
+     732,
+     527,
+     891
+    ]
+   },
+   {
+    "seed": [
+     544,
+     771
+    ],
+    "area": 2394,
+    "bbox": [
+     516,
+     771,
+     544,
+     938
+    ]
+   },
+   {
+    "seed": [
+     269,
+     780
+    ],
+    "area": 714,
+    "bbox": [
+     259,
+     780,
+     277,
+     853
+    ]
+   },
+   {
+    "seed": [
+     312,
+     781
+    ],
+    "area": 9608,
+    "bbox": [
+     302,
+     781,
+     441,
+     853
+    ]
+   }
+  ],
+  "06_frames/anim_mira_04_lari/frame_01.png": [
+   {
+    "seed": [
+     744,
+     407
+    ],
+    "area": 3737,
+    "bbox": [
+     700,
+     407,
+     765,
+     492
+    ]
+   }
+  ],
+  "06_frames/anim_mira_04_lari/frame_04.png": [
+   {
+    "seed": [
+     738,
+     373
+    ],
+    "area": 3653,
+    "bbox": [
+     695,
+     373,
+     758,
+     456
+    ]
+   }
+  ],
+  "06_frames/anim_mira_04_lari/frame_05.png": [
+   {
+    "seed": [
+     742,
+     408
+    ],
+    "area": 3711,
+    "bbox": [
+     699,
+     408,
+     765,
+     491
+    ]
+   }
+  ],
+  "06_frames/anim_mira_04_lari/frame_08.png": [
+   {
+    "seed": [
+     737,
+     373
+    ],
+    "area": 3613,
+    "bbox": [
+     695,
+     373,
+     757,
+     456
+    ]
+   }
   ]
  },
  "special": {
@@ -1016,6 +4262,430 @@
   "06_frames/anim_09_mulut/frame_06.png",
   "06_frames/anim_10_kedip/frame_01.png",
   "06_frames/anim_10_kedip/frame_02.png",
-  "06_frames/anim_10_kedip/frame_03.png"
+  "06_frames/anim_10_kedip/frame_03.png",
+  "06_frames/anim_11_balik_badan/frame_01.png",
+  "06_frames/anim_11_balik_badan/frame_02.png",
+  "06_frames/anim_11_balik_badan/frame_03.png",
+  "06_frames/anim_11_balik_badan/frame_04.png",
+  "06_frames/anim_11_balik_badan/frame_05.png",
+  "06_frames/anim_12_kaget/frame_01.png",
+  "06_frames/anim_12_kaget/frame_02.png",
+  "06_frames/anim_12_kaget/frame_03.png",
+  "06_frames/anim_12_kaget/frame_04.png",
+  "06_frames/anim_12_kaget/frame_05.png",
+  "06_frames/anim_13_menunjuk/frame_01.png",
+  "06_frames/anim_13_menunjuk/frame_02.png",
+  "06_frames/anim_13_menunjuk/frame_03.png",
+  "06_frames/anim_13_menunjuk/frame_04.png",
+  "06_frames/anim_14_berpikir/frame_01.png",
+  "06_frames/anim_14_berpikir/frame_02.png",
+  "06_frames/anim_14_berpikir/frame_03.png",
+  "06_frames/anim_14_berpikir/frame_04.png",
+  "06_frames/anim_15_tangan_pinggang/frame_01.png",
+  "06_frames/anim_15_tangan_pinggang/frame_02.png",
+  "06_frames/anim_15_tangan_pinggang/frame_03.png",
+  "06_frames/anim_16_tangan_bersilang/frame_01.png",
+  "06_frames/anim_16_tangan_bersilang/frame_02.png",
+  "06_frames/anim_16_tangan_bersilang/frame_03.png",
+  "06_frames/anim_17_facepalm/frame_01.png",
+  "06_frames/anim_17_facepalm/frame_02.png",
+  "06_frames/anim_17_facepalm/frame_03.png",
+  "06_frames/anim_17_facepalm/frame_04.png",
+  "06_frames/anim_18_jempol/frame_01.png",
+  "06_frames/anim_18_jempol/frame_02.png",
+  "06_frames/anim_18_jempol/frame_03.png",
+  "06_frames/anim_19_tertawa/frame_01.png",
+  "06_frames/anim_19_tertawa/frame_02.png",
+  "06_frames/anim_19_tertawa/frame_03.png",
+  "06_frames/anim_19_tertawa/frame_04.png",
+  "06_frames/anim_20_menangis/frame_01.png",
+  "06_frames/anim_20_menangis/frame_02.png",
+  "06_frames/anim_20_menangis/frame_03.png",
+  "06_frames/anim_20_menangis/frame_04.png",
+  "06_frames/anim_21_marah_hentak/frame_01.png",
+  "06_frames/anim_21_marah_hentak/frame_02.png",
+  "06_frames/anim_21_marah_hentak/frame_03.png",
+  "06_frames/anim_21_marah_hentak/frame_04.png",
+  "06_frames/anim_22_tepuk_tangan/frame_01.png",
+  "06_frames/anim_22_tepuk_tangan/frame_02.png",
+  "06_frames/anim_22_tepuk_tangan/frame_03.png",
+  "06_frames/anim_23_bangun_dari_jatuh/frame_01.png",
+  "06_frames/anim_23_bangun_dari_jatuh/frame_02.png",
+  "06_frames/anim_23_bangun_dari_jatuh/frame_03.png",
+  "06_frames/anim_23_bangun_dari_jatuh/frame_04.png",
+  "06_frames/anim_23_bangun_dari_jatuh/frame_05.png",
+  "06_frames/anim_24_berdiri_dari_duduk/frame_01.png",
+  "06_frames/anim_24_berdiri_dari_duduk/frame_02.png",
+  "06_frames/anim_24_berdiri_dari_duduk/frame_03.png",
+  "06_frames/anim_24_berdiri_dari_duduk/frame_04.png",
+  "06_frames/anim_25_mengendap/frame_01.png",
+  "06_frames/anim_25_mengendap/frame_02.png",
+  "06_frames/anim_25_mengendap/frame_03.png",
+  "06_frames/anim_25_mengendap/frame_04.png",
+  "06_frames/anim_25_mengendap/frame_05.png",
+  "06_frames/anim_25_mengendap/frame_06.png",
+  "06_frames/anim_26_jalan_lesu/frame_01.png",
+  "06_frames/anim_26_jalan_lesu/frame_02.png",
+  "06_frames/anim_26_jalan_lesu/frame_03.png",
+  "06_frames/anim_26_jalan_lesu/frame_04.png",
+  "06_frames/anim_26_jalan_lesu/frame_05.png",
+  "06_frames/anim_26_jalan_lesu/frame_06.png",
+  "06_frames/anim_26_jalan_lesu/frame_07.png",
+  "06_frames/anim_26_jalan_lesu/frame_08.png",
+  "06_frames/anim_27_main_hp_scroll/frame_01.png",
+  "06_frames/anim_27_main_hp_scroll/frame_02.png",
+  "06_frames/anim_27_main_hp_scroll/frame_03.png",
+  "06_frames/anim_28_mengetik/frame_01.png",
+  "06_frames/anim_28_mengetik/frame_02.png",
+  "06_frames/anim_28_mengetik/frame_03.png",
+  "06_frames/anim_29_makan/frame_01.png",
+  "06_frames/anim_29_makan/frame_02.png",
+  "06_frames/anim_29_makan/frame_03.png",
+  "06_frames/anim_29_makan/frame_04.png",
+  "06_frames/anim_adik_01_mulut/frame_01.png",
+  "06_frames/anim_adik_01_mulut/frame_02.png",
+  "06_frames/anim_adik_01_mulut/frame_03.png",
+  "06_frames/anim_adik_01_mulut/frame_04.png",
+  "06_frames/anim_adik_01_mulut/frame_05.png",
+  "06_frames/anim_adik_01_mulut/frame_06.png",
+  "06_frames/anim_adik_02_kedip/frame_01.png",
+  "06_frames/anim_adik_02_kedip/frame_02.png",
+  "06_frames/anim_adik_02_kedip/frame_03.png",
+  "06_frames/anim_adik_03_jalan/frame_01.png",
+  "06_frames/anim_adik_03_jalan/frame_02.png",
+  "06_frames/anim_adik_03_jalan/frame_03.png",
+  "06_frames/anim_adik_03_jalan/frame_04.png",
+  "06_frames/anim_adik_03_jalan/frame_05.png",
+  "06_frames/anim_adik_03_jalan/frame_06.png",
+  "06_frames/anim_adik_03_jalan/frame_07.png",
+  "06_frames/anim_adik_03_jalan/frame_08.png",
+  "06_frames/anim_adik_04_lari/frame_01.png",
+  "06_frames/anim_adik_04_lari/frame_02.png",
+  "06_frames/anim_adik_04_lari/frame_03.png",
+  "06_frames/anim_adik_04_lari/frame_04.png",
+  "06_frames/anim_adik_04_lari/frame_05.png",
+  "06_frames/anim_adik_04_lari/frame_06.png",
+  "06_frames/anim_adik_04_lari/frame_07.png",
+  "06_frames/anim_adik_04_lari/frame_08.png",
+  "06_frames/anim_adik_05_bicara_gestur/frame_01.png",
+  "06_frames/anim_adik_05_bicara_gestur/frame_02.png",
+  "06_frames/anim_adik_05_bicara_gestur/frame_03.png",
+  "06_frames/anim_adik_05_bicara_gestur/frame_04.png",
+  "06_frames/anim_adik_05_bicara_gestur/frame_05.png",
+  "06_frames/anim_adik_05_bicara_gestur/frame_06.png",
+  "06_frames/anim_adik_06_melambai/frame_01.png",
+  "06_frames/anim_adik_06_melambai/frame_02.png",
+  "06_frames/anim_adik_06_melambai/frame_03.png",
+  "06_frames/anim_adik_06_melambai/frame_04.png",
+  "06_frames/anim_adik_06_melambai/frame_05.png",
+  "06_frames/anim_adik_06_melambai/frame_06.png",
+  "06_frames/anim_adik_07_balik_badan/frame_01.png",
+  "06_frames/anim_adik_07_balik_badan/frame_02.png",
+  "06_frames/anim_adik_07_balik_badan/frame_03.png",
+  "06_frames/anim_adik_07_balik_badan/frame_04.png",
+  "06_frames/anim_adik_07_balik_badan/frame_05.png",
+  "06_frames/anim_adik_08_kaget/frame_01.png",
+  "06_frames/anim_adik_08_kaget/frame_02.png",
+  "06_frames/anim_adik_08_kaget/frame_03.png",
+  "06_frames/anim_adik_08_kaget/frame_04.png",
+  "06_frames/anim_adik_08_kaget/frame_05.png",
+  "06_frames/anim_adik_09_tertawa/frame_01.png",
+  "06_frames/anim_adik_09_tertawa/frame_02.png",
+  "06_frames/anim_adik_09_tertawa/frame_03.png",
+  "06_frames/anim_adik_09_tertawa/frame_04.png",
+  "06_frames/anim_adik_10_menangis/frame_01.png",
+  "06_frames/anim_adik_10_menangis/frame_02.png",
+  "06_frames/anim_adik_10_menangis/frame_03.png",
+  "06_frames/anim_adik_10_menangis/frame_04.png",
+  "06_frames/anim_adik_11_lompat_senang/frame_01.png",
+  "06_frames/anim_adik_11_lompat_senang/frame_02.png",
+  "06_frames/anim_adik_11_lompat_senang/frame_03.png",
+  "06_frames/anim_adik_11_lompat_senang/frame_04.png",
+  "06_frames/anim_adik_11_lompat_senang/frame_05.png",
+  "06_frames/anim_adik_12_ngemil/frame_01.png",
+  "06_frames/anim_adik_12_ngemil/frame_02.png",
+  "06_frames/anim_adik_12_ngemil/frame_03.png",
+  "06_frames/anim_adik_13_tantrum/frame_01.png",
+  "06_frames/anim_adik_13_tantrum/frame_02.png",
+  "06_frames/anim_adik_13_tantrum/frame_03.png",
+  "06_frames/anim_adik_13_tantrum/frame_04.png",
+  "06_frames/anim_bimo_01_mulut/frame_01.png",
+  "06_frames/anim_bimo_01_mulut/frame_02.png",
+  "06_frames/anim_bimo_01_mulut/frame_03.png",
+  "06_frames/anim_bimo_01_mulut/frame_04.png",
+  "06_frames/anim_bimo_01_mulut/frame_05.png",
+  "06_frames/anim_bimo_01_mulut/frame_06.png",
+  "06_frames/anim_bimo_02_kedip/frame_01.png",
+  "06_frames/anim_bimo_02_kedip/frame_02.png",
+  "06_frames/anim_bimo_02_kedip/frame_03.png",
+  "06_frames/anim_bimo_03_jalan/frame_01.png",
+  "06_frames/anim_bimo_03_jalan/frame_02.png",
+  "06_frames/anim_bimo_03_jalan/frame_03.png",
+  "06_frames/anim_bimo_03_jalan/frame_04.png",
+  "06_frames/anim_bimo_03_jalan/frame_05.png",
+  "06_frames/anim_bimo_03_jalan/frame_06.png",
+  "06_frames/anim_bimo_03_jalan/frame_07.png",
+  "06_frames/anim_bimo_03_jalan/frame_08.png",
+  "06_frames/anim_bimo_04_lari/frame_01.png",
+  "06_frames/anim_bimo_04_lari/frame_02.png",
+  "06_frames/anim_bimo_04_lari/frame_03.png",
+  "06_frames/anim_bimo_04_lari/frame_04.png",
+  "06_frames/anim_bimo_04_lari/frame_05.png",
+  "06_frames/anim_bimo_04_lari/frame_06.png",
+  "06_frames/anim_bimo_04_lari/frame_07.png",
+  "06_frames/anim_bimo_04_lari/frame_08.png",
+  "06_frames/anim_bimo_05_bicara_gestur/frame_01.png",
+  "06_frames/anim_bimo_05_bicara_gestur/frame_02.png",
+  "06_frames/anim_bimo_05_bicara_gestur/frame_03.png",
+  "06_frames/anim_bimo_05_bicara_gestur/frame_04.png",
+  "06_frames/anim_bimo_05_bicara_gestur/frame_05.png",
+  "06_frames/anim_bimo_05_bicara_gestur/frame_06.png",
+  "06_frames/anim_bimo_06_melambai/frame_01.png",
+  "06_frames/anim_bimo_06_melambai/frame_02.png",
+  "06_frames/anim_bimo_06_melambai/frame_03.png",
+  "06_frames/anim_bimo_06_melambai/frame_04.png",
+  "06_frames/anim_bimo_06_melambai/frame_05.png",
+  "06_frames/anim_bimo_06_melambai/frame_06.png",
+  "06_frames/anim_bimo_07_balik_badan/frame_01.png",
+  "06_frames/anim_bimo_07_balik_badan/frame_02.png",
+  "06_frames/anim_bimo_07_balik_badan/frame_03.png",
+  "06_frames/anim_bimo_07_balik_badan/frame_04.png",
+  "06_frames/anim_bimo_07_balik_badan/frame_05.png",
+  "06_frames/anim_bimo_08_kaget/frame_01.png",
+  "06_frames/anim_bimo_08_kaget/frame_02.png",
+  "06_frames/anim_bimo_08_kaget/frame_03.png",
+  "06_frames/anim_bimo_08_kaget/frame_04.png",
+  "06_frames/anim_bimo_08_kaget/frame_05.png",
+  "06_frames/anim_bimo_09_tertawa/frame_01.png",
+  "06_frames/anim_bimo_09_tertawa/frame_02.png",
+  "06_frames/anim_bimo_09_tertawa/frame_03.png",
+  "06_frames/anim_bimo_09_tertawa/frame_04.png",
+  "06_frames/anim_bimo_10_jempol/frame_01.png",
+  "06_frames/anim_bimo_10_jempol/frame_02.png",
+  "06_frames/anim_bimo_10_jempol/frame_03.png",
+  "06_frames/anim_bimo_11_menunjuk/frame_01.png",
+  "06_frames/anim_bimo_11_menunjuk/frame_02.png",
+  "06_frames/anim_bimo_11_menunjuk/frame_03.png",
+  "06_frames/anim_bimo_11_menunjuk/frame_04.png",
+  "06_frames/anim_bimo_12_makan_lahap/frame_01.png",
+  "06_frames/anim_bimo_12_makan_lahap/frame_02.png",
+  "06_frames/anim_bimo_12_makan_lahap/frame_03.png",
+  "06_frames/anim_bimo_12_makan_lahap/frame_04.png",
+  "06_frames/anim_bimo_13_mind_blown/frame_01.png",
+  "06_frames/anim_bimo_13_mind_blown/frame_02.png",
+  "06_frames/anim_bimo_13_mind_blown/frame_03.png",
+  "06_frames/anim_bimo_13_mind_blown/frame_04.png",
+  "06_frames/anim_bimo_13_mind_blown/frame_05.png",
+  "06_frames/anim_bimo_14_joget/frame_01.png",
+  "06_frames/anim_bimo_14_joget/frame_02.png",
+  "06_frames/anim_bimo_14_joget/frame_03.png",
+  "06_frames/anim_bimo_14_joget/frame_04.png",
+  "06_frames/anim_bimo_14_joget/frame_05.png",
+  "06_frames/anim_bimo_14_joget/frame_06.png",
+  "06_frames/anim_mira_04_lari/frame_01.png",
+  "06_frames/anim_mira_04_lari/frame_02.png",
+  "06_frames/anim_mira_04_lari/frame_03.png",
+  "06_frames/anim_mira_04_lari/frame_04.png",
+  "06_frames/anim_mira_04_lari/frame_05.png",
+  "06_frames/anim_mira_04_lari/frame_06.png",
+  "06_frames/anim_mira_04_lari/frame_07.png",
+  "06_frames/anim_mira_04_lari/frame_08.png",
+  "06_frames/anim_mira_05_bicara_gestur/frame_01.png",
+  "06_frames/anim_mira_05_bicara_gestur/frame_02.png",
+  "06_frames/anim_mira_05_bicara_gestur/frame_03.png",
+  "06_frames/anim_mira_05_bicara_gestur/frame_04.png",
+  "06_frames/anim_mira_05_bicara_gestur/frame_05.png",
+  "06_frames/anim_mira_05_bicara_gestur/frame_06.png",
+  "06_frames/anim_mira_06_melambai/frame_01.png",
+  "06_frames/anim_mira_06_melambai/frame_02.png",
+  "06_frames/anim_mira_06_melambai/frame_03.png",
+  "06_frames/anim_mira_06_melambai/frame_04.png",
+  "06_frames/anim_mira_06_melambai/frame_05.png",
+  "06_frames/anim_mira_06_melambai/frame_06.png",
+  "06_frames/anim_mira_07_balik_badan/frame_01.png",
+  "06_frames/anim_mira_07_balik_badan/frame_02.png",
+  "06_frames/anim_mira_07_balik_badan/frame_03.png",
+  "06_frames/anim_mira_07_balik_badan/frame_04.png",
+  "06_frames/anim_mira_07_balik_badan/frame_05.png",
+  "06_frames/anim_mira_08_kaget/frame_01.png",
+  "06_frames/anim_mira_08_kaget/frame_02.png",
+  "06_frames/anim_mira_08_kaget/frame_03.png",
+  "06_frames/anim_mira_08_kaget/frame_04.png",
+  "06_frames/anim_mira_08_kaget/frame_05.png",
+  "06_frames/anim_mira_09_tertawa/frame_01.png",
+  "06_frames/anim_mira_09_tertawa/frame_02.png",
+  "06_frames/anim_mira_09_tertawa/frame_03.png",
+  "06_frames/anim_mira_09_tertawa/frame_04.png",
+  "06_frames/anim_mira_10_berpikir/frame_01.png",
+  "06_frames/anim_mira_10_berpikir/frame_02.png",
+  "06_frames/anim_mira_10_berpikir/frame_03.png",
+  "06_frames/anim_mira_10_berpikir/frame_04.png",
+  "06_frames/anim_mira_11_tepuk_tangan/frame_01.png",
+  "06_frames/anim_mira_11_tepuk_tangan/frame_02.png",
+  "06_frames/anim_mira_11_tepuk_tangan/frame_03.png",
+  "06_frames/anim_mira_12_jempol/frame_01.png",
+  "06_frames/anim_mira_12_jempol/frame_02.png",
+  "06_frames/anim_mira_12_jempol/frame_03.png",
+  "06_frames/anim_mira_13_menasihati/frame_01.png",
+  "06_frames/anim_mira_13_menasihati/frame_02.png",
+  "06_frames/anim_mira_13_menasihati/frame_03.png",
+  "06_frames/anim_mira_13_menasihati/frame_04.png",
+  "06_frames/anim_mira_14_baca_buku/frame_01.png",
+  "06_frames/anim_mira_14_baca_buku/frame_02.png",
+  "06_frames/anim_mira_14_baca_buku/frame_03.png",
+  "06_frames/anim_pakbos_01_mulut/frame_01.png",
+  "06_frames/anim_pakbos_01_mulut/frame_02.png",
+  "06_frames/anim_pakbos_01_mulut/frame_03.png",
+  "06_frames/anim_pakbos_01_mulut/frame_04.png",
+  "06_frames/anim_pakbos_01_mulut/frame_05.png",
+  "06_frames/anim_pakbos_01_mulut/frame_06.png",
+  "06_frames/anim_pakbos_02_kedip/frame_01.png",
+  "06_frames/anim_pakbos_02_kedip/frame_02.png",
+  "06_frames/anim_pakbos_02_kedip/frame_03.png",
+  "06_frames/anim_pakbos_03_jalan/frame_01.png",
+  "06_frames/anim_pakbos_03_jalan/frame_02.png",
+  "06_frames/anim_pakbos_03_jalan/frame_03.png",
+  "06_frames/anim_pakbos_03_jalan/frame_04.png",
+  "06_frames/anim_pakbos_03_jalan/frame_05.png",
+  "06_frames/anim_pakbos_03_jalan/frame_06.png",
+  "06_frames/anim_pakbos_03_jalan/frame_07.png",
+  "06_frames/anim_pakbos_03_jalan/frame_08.png",
+  "06_frames/anim_pakbos_04_lari/frame_01.png",
+  "06_frames/anim_pakbos_04_lari/frame_02.png",
+  "06_frames/anim_pakbos_04_lari/frame_03.png",
+  "06_frames/anim_pakbos_04_lari/frame_04.png",
+  "06_frames/anim_pakbos_04_lari/frame_05.png",
+  "06_frames/anim_pakbos_04_lari/frame_06.png",
+  "06_frames/anim_pakbos_04_lari/frame_07.png",
+  "06_frames/anim_pakbos_04_lari/frame_08.png",
+  "06_frames/anim_pakbos_05_bicara_gestur/frame_01.png",
+  "06_frames/anim_pakbos_05_bicara_gestur/frame_02.png",
+  "06_frames/anim_pakbos_05_bicara_gestur/frame_03.png",
+  "06_frames/anim_pakbos_05_bicara_gestur/frame_04.png",
+  "06_frames/anim_pakbos_05_bicara_gestur/frame_05.png",
+  "06_frames/anim_pakbos_05_bicara_gestur/frame_06.png",
+  "06_frames/anim_pakbos_06_melambai/frame_01.png",
+  "06_frames/anim_pakbos_06_melambai/frame_02.png",
+  "06_frames/anim_pakbos_06_melambai/frame_03.png",
+  "06_frames/anim_pakbos_06_melambai/frame_04.png",
+  "06_frames/anim_pakbos_06_melambai/frame_05.png",
+  "06_frames/anim_pakbos_06_melambai/frame_06.png",
+  "06_frames/anim_pakbos_07_balik_badan/frame_01.png",
+  "06_frames/anim_pakbos_07_balik_badan/frame_02.png",
+  "06_frames/anim_pakbos_07_balik_badan/frame_03.png",
+  "06_frames/anim_pakbos_07_balik_badan/frame_04.png",
+  "06_frames/anim_pakbos_07_balik_badan/frame_05.png",
+  "06_frames/anim_pakbos_08_kaget/frame_01.png",
+  "06_frames/anim_pakbos_08_kaget/frame_02.png",
+  "06_frames/anim_pakbos_08_kaget/frame_03.png",
+  "06_frames/anim_pakbos_08_kaget/frame_04.png",
+  "06_frames/anim_pakbos_08_kaget/frame_05.png",
+  "06_frames/anim_pakbos_09_tertawa/frame_01.png",
+  "06_frames/anim_pakbos_09_tertawa/frame_02.png",
+  "06_frames/anim_pakbos_09_tertawa/frame_03.png",
+  "06_frames/anim_pakbos_09_tertawa/frame_04.png",
+  "06_frames/anim_pakbos_10_tangan_bersilang/frame_01.png",
+  "06_frames/anim_pakbos_10_tangan_bersilang/frame_02.png",
+  "06_frames/anim_pakbos_10_tangan_bersilang/frame_03.png",
+  "06_frames/anim_pakbos_11_berpikir/frame_01.png",
+  "06_frames/anim_pakbos_11_berpikir/frame_02.png",
+  "06_frames/anim_pakbos_11_berpikir/frame_03.png",
+  "06_frames/anim_pakbos_11_berpikir/frame_04.png",
+  "06_frames/anim_pakbos_12_menunjuk_marah/frame_01.png",
+  "06_frames/anim_pakbos_12_menunjuk_marah/frame_02.png",
+  "06_frames/anim_pakbos_12_menunjuk_marah/frame_03.png",
+  "06_frames/anim_pakbos_12_menunjuk_marah/frame_04.png",
+  "06_frames/anim_pakbos_13_senyum_ke_marah/frame_01.png",
+  "06_frames/anim_pakbos_13_senyum_ke_marah/frame_02.png",
+  "06_frames/anim_pakbos_13_senyum_ke_marah/frame_03.png",
+  "06_frames/anim_pakbos_13_senyum_ke_marah/frame_04.png",
+  "06_frames/anim_pakbos_14_lihat_jam/frame_01.png",
+  "06_frames/anim_pakbos_14_lihat_jam/frame_02.png",
+  "06_frames/anim_pakbos_14_lihat_jam/frame_03.png",
+  "06_frames/anim_pakbos_15_marah_hentak/frame_01.png",
+  "06_frames/anim_pakbos_15_marah_hentak/frame_02.png",
+  "06_frames/anim_pakbos_15_marah_hentak/frame_03.png",
+  "06_frames/anim_pakbos_15_marah_hentak/frame_04.png",
+  "06_frames/anim_emak_01_mulut/frame_01.png",
+  "06_frames/anim_emak_01_mulut/frame_02.png",
+  "06_frames/anim_emak_01_mulut/frame_03.png",
+  "06_frames/anim_emak_01_mulut/frame_04.png",
+  "06_frames/anim_emak_01_mulut/frame_05.png",
+  "06_frames/anim_emak_01_mulut/frame_06.png",
+  "06_frames/anim_emak_02_kedip/frame_01.png",
+  "06_frames/anim_emak_02_kedip/frame_02.png",
+  "06_frames/anim_emak_02_kedip/frame_03.png",
+  "06_frames/anim_emak_03_jalan/frame_01.png",
+  "06_frames/anim_emak_03_jalan/frame_02.png",
+  "06_frames/anim_emak_03_jalan/frame_03.png",
+  "06_frames/anim_emak_03_jalan/frame_04.png",
+  "06_frames/anim_emak_03_jalan/frame_05.png",
+  "06_frames/anim_emak_03_jalan/frame_06.png",
+  "06_frames/anim_emak_03_jalan/frame_07.png",
+  "06_frames/anim_emak_03_jalan/frame_08.png",
+  "06_frames/anim_emak_04_lari/frame_01.png",
+  "06_frames/anim_emak_04_lari/frame_02.png",
+  "06_frames/anim_emak_04_lari/frame_03.png",
+  "06_frames/anim_emak_04_lari/frame_04.png",
+  "06_frames/anim_emak_04_lari/frame_05.png",
+  "06_frames/anim_emak_04_lari/frame_06.png",
+  "06_frames/anim_emak_04_lari/frame_07.png",
+  "06_frames/anim_emak_04_lari/frame_08.png",
+  "06_frames/anim_emak_05_bicara_gestur/frame_01.png",
+  "06_frames/anim_emak_05_bicara_gestur/frame_02.png",
+  "06_frames/anim_emak_05_bicara_gestur/frame_03.png",
+  "06_frames/anim_emak_05_bicara_gestur/frame_04.png",
+  "06_frames/anim_emak_05_bicara_gestur/frame_05.png",
+  "06_frames/anim_emak_05_bicara_gestur/frame_06.png",
+  "06_frames/anim_emak_06_melambai/frame_01.png",
+  "06_frames/anim_emak_06_melambai/frame_02.png",
+  "06_frames/anim_emak_06_melambai/frame_03.png",
+  "06_frames/anim_emak_06_melambai/frame_04.png",
+  "06_frames/anim_emak_06_melambai/frame_05.png",
+  "06_frames/anim_emak_06_melambai/frame_06.png",
+  "06_frames/anim_emak_07_balik_badan/frame_01.png",
+  "06_frames/anim_emak_07_balik_badan/frame_02.png",
+  "06_frames/anim_emak_07_balik_badan/frame_03.png",
+  "06_frames/anim_emak_07_balik_badan/frame_04.png",
+  "06_frames/anim_emak_07_balik_badan/frame_05.png",
+  "06_frames/anim_emak_08_kaget/frame_01.png",
+  "06_frames/anim_emak_08_kaget/frame_02.png",
+  "06_frames/anim_emak_08_kaget/frame_03.png",
+  "06_frames/anim_emak_08_kaget/frame_04.png",
+  "06_frames/anim_emak_08_kaget/frame_05.png",
+  "06_frames/anim_emak_09_tertawa/frame_01.png",
+  "06_frames/anim_emak_09_tertawa/frame_02.png",
+  "06_frames/anim_emak_09_tertawa/frame_03.png",
+  "06_frames/anim_emak_09_tertawa/frame_04.png",
+  "06_frames/anim_emak_10_facepalm/frame_01.png",
+  "06_frames/anim_emak_10_facepalm/frame_02.png",
+  "06_frames/anim_emak_10_facepalm/frame_03.png",
+  "06_frames/anim_emak_10_facepalm/frame_04.png",
+  "06_frames/anim_emak_11_tangan_pinggang/frame_01.png",
+  "06_frames/anim_emak_11_tangan_pinggang/frame_02.png",
+  "06_frames/anim_emak_11_tangan_pinggang/frame_03.png",
+  "06_frames/anim_emak_12_marah_hentak/frame_01.png",
+  "06_frames/anim_emak_12_marah_hentak/frame_02.png",
+  "06_frames/anim_emak_12_marah_hentak/frame_03.png",
+  "06_frames/anim_emak_12_marah_hentak/frame_04.png",
+  "06_frames/anim_emak_13_ngomel/frame_01.png",
+  "06_frames/anim_emak_13_ngomel/frame_02.png",
+  "06_frames/anim_emak_13_ngomel/frame_03.png",
+  "06_frames/anim_emak_13_ngomel/frame_04.png",
+  "06_frames/anim_emak_14_lempar_sandal/frame_01.png",
+  "06_frames/anim_emak_14_lempar_sandal/frame_02.png",
+  "06_frames/anim_emak_14_lempar_sandal/frame_03.png",
+  "06_frames/anim_emak_14_lempar_sandal/frame_04.png",
+  "06_frames/anim_emak_14_lempar_sandal/frame_05.png",
+  "06_frames/anim_emak_15_ambil_sandal/frame_01.png",
+  "06_frames/anim_emak_15_ambil_sandal/frame_02.png",
+  "06_frames/anim_emak_15_ambil_sandal/frame_03.png",
+  "06_frames/anim_emak_15_ambil_sandal/frame_04.png",
+  "06_frames/anim_emak_16_mengaduk/frame_01.png",
+  "06_frames/anim_emak_16_mengaduk/frame_02.png",
+  "06_frames/anim_emak_16_mengaduk/frame_03.png",
+  "06_frames/anim_emak_17_pukul_panci/frame_01.png",
+  "06_frames/anim_emak_17_pukul_panci/frame_02.png",
+  "06_frames/anim_emak_17_pukul_panci/frame_03.png"
  ]
 }

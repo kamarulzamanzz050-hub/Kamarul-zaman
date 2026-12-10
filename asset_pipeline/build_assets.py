@@ -1,6 +1,7 @@
 """Pipeline perbaikan aset stickman: assets_src/ (mentah dari Gemini) -> assets/ (siap mesin).
 
-Jalankan:  python3 asset_pipeline/build_assets.py
+Jalankan:  python3 asset_pipeline/build_assets.py          (semua)
+           python3 asset_pipeline/build_assets.py --v2     (cuma set animasi v2.0, lebih cepat)
 
 Yang dikerjakan:
   1. Bolongan putih tertutup (sela lengan-badan, sela kaki, dll) dijadikan transparan
@@ -11,6 +12,10 @@ Yang dikerjakan:
      (kepala / kaki / kursi / pusat massa) supaya tidak goyang, lantai y=926.
   5. Master tokoh pendukung diskalakan sesuai tinggi di lineup (skala pemeran).
   6. Gambar mentah baru yang masih berlatar putih / hijau otomatis dibuang latarnya.
+  7. Set animasi v2.0 (semua tokoh, daftar di prompt_pack/data_animasi.py): tinggi disamakan dengan
+     master tokohnya. Sheet yang punya frame netral diukur dari tingginya; sheet tanpa frame netral dari
+     lantai s/d dahi (berdiri) atau dari tinggi wajah (duduk / jongkok / rebahan). Close-up mulut & kedip
+     tidak diubah (jadi overlay wajah).
 Hasil ukuran & transformasi dicatat di asset_pipeline/build_log.json (dipakai build_manifest.py).
 """
 import json
@@ -23,6 +28,9 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imgops as O  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "prompt_pack"))
+import data_animasi as DA  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 SRC = REPO / "assets_src"
@@ -352,12 +360,179 @@ def build_animations():
                  edge_ok=spec["anchor"] == "expr", **meta)
 
 
+# ---------------------------------------------------------------- animasi v2.0 (semua tokoh)
+# Sumber: assets_src/06_frames/<nama sheet>/ (hasil slice_sheet.py atau frame satuan dari pengguna).
+# Skala per sheet dikalibrasi per tokoh: sheet yang punya frame "netral" (berdiri biasa) -> tinggi berdiri
+# disamakan dengan tinggi pemeran; perbandingan tinggi/wajah dari sheet-sheet itu dipakai untuk sheet
+# tanpa frame netral (siklus jalan, gestur), lewat tinggi wajah (O.wajah) yang diukur di tiap frame.
+
+TIDAK_TEGAK = {"mengetik", "makan", "tantrum", "mengendap", "lompat_senang"}   # duduk / rebahan / jongkok
+BANGKIT = {"berdiri_dari_duduk", "bangun_dari_jatuh"}                         # frame terakhir berdiri tegak
+
+
+def _v2_sheets():
+    return [s for s in DA.daftar_sheet() if (SRC / "06_frames" / s["nama"]).is_dir()]
+
+
+def _v2_frames(s):
+    files = sorted((SRC / "06_frames" / s["nama"]).glob("frame_*.png"))
+    rels = [str(f.relative_to(SRC)) for f in files]
+    frames = []
+    for rel in rels:
+        a, _ = fill_gaps(load(rel), rel)
+        frames.append(clean(a))
+    return files, rels, frames
+
+
+def _kontak_x(a, base, band=24):
+    """x rata-rata bagian yang menapak lantai (baris dekat garis tanah sheet)."""
+    al = a[max(0, base - band):base + 1, :, 3] > 128
+    xs = np.where(al)[1]
+    return float(xs.mean()) if len(xs) > 40 else None
+
+
+def _v2_ukur(s):
+    """Ukuran mentah satu sheet: garis tanah, tinggi frame netral, tinggi wajah (median), titik jangkar x."""
+    log["warnings"].clear()
+    files, rels, frames = _v2_frames(s)
+    out = dict(nama=s["nama"], n=len(frames), warnings=[])
+    if len(frames) != len(s["frames"]):
+        out["warnings"].append(f"{s['nama']}: ada {len(frames)} frame, harusnya {len(s['frames'])}")
+    bbs = [O.bbox_of(a, 128) for a in frames]
+    base = max(b[3] for b in bbs)
+    out["base"] = base
+    wj = [O.wajah(a) for a in frames]
+    out["wajah_h"] = [w["h"] if w else None for w in wj]
+    out["tinggi_wajah"] = [base - (w["cy"] - w["h"] / 2) if w else None for w in wj]  # lantai s/d puncak wajah
+    netral = [i for i, f in enumerate(s["frames"]) if "neutral" in f]
+    out["netral"] = netral
+    out["tinggi_netral"] = (base - bbs[netral[0]][1] + 1) if netral else None
+    hd = [head_of(a) for a in frames] if s["tokoh"] in ("stiko", "adik") else [None] * len(frames)
+    ax = []
+    for a, b, w, h in zip(frames, bbs, wj, hd):
+        k = s["kunci"]
+        if k == "kaki":
+            x = _kontak_x(a, base)
+        elif k == "kepala":
+            x = h["cx"] if h else (w["cx"] if w else None)
+        elif k == "pusat":
+            x = com_x(a)
+        else:
+            x = None
+        ax.append(x if x is not None else (b[0] + b[2]) / 2)
+    out["anchor_x"] = ax
+    out["warnings"] += log["warnings"]
+    return out
+
+
+def _v2_tulis(job):
+    """Skala + tempatkan semua frame satu sheet, simpan ke assets/anim/<nama>/."""
+    s, u, sc = job
+    log["assets"].clear()
+    log["warnings"].clear()
+    files, rels, frames = _v2_frames(s)
+    dst = OUT / "anim" / s["nama"]
+    for old in dst.glob("frame_*.png"):
+        old.unlink()
+    for i, (a, rel, f) in enumerate(zip(frames, rels, files)):
+        common = dict(tokoh=s["tokoh"], v2=True, jenis=s["jenis"], kunci=s["kunci"])
+        if s["kunci"] == "kepala_close":   # close-up mulut/kedip: sumber overlay, ukuran apa adanya
+            save(a, dst / f.name, rel, scale=1.0, overlay=True, wajah=O.wajah(a), head=head_of(a), edge_ok=True,
+                 **common)
+            continue
+        out = transform(a, sc, u["anchor_x"][i], u["base"], CENTER_X, GROUND_Y)
+        ob = O.bbox_of(out, 128)
+        geser = 0
+        if ob and ob[1] < 2:
+            geser = 2 - ob[1]
+            out = paste(out, 0, geser)
+            warn(f"{rel}: puncak terpotong, frame digeser turun {geser}px")
+        save(out, dst / f.name, rel, scale=round(sc, 3), anchor=[round(u["anchor_x"][i]), u["base"]],
+             wajah=O.wajah(out), head=head_of(out), turun=geser, **common)
+    return dict(log["assets"]), list(log["warnings"])
+
+
+def build_animations_v2(jobs=4):
+    from multiprocessing import Pool
+    print("animasi v2.0 ...")
+    sheets = _v2_sheets()
+    with Pool(jobs) as pool:
+        ukur = dict(zip([s["nama"] for s in sheets], pool.map(_v2_ukur, sheets)))
+    for u in ukur.values():
+        for w in u["warnings"]:
+            warn(w)
+    # Kalibrasi per tokoh dari sheet ber-frame netral:
+    #   wajah_target = tinggi wajah di skala pemeran;  r_wajah = (lantai s/d puncak wajah) / tinggi berdiri.
+    # Sheet tanpa frame netral tapi tokohnya tegak: tinggi berdiri = (lantai s/d puncak wajah) / r_wajah
+    # (tahan terhadap tangan diangkat / props di atas kepala). Duduk / rebahan / jongkok: lewat tinggi wajah.
+    target_h = {t: STIKO_H * LINEUP_H[t] / LINEUP_H["stiko"] for t in LINEUP_H}
+    kal, kal_r = {}, {}
+    for s in sheets:
+        u = ukur[s["nama"]]
+        wh = [h for h in u["wajah_h"] if h]
+        u["wajah_med"] = float(np.median(wh)) if wh else None
+        n0 = u["netral"][0] if u["netral"] else None
+        if n0 is not None and u["wajah_h"][n0]:
+            kal.setdefault(s["tokoh"], []).append(target_h[s["tokoh"]] * u["wajah_h"][n0] / u["tinggi_netral"])
+            kal_r.setdefault(s["tokoh"], []).append(u["tinggi_wajah"][n0] / u["tinggi_netral"])
+    wajah_target = {t: float(np.median(v)) for t, v in kal.items()}
+    r_wajah = {t: float(np.median(v)) for t, v in kal_r.items()}
+    log["wajah_target_v2"] = {t: round(v, 1) for t, v in wajah_target.items()}
+    log["r_wajah_v2"] = {t: round(v, 3) for t, v in r_wajah.items()}
+    jobs_ = []
+    for s in sheets:
+        u = ukur[s["nama"]]
+        t = s["tokoh"]
+        tegak = list(range(len(u["tinggi_wajah"])))
+        if s["slug"] in TIDAK_TEGAK:
+            tegak = []
+        elif s["slug"] in BANGKIT:
+            tegak = [len(tegak) - 1]
+        tw = [u["tinggi_wajah"][i] for i in tegak if u["tinggi_wajah"][i]]
+        if s["kunci"] == "kepala_close":
+            sc = 1.0
+        elif u["tinggi_netral"]:
+            sc = target_h[t] / u["tinggi_netral"]
+            if u["wajah_med"] and t in wajah_target:
+                sf = wajah_target[t] / u["wajah_med"]
+                if abs(sf / sc - 1) > 0.15:
+                    warn(f"{s['nama']}: skala tinggi {sc:.3f} vs skala wajah {sf:.3f} beda jauh (dipakai skala tinggi)")
+        elif tw and t in r_wajah:
+            sc = target_h[t] * r_wajah[t] / max(tw)
+        elif u["wajah_med"] and t in wajah_target:
+            sc = wajah_target[t] / u["wajah_med"]
+        else:
+            sc = target_h[t] / 879
+            warn(f"{s['nama']}: wajah tidak terukur, skala kira-kira {sc:.3f}")
+        u["skala"] = sc
+        jobs_.append((s, u, sc))
+    log["sheet_v2"] = {s["nama"]: dict(skala=round(ukur[s["nama"]]["skala"], 3), base=ukur[s["nama"]]["base"],
+                                       wajah_med=ukur[s["nama"]]["wajah_med"]) for s in sheets}
+    with Pool(jobs) as pool:
+        for assets, warns in pool.map(_v2_tulis, jobs_):
+            log["assets"].update(assets)
+            for w in warns:
+                warn(w)
+    print(f"  {len(sheets)} sheet, wajah target: {log['wajah_target_v2']}")
+
+
 def main():
+    only_v2 = "--v2" in sys.argv
+    if only_v2:   # bangun ulang animasi v2.0 saja (log lama dipakai untuk aset lain)
+        old = json.loads((Path(__file__).resolve().parent / "build_log.json").read_text())
+        log["assets"].update({k: v for k, v in old["assets"].items() if not v.get("v2")})
+        nama = [s["nama"] for s in _v2_sheets()]
+        log["warnings"].extend(w for w in old["warnings"] if not any(n in w for n in nama))
+        build_animations_v2()
+        (Path(__file__).resolve().parent / "build_log.json").write_text(json.dumps(log, indent=1, default=float))
+        print(f"selesai (v2): {len(log['assets'])} file, {len(log['warnings'])} peringatan")
+        return
     build_characters()
     build_poses()
     build_expressions()
     build_props_effects()
     build_animations()
+    build_animations_v2()
     (Path(__file__).resolve().parent / "build_log.json").write_text(json.dumps(log, indent=1, default=float))
     print(f"selesai: {len(log['assets'])} file, {len(log['warnings'])} peringatan")
 

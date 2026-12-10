@@ -1,0 +1,165 @@
+# Contoh naskah: "Main HP Sampai Subuh" (storyboard S5, pakai animasi v2.0 Stiko, Pak Bos, Bimo & Mira)
+# Render:  python3 engine/render.py cerita/s5_main_hp_subuh.yaml
+# Format lengkap: cerita/FORMAT.md
+judul: Main HP Sampai Subuh
+
+adegan:
+  # 1 — niatnya cuma sebentar
+  - durasi: 3.0
+    background: kamar_malam
+    tokoh:
+      - id: stiko
+        pose: rebahan_hp
+        x: 540
+        bicara: [0.4, 1.8]
+    balon:
+      - tokoh: stiko
+        teks: "Scroll bentar aja ah."
+        mulai: 0.3
+        lebar: 520
+    teks: "Jam 22.00"
+
+  # 2 — satu video lagi
+  - durasi: 2.6
+    background: kamar_malam
+    tokoh:
+      - id: stiko
+        animasi: main_hp_scroll
+        x: 540
+    efek:
+      - nama: kilau
+        nempel: stiko
+        posisi: dekat_objek
+        mulai: 0.5
+    teks:
+      - isi: "Jam 01.00"
+        gaya: besar
+      - isi: "...satu video lagi."
+        gaya: kecil
+        y: 470
+        mulai: 0.8
+    kamera:
+      zoom: [1.1, 1.35]
+      fokus: stiko
+
+  # 3 — jempol sudah jalan sendiri
+  - durasi: 2.6
+    background: kamar_malam
+    suasana: gelap
+    tokoh:
+      - id: stiko
+        animasi: main_hp_scroll
+        kecepatan: 3
+        x: 540
+        goyang: true
+    efek:
+      - nama: keringat
+        nempel: stiko
+        mulai: 0.4
+      - nama: bintang_pusing
+        nempel: stiko
+        mulai: 1.0
+    teks:
+      isi: "Jam 04.00"
+      gaya: besar
+    kamera:
+      zoom: 1.2
+      fokus: stiko
+
+  # 4 — ayam sudah berkokok
+  - durasi: 2.4
+    background: kamar_pagi
+    tokoh:
+      - id: stiko
+        animasi: kaget
+        x: 540
+    efek:
+      - nama: tanda_seru
+        nempel: stiko
+        mulai: 0.3
+    teks: "Kukuruyuk. Oh tidak."
+    suara: ["alarm@0.0"]
+
+  # 5 — di kantor, ngetik setengah sadar
+  - durasi: 3.4
+    background: kantor
+    tokoh:
+      - id: stiko
+        animasi: mengetik
+        kecepatan: 0.25
+        x: 380
+      - id: pakbos
+        animasi: lihat_jam
+        x: 820
+        hadap: kiri
+        mulai: 0.6
+        masuk: kanan
+        ganti:
+          - t: 2.0
+            animasi: tangan_bersilang
+    efek:
+      - nama: zzz
+        nempel: stiko
+        mulai: 0.3
+      - nama: urat_marah
+        nempel: pakbos
+        mulai: 2.3
+    teks: "Di kantor..."
+
+  # 6 — senyum Pak Bos yang paling menakutkan
+  - durasi: 3.4
+    background: kantor
+    tokoh:
+      - id: stiko
+        animasi: mengetik
+        kecepatan: 0.25
+        x: 360
+        ganti:
+          - t: 1.6
+            animasi: kaget
+      - id: pakbos
+        animasi: senyum_ke_marah
+        x: 760
+        hadap: kiri
+        bicara: [2.2, 3.2]
+    balon:
+      - tokoh: pakbos
+        jenis: teriak
+        teks: "STIKO!!!"
+        mulai: 2.2
+        lebar: 420
+    efek:
+      - nama: aura_gelap
+        nempel: pakbos
+        mulai: 1.4
+      - nama: keringat
+        nempel: stiko
+        mulai: 1.8
+    kamera:
+      zoom: [1.0, 1.15]
+      fokus: pakbos
+      goyang: [{t: 2.2, kuat: 22, durasi: 0.5}]
+
+  # 7 — pelajaran hari ini
+  - durasi: 3.6
+    background: kantor
+    tokoh:
+      - id: mira
+        animasi: menasihati
+        x: 330
+        bicara: [0.3, 2.6]
+      - id: bimo
+        animasi: tertawa
+        x: 800
+        hadap: kiri
+        mulai: 0.4
+        masuk: pop
+    balon:
+      - tokoh: mira
+        teks: "HP juga butuh tidur. Kamu juga."
+        mulai: 0.3
+        lebar: 560
+    teks:
+      isi: "Pelajaran hari ini:"
+      gaya: kecil
+      y: 300

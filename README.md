@@ -43,7 +43,8 @@ Hasilnya ada di `output/stickman-gemini-prompts/` (file `.txt`, `prompts.json`,
 
 Gambar hasil Gemini sudah dirapikan dan dikumpulkan di [`assets/`](assets/):
 6 tokoh (sudah diskalakan sesuai tinggi masing-masing), 44 pose Stiko,
-24 ekspresi, 25 props, 26 efek, 10 animasi (49 frame), dan 30 background 9:16.
+24 ekspresi, 25 props, 26 efek, 99 animasi untuk 6 tokoh (473 frame, lihat
+Tahap 4), dan 30 background 9:16.
 Semuanya tercatat di [`assets/manifest.json`](assets/manifest.json): judul, tag
 emosi/aksi, posisi kepala, garis lantai tiap background, ukuran saran props/efek,
 dan kecepatan putar animasi.
@@ -111,16 +112,18 @@ Potongan naskah:
   teks: {isi: "Tepat sasaran.", gaya: besar, mulai: 1.8}
 ```
 
-Format lengkap: [`cerita/FORMAT.md`](cerita/FORMAT.md). Contoh:
-[`cerita/s1_alarm_pagi.yaml`](cerita/s1_alarm_pagi.yaml) (18 detik) dan
-[`cerita/s2_sandal_emak.yaml`](cerita/s2_sandal_emak.yaml) (21 detik), hasilnya
-di `output/video/`.
+Format lengkap: [`cerita/FORMAT.md`](cerita/FORMAT.md). Contoh (hasilnya di `output/video/`):
+
+- [`cerita/s1_alarm_pagi.yaml`](cerita/s1_alarm_pagi.yaml) — Alarm Pagi (18 detik)
+- [`cerita/s2_sandal_emak.yaml`](cerita/s2_sandal_emak.yaml) — Kekuatan Sandal Emak (22 detik)
+- [`cerita/s5_main_hp_subuh.yaml`](cerita/s5_main_hp_subuh.yaml) — Main HP Sampai Subuh (21 detik)
+- [`cerita/s7_sahur_kesiangan.yaml`](cerita/s7_sahur_kesiangan.yaml) — Sahur Kesiangan (19 detik)
 
 Yang dikerjakan mesin otomatis:
 
 - Tokoh ditaruh di garis lantai background dengan tinggi sesuai pemeran.
-- Napas halus, kedip mata, dan gerak mulut saat `bicara` (Stiko). Mulut ikut
-  bergeser di wajah tiga perempat.
+- Napas halus, kedip mata, dan gerak mulut saat `bicara` (Stiko, Emak, Bimo,
+  Pak Bos, Adik). Mulut Stiko ikut bergeser di wajah tiga perempat.
 - Efek dan props menempel ke kepala/tangan tokoh dan ikut bergerak.
 - Balon kata dengan teks yang otomatis pas, tidak menutupi caption.
 - Kamera zoom, fokus, miring, dan guncang. Suasana gelap/merah/senja/malam.
@@ -129,4 +132,32 @@ Yang dikerjakan mesin otomatis:
 - Tiap adegan dirender paralel. Video 20 detik selesai sekitar 40 detik.
 
 Kebutuhan: Python 3 dengan `pip install -r requirements.txt`, plus `ffmpeg`.
+
+## Tahap 4 — Animasi semua tokoh (set v2.0) ✅
+
+Sheet animasi v2.0 dari paket prompt sudah dipotong, dirapikan, dan
+disambungkan ke mesin: 89 animasi baru (424 frame) untuk Stiko, Emak, Bimo,
+Pak Bos, Adik, dan Mira. Di naskah tinggal tulis `animasi: <nama>` untuk tokoh
+mana pun (daftar lengkap: `python3 engine/render.py --daftar`).
+
+- Ukuran tiap frame disamakan dengan master tokohnya, kaki tetap di lantai.
+- Cara putar sudah diatur per animasi: siklus & gestur berulang, transisi &
+  sekali main lalu menahan pose terakhir. Di naskah bisa ditambah
+  `mundur: true`, `ulang: true/false`, dan `kecepatan: 0.5`.
+- Close-up mulut & kedip tiap tokoh dipakai untuk lip-sync dan kedip otomatis.
+  Mesin hanya menempel bagian yang berubah (mulut / mata), diskalakan lewat
+  lebar wajah, dan melewati frame yang matanya sedang merem atau menoleh.
+- Frame Pak Bos `tangan_bersilang` dari Gemini tidak punya mata & mulut; mesin
+  menempelkan wajah dari master Pak Bos di frame itu.
+
+Masih kurang: Mira `01_mulut`, `02_kedip`, `03_jalan`, dan turnaround Mira
+(prompt ada di `12_animasi_mira.txt`). Begitu sheet-nya masuk
+`assets_src/06_sheets/`, jalankan:
+
+```bash
+python3 asset_pipeline/slice_sheet.py --semua
+python3 asset_pipeline/gaps.py otomatis anim_mira
+python3 asset_pipeline/build_assets.py --v2
+python3 asset_pipeline/build_manifest.py
+```
 Font Inter (lisensi OFL) sudah ada di `engine/fonts/`.

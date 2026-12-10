@@ -59,6 +59,32 @@ def find_head(comps, top_frac_limit=None):
     return max(heads, key=lambda c: c["area"]) if heads else None
 
 
+def wajah(a, min_frac=0.25, min_area=300):
+    """Wajah = bidang putih paling atas yang cukup besar (>= min_frac x bidang putih terbesar).
+    Berlaku untuk semua tokoh: kepala bulat Stiko/Adik, wajah di bawah topi Bimo, wajah oval di dalam
+    hijab Emak/Mira, dahi di atas kacamata Pak Bos. Ukuran yang stabil antar frame: tinggi (h)."""
+    comps = label_components(white_mask(a), min_area=min_area)
+    if not comps:
+        return None
+    besar = max(c["area"] for c in comps)
+    c = min((c for c in comps if c["area"] >= min_frac * besar), key=lambda c: c["bbox"][1])
+    x0, y0, x1, y1 = c["bbox"]
+    area = c["area"]
+    # wajah terbelah garis kacamata / kumis: gabung bidang di bawahnya yang selebar & sejajar
+    for d in sorted(comps, key=lambda d: d["bbox"][1]):
+        if d is c or d["area"] < 0.05 * besar:
+            continue
+        bx0, by0, bx1, by1 = d["bbox"]
+        w0 = x1 - x0 + 1
+        if (by0 >= y0 and by0 - y1 <= 0.25 * w0 and bx1 - bx0 + 1 >= 0.5 * w0
+                and min(x1, bx1) - max(x0, bx0) > 0.6 * min(w0, bx1 - bx0 + 1)
+                and max(y1, by1) - y0 + 1 <= 1.3 * (max(x1, bx1) - min(x0, bx0) + 1)):
+            x0, y0, x1, y1 = min(x0, bx0), y0, max(x1, bx1), max(y1, by1)
+            area += d["area"]
+    return dict(cx=round((x0 + x1) / 2, 1), cy=round((y0 + y1) / 2, 1), w=x1 - x0 + 1, h=y1 - y0 + 1,
+                area=area)
+
+
 def fill_from_seed(mask, seed):
     """Region 4-arah pada mask yang memuat seed (x,y). Return mask boolean."""
     x, y = seed

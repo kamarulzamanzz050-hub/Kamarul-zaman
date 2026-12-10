@@ -55,14 +55,17 @@ def _visual(A, tokoh, d, where):
     n = sum(k in d for k in ("pose", "animasi", "ekspresi"))
     if n > 1:
         raise NaskahError(f"{where}: pilih salah satu: pose, animasi, atau ekspresi.")
+    if "animasi" not in d and any(k in d for k in ("mundur", "ulang", "kecepatan")):
+        raise NaskahError(f"{where}: mundur / ulang / kecepatan hanya untuk 'animasi'.")
     try:
         if "animasi" in d:
-            if tokoh != "stiko":
-                raise AsetError("animasi baru tersedia untuk stiko.")
-            a = A.cari("animasi", d["animasi"])
-            if a["jenis"] != "badan":
-                raise AsetError(f"animasi '{d['animasi']}' adalah overlay kepala; pakai 'bicara: true' / kedip otomatis.")
-            return dict(jenis="animasi", ref=a)
+            a = A.cari_anim(tokoh, d["animasi"])
+            kec = _num(d.get("kecepatan"), "kecepatan", where, 1.0)
+            if kec <= 0:
+                raise NaskahError(f"{where}: kecepatan harus lebih dari 0 (1 = normal, 2 = dua kali lebih cepat).")
+            ulang = d.get("ulang")
+            return dict(jenis="animasi", ref=a, kecepatan=kec, mundur=bool(d.get("mundur", False)),
+                        ulang=None if ulang is None else bool(ulang))
         if "ekspresi" in d:
             if tokoh != "stiko":
                 raise AsetError("ekspresi close-up baru tersedia untuk stiko.")

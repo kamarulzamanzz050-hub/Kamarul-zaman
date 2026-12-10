@@ -1,0 +1,129 @@
+# Contoh naskah: "Sahur Kesiangan" (storyboard S7, pakai animasi v2.0 Emak, Adik & Stiko)
+# Render:  python3 engine/render.py cerita/s7_sahur_kesiangan.yaml
+# Format lengkap: cerita/FORMAT.md
+judul: Sahur Kesiangan
+
+adegan:
+  # 1 — Emak sudah masak dari jam 3
+  - durasi: 3.0
+    background: dapur
+    suasana: malam
+    tokoh:
+      - id: emak
+        animasi: mengaduk
+        x: 480
+    teks: "Jam 3 pagi, bulan Ramadan."
+    kamera:
+      zoom: [1.0, 1.1]
+      fokus: emak
+
+  # 2 — alarm versi Emak
+  - durasi: 3.0
+    background: ruang_tamu
+    suasana: malam
+    tokoh:
+      - id: emak
+        animasi: pukul_panci
+        x: 540
+        bicara: [0.3, 2.6]
+    balon:
+      - tokoh: emak
+        jenis: teriak
+        teks: "SAHUR! SAHUR!"
+        mulai: 0.3
+        lebar: 560
+    efek:
+      - nama: garis_suara
+        nempel: emak
+        mulai: 0.4
+    suara: ["ting@0.45", "ting@0.75", "ting@1.05", "ting@1.35", "ting@1.65", "ting@1.95"]
+    kamera:
+      goyang: [{t: 0.45, kuat: 10, durasi: 1.6}]
+
+  # 3 — yang dibangunkan masih di alam mimpi
+  - durasi: 2.6
+    background: kamar_malam
+    tokoh:
+      - id: stiko
+        pose: tidur
+        x: 560
+    efek:
+      - nama: zzz
+        nempel: stiko
+        mulai: 0.3
+      - nama: gelembung_tidur
+        nempel: stiko
+        mulai: 0.8
+    teks: "Zzz..."
+
+  # 4 — mode zombie
+  - durasi: 3.2
+    background: ruang_makan_malam
+    tokoh:
+      - id: stiko
+        animasi: jalan_lesu
+        x: -150
+        gerak: [{ke_x: 560, mulai: 0.0, durasi: 3.0, gaya: linear}]
+    efek:
+      - nama: gelembung_tidur
+        nempel: stiko
+        mulai: 0.6
+    teks: "Mode zombie: ON"
+
+  # 5 — makan sambil merem
+  - durasi: 3.2
+    background: ruang_makan_malam
+    tokoh:
+      - id: stiko
+        animasi: makan
+        kecepatan: 0.5
+        x: 380
+      - id: emak
+        pose: master
+        x: 820
+        hadap: kiri
+        ganti:
+          - t: 1.2
+            animasi: facepalm
+    efek:
+      - nama: zzz
+        nempel: stiko
+        mulai: 0.4
+    teks:
+      isi: "..."
+      gaya: besar
+      mulai: 1.4
+
+  # 6 — IMSAK!
+  - durasi: 3.6
+    background: ruang_makan_malam
+    transisi: putih
+    tokoh:
+      - id: stiko
+        animasi: kaget
+        x: 300
+      - id: emak
+        animasi: tertawa
+        x: 640
+        hadap: kiri
+        mulai: 0.5
+        masuk: pop
+      - id: adik
+        animasi: tertawa
+        x: 880
+        hadap: kiri
+        mulai: 0.7
+        masuk: pop
+    efek:
+      - nama: tanda_seru
+        nempel: stiko
+        mulai: 0.2
+      - nama: keringat
+        nempel: stiko
+        mulai: 0.5
+    teks:
+      isi: "IMSAK!!!"
+      gaya: besar
+    suara: ["alarm@0.0"]
+    kamera:
+      goyang: [{t: 0.2, kuat: 24, durasi: 0.5}]

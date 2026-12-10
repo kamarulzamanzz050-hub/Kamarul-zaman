@@ -69,6 +69,7 @@ tokoh:
     ganti:                # ganti pose di tengah adegan
       - {t: 1.0, pose: terkapar}
       - {t: 2.0, animasi: lompat, hadap: kiri}
+      - {t: 3.0, animasi: tangan_pinggang, mundur: true}   # transisi diputar balik
     gerak:                # pindah tempat
       - {ke_x: 900, mulai: 0.5, durasi: 1.2, gaya: halus}   # gaya: halus | linear | cepat
     loncat:
@@ -79,13 +80,40 @@ tokoh:
   (`--daftar`). Pose tokoh pendukung lainnya bisa dibuat dari prompt
   `10_tambahan` di paket prompt; begitu gambarnya dimasukkan ke pipeline aset,
   namanya langsung bisa dipakai di sini.
-- **animasi** (khusus Stiko): `jalan`, `lari`, `lompat`, `melambai`,
-  `bicara_gestur`, `tinju`, `jatuh`, `duduk`. Animasi jalan/lari berjalan di
-  tempat, jadi pasangkan dengan `gerak` supaya tokoh berpindah.
+- **animasi**: semua tokoh punya set animasi sendiri; nama lengkap per tokoh
+  ada di `python3 engine/render.py --daftar`. Ringkasnya:
+
+  | Tokoh | Animasi |
+  |---|---|
+  | stiko | jalan, lari, lompat, melambai, bicara_gestur, tinju, jatuh, duduk, balik_badan, kaget, menunjuk, berpikir, tangan_pinggang, tangan_bersilang, facepalm, jempol, tertawa, menangis, marah_hentak, tepuk_tangan, bangun_dari_jatuh, berdiri_dari_duduk, mengendap, jalan_lesu, main_hp_scroll, mengetik, makan |
+  | emak | jalan, lari, bicara_gestur, melambai, balik_badan, kaget, tertawa, facepalm, tangan_pinggang, marah_hentak, ngomel, lempar_sandal, ambil_sandal, mengaduk, pukul_panci |
+  | bimo | jalan, lari, bicara_gestur, melambai, balik_badan, kaget, tertawa, jempol, menunjuk, makan_lahap, mind_blown, joget |
+  | pakbos | jalan, lari, bicara_gestur, melambai, balik_badan, kaget, tertawa, tangan_bersilang, berpikir, menunjuk_marah, senyum_ke_marah, lihat_jam, marah_hentak |
+  | adik | jalan, lari, bicara_gestur, melambai, balik_badan, kaget, tertawa, menangis, lompat_senang, ngemil, tantrum |
+  | mira | lari, bicara_gestur, melambai, balik_badan, kaget, tertawa, berpikir, tepuk_tangan, jempol, menasihati, baca_buku |
+
+  Cara putarnya sudah diatur per animasi: **siklus** (jalan, lari, mengendap,
+  jalan_lesu) dan **gestur** (ngomel, joget, tertawa, ...) berulang terus;
+  **transisi** (kaget, facepalm, tangan_pinggang, ...) dan **sekali**
+  (balik_badan, lempar_sandal, mind_blown, ...) main sekali lalu menahan frame
+  terakhir. Siklus jalan/lari berjalan di tempat, jadi pasangkan dengan `gerak`
+  supaya tokoh berpindah. Animasi samping menghadap kanan; `hadap: kiri` membaliknya.
+  Opsi tambahan di sebelah `animasi:` (juga di dalam `ganti`):
+
+  ```yaml
+  animasi: tangan_pinggang
+  mundur: true      # putar terbalik: transisi jadi "kembali ke pose netral"
+  ulang: true       # paksa berulang (true) atau sekali lalu tahan (false)
+  kecepatan: 0.5    # 0.5 = setengah kecepatan, 2 = dua kali lebih cepat
+  ```
 - **ekspresi** (khusus Stiko): wajah close-up (kepala dan bahu) yang otomatis
   ditaruh di bawah layar. Cocok untuk reaksi.
-- Gerak mulut dan kedip hanya untuk Stiko, di pose yang wajahnya menghadap
-  depan atau tiga perempat.
+- **Gerak mulut** (`bicara`) dan **kedip** otomatis jalan untuk Stiko, Emak,
+  Bimo, Pak Bos, dan Adik: di pose master dan di animasi yang wajahnya
+  menghadap depan (bicara_gestur, melambai, menunjuk, ngomel, marah_hentak,
+  pukul_panci, ...). Di animasi yang wajahnya sudah punya ekspresi khusus
+  (tertawa, menangis, mind_blown) atau menyamping, mulut tidak ditimpa. Mira
+  belum bisa lip-sync/kedip sampai sheet `01_mulut` & `02_kedip`-nya ada.
 
 ## Efek
 

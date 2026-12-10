@@ -32,7 +32,10 @@ class Aset:
         self.ekspresi = {e["slug"]: e for e in self.m["ekspresi"]}
         self.props = {p["slug"]: p for p in self.m["props"]}
         self.efek = {e["slug"]: e for e in self.m["efek"]}
-        self.anim = {a["slug"]: a for a in self.m["animasi"]}
+        self.anim = {(a.get("tokoh", "stiko"), a["slug"]): a for a in self.m["animasi"]}
+        self.anim_tokoh = {}
+        for a in self.m["animasi"]:
+            self.anim_tokoh.setdefault(a.get("tokoh", "stiko"), {})[a["slug"]] = a
         self._trim = {}
         self._scaled = {}
 
@@ -50,8 +53,8 @@ class Aset:
             if tokoh == "stiko" and slug == "berdiri":
                 return self.pose["stiko"]["berdiri_santai"]
             t = self.tokoh[tokoh]
-            return dict(slug="master", file=t["master"], kepala=t.get("kepala"), bbox=t["bbox"],
-                        emosi="netral", napak_lantai=True)
+            return dict(slug="master", file=t["master"], kepala=t.get("kepala"), wajah=t.get("wajah"),
+                        bbox=t["bbox"], emosi="netral", napak_lantai=True, sudut="front view")
         pilihan = self.pose.get(tokoh, {})
         if slug not in pilihan:
             if tokoh != "stiko" and not pilihan:
@@ -61,8 +64,25 @@ class Aset:
                             f"Semua nama: python3 engine/render.py --daftar")
         return pilihan[slug]
 
+    def cari_anim(self, tokoh, slug):
+        """Animasi badan milik satu tokoh (set v1 Stiko + set v2.0 semua tokoh)."""
+        if tokoh not in self.tokoh:
+            raise AsetError(f"tokoh '{tokoh}' tidak ada.{saran(tokoh, self.tokoh)}")
+        pilihan = {k: v for k, v in self.anim_tokoh.get(tokoh, {}).items() if v["jenis"] == "badan"}
+        if slug in self.anim_tokoh.get(tokoh, {}) and slug not in pilihan:
+            raise AsetError(f"animasi '{slug}' adalah overlay kepala; pakai 'bicara: true' / kedip otomatis.")
+        if slug not in pilihan:
+            lain = sorted(t for t, d in self.anim_tokoh.items() if slug in d and d[slug]["jenis"] == "badan")
+            pesan = f"animasi '{slug}' untuk {tokoh} tidak ada.{saran(slug, pilihan)}"
+            if lain:
+                pesan += f" ('{slug}' baru ada untuk: {', '.join(lain)}.)"
+            raise AsetError(pesan + f" Animasi {tokoh}: {', '.join(sorted(pilihan)) or '-'}")
+        return pilihan[slug]
+
     def cari(self, jenis, slug):
-        tabel = {"ekspresi": self.ekspresi, "props": self.props, "efek": self.efek, "animasi": self.anim}[jenis]
+        if jenis == "animasi":
+            return self.cari_anim("stiko", slug)
+        tabel = {"ekspresi": self.ekspresi, "props": self.props, "efek": self.efek}[jenis]
         if slug not in tabel:
             raise AsetError(f"{jenis} '{slug}' tidak ada.{saran(slug, tabel)}")
         return tabel[slug]

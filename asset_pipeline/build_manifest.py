@@ -1,9 +1,11 @@
 """Bikin assets/manifest.json: satu katalog semua aset untuk mesin video.
 
 Jalankan setelah build_assets.py:  python3 asset_pipeline/build_manifest.py
-Judul & deskripsi diambil dari prompt_pack/data.py, ukuran & titik jangkar dari build_log.json.
+Judul & deskripsi diambil dari prompt_pack/data.py (+ data_animasi.py untuk set animasi v2.0),
+ukuran & titik jangkar dari build_log.json.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -15,6 +17,7 @@ REPO = HERE.parent
 OUT = REPO / "assets"
 sys.path.insert(0, str(REPO / "prompt_pack"))
 import data as D  # noqa: E402
+import data_animasi as DA  # noqa: E402
 
 sys.path.insert(0, str(HERE))
 import imgops as O  # noqa: E402
@@ -152,6 +155,24 @@ ANIM_PLAY = {
                   note="Kedip tiap 2-4 detik secara acak. Overlay kepala."),
 }
 
+# animasi v2.0: ms per frame per slug (kalau tidak ada: default per tipe)
+MS_V2 = {
+    "jalan": 100, "lari": 70, "mengendap": 120, "jalan_lesu": 140,
+    "bicara_gestur": 380, "melambai": 150, "tertawa": 140, "menangis": 220, "marah_hentak": 160,
+    "tepuk_tangan": 130, "main_hp_scroll": 350, "mengetik": 110, "makan": 260, "ngomel": 200, "mengaduk": 260,
+    "pukul_panci": 150, "makan_lahap": 260, "joget": 220, "ngemil": 260, "tantrum": 150, "menasihati": 380,
+    "baca_buku": 700, "balik_badan": 110, "lempar_sandal": 100, "kaget": 90, "bangun_dari_jatuh": 160,
+    "berdiri_dari_duduk": 160, "lompat_senang": 100, "mind_blown": 160, "senyum_ke_marah": 300,
+}
+MS_TIPE = {"siklus": 100, "gestur": 180, "transisi": 110, "sekali": 130}
+# boleh ditimpa mulut lip-sync / kedip (wajah depan, mulut & mata tidak tertutup / tidak sedang ekspresi khusus)
+MULUT_OK = {"bicara_gestur", "melambai", "menunjuk", "tangan_pinggang", "tangan_bersilang", "jempol", "ngomel",
+            "menunjuk_marah", "marah_hentak", "menasihati", "tepuk_tangan", "pukul_panci", "lihat_jam", "joget"}
+KEDIP_OK = {"bicara_gestur", "melambai", "menunjuk", "tangan_pinggang", "tangan_bersilang"}
+# frame yang dari gambar aslinya tidak punya mata & mulut (dicek manual): mesin menempel mata & mulut netral
+WAJAH_KOSONG = {"anim_pakbos_10_tangan_bersilang": [1, 2, 3]}
+ID_TOKOH = {"stiko": "ST", "emak": "EM", "bimo": "BI", "pakbos": "PB", "adik": "AD", "mira": "MR"}
+
 # lantai background (kanvas 1080x1920): floor_top_y = awal lantai, stand_y = garis telapak kaki yang disarankan
 BG_FLOOR = {
     1: (1240, 1546), 2: (1200, 1524), 3: (1160, 1502), 4: (1300, 1579), 5: (1250, 1552), 6: (1260, 1557),
@@ -218,6 +239,95 @@ def stride_px(files):
     return max(0, best - 60)
 
 
+def kepala_dari_wajah(a, w):
+    """Lingkar kepala luar (kerudung / topi / rambut ikut) dari kotak wajah putih: lebar = baris alpha di
+    tengah wajah, atas = alpha teratas di atas wajah (kolom tengah)."""
+    al = a[..., 3] > 128
+    cx, cy, fw, fh = int(round(w["cx"])), int(round(w["cy"])), w["w"], w["h"]
+    row = al[min(max(cy, 0), al.shape[0] - 1)]
+    x0 = x1 = cx
+    lim0, lim1 = max(0, int(cx - 0.85 * fw)), min(al.shape[1] - 1, int(cx + 0.85 * fw))
+    while x0 > lim0 and row[x0 - 1]:
+        x0 -= 1
+    while x1 < lim1 and row[x1 + 1]:
+        x1 += 1
+    top = int(cy - fh / 2)
+    col = al[:, max(0, cx - 3):cx + 4].any(axis=1)
+    gap = 0
+    y = top
+    while y > 0 and gap <= 3 and top - y < 0.7 * fw:
+        y -= 1
+        gap = 0 if col[y] else gap + 1
+    y_top = y + gap
+    bawah = cy + fh / 2
+    lebar = max(x1 - x0 + 1, fw)
+    return dict(cx=round((x0 + x1) / 2, 1), cy=round((y_top + bawah) / 2, 1), w=int(lebar))
+
+
+def wajah_file(f):
+    a = np.array(Image.open(OUT / f).convert("RGBA"))
+    w = O.wajah(a)
+    return a, (dict(cx=w["cx"], cy=w["cy"], w=w["w"], h=w["h"]) if w else None)
+
+
+def area_beda(files, w):
+    """Kotak area yang berubah antar frame close-up (mulut / mata), di dalam kotak wajah frame 1."""
+    a = [np.asarray(Image.open(f).convert("RGBA")).astype(np.int16) for f in files]
+    d = np.zeros(a[0].shape[:2], bool)
+    for b in a[1:]:
+        d |= np.abs(b[..., :3] - a[0][..., :3]).max(-1) > 70
+    m = np.zeros_like(d)
+    m[int(w["cy"] - w["h"] / 2):int(w["cy"] + w["h"] / 2), int(w["cx"] - w["w"] / 2):int(w["cx"] + w["w"] / 2)] = True
+    comps = O.label_components(d & m, min_area=30)
+    if not comps:
+        return None
+    big = max(c["area"] for c in comps)
+    seed = max(comps, key=lambda c: c["area"])
+    bx0, by0, bx1, by1 = seed["bbox"]
+    for c in sorted(comps, key=lambda c: -c["area"]):  # gabung pecahan di baris yang sama (dua mata)
+        if c is seed or c["area"] < 0.08 * big:
+            continue
+        cx0, cy0, cx1, cy1 = c["bbox"]
+        if cy0 <= by1 and cy1 >= by0 and max(cx0 - bx1, bx0 - cx1) <= 0.4 * w["w"]:
+            bx0, by0, bx1, by1 = min(bx0, cx0), min(by0, cy0), max(bx1, cx1), max(by1, cy1)
+    return [int(bx0), int(by0), int(bx1), int(by1)]
+
+
+def _gelap(a, box):
+    x0, y0, x1, y1 = (int(round(v)) for v in box)
+    sub = a[max(0, y0):max(0, y1), max(0, x0):max(0, x1)].astype(np.float32)
+    if sub.size == 0:
+        return 0
+    return int(((sub[..., 3] > 128) & (O.luma(sub[..., :3]) < 90)).sum())
+
+
+def rasio_mata(a, waj, ked):
+    """Jumlah piksel gelap di area mata frame ini dibanding close-up mata terbuka (frame 1 kedip).
+    < 0.5: mata sedang merem / sipit (ketawa, senyum mata tertutup), jangan ditimpa kedip."""
+    ac, (x0, y0, x1, y1) = ked["kepala_acuan"], ked["area_ganti"]
+    s = waj["w"] / ac["w"]
+    dagu_s, dagu_t = ac["cy"] + ac["h"] / 2, waj["cy"] + waj["h"] / 2
+    box = (waj["cx"] + (x0 - ac["cx"]) * s, dagu_t + (y0 - dagu_s) * s,
+           waj["cx"] + (x1 - ac["cx"]) * s, dagu_t + (y1 - dagu_s) * s)
+    ref = ked.setdefault("_gelap", _gelap(np.array(Image.open(OUT / ked["frames"][0]).convert("RGBA")),
+                                           (x0, y0, x1, y1)))
+    return round(_gelap(a, box) / max(1, ref * s * s), 2)
+
+
+def putar_v2(s):
+    """Urutan putar dari keterangan frame: '(loops back to frame N)' / '(frames a-b loop ...)' / '(hold pose)'."""
+    n, tipe = len(s["frames"]), s["jenis"]
+    teks = " ".join(s["frames"])
+    ms = MS_V2.get(s["slug"], MS_TIPE.get(tipe, 120))
+    if tipe in ("siklus", "gestur"):
+        m = re.search(r"frames (\d+)-(\d+) loop", teks)
+        k = re.search(r"loops back to frame (\d+)", s["frames"][-1])
+        mulai = int(m.group(1)) if m else int(k.group(1)) if k else 1
+        akhir = int(m.group(2)) if m else n
+        return dict(ms_per_frame=ms, loop=True, intro=list(range(1, mulai)), sequence=list(range(mulai, akhir + 1)))
+    return dict(ms_per_frame=ms, loop=False, sequence=list(range(1, n + 1)), tahan_akhir=True)
+
+
 # ------------------------------------------------------------------ bagian manifest
 
 def characters():
@@ -226,10 +336,14 @@ def characters():
         ch = D.CHARACTERS[key]
         f = f"karakter/karakter_{key}_master.png"
         m = A[f]
+        a, waj = wajah_file(f)
+        kep = head_anchor(m, f) if key == "stiko" else (kepala_dari_wajah(a, waj) if waj else head_anchor(m, f))
         out[key] = dict(nama=ch["nama"], peran=ch["peran"], ciri=ch["ciri"], master=f,
                         tinggi_px=m["height_px"], rasio_tinggi_vs_stiko=m["cast_ratio"],
-                        kepala=head_anchor(m, f), bbox=m["bbox"])
-    out["stiko"]["turnaround"] = "karakter/karakter_stiko_turnaround.png"
+                        kepala=kep, wajah=waj, bbox=m["bbox"])
+        out[key]["_a"] = a
+        if (OUT / f"karakter/karakter_{key}_turnaround.png").exists():
+            out[key]["turnaround"] = f"karakter/karakter_{key}_turnaround.png"
     return out
 
 
@@ -254,9 +368,15 @@ def poses():
         if f not in A:
             continue
         m = A[f]
-        out.append(dict(id=f"X{n:02d}", slug=slug, judul=title, file=f, tokoh=key, emosi=EXTRA_EMO.get(slug, "netral"),
-                        tag=slug.split("_"), tag_en=[], sudut=view, napak_lantai=m["grounded"],
-                        kepala=head_anchor(m, f), bbox=m["bbox"], boleh_dibalik=True))
+        item = dict(id=f"X{n:02d}", slug=slug, judul=title, file=f, tokoh=key, emosi=EXTRA_EMO.get(slug, "netral"),
+                    tag=slug.split("_"), tag_en=[], sudut=view, napak_lantai=m["grounded"],
+                    kepala=head_anchor(m, f), bbox=m["bbox"], boleh_dibalik=True)
+        if key != "stiko":
+            a, waj = wajah_file(f)
+            item["wajah"] = waj
+            if waj and not m.get("head"):
+                item["kepala"] = kepala_dari_wajah(a, waj)
+        out.append(item)
     return out
 
 
@@ -304,8 +424,12 @@ def animations():
         files = sorted(d.glob("frame_*.png"))
         play = dict(ANIM_PLAY[slug])
         frames = [rel(f) for f in files]
-        item = dict(id=f"A{i:02d}", slug=slug, judul=title, jenis="badan" if kind == "body" else "overlay_kepala",
+        item = dict(id=f"A{i:02d}", slug=slug, tokoh="stiko", judul=title,
+                    jenis="badan" if kind == "body" else "overlay_kepala",
+                    tipe="kepala" if kind == "head" else "siklus" if slug in ("jalan", "lari") else "gestur" if play.get("loop") else "sekali",
                     frames=frames, jumlah_frame=len(frames), keterangan_frame=an[4], **play)
+        if kind == "body":
+            item["mulut_overlay"] = item["kedip_overlay"] = True
         m0 = A[frames[0]]
         item["skala_dari_mentah"] = m0["scale"]
         item["kepala_per_frame"] = [head_anchor(A[f]) for f in frames]
@@ -323,7 +447,83 @@ def animations():
             item["cara_tempel_ke_pose"] = ("skala = kepala_pose.w / kepala_acuan.w; geser supaya "
                                           "(kepala_acuan.cx, kepala_acuan.cy) jatuh di (kepala_pose.cx, kepala_pose.cy)")
         out.append(item)
-    return out
+    return out + animations_v2()
+
+
+KEDIP = {}
+
+
+def animations_v2():
+    """Set animasi v2.0 (semua tokoh): masuk otomatis kalau folder framenya sudah ada di assets/anim/."""
+    out = []
+    sheets = sorted(DA.daftar_sheet(), key=lambda s: s["kunci"] != "kepala_close")  # close-up dulu
+    for s in sheets:
+        d = OUT / "anim" / s["nama"]
+        files = sorted(d.glob("frame_*.png"))
+        if not files:
+            continue
+        frames = [rel(f) for f in files]
+        assert len(frames) == len(s["frames"]), s["nama"]
+        metas = [A[f] for f in frames]
+        close = s["kunci"] == "kepala_close"
+        item = dict(id=f"{ID_TOKOH[s['tokoh']]}{s['nomor']:02d}", slug=s["slug"], tokoh=s["tokoh"], judul=s["judul"],
+                    jenis="overlay_kepala" if close else "badan", tipe=s["jenis"], kunci=s["kunci"], tampak=s["tampak"],
+                    prioritas=DA.PRIO_LABEL[s["prioritas"]], frames=frames, jumlah_frame=len(frames),
+                    keterangan_frame=s["frames"])
+        if close:
+            w1 = metas[0]["wajah"]
+            acuan = dict(cx=w1["cx"], cy=w1["cy"], w=w1["w"], h=w1["h"])
+            item.update(kepala_acuan=acuan, area_ganti=area_beda(files, w1))
+            if s["slug"] == "mulut":
+                item.update(ms_per_frame=None, loop=False, visemes={"MBP": 1, "diam": 2, "A": 3, "OU": 4, "EI": 5, "FV": 6},
+                            note="Lip-sync: overlay area_ganti (kotak mulut) ke wajah pose/frame, diskalakan lewat lebar wajah.")
+            else:
+                item.update(ms_per_frame=50, loop=False, sequence=[1, 2, 3, 2, 1],
+                            note="Kedip tiap 2-4 detik. Overlay area_ganti (kotak mata) ke wajah pose/frame. "
+                                 "Dilewati kalau mata_per_frame < 0.5 (mata frame itu sedang merem).")
+                KEDIP[s["tokoh"]] = item
+            item["cara_tempel"] = ("skala = wajah_target.w / kepala_acuan.w. Mulut: posisi relatif dagu "
+                                   "(cy + h/2) wajah; mata: relatif pusat wajah. Potong ke elips kotak wajah target.")
+            out.append(item)
+            continue
+        item.update(putar_v2(s))
+        item["skala_dari_mentah"] = metas[0]["scale"]
+        wajah = [m.get("wajah") for m in metas]
+        item["wajah_per_frame"] = [dict(cx=w["cx"], cy=w["cy"], w=w["w"], h=w["h"]) if w else None for w in wajah]
+        kep = []
+        for f, m, w in zip(frames, metas, wajah):
+            if m.get("head") and s["tokoh"] in ("stiko", "adik"):
+                kep.append(head_anchor(m))
+            elif w:
+                kep.append(kepala_dari_wajah(np.array(Image.open(OUT / f).convert("RGBA")), w))
+            else:
+                kep.append(None)
+        item["kepala_per_frame"] = kep
+        ked = KEDIP.get(s["tokoh"])
+        if ked and s["tokoh"] != "stiko":
+            item["mata_per_frame"] = [rasio_mata(np.array(Image.open(OUT / f).convert("RGBA")), w, ked) if w else None
+                                      for f, w in zip(frames, item["wajah_per_frame"])]
+        depan = s["tampak"] == DA.DEPAN
+        if s["nama"] in WAJAH_KOSONG:
+            item["wajah_kosong"] = WAJAH_KOSONG[s["nama"]]
+        item["mulut_overlay"] = depan and s["slug"] in MULUT_OK
+        item["kedip_overlay"] = depan and s["slug"] in KEDIP_OK
+        if s["jenis"] == "siklus":
+            st = stride_px(files)
+            cycle_s = len(files) * item["ms_per_frame"] / 1000
+            item["gerak_px_per_siklus"] = 2 * st
+            item["kecepatan_px_per_detik"] = round(2 * st / cycle_s)
+            item["arah_hadap"] = "kanan"
+            item["catatan_gerak"] = "Animasi di tempat: geser sprite sejauh kecepatan_px_per_detik (perkiraan, boleh disetel)."
+        elif s["tampak"] == DA.SAMPING:
+            item["arah_hadap"] = "kanan"
+        if s["jenis"] in ("transisi", "sekali"):
+            item["catatan_putar"] = "Main sekali lalu tahan frame terakhir. 'mundur: true' di naskah = putar balik."
+        out.append(item)
+    urut = {s["nama"]: i for i, s in enumerate(DA.daftar_sheet())}
+    for it in KEDIP.values():
+        it.pop("_gelap", None)
+    return sorted(out, key=lambda it: urut[it["frames"][0].split("/")[1]])
 
 
 def backgrounds():
@@ -347,7 +547,7 @@ def backgrounds():
 def main():
     man = dict(
         nama="Aset Mesin Video Shorts Stickman",
-        versi="1.0",
+        versi="2.0",
         konvensi=dict(
             video=dict(lebar=1080, tinggi=1920, fps=30),
             kanvas_tokoh=dict(lebar=C["canvas"], tinggi=C["canvas"], ground_y=C["ground_y"], center_x=C["center_x"],
@@ -377,13 +577,18 @@ def main():
             "Animasi melambai (A04) gayanya beda (garis tebal): prompt A04 v2 ada di 10_tambahan.",
             "Latar jalur_gunung (S3), mall & restoran (S4), lorong_rumah (S7), props papan_presentasi (S6), "
             "efek bayangan_monster (S8): prompt ada di 11_tambahan_v12.",
-            "Set animasi lengkap v2.0 (turnaround, jalan/lari, gestur, transisi pose, mulut & kedip) untuk "
-            "semua tokoh: prompt ada di 12_animasi_<tokoh>.",
+            "Set animasi v2.0 Mira: sheet 01_mulut, 02_kedip, 03_jalan dan turnaround belum ada (prompt di "
+            "12_animasi_mira). Sampai ada, Mira belum bisa lip-sync/kedip dan belum punya animasi jalan.",
+            "Ekspresi close-up (zoom wajah) baru ada untuk Stiko.",
             "Musik latar: belum ada file; isi 'musik:' di naskah dengan file milikmu sendiri.",
         ],
         build=dict(sumber="assets_src/", perintah=["python3 asset_pipeline/build_assets.py",
                                                     "python3 asset_pipeline/build_manifest.py"]),
     )
+    for key, t in man["tokoh"].items():  # mata master (butuh close-up kedip yang dibaca di animations())
+        a = t.pop("_a")
+        if key != "stiko" and t["wajah"] and key in KEDIP:
+            t["mata"] = rasio_mata(a, t["wajah"], KEDIP[key])
     # cek semua file ada
     missing = []
     for sec in ("pose", "ekspresi", "props", "efek", "background"):

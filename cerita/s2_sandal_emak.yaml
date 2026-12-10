@@ -22,8 +22,11 @@ adegan:
     background: dapur
     tokoh:
       - id: emak
+        animasi: pukul_panci
         x: 540
         masuk: pop
+        bicara: [0.4, 2.2]
+    suara: ["ting@0.45", "ting@0.75", "ting@1.05", "ting@1.35"]
     balon:
       - tokoh: emak
         jenis: teriak
@@ -56,7 +59,12 @@ adegan:
     suasana: gelap
     tokoh:
       - id: emak
+        pose: master
         x: 540
+        ganti:
+          - t: 0.8
+            animasi: ambil_sandal
+            kecepatan: 0.6
     efek:
       - nama: aura_gelap
         nempel: emak
@@ -68,22 +76,30 @@ adegan:
         mulai: 0.9
       - nama: kilau
         nempel: emak
-        posisi: tangan
-        dx: 40
-        mulai: 1.6
-    props:
-      - nama: sandal
-        nempel: emak
-        posisi: tangan
-        mulai: 1.4
-        tinggi: 120
-        putar: -25
+        posisi: samping_kepala
+        dx: -60
+        dy: -40
+        mulai: 1.7
     teks:
       isi: "Emak mengambil... senjata pamungkas."
       mulai: 1.2
     kamera:
       zoom: [1.0, 1.3]
       fokus: emak
+
+  # 4b — lemparan kelas dunia
+  - durasi: 1.0
+    background: dapur
+    tokoh:
+      - id: emak
+        animasi: lempar_sandal
+        x: 520
+    efek:
+      - nama: garis_gerak
+        x: 860
+        y: 1080
+        mulai: 0.4
+    suara: ["whoosh@0.35"]
 
   # 5 — sandal terbang, tepat sasaran
   - durasi: 3.2
@@ -164,12 +180,14 @@ adegan:
     background: dapur
     tokoh:
       - id: stiko
-        pose: jempol
+        animasi: jempol
         x: 300
         masuk: kiri
       - id: emak
+        animasi: tangan_pinggang
         x: 790
         hadap: kiri
+        bicara: [1.0, 2.0]
     props:
       - nama: belanjaan
         nempel: stiko
@@ -177,17 +195,12 @@ adegan:
         tinggi: 190
         mulai: 0.0
         masuk: tidak
-      - nama: sandal
-        nempel: emak
-        posisi: tangan
-        tinggi: 120
-        putar: -25
-        masuk: tidak
-    efek:
-      - nama: kilau
-        nempel: emak
-        posisi: tangan
-        mulai: 0.8
+    balon:
+      - tokoh: emak
+        teks: "Nah, gitu dong."
+        mulai: 1.0
+        selesai: 2.6
+        lebar: 480
     teks:
       - isi: "Akurasi Emak: 100%."
         mulai: 0.5
