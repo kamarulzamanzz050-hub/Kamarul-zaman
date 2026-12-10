@@ -1,0 +1,1033 @@
+==============================================================================
+07 - STORYBOARD CERITA SIAP PAKAI (1 adegan = 1 gambar 9:16)
+==============================================================================
+Tiap cerita +-20-30 detik. Upload master tokoh yang muncul di adegan itu
+(boleh lebih dari satu gambar), lalu tempel KALIMAT REFERENSI + prompt.
+'Teks layar' = caption yang kamu ketik di editor (bukan di gambar).
+
+Jumlah prompt di file ini: 50
+
+
+==============================================================================
+CERITA S1: Alarm Pagi: Ekspektasi vs Realita
+Genre: Komedi relatable | 6 adegan | +-18 detik | Tokoh: STIKO
+Sinopsis: Stiko janji bangun subuh dan jadi produktif. Realitanya... jam 9.
+==============================================================================
+
+------------------------------------------------------------------------------
+[S1-01] Alarm Pagi: Ekspektasi vs Realita - adegan 1
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s1_alarm_pagi_01.png
+Teks layar: Malam ini aku janji: besok bangun jam 5, olahraga, jadi orang produktif!   | Durasi: +-4 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO sits up in bed holding a smartphone, setting an alarm with a determined face and one raised fist; the phone screen lights his face with a soft blue glow.
+Setting: a cozy bedroom at night, dark blue tones, moonlight through the window.
+Camera: medium shot.
+Effects: a few small white motivation sparkles around him.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S1-02] Alarm Pagi: Ekspektasi vs Realita - adegan 2
+Rasio: 9:16 | Simpan sebagai: s1_alarm_pagi_02.png
+Teks layar: 05.00   | Durasi: +-2 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: a red twin-bell analog alarm clock with no numbers on its face, its hands pointing to five o'clock, ringing violently on the bedside table.
+Setting: the same dark bedroom in the early morning.
+Camera: extreme close-up on the bedside table.
+Effects: strong shaking lines and sound-wave arcs around the clock.
+
+Characters: none in this shot. Do not draw any people or stickmen.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S1-03] Alarm Pagi: Ekspektasi vs Realita - adegan 3
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s1_alarm_pagi_03.png
+Teks layar: 5 menit lagi...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO is buried under a thick blanket with only one arm sticking out, slamming the alarm clock's snooze button without opening his eyes; his sleepy, drooling face peeks out from the blanket.
+Setting: the same dark bedroom.
+Camera: close-up on the bed and the bedside table.
+Effects: a small impact burst where his arm hits the clock.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S1-04] Alarm Pagi: Ekspektasi vs Realita - adegan 4
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s1_alarm_pagi_04.png
+Teks layar: ...dan tiba-tiba sudah jam 9.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO bolts upright in bed in total panic, eyes bulging, jaw dropped, staring at the alarm clock whose hands now point to nine o'clock.
+Setting: the same bedroom flooded with bright late-morning sunlight.
+Camera: medium shot.
+Effects: vertical shock lines above his head, sweat drops flying.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S1-05] Alarm Pagi: Ekspektasi vs Realita - adegan 5
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s1_alarm_pagi_05.png
+Teks layar: TELAAAT!!!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO sprints out of the house at full speed with a slice of toast in his mouth and a backpack flying behind him, his body leaning far forward.
+Setting: a residential street in front of a simple house, bright daytime.
+Camera: wide side-view shot.
+Effects: long horizontal motion lines and a puffy dust cloud behind his feet.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S1-06] Alarm Pagi: Ekspektasi vs Realita - adegan 6
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s1_alarm_pagi_06.png
+Teks layar: Besok deh. Pasti bisa.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO lies relaxed on his bed scrolling his phone with a smug, lazy smile as if nothing happened; the alarm clock sits on the table beside him.
+Setting: the same bedroom at night again, dark blue tones.
+Camera: medium shot.
+Effects: none, calm ending.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+
+==============================================================================
+CERITA S2: Kekuatan Sandal Emak
+Genre: Komedi keluarga | 8 adegan | +-22 detik | Tokoh: STIKO, EMAK
+Sinopsis: Disuruh beli garam, Stiko bilang 'bentar'. Emak punya cara sendiri.
+==============================================================================
+
+------------------------------------------------------------------------------
+[S2-01] Kekuatan Sandal Emak - adegan 1
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s2_sandal_emak_01.png
+Teks layar: Hari libur. Rebahan adalah prioritas.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO lies lazily on the sofa with his legs up on the armrest, scrolling his smartphone with a blissful face.
+Setting: a simple Southeast Asian family living room in the afternoon with a sofa, a TV and a wall clock without numbers.
+Camera: wide shot.
+Effects: a few tiny floating hearts above the phone.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S2-02] Kekuatan Sandal Emak - adegan 2
+Rasio: 9:16 | Tokoh: EMAK | Simpan sebagai: s2_sandal_emak_02.png
+Teks layar: STIKOOO! Beliin garam di warung!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: EMAK stands in the kitchen doorway holding a cooking ladle in one arm, calling out loudly with her other arm raised beside her mouth.
+Setting: the doorway between the kitchen and the living room.
+Camera: medium shot.
+Effects: sound-wave arcs coming from her mouth.
+
+Character: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S2-03] Kekuatan Sandal Emak - adegan 3
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s2_sandal_emak_03.png
+Teks layar: Iya Mak, bentaaar...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO, still lying on the sofa staring at his phone, lazily waves one arm in the air without looking up; half-closed bored eyes.
+Setting: the same living room.
+Camera: medium close-up.
+Effects: none.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S2-04] Kekuatan Sandal Emak - adegan 4
+Rasio: 9:16 | Tokoh: EMAK | Simpan sebagai: s2_sandal_emak_04.png
+Teks layar: (10 menit kemudian)   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: EMAK's eyes glow red as she slowly raises a blue flip-flop sandal like a legendary weapon; her expression is calm but terrifying.
+Setting: the kitchen doorway, now darker and dramatic.
+Camera: dramatic low-angle close-up.
+Effects: a dark purple aura flickering around her and a small glint of light on the sandal.
+
+Character: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S2-05] Kekuatan Sandal Emak - adegan 5
+Rasio: 9:16 | Simpan sebagai: s2_sandal_emak_05.png
+Teks layar: (tanpa teks)   | Durasi: +-2 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: a blue flip-flop sandal flies spinning through the air across the living room like a missile toward the sofa.
+Setting: the living room.
+Camera: dynamic tilted shot.
+Effects: a curved motion trail behind the sandal and speed lines.
+
+Characters: none in this shot. Do not draw any people or stickmen.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S2-06] Kekuatan Sandal Emak - adegan 6
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s2_sandal_emak_06.png
+Teks layar: PLAK!   | Durasi: +-2 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: the flip-flop sandal smacks STIKO right on the head; his eyes turn into spirals and the phone pops out of his grip.
+Setting: the living room sofa.
+Camera: close-up.
+Effects: a yellow impact burst at the hit point, small stars and birds circling above his head.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S2-07] Kekuatan Sandal Emak - adegan 7
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s2_sandal_emak_07.png
+Teks layar: SIAP, MAK!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO sprints toward the warung holding a green paper money bill, a red bump on his head, with a terrified but obedient face.
+Setting: a village street in front of the house leading to a small roadside food stall (warung).
+Camera: wide side-view shot.
+Effects: motion lines and a dust cloud.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S2-08] Kekuatan Sandal Emak - adegan 8
+Rasio: 9:16 | Tokoh: EMAK | Simpan sebagai: s2_sandal_emak_08.png
+Teks layar: Akurasi Emak: 100%.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: EMAK stands at the door with her arms crossed and a proud, satisfied smile, the flip-flop sandal back on her foot.
+Setting: the front porch of the house.
+Camera: medium shot.
+Effects: a small sparkle near her head.
+
+Character: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+
+==============================================================================
+CERITA S3: Jatuh 7 Kali, Bangkit 8 Kali
+Genre: Motivasi | 6 adegan | +-19 detik | Tokoh: STIKO
+Sinopsis: Perjalanan Stiko mendaki gunung: jatuh, kehujanan, bangkit, sampai puncak.
+==============================================================================
+
+------------------------------------------------------------------------------
+[S3-01] Jatuh 7 Kali, Bangkit 8 Kali - adegan 1
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s3_jatuh_bangkit_01.png
+Teks layar: Semua orang mau sampai puncak...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO stands small at the bottom of the path looking up at the distant summit, his red scarf moving in the wind.
+Setting: the foot of a tall, steep mountain path at dawn, the summit far away.
+Camera: wide shot from behind.
+Effects: none.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S3-02] Jatuh 7 Kali, Bangkit 8 Kali - adegan 2
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s3_jatuh_bangkit_02.png
+Teks layar: ...tapi nggak semua siap jatuh.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO slips while climbing and tumbles backward down the slope, arms flailing.
+Setting: a rocky, steep mountain slope.
+Camera: medium side shot.
+Effects: small falling rocks, a dust cloud, motion lines.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S3-03] Jatuh 7 Kali, Bangkit 8 Kali - adegan 3
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s3_jatuh_bangkit_03.png
+Teks layar: Gagal. Lagi. Dan lagi.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO lies on the wet ground on his back, exhausted and sad, rain falling on him.
+Setting: the bottom of the slope in heavy rain, dark grey-blue colors.
+Camera: medium shot.
+Effects: diagonal rain streaks and small splashes.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S3-04] Jatuh 7 Kali, Bangkit 8 Kali - adegan 4
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s3_jatuh_bangkit_04.png
+Teks layar: Tapi dia memilih untuk bangun.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO pushes himself up from the ground with one arm, his face now determined with slanted eyebrows, rain dripping off his head.
+Setting: the same rainy spot.
+Camera: close-up.
+Effects: rain streaks and a faint light starting to break through the clouds.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S3-05] Jatuh 7 Kali, Bangkit 8 Kali - adegan 5
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s3_jatuh_bangkit_05.png
+Teks layar: Selangkah demi selangkah.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO climbs again step by step, sweat drops flying, scarf blowing, with a focused face.
+Setting: the steep mountain path with the clouds parting and beams of sunlight.
+Camera: wide side shot.
+Effects: sweat drops and sun rays.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S3-06] Jatuh 7 Kali, Bangkit 8 Kali - adegan 6
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s3_jatuh_bangkit_06.png
+Teks layar: Jatuh 7 kali, bangkit 8 kali.   | Durasi: +-4 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO stands on the summit with both arms raised in victory, his red scarf flowing in the wind, silhouetted against the giant rising sun.
+Setting: the mountain summit at sunrise, a sea of clouds below and a huge golden sun.
+Camera: wide epic shot.
+Effects: golden light rays and a few sparkles.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+
+==============================================================================
+CERITA S4: Gajian: Tanggal 1 vs Tanggal 25
+Genre: Komedi relatable (keuangan) | 6 adegan | +-19 detik | Tokoh: STIKO, BIMO
+Sinopsis: Dari sultan di awal bulan sampai mode bertahan hidup di akhir bulan.
+==============================================================================
+
+------------------------------------------------------------------------------
+[S4-01] Gajian: Tanggal 1 vs Tanggal 25 - adegan 1
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s4_gajian_01.png
+Teks layar: Tanggal 1: GAJIAN!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO struts out of the office wearing cool black sunglasses, fanning a thick stack of green paper money bills, super confident.
+Setting: a city sidewalk in front of an office building on a sunny day.
+Camera: wide shot.
+Effects: golden sparkles and a few floating money bills.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S4-02] Gajian: Tanggal 1 vs Tanggal 25 - adegan 2
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s4_gajian_02.png
+Teks layar: Tanggal 2: self reward dulu lah.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO walks happily carrying many colorful shopping bags on both arms and an iced coffee cup.
+Setting: a bright shopping mall corridor with shops that have blank signs.
+Camera: medium shot.
+Effects: small hearts and sparkles.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S4-03] Gajian: Tanggal 1 vs Tanggal 25 - adegan 3
+Rasio: 9:16 | Tokoh: STIKO, BIMO | Simpan sebagai: s4_gajian_03.png
+Teks layar: Tanggal 5: traktir semua!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO and BIMO sit at a table piled high with plates of food; STIKO proudly points at the food while BIMO eats happily with his cheeks stuffed.
+Setting: a cozy restaurant with a table full of food.
+Camera: medium shot.
+Effects: sparkles.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S4-04] Gajian: Tanggal 1 vs Tanggal 25 - adegan 4
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s4_gajian_04.png
+Teks layar: Tanggal 15: lho, kok tinggal segini?   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO holds his open wallet and looks inside with a worried face; only one small coin is left.
+Setting: STIKO's bedroom in the evening.
+Camera: close-up.
+Effects: a big sweat drop and a small question mark.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S4-05] Gajian: Tanggal 1 vs Tanggal 25 - adegan 5
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s4_gajian_05.png
+Teks layar: Tanggal 25: mode bertahan hidup.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO sits on the floor eating plain instant noodles straight from a small pot with a sad face; an empty wallet lies open beside him with a small moth flying out.
+Setting: a dim, small bedroom at night lit by a single bulb.
+Camera: medium shot.
+Effects: a dark gloomy cloud above his head.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S4-06] Gajian: Tanggal 1 vs Tanggal 25 - adegan 6
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s4_gajian_06.png
+Teks layar: Tinggal 5 hari lagi... bertahanlah.   | Durasi: +-4 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO stands in front of a wall calendar whose blank squares are mostly crossed out with red X marks, crying waterfall tears while holding a marker.
+Setting: the same dim bedroom.
+Camera: medium shot.
+Effects: light blue tears.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+
+==============================================================================
+CERITA S5: Main HP Sampai Subuh
+Genre: Komedi relatable | 6 adegan | +-18 detik | Tokoh: STIKO, PAK BOS
+Sinopsis: 'Scroll bentar' yang berakhir ketiduran di kantor depan Pak Bos.
+==============================================================================
+
+------------------------------------------------------------------------------
+[S5-01] Main HP Sampai Subuh - adegan 1
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s5_main_hp_subuh_01.png
+Teks layar: Jam 10 malam: scroll bentar aja ah.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO lies in bed under a blanket holding his phone, relaxed and smiling; the room is lit only by the phone glow.
+Setting: a bedroom at night.
+Camera: medium shot.
+Effects: a soft blue glow.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S5-02] Main HP Sampai Subuh - adegan 2
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s5_main_hp_subuh_02.png
+Teks layar: Jam 1 pagi: satu video lagi...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO's face is lit by the phone screen, eyes wide open and fixed on the screen, with a hypnotized grin.
+Setting: the same dark bedroom.
+Camera: close-up on his face.
+Effects: spiral hypnosis swirls in his eyes.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S5-03] Main HP Sampai Subuh - adegan 3
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s5_main_hp_subuh_03.png
+Teks layar: Jam 4 pagi: ...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO is still scrolling with red bloodshot eyes, dark circles under his eyes and a twitching smile.
+Setting: the messy dark bedroom with empty snack wrappers without text around the bed.
+Camera: medium shot.
+Effects: small zigzag stress marks around his head.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S5-04] Main HP Sampai Subuh - adegan 4
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s5_main_hp_subuh_04.png
+Teks layar: Ayam berkokok. Oh tidak.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO turns to the window in shock as the morning light hits his face, the phone slipping from his grip.
+Setting: the bedroom window showing a bright dawn sky and a rooster crowing on the fence outside.
+Camera: medium shot.
+Effects: sound arcs from the rooster and shock lines around STIKO.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S5-05] Main HP Sampai Subuh - adegan 5
+Rasio: 9:16 | Tokoh: STIKO, PAK BOS | Simpan sebagai: s5_main_hp_subuh_05.png
+Teks layar: Di kantor...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO is fast asleep with his face on the desk next to his computer, drooling; PAK BOS stands right behind him with arms crossed and an angry face.
+Setting: an open-plan office.
+Camera: medium shot.
+Effects: a light blue sleep bubble from STIKO's nose; an anger-vein symbol and steam puffs above PAK BOS.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S5-06] Main HP Sampai Subuh - adegan 6
+Rasio: 9:16 | Tokoh: STIKO, PAK BOS | Simpan sebagai: s5_main_hp_subuh_06.png
+Teks layar: Pelajaran: HP juga butuh tidur. Kamu juga.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO jolts awake in panic, sitting bolt upright with huge eyes, while PAK BOS leans in close with a fake polite smile.
+Setting: the same office.
+Camera: medium close-up.
+Effects: big sweat drops and shock lines.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+
+==============================================================================
+CERITA S6: Template Edukasi: Stiko Menjelaskan
+Genre: Edukasi / fakta (template, isi sendiri topiknya) | 6 adegan | +-21 detik | Tokoh: STIKO, BIMO
+Sinopsis: Format konten fakta: hook - penjelasan - reaksi - ajakan follow. Ganti bagian [ ... ].
+==============================================================================
+
+------------------------------------------------------------------------------
+[S6-01] Template Edukasi: Stiko Menjelaskan - adegan 1
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s6_edukasi_template_01.png
+Teks layar: Kamu tahu nggak, [FAKTA MENARIK]?   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO points straight at the viewer with one arm, leaning toward the camera with a surprised, curious face.
+Setting: an anime-style reaction background with radial black speed lines on bright yellow.
+Camera: close-up.
+Effects: radial speed lines.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S6-02] Template Edukasi: Stiko Menjelaskan - adegan 2
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s6_edukasi_template_02.png
+Teks layar: Jadi gini...   | Durasi: +-4 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO stands next to a large, completely blank white presentation board on a stand, pointing at it with one arm while explaining with a friendly smile.
+Setting: a clean explainer studio with a soft pastel yellow wall and a light beige floor.
+Camera: medium wide shot.
+Effects: none.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S6-03] Template Edukasi: Stiko Menjelaskan - adegan 3
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s6_edukasi_template_03.png
+Teks layar: [PENJELASAN 1]   | Durasi: +-4 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO stands beside [TOPIC OBJECT - replace with your object, e.g. a giant glass of water], gesturing toward it with an open arm, explaining enthusiastically.
+Setting: the same explainer studio.
+Camera: medium shot.
+Effects: small sparkles around the object.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S6-04] Template Edukasi: Stiko Menjelaskan - adegan 4
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s6_edukasi_template_04.png
+Teks layar: [PENJELASAN 2]   | Durasi: +-4 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO has a bright idea: a glowing yellow light bulb appears above his head, his eyes shining, one arm raised.
+Setting: the same explainer studio.
+Camera: medium shot.
+Effects: glow rays around the light bulb.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S6-05] Template Edukasi: Stiko Menjelaskan - adegan 5
+Rasio: 9:16 | Tokoh: BIMO, STIKO | Simpan sebagai: s6_edukasi_template_05.png
+Teks layar: Hah?! Serius?!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: BIMO is mind-blown: a cartoon smoke puff explodes from the top of his head, eyes bulging, jaw dropped, while STIKO stands beside him nodding with a proud smile.
+Setting: the same explainer studio.
+Camera: medium shot.
+Effects: a smoke puff explosion and small stars.
+
+Characters (keep each design exactly as described):
+- BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S6-06] Template Edukasi: Stiko Menjelaskan - adegan 6
+Rasio: 9:16 | Tokoh: STIKO, BIMO | Simpan sebagai: s6_edukasi_template_06.png
+Teks layar: Follow buat fakta lainnya!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO and BIMO wave at the viewer together, STIKO giving a thumbs up, both smiling.
+Setting: the same explainer studio.
+Camera: medium shot.
+Effects: colorful confetti.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+
+==============================================================================
+CERITA S7: Sahur Kesiangan
+Genre: Komedi Ramadan | 6 adegan | +-18 detik | Tokoh: EMAK, STIKO, ADIK
+Sinopsis: Emak sudah masak dan membangunkan, tapi Stiko baru sadar pas imsak.
+==============================================================================
+
+------------------------------------------------------------------------------
+[S7-01] Sahur Kesiangan - adegan 1
+Rasio: 9:16 | Tokoh: EMAK | Simpan sebagai: s7_sahur_kesiangan_01.png
+Teks layar: Jam 3 pagi, bulan Ramadan.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: EMAK cooks at the stove, stirring a pot with steam rising, with a calm, focused face.
+Setting: a home kitchen at night lit by a warm lamp, a window showing a dark sky with a crescent moon.
+Camera: medium shot.
+Effects: steam lines.
+
+Character: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S7-02] Sahur Kesiangan - adegan 2
+Rasio: 9:16 | Tokoh: EMAK | Simpan sebagai: s7_sahur_kesiangan_02.png
+Teks layar: SAHUR! SAHUR!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: EMAK bangs a cooking pot with a metal ladle in front of the bedroom door.
+Setting: a dim house hallway outside a closed bedroom door.
+Camera: medium shot.
+Effects: big sound-wave arcs and small impact bursts around the pot.
+
+Character: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S7-03] Sahur Kesiangan - adegan 3
+Rasio: 9:16 | Tokoh: STIKO, ADIK | Simpan sebagai: s7_sahur_kesiangan_03.png
+Teks layar: Zzz...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO and ADIK sleep deeply in the same bed hugging pillows, ADIK's foot resting on STIKO's face, both drooling.
+Setting: a dark bedroom at night.
+Camera: medium shot.
+Effects: light blue sleep bubbles from their noses.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S7-04] Sahur Kesiangan - adegan 4
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s7_sahur_kesiangan_04.png
+Teks layar: Mode zombie: ON   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO walks to the dining table like a sleepwalking zombie, eyes closed, arms stretched forward, slouching.
+Setting: a family dining room at night with a table of rice, side dishes and a water jug.
+Camera: medium shot.
+Effects: small floating sleep bubbles.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S7-05] Sahur Kesiangan - adegan 5
+Rasio: 9:16 | Tokoh: STIKO, EMAK | Simpan sebagai: s7_sahur_kesiangan_05.png
+Teks layar: ...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO has fallen asleep sitting at the table with his face planted in his plate of rice, while EMAK stands beside him doing a facepalm.
+Setting: the same dining room.
+Camera: medium shot.
+Effects: a sleep bubble.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S7-06] Sahur Kesiangan - adegan 6
+Rasio: 9:16 | Tokoh: STIKO, EMAK, ADIK | Simpan sebagai: s7_sahur_kesiangan_06.png
+Teks layar: IMSAK!!!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO frantically gulps a huge glass of water with bulging eyes while EMAK and ADIK laugh at him.
+Setting: the same dining room; through the window the sky is turning dawn blue and a mosque silhouette is visible.
+Camera: medium shot.
+Effects: sweat drops, motion lines around the glass, sound arcs coming from the distant mosque.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+- ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+
+==============================================================================
+CERITA S8: Suara di Dapur
+Genre: Horor-komedi | 6 adegan | +-17 detik | Tokoh: STIKO, ADIK
+Sinopsis: Tengah malam ada bayangan monster di dapur. Ternyata cuma Adik ngemil.
+==============================================================================
+
+------------------------------------------------------------------------------
+[S8-01] Suara di Dapur - adegan 1
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s8_suara_di_dapur_01.png
+Teks layar: Jam 2 pagi. Ada suara dari dapur...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO sits up in bed clutching his blanket, eyes wide with fear, looking toward the open bedroom door.
+Setting: a dark bedroom at night in dark blue tones.
+Camera: medium shot.
+Effects: small sound-wave arcs coming through the door, light blue sweat drops.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S8-02] Suara di Dapur - adegan 2
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s8_suara_di_dapur_02.png
+Teks layar: Siapa di sana...?   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO sneaks down the hallway on tiptoe, trembling, holding a flashlight in one arm and a broom like a weapon in the other.
+Setting: a dark house hallway at night in dark blue and purple, light spilling from a door at the end.
+Camera: wide shot.
+Effects: a flashlight beam cone and trembling lines.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S8-03] Suara di Dapur - adegan 3
+Rasio: 9:16 | Simpan sebagai: s8_suara_di_dapur_03.png
+Teks layar: !!!   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: a huge, scary, cartoonish monster-like shadow with spiky shapes and long arms is cast on the kitchen wall by a light from below; we cannot see who is making it.
+Setting: the kitchen wall at night.
+Camera: medium shot.
+Effects: dramatic lighting in dark purple tones.
+
+Characters: none in this shot. Do not draw any people or stickmen.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S8-04] Suara di Dapur - adegan 4
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: s8_suara_di_dapur_04.png
+Teks layar: AAAAAA!!!   | Durasi: +-2 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO screams in pure terror, jumping backward, eyes bulging, the flashlight and broom flying out of his grip.
+Setting: the kitchen doorway.
+Camera: close-up.
+Effects: shock lines and flying sweat drops.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S8-05] Suara di Dapur - adegan 5
+Rasio: 9:16 | Tokoh: ADIK | Simpan sebagai: s8_suara_di_dapur_05.png
+Teks layar: Ternyata...   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: the reveal: ADIK stands on a small stool in front of the open fridge holding a big snack bag and munching, crumbs on his face, looking back with an innocent face; the fridge light behind him explains the giant shadow.
+Setting: the kitchen at night, lit only by the light of an open fridge.
+Camera: medium shot.
+Effects: a soft white glow from the fridge.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[S8-06] Suara di Dapur - adegan 6
+Rasio: 9:16 | Tokoh: STIKO, ADIK | Simpan sebagai: s8_suara_di_dapur_06.png
+Teks layar: Ya udah, bagi dua.   | Durasi: +-3 detik
+------------------------------------------------------------------------------
+Create a vertical 9:16 image: one scene from a short stickman animation video.
+Scene: STIKO and ADIK sit side by side on the kitchen floor in front of the open fridge, sharing snacks and smiling happily.
+Setting: the same kitchen in front of the open fridge.
+Camera: medium shot.
+Effects: small hearts and a cozy glow.
+
+Characters (keep each design exactly as described):
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Characters have thick, uniform black outlines and flat solid colors. The background is made of simple, low-detail flat shapes in soft muted colors with thin outlines, so the black-line characters stand out clearly. No realistic textures, no 3D, no photographic lighting.
+
+Keep the top fifth of the image calm and uncluttered (simple wall or sky) so captions can be added later in the video editor.
+
+Do not include: any text, letters, numbers, speech-bubble text, logos or watermark; realistic human anatomy, fingers or detailed hands and feet; any characters other than the ones listed.

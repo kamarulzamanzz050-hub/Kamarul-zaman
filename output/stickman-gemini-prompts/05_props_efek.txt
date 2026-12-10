@@ -1,0 +1,646 @@
+==============================================================================
+05 - PROPS (latar putih) & EFEK (latar hijau), 1:1
+==============================================================================
+PR = props / benda (hapus latar putih pakai 'Hapus latar' otomatis).
+FX = efek kartun. Banyak efek berwarna putih (balon kata, asap, kilau), jadi
+latarnya hijau #00FF00 -> buang pakai 'Kunci kroma / Chroma key' di CapCut.
+
+Jumlah prompt di file ini: 51
+
+------------------------------------------------------------------------------
+[PR01] Smartphone
+Rasio: 1:1 | Simpan sebagai: props_01_hp.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a modern smartphone seen from the front, a dark screen with a soft blue glow, slightly tilted.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR02] Laptop
+Rasio: 1:1 | Simpan sebagai: props_02_laptop.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: an open laptop seen from a three-quarter angle, a light grey body, a blank glowing screen.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR03] Gelas kopi
+Rasio: 1:1 | Simpan sebagai: props_03_kopi.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a white coffee mug with three wavy steam lines rising.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR04] Mangkok mi instan
+Rasio: 1:1 | Simpan sebagai: props_04_mi_instan.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a bowl of instant noodles with a fork, curly yellow noodles and a little steam.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR05] Piring nasi & lauk
+Rasio: 1:1 | Simpan sebagai: props_05_nasi.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a plate of white rice with a fried egg and a few simple side dishes, appetizing.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR06] Gorengan
+Rasio: 1:1 | Simpan sebagai: props_06_gorengan.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a plate of Indonesian fried snacks (gorengan): fried tofu, fried banana fritters and tempeh.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR07] Tumpukan uang
+Rasio: 1:1 | Simpan sebagai: props_07_uang.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a thick fan of generic green paper money bills with no text, no numbers and no real currency design.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR08] Dompet kosong
+Rasio: 1:1 | Simpan sebagai: props_08_dompet_kosong.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: an open, empty brown wallet with a small grey moth flying out of it (the classic empty-wallet joke).
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR09] Sandal jepit (senjata Emak)
+Rasio: 1:1 | Simpan sebagai: props_09_sandal.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a single blue rubber flip-flop sandal seen from above at a slight angle.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR10] Jam weker berbunyi
+Rasio: 1:1 | Simpan sebagai: props_10_jam_weker.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a red twin-bell analog alarm clock ringing, with shaking lines around it and no numbers on its face.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR11] Tas ransel
+Rasio: 1:1 | Simpan sebagai: props_11_tas.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a simple blue backpack.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR12] Buku
+Rasio: 1:1 | Simpan sebagai: props_12_buku.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a closed thick book with a plain red cover and no title.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR13] Bohlam ide
+Rasio: 1:1 | Simpan sebagai: props_13_bohlam.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a glowing yellow light bulb with short shine rays around it (the classic 'idea' symbol).
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR14] Piala
+Rasio: 1:1 | Simpan sebagai: props_14_piala.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a shiny gold trophy cup on a small base with simple sparkles and no engraving.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR15] Bola sepak
+Rasio: 1:1 | Simpan sebagai: props_15_bola.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a black and white soccer ball.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR16] Kardus
+Rasio: 1:1 | Simpan sebagai: props_16_kardus.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a closed cardboard box with brown tape on top.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR17] Motor skuter
+Rasio: 1:1 | Simpan sebagai: props_17_skuter.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a small simple light blue scooter motorbike in side view, with no license plate text.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR18] Kursi
+Rasio: 1:1 | Simpan sebagai: props_18_kursi.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a simple wooden chair in a three-quarter view.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR19] Meja
+Rasio: 1:1 | Simpan sebagai: props_19_meja.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a simple wooden table.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR20] Sapu
+Rasio: 1:1 | Simpan sebagai: props_20_sapu.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a broom with a wooden handle.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR21] Senter
+Rasio: 1:1 | Simpan sebagai: props_21_senter.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a yellow flashlight shining a cone-shaped beam of light.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR22] Kalender dinding
+Rasio: 1:1 | Simpan sebagai: props_22_kalender.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a wall calendar page with a grid of blank squares, many of them crossed out with red X marks, with no numbers or words.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR23] Panci & sendok sayur
+Rasio: 1:1 | Simpan sebagai: props_23_panci_sendok.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a cooking pot and a metal ladle, as used to bang loudly and wake people up.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR24] HP penuh notifikasi
+Rasio: 1:1 | Simpan sebagai: props_24_hp_notif.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a smartphone with many red notification dots and small floating heart and chat-bubble icons popping out, with no text.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[PR25] Kantong belanja
+Rasio: 1:1 | Simpan sebagai: props_25_belanjaan.png
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: three colorful shopping bags with no logos.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[FX01] Balon kata (kosong)
+Rasio: 1:1 | Simpan sebagai: efek_01_balon_kata.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: an empty white speech bubble with a thick black outline and a short tail pointing down-left.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX02] Balon pikiran (kosong)
+Rasio: 1:1 | Simpan sebagai: efek_02_balon_pikiran.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: an empty white thought bubble shaped like a cloud, with three small trailing circles toward the bottom-left.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX03] Balon teriak (kosong)
+Rasio: 1:1 | Simpan sebagai: efek_03_balon_teriak.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: an empty white shout bubble with a spiky, jagged outline.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX04] Tanda seru
+Rasio: 1:1 | Simpan sebagai: efek_04_tanda_seru.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: one big bold red exclamation mark.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX05] Tanda tanya
+Rasio: 1:1 | Simpan sebagai: efek_05_tanda_tanya.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: one big bold yellow question mark.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX06] Tiga tanda tanya
+Rasio: 1:1 | Simpan sebagai: efek_06_tiga_tanya.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: three yellow question marks of different sizes floating together (confusion).
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX07] Tetes keringat
+Rasio: 1:1 | Simpan sebagai: efek_07_keringat.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a single large light blue sweat drop with a white highlight, anime style.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX08] Simbol urat marah
+Rasio: 1:1 | Simpan sebagai: efek_08_urat_marah.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a red anime anger-vein symbol made of four curved lines forming a cross shape.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX09] Uap marah
+Rasio: 1:1 | Simpan sebagai: efek_09_uap_marah.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: two white steam puffs bursting outward (anger steam).
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX10] Garis gerak
+Rasio: 1:1 | Simpan sebagai: efek_10_garis_gerak.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a set of horizontal black motion lines (speed streaks) of different lengths.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX11] Awan debu lari
+Rasio: 1:1 | Simpan sebagai: efek_11_awan_debu.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a puffy grey-beige dust cloud kicked up from running.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX12] Ledakan benturan (POW)
+Rasio: 1:1 | Simpan sebagai: efek_12_ledakan_pow.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a cartoon impact burst: a jagged yellow and orange star-shaped explosion with a red outline and nothing written inside.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX13] Bintang pusing
+Rasio: 1:1 | Simpan sebagai: efek_13_bintang_pusing.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a ring of small yellow stars and tiny birds circling, seen from a slight angle (dizzy effect).
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX14] Hati melayang
+Rasio: 1:1 | Simpan sebagai: efek_14_hati.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: three red cartoon hearts of different sizes floating.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX15] Kilau / sparkle
+Rasio: 1:1 | Simpan sebagai: efek_15_kilau.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a cluster of white and yellow four-point sparkles.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX16] Zzz (tidur)
+Rasio: 1:1 | Simpan sebagai: efek_16_zzz.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: three letter Z shapes of increasing size floating diagonally upward (sleep symbol), white with a black outline.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX17] Gelembung ingus tidur
+Rasio: 1:1 | Simpan sebagai: efek_17_gelembung_tidur.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a single shiny light blue sleep bubble (anime-style snot bubble), round with a white highlight.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX18] Air mata
+Rasio: 1:1 | Simpan sebagai: efek_18_air_mata.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: two light blue teardrops.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX19] Petir
+Rasio: 1:1 | Simpan sebagai: efek_19_petir.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a bold yellow lightning bolt with a black outline.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX20] Konfeti
+Rasio: 1:1 | Simpan sebagai: efek_20_konfeti.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a burst of colorful confetti pieces and curly streamers.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX21] Aura gelap
+Rasio: 1:1 | Simpan sebagai: efek_21_aura_gelap.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a ring of dark purple flame-like aura, hollow in the middle (menacing aura).
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX22] Api semangat
+Rasio: 1:1 | Simpan sebagai: efek_22_api_semangat.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: orange-red cartoon flames.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX23] Garis suara
+Rasio: 1:1 | Simpan sebagai: efek_23_garis_suara.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: three short curved sound-wave arcs (sound effect lines).
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX24] Asap mind-blown
+Rasio: 1:1 | Simpan sebagai: efek_24_kepala_meledak.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a mushroom-shaped cartoon smoke puff explosion (mind-blown effect).
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX25] Centang & silang
+Rasio: 1:1 | Simpan sebagai: efek_25_benar_salah.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a big green check mark and a big red X mark side by side.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.
+
+------------------------------------------------------------------------------
+[FX26] Panah penunjuk
+Rasio: 1:1 | Simpan sebagai: efek_26_panah.png
+Catatan: Latar hijau: buang pakai Chroma key / Kunci kroma di CapCut.
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a thick bold red curved arrow pointing down-right.
+
+Draw it bold and simple with thick uniform black outlines and flat solid colors, no shading, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers other than the shapes described, no people, no watermark.

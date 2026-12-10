@@ -1,0 +1,85 @@
+==============================================================================
+09 - PROMPT PERBAIKAN (kalau hasil Gemini meleset)
+==============================================================================
+Jangan ulang dari nol. Di chat yang SAMA (gambar masih ada), ketik salah satu
+prompt di bawah. Ganti bagian [ ... ] dengan isi kamu sendiri.
+
+------------------------------------------------------------------------------
+[F01] Ganti pose saja
+------------------------------------------------------------------------------
+Keep the character, style and background exactly the same. Only change the pose to: [WRITE THE NEW POSE].
+
+------------------------------------------------------------------------------
+[F02] Ganti ekspresi saja
+------------------------------------------------------------------------------
+Keep everything exactly the same. Only change the facial expression to: [WRITE THE EXPRESSION], using the same simple face style (simple eyes and a line mouth).
+
+------------------------------------------------------------------------------
+[F03] Karakter melenceng dari referensi
+------------------------------------------------------------------------------
+The character no longer matches the reference. Redraw him to match the uploaded reference image exactly: same round head size, same face style, same line thickness, same proportions and the same accessories and colors. Keep the pose and the scene.
+
+------------------------------------------------------------------------------
+[F04] Hapus teks / huruf aneh
+------------------------------------------------------------------------------
+Remove all text, letters and numbers from the image. Keep everything else identical.
+
+------------------------------------------------------------------------------
+[F05] Ganti latar jadi putih polos
+------------------------------------------------------------------------------
+Replace the background with plain solid pure white (#FFFFFF), with no shadow and no floor. Do not change the character at all.
+
+------------------------------------------------------------------------------
+[F06] Ganti latar jadi hijau (chroma key)
+------------------------------------------------------------------------------
+Replace the background with plain solid flat chroma-key green (#00FF00), perfectly even, with no shadow. Do not change the subject at all.
+
+------------------------------------------------------------------------------
+[F07] Garis kurang tebal / kurang 'stickman'
+------------------------------------------------------------------------------
+Make all black outlines thicker and perfectly uniform, with rounded line ends, like a classic stickman animation. Keep the colors flat with no shading.
+
+------------------------------------------------------------------------------
+[F08] Ada jari / tangan / kaki terlalu detail
+------------------------------------------------------------------------------
+Remove the fingers and detailed hands and feet. Every arm and leg must end in a simple small rounded tip. Keep everything else the same.
+
+------------------------------------------------------------------------------
+[F09] Jadi terlalu realistis / 3D
+------------------------------------------------------------------------------
+Redraw this in a flat 2D vector cartoon style: flat solid colors, thick black outlines, no shading, no gradients, no 3D, no realistic textures.
+
+------------------------------------------------------------------------------
+[F10] Ubah ke vertikal 9:16 (perluas gambar)
+------------------------------------------------------------------------------
+Extend this image to a vertical 9:16 format by continuing the background upward and downward in the same style. Do not change or move the characters.
+
+------------------------------------------------------------------------------
+[F11] Latar terlalu ramai
+------------------------------------------------------------------------------
+Simplify the background: fewer objects, less detail, softer muted colors, so the characters stand out more. Keep the characters exactly the same.
+
+------------------------------------------------------------------------------
+[F12] Kamera lebih dekat
+------------------------------------------------------------------------------
+Same scene, same characters and style, but move the camera closer: a medium close-up from the chest up of [CHARACTER NAME].
+
+------------------------------------------------------------------------------
+[F13] Adegan berikutnya (kontinuitas)
+------------------------------------------------------------------------------
+Continue the same story in the same style, with the same characters and the same location. Next moment: [DESCRIBE WHAT HAPPENS NEXT]. Vertical 9:16.
+
+------------------------------------------------------------------------------
+[F14] Ada tokoh tambahan yang tidak diminta
+------------------------------------------------------------------------------
+Remove the extra characters that were not requested. Only [CHARACTER NAMES] should be in the image. Keep everything else the same.
+
+------------------------------------------------------------------------------
+[F15] Hanya karakternya saja
+------------------------------------------------------------------------------
+Show only the character on a plain solid pure white background. Remove all background objects, furniture and effects.
+
+------------------------------------------------------------------------------
+TIPS
+------------------------------------------------------------------------------
+Mau tokoh menghadap ke kiri? Jangan suruh Gemini - cukup Flip/Balik horizontal di editor (CapCut), hasilnya 100% konsisten.

@@ -1,0 +1,77 @@
+Stickman Shorts - Paket Prompt Gambar Gemini (v1.0)
+==============================================================================
+
+Total: 223 prompt gambar siap copy-paste + 15 prompt perbaikan.
+
+ISI PAKET
+  00_MULAI_DISINI.txt        -> baca ini dulu
+  01_karakter.txt            -> 8 prompt: 6 tokoh + turnaround + lineup (WAJIB PERTAMA)
+  02_pose.txt                -> 44 pose badan penuh
+  03_ekspresi.txt            -> 24 ekspresi wajah close-up
+  04_background.txt          -> 30 latar vertikal 9:16
+  05_props_efek.txt          -> 25 props + 26 efek kartun
+  06_frame_animasi.txt       -> 10 sprite sheet (jalan, lari, lompat, lip-sync, kedip...)
+  07_storyboard.txt          -> 8 cerita lengkap = 50 adegan 9:16
+  08_thumbnail.txt           -> 6 cover / thumbnail
+  09_prompt_perbaikan.txt    -> prompt buat benerin hasil yang meleset
+  prompts.json / prompts.csv -> semua prompt dalam format data (buat mesin / otomasi
+                                tahap berikutnya; CSV bisa dibuka di Excel / Sheets)
+
+LANGKAH CEPAT
+  1. Buka Gemini (gemini.google.com atau aplikasinya) lalu minta buat gambar, atau
+     Google AI Studio (aistudio.google.com) dengan model gambar Gemini
+     (yang sering disebut "Nano Banana").
+  2. BUAT TOKOH DULU: copy prompt [K01] dari 01_karakter.txt, generate 2-4 kali,
+     pilih yang paling bagus, SIMPAN. Itu "gambar master" Stiko.
+     Ulangi untuk tokoh lain yang kamu butuhkan (K03-K07).
+  3. Untuk prompt lain: upload gambar master tokohnya, lalu tempel KALIMAT
+     REFERENSI di bawah ini + prompt-nya, kirim.
+  4. Download hasilnya, kasih nama sesuai "Simpan sebagai" biar rapi.
+  5. Hapus latar (CapCut: Hapus latar belakang / Remove background, atau Canva,
+     remove.bg), susun di CapCut / Alight Motion, lalu animasikan pakai keyframe
+     (posisi, rotasi, skala) dan tukar-tukar gambar pose / ekspresi.
+
+KALIMAT REFERENSI (tempel di AWAL prompt kalau kamu upload gambar master)
+------------------------------------------------------------------------------
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+------------------------------------------------------------------------------
+
+TIPS BIAR TOKOH KONSISTEN
+  - Selalu upload gambar master tokoh yang muncul.
+  - Jangan ubah paragraf "Character: ..." - itu DNA tokohnya.
+  - Kalau hasil mulai melenceng, buka chat baru, upload master lagi.
+  - Generate 2-4 kali lalu pilih yang terbaik. Wajar kalau tidak langsung sempurna.
+  - Ada yang salah? Jangan ulang dari nol: pakai 09_prompt_perbaikan.txt.
+  - Tokoh mau menghadap kiri? Flip saja di editor, jangan minta Gemini.
+
+KENAPA PROMPT-NYA BAHASA INGGRIS?
+  Model gambar paling patuh dengan bahasa Inggris (pose, warna, gaya lebih tepat).
+  Judul, catatan, dan teks layar tetap bahasa Indonesia. Kamu tetap boleh
+  menambah instruksi pakai bahasa Indonesia kalau mau.
+
+RASIO GAMBAR
+  9:16 (vertikal) -> background, adegan storyboard, thumbnail Shorts/TikTok/Reels
+  1:1  (kotak)    -> tokoh, pose, ekspresi, props, efek (gampang dipotong & ditumpuk)
+  16:9 (lebar)    -> turnaround, lineup, sprite sheet animasi
+  Rasio sudah ditulis di dalam prompt. Di AI Studio, kalau ada pilihan
+  "Aspect ratio", set juga ke rasio yang sama.
+
+LATAR PUTIH vs HIJAU
+  - Tokoh, pose, ekspresi, props: latar putih -> paling gampang "Hapus latar".
+  - Efek (FX): latar hijau #00FF00 -> "Kunci kroma / Chroma key" di CapCut.
+  - Mau tokoh juga latar hijau? Di prompt, ganti kalimat yang diawali
+    "Background: plain solid pure white..." dengan kalimat ini:
+    Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+URUTAN PALING CEPAT UNTUK VIDEO PERTAMA
+  K01 (Stiko) -> K05 (Emak) -> cerita S2 "Kekuatan Sandal Emak" (8 adegan)
+  -> tambah teks layar + suara + musik di CapCut -> export 1080x1920.
+
+CATATAN
+  - Gemini kadang tetap menaruh teks / angka aneh -> pakai [F04] di file 09.
+  - Teks, judul, subtitle sebaiknya ditambahkan di editor, bukan di gambar:
+    lebih tajam dan bisa diedit.
+  - Gambar dari aplikasi Gemini bisa ada tanda kecil di pojok. Prompt aset sudah
+    minta objek di tengah dengan margin lebar, jadi aman di-crop.
+  - Semua tokoh dan cerita di paket ini original. Bebas ganti nama, warna, dan
+    cerita sesuai channel kamu (ubah di prompt_pack/data.py lalu build ulang).

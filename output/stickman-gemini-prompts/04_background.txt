@@ -1,0 +1,367 @@
+==============================================================================
+04 - BACKGROUND / LATAR (vertikal 9:16, tanpa tokoh)
+==============================================================================
+Tidak perlu upload master. Lantai sengaja dikosongkan di 1/3 bawah supaya tokoh
+(yang sudah dihapus latarnya) bisa ditaruh berdiri di atasnya.
+
+Jumlah prompt di file ini: 30
+
+------------------------------------------------------------------------------
+[B01] Kamar tidur (pagi)
+Rasio: 9:16 | Simpan sebagai: bg_01_kamar_pagi.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a cozy young man's bedroom in the morning: a single bed with a blanket on the left, a small desk with a lamp on the right, a window with warm sunlight, a plain poster with no text on the wall.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B02] Kamar tidur (malam)
+Rasio: 9:16 | Simpan sebagai: bg_02_kamar_malam.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a bedroom at night: dark blue tones, moonlight through the window, a small warm desk lamp glow, a bed with a messy blanket.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B03] Ruang tamu
+Rasio: 9:16 | Simpan sebagai: bg_03_ruang_tamu.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a simple Southeast Asian family living room: a sofa, a low coffee table, a TV on a cabinet, a wall clock without numbers, a framed picture, a window with curtains.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B04] Dapur rumah
+Rasio: 9:16 | Simpan sebagai: bg_04_dapur.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a simple home kitchen: a gas stove with a pot, a rice cooker on the counter, a fridge, hanging pans, a small window.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B05] Ruang makan (malam / sahur)
+Rasio: 9:16 | Simpan sebagai: bg_05_ruang_makan_malam.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a family dining room at night: a wooden table with plates of rice, side dishes and a water jug, chairs, a warm hanging lamp, a window showing a dark sky with a crescent moon.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B06] Teras rumah kampung
+Rasio: 9:16 | Simpan sebagai: bg_06_teras_kampung.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: the front porch of a simple wooden village house in Indonesia or Malaysia: wooden walls, a door, a bench, potted plants, a few pairs of sandals by the door, warm afternoon light.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B07] Ruang kelas
+Rasio: 9:16 | Simpan sebagai: bg_07_kelas.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a classroom: a big green chalkboard that is completely blank, a teacher's desk, rows of student desks and chairs, windows with daylight.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B08] Kantor (kubikel)
+Rasio: 9:16 | Simpan sebagai: bg_08_kantor.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: an open-plan office: a desk with a computer monitor, stacks of papers, an office chair, a potted plant, cubicle walls, cool fluorescent light.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B09] Ruang bos
+Rasio: 9:16 | Simpan sebagai: bg_09_ruang_bos.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a boss's office: a large wooden desk with a leather chair, a bookshelf, a big window showing a city skyline.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B10] Jalan kota (siang)
+Rasio: 9:16 | Simpan sebagai: bg_10_jalan_kota.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a city sidewalk in daytime: shops and low buildings with blank signs, a street, a lamp post, small trees, a blue sky with a few clouds.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B11] Jalan kota (malam)
+Rasio: 9:16 | Simpan sebagai: bg_11_jalan_malam.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a quiet city street at night: a dark navy sky, warm yellow streetlights making pools of light on the sidewalk, buildings with a few lit windows.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B12] Macet di jalan raya
+Rasio: 9:16 | Simpan sebagai: bg_12_macet.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a traffic jam on a busy road: rows of simple cars and many small scooters bumper to bumper, a hazy afternoon sky, buildings in the back (vehicles only, no visible drivers).
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B13] Warung makan pinggir jalan
+Rasio: 9:16 | Simpan sebagai: bg_13_warung.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a small Indonesian roadside food stall (warung): a wooden counter, a glass food display cabinet, hanging snack packets with no text, plastic stools, a tarp roof.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B14] Minimarket
+Rasio: 9:16 | Simpan sebagai: bg_14_minimarket.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: inside a small convenience store: shelves with colorful generic products without labels, a cashier counter, a drinks fridge.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B15] Taman kota
+Rasio: 9:16 | Simpan sebagai: bg_15_taman.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a city park: green grass, a path, a wooden bench, round trees, a sunny sky.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B16] Desa & sawah
+Rasio: 9:16 | Simpan sebagai: bg_16_desa_sawah.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a peaceful countryside village: green terraced rice fields, coconut palm trees, a small hut, mountains in the distance, a bright morning sky.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B17] Pantai
+Rasio: 9:16 | Simpan sebagai: bg_17_pantai.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a tropical beach: light sand, a turquoise sea, a palm tree leaning over, a few clouds, sunny.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B18] Puncak gunung saat matahari terbit
+Rasio: 9:16 | Simpan sebagai: bg_18_puncak_gunung.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a mountain summit at sunrise: a rocky summit as the ground in the foreground, a sea of clouds below, a huge golden-orange sun rising on the horizon, inspiring and epic.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B19] Masjid saat senja (Ramadan)
+Rasio: 9:16 | Simpan sebagai: bg_19_masjid_senja.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a mosque at sunset during Ramadan: a mosque with a dome and a minaret in the background, an orange and purple sky, hanging lanterns, a crescent moon, a quiet street in front.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B20] Kamar rumah sakit
+Rasio: 9:16 | Simpan sebagai: bg_20_rumah_sakit.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a hospital room: a hospital bed with white sheets, an IV stand, a bedside table, light green walls, a window.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B21] Gym
+Rasio: 9:16 | Simpan sebagai: bg_21_gym.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a simple gym: a dumbbell rack, a bench press, a treadmill, a mirror wall, a rubber floor.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B22] Kamar gamer (malam)
+Rasio: 9:16 | Simpan sebagai: bg_22_kamar_gamer.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a gamer's room at night: a desk with a glowing PC and monitor, a gaming chair, purple and blue RGB light, posters with no text.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B23] Halte bus
+Rasio: 9:16 | Simpan sebagai: bg_23_halte.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a bus stop on a city street: a bus shelter with a bench, a pole sign with no text, road and sidewalk, a cloudy sky.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B24] Lorong rumah (horor ringan)
+Rasio: 9:16 | Simpan sebagai: bg_24_lorong_horor.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a dark, slightly creepy house hallway at night: dark blue and purple tones, a long corridor, a door slightly open at the end with light spilling out, spooky but still cartoonish and not gory.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B25] Jendela saat hujan (sedih)
+Rasio: 9:16 | Simpan sebagai: bg_25_jendela_hujan.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a window seen from inside a dim room on a rainy evening: raindrops streaking down the glass, grey-blue city silhouettes outside, a small plant on the sill; the window sill is the ground line in the bottom third.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B26] Panggung gelap + spotlight
+Rasio: 9:16 | Simpan sebagai: bg_26_panggung_spotlight.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a dramatic empty stage: an almost black background with a single white spotlight circle on the floor in the center.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B27] Studio polos (konten edukasi)
+Rasio: 9:16 | Simpan sebagai: bg_27_polos_edukasi.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a simple clean explainer studio: a soft pastel yellow wall and a light beige floor, completely plain.
+
+This is an empty set: no characters, no people, no animals. Straight-on, eye-level view like a theater stage; the ground or floor fills roughly the bottom third of the image and stays clear and open so characters can be placed standing on it.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B28] Garis kecepatan (momen kaget)
+Rasio: 9:16 | Simpan sebagai: bg_28_garis_kecepatan.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: an anime-style reaction background: bold radial black speed lines bursting outward from the center on a bright yellow background, used for shocking or exciting moments.
+
+This is an empty background: no characters, no people, no animals.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B29] Latar khayalan / mimpi
+Rasio: 9:16 | Simpan sebagai: bg_29_khayalan.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a dreamy imagination background: soft pastel pink, lilac and sky-blue clouds with small sparkles and stars, light and fluffy.
+
+This is an empty background: no characters, no people, no animals.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.
+
+------------------------------------------------------------------------------
+[B30] Split ekspektasi vs realita
+Rasio: 9:16 | Simpan sebagai: bg_30_ekspektasi_realita.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 background illustration for a stickman animation video: a split-screen background divided horizontally into two equal halves by a clean thick black line: the TOP half shows a bright, clean, beautiful bedroom full of sunshine (expectation), the BOTTOM half shows the same bedroom messy and dim with clothes and trash on the floor (reality); each half has its own floor area.
+
+This is an empty background: no characters, no people, no animals.
+
+Art style: simple flat 2D vector background, soft muted colors with thin dark outlines, low detail and no clutter, so black-line stickman characters placed on top stand out clearly. No realistic textures, no 3D.
+
+Do not include: any readable text, letters, numbers, signs with words, logos or watermark.

@@ -1,0 +1,166 @@
+==============================================================================
+01 - KARAKTER (BUAT INI DULUAN!)
+==============================================================================
+Generate [K01] dulu sampai dapat yang paling bagus, simpan sebagai gambar MASTER.
+Lalu buat master tokoh lain (K03-K07). Gambar master inilah yang di-upload ke
+Gemini setiap kali kamu pakai prompt lain, supaya tokohnya konsisten.
+
+DAFTAR TOKOH (DNA KARAKTER)
+------------------------------------------------------------------------------
+STIKO - Tokoh utama. Cowok umur 20-an, polos, mageran, tapi baik hati.
+  Ciri: Kepala bulat putih, mata titik, syal merah (#E53935).
+  DNA (jangan diubah, ini kunci konsistensi):
+  STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+MIRA - Sahabat Stiko (cewek). Pintar, kalem, suka menasihati.
+  Ciri: Hijab pink (#F48FB1), gaun A-line pink, bulu mata.
+  DNA (jangan diubah, ini kunci konsistensi):
+  MIRA, Stiko's friend, a young woman: the same classic stickman construction as Stiko (perfectly round white head with a thick black outline, single thick black lines for torso, arms and legs, small rounded tips instead of hands and feet); two solid black oval eyes with two short eyelash strokes each and a small gentle smile; she wears a soft pink hijab (#F48FB1) drawn as a simple flat rounded shape that frames her round face and drapes over her shoulders, and a simple flat pink A-line dress shape over the line torso, with black line legs visible below the hem.
+
+BIMO - Sohib Stiko. Doyan makan, heboh, gampang kaget.
+  Ciri: Perut oval, topi hijau terbalik (#43A047), senyum lebar.
+  DNA (jangan diubah, ini kunci konsistensi):
+  BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.
+
+EMAK - Ibunya Stiko. Galak tapi sayang. Senjata legendaris: sandal jepit.
+  Ciri: Hijab & gamis ungu (#7E57C2), alis tegas, sedikit lebih pendek.
+  DNA (jangan diubah, ini kunci konsistensi):
+  EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+PAK BOS - Bos kantor / guru. Tegas, gampang darah tinggi.
+  Ciri: Paling tinggi, kacamata bulat, kumis tebal, dasi biru dongker (#1E3A8A).
+  DNA (jangan diubah, ini kunci konsistensi):
+  PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.
+
+ADIK - Adiknya Stiko. Bocil polos, iseng, tukang ngemil.
+  Ciri: Kecil (2/3 tinggi Stiko), kepala besar, kaos kuning (#FDD835), sehelai rambut keriting.
+  DNA (jangan diubah, ini kunci konsistensi):
+  ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Jumlah prompt di file ini: 8
+
+------------------------------------------------------------------------------
+[K01] Master referensi STIKO (tampak depan)
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: karakter_stiko_master.png
+Catatan: Tokoh utama. Cowok umur 20-an, polos, mageran, tapi baik hati. Ciri: Kepala bulat putih, mata titik, syal merah (#E53935).
+------------------------------------------------------------------------------
+Create a square 1:1 character design image: the master reference drawing of STIKO, standing upright in a neutral, relaxed, front-facing full-body pose with the arms slightly away from the body, looking at the viewer with a calm, friendly small smile. This drawing will be reused as the reference for every future image, so keep the design clean, simple and symmetrical.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[K02] Turnaround STIKO (depan, 3/4, samping, belakang)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: karakter_stiko_turnaround.png
+Catatan: Mau turnaround tokoh lain? Ganti paragraf 'Character:' dan nama STIKO.
+------------------------------------------------------------------------------
+Create a wide 16:9 character turnaround sheet of STIKO: the same character drawn four times side by side, from left to right: front view, three-quarter view facing right, side profile facing right, and back view. All four figures are in the same neutral standing pose, at exactly the same size and proportions, standing on the same invisible baseline and evenly spaced.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[K03] Master referensi MIRA (tampak depan)
+Rasio: 1:1 | Tokoh: MIRA | Simpan sebagai: karakter_mira_master.png
+Catatan: Sahabat Stiko (cewek). Pintar, kalem, suka menasihati. Ciri: Hijab pink (#F48FB1), gaun A-line pink, bulu mata.
+------------------------------------------------------------------------------
+Create a square 1:1 character design image: the master reference drawing of MIRA, standing upright in a neutral, relaxed, front-facing full-body pose with the arms slightly away from the body, looking at the viewer with a gentle, kind smile. This drawing will be reused as the reference for every future image, so keep the design clean, simple and symmetrical.
+
+Character: MIRA, Stiko's friend, a young woman: the same classic stickman construction as Stiko (perfectly round white head with a thick black outline, single thick black lines for torso, arms and legs, small rounded tips instead of hands and feet); two solid black oval eyes with two short eyelash strokes each and a small gentle smile; she wears a soft pink hijab (#F48FB1) drawn as a simple flat rounded shape that frames her round face and drapes over her shoulders, and a simple flat pink A-line dress shape over the line torso, with black line legs visible below the hem.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[K04] Master referensi BIMO (tampak depan)
+Rasio: 1:1 | Tokoh: BIMO | Simpan sebagai: karakter_bimo_master.png
+Catatan: Sohib Stiko. Doyan makan, heboh, gampang kaget. Ciri: Perut oval, topi hijau terbalik (#43A047), senyum lebar.
+------------------------------------------------------------------------------
+Create a square 1:1 character design image: the master reference drawing of BIMO, standing upright in a neutral, relaxed, front-facing full-body pose with the arms slightly away from the body, looking at the viewer with a big wide grin. This drawing will be reused as the reference for every future image, so keep the design clean, simple and symmetrical.
+
+Character: BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[K05] Master referensi EMAK (tampak depan)
+Rasio: 1:1 | Tokoh: EMAK | Simpan sebagai: karakter_emak_master.png
+Catatan: Ibunya Stiko. Galak tapi sayang. Senjata legendaris: sandal jepit. Ciri: Hijab & gamis ungu (#7E57C2), alis tegas, sedikit lebih pendek.
+------------------------------------------------------------------------------
+Create a square 1:1 character design image: the master reference drawing of EMAK, standing upright in a neutral, relaxed, front-facing full-body pose with the arms slightly away from the body, looking at the viewer with a strict but caring look with a small smile. This drawing will be reused as the reference for every future image, so keep the design clean, simple and symmetrical.
+
+Character: EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[K06] Master referensi PAK BOS (tampak depan)
+Rasio: 1:1 | Tokoh: PAK BOS | Simpan sebagai: karakter_pakbos_master.png
+Catatan: Bos kantor / guru. Tegas, gampang darah tinggi. Ciri: Paling tinggi, kacamata bulat, kumis tebal, dasi biru dongker (#1E3A8A).
+------------------------------------------------------------------------------
+Create a square 1:1 character design image: the master reference drawing of PAK BOS, standing upright in a neutral, relaxed, front-facing full-body pose with the arms slightly away from the body, looking at the viewer with a serious, stern expression. This drawing will be reused as the reference for every future image, so keep the design clean, simple and symmetrical.
+
+Character: PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[K07] Master referensi ADIK (tampak depan)
+Rasio: 1:1 | Tokoh: ADIK | Simpan sebagai: karakter_adik_master.png
+Catatan: Adiknya Stiko. Bocil polos, iseng, tukang ngemil. Ciri: Kecil (2/3 tinggi Stiko), kepala besar, kaos kuning (#FDD835), sehelai rambut keriting.
+------------------------------------------------------------------------------
+Create a square 1:1 character design image: the master reference drawing of ADIK, standing upright in a neutral, relaxed, front-facing full-body pose with the arms slightly away from the body, looking at the viewer with a happy, innocent open-mouth smile. This drawing will be reused as the reference for every future image, so keep the design clean, simple and symmetrical.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[K08] Lineup semua tokoh (perbandingan tinggi badan)
+Rasio: 16:9 | Tokoh: STIKO, MIRA, BIMO, EMAK, PAK BOS, ADIK | Simpan sebagai: karakter_lineup_semua.png
+Catatan: Bagus untuk intro channel / banner.
+------------------------------------------------------------------------------
+Create a wide 16:9 cast lineup image: all six characters of the series standing side by side in one row, front view, on the same invisible baseline so their height differences are clear, evenly spaced, each in a small friendly signature pose. From left to right: PAK BOS, EMAK, STIKO, MIRA, BIMO, ADIK.
+
+Characters (keep each design exactly as described):
+- PAK BOS, the boss/teacher character: the same classic stickman construction (round white head with a thick black outline, single thick black line body and limbs with rounded tips), but noticeably taller than Stiko; round glasses with thin black frames, a thick black mustache, three thin combed hair lines on top of his head, and a long dark navy blue necktie (#1E3A8A) hanging from his neck. Apart from the tie he is only black and white.
+- EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+- MIRA, Stiko's friend, a young woman: the same classic stickman construction as Stiko (perfectly round white head with a thick black outline, single thick black lines for torso, arms and legs, small rounded tips instead of hands and feet); two solid black oval eyes with two short eyelash strokes each and a small gentle smile; she wears a soft pink hijab (#F48FB1) drawn as a simple flat rounded shape that frames her round face and drapes over her shoulders, and a simple flat pink A-line dress shape over the line torso, with black line legs visible below the hem.
+- BIMO, Stiko's best friend: the same classic stickman construction (round white head with a thick black outline, single thick black line arms and legs with rounded tips), but slightly chubby: his torso is a small round white oval belly outlined in thick black instead of a single line; two black dot eyes, a big wide grin, and a green baseball cap (#43A047) worn backwards. Apart from the green cap he is only black and white.
+- ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, name labels, letters, numbers or watermark; realistic anatomy or detailed hands and feet; any characters other than these six.

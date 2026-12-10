@@ -1,0 +1,93 @@
+==============================================================================
+08 - THUMBNAIL / COVER (vertikal 9:16)
+==============================================================================
+Sepertiga atas sengaja dikosongkan untuk judul besar yang kamu tambahkan
+sendiri di Canva / CapCut.
+
+Jumlah prompt di file ini: 6
+
+------------------------------------------------------------------------------
+[T01] Wajah syok (universal)
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: thumb_01_syok.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 eye-catching cover image (thumbnail) for a stickman animation short video: an extreme close-up of STIKO's face in total shock, eyes bulging, jaw dropped, in front of bold radial yellow and black speed lines on a red background.
+
+Bold, high-contrast, saturated flat colors and big simple shapes that read well even at a tiny size. Leave the top third of the image as a clean, simple flat-colored area with nothing important in it, reserved for a big title that will be added later in the editor.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Do not include: any text, letters, numbers, logos or watermark; realistic anatomy or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[T02] Versus: senang vs sedih
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: thumb_02_versus.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 eye-catching cover image (thumbnail) for a stickman animation short video: a diagonal split: on the upper-left blue side STIKO is happy, fanning money and wearing sunglasses; on the lower-right red side the same STIKO cries holding an empty wallet with a moth flying out; a bold yellow lightning-bolt divider between the two sides.
+
+Bold, high-contrast, saturated flat colors and big simple shapes that read well even at a tiny size. Leave the top third of the image as a clean, simple flat-colored area with nothing important in it, reserved for a big title that will be added later in the editor.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Do not include: any text, letters, numbers, logos or watermark; realistic anatomy or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[T03] Emak & sandal legendaris
+Rasio: 9:16 | Tokoh: EMAK, STIKO | Simpan sebagai: thumb_03_emak_sandal.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 eye-catching cover image (thumbnail) for a stickman animation short video: EMAK in the foreground with glowing red eyes and a dark purple aura, holding up a blue flip-flop sandal like a weapon; in the background a small terrified STIKO with sweat drops flying.
+
+Bold, high-contrast, saturated flat colors and big simple shapes that read well even at a tiny size. Leave the top third of the image as a clean, simple flat-colored area with nothing important in it, reserved for a big title that will be added later in the editor.
+
+Characters (keep each design exactly as described):
+- EMAK, Stiko's mother: the same classic stickman construction (round white head with a thick black outline, black line arms with rounded tips), slightly shorter than Stiko; she wears a purple hijab (#7E57C2) drawn as a flat rounded shape framing her face and a long flat purple robe dress (gamis) shape reaching her ankles, with small black line feet below it; two black oval eyes under short, thick, slightly slanted eyebrows that make her look strict but caring, and a small mouth line.
+- STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Do not include: any text, letters, numbers, logos or watermark; realistic anatomy or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[T04] Motivasi (puncak gunung)
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: thumb_04_motivasi.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 eye-catching cover image (thumbnail) for a stickman animation short video: STIKO standing on a mountain summit in a victory pose with his red scarf flowing, silhouetted against a giant golden sunrise with strong light rays.
+
+Bold, high-contrast, saturated flat colors and big simple shapes that read well even at a tiny size. Leave the top third of the image as a clean, simple flat-colored area with nothing important in it, reserved for a big title that will be added later in the editor.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Do not include: any text, letters, numbers, logos or watermark; realistic anatomy or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[T05] Misteri / horor
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: thumb_05_misteri.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 eye-catching cover image (thumbnail) for a stickman animation short video: a dark blue night scene: STIKO trembling with a flashlight, looking at a huge spiky monster shadow on the wall, with two glowing yellow question marks.
+
+Bold, high-contrast, saturated flat colors and big simple shapes that read well even at a tiny size. Leave the top third of the image as a clean, simple flat-colored area with nothing important in it, reserved for a big title that will be added later in the editor.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Do not include: any text, letters, numbers, logos or watermark; realistic anatomy or detailed hands and feet; any characters other than the ones listed.
+
+------------------------------------------------------------------------------
+[T06] Edukasi / fakta
+Rasio: 9:16 | Tokoh: STIKO | Simpan sebagai: thumb_06_edukasi.png
+------------------------------------------------------------------------------
+Create a vertical 9:16 eye-catching cover image (thumbnail) for a stickman animation short video: STIKO pointing excitedly at a giant glowing yellow light bulb next to him on a bright yellow background with soft radial rays, with an amazed face.
+
+Bold, high-contrast, saturated flat colors and big simple shapes that read well even at a tiny size. Leave the top third of the image as a clean, simple flat-colored area with nothing important in it, reserved for a big title that will be added later in the editor.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Do not include: any text, letters, numbers, logos or watermark; realistic anatomy or detailed hands and feet; any characters other than the ones listed.

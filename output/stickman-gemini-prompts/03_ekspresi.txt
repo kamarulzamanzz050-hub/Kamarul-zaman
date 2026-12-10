@@ -1,0 +1,391 @@
+==============================================================================
+03 - EKSPRESI WAJAH (close-up kepala, latar putih, 1:1)
+==============================================================================
+Dipakai untuk momen reaksi / close-up. Upload master STIKO dulu.
+Untuk tokoh lain: ganti paragraf 'Character: ...' dan nama STIKO.
+
+Jumlah prompt di file ini: 24
+
+------------------------------------------------------------------------------
+[E01] Netral
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_01_netral.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: neutral.
+Face details: two small black oval eyes and a short straight mouth line.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E02] Senyum
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_02_senyum.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: a gentle smile.
+Face details: normal oval eyes and a soft curved smile line.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E03] Senang banget
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_03_senang_banget.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: very happy.
+Face details: eyes closed as upward arcs, a wide open smiling mouth (a black half-circle with a small red tongue), rosy pink blush marks on the cheeks.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E04] Ngakak
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_04_tertawa.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: laughing out loud.
+Face details: head tilted back, eyes squeezed shut as '>' and '<' shapes, a huge open mouth, small tears of joy flying.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E05] Sedih
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_05_sedih.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: sad.
+Face details: eyebrows tilted up in the middle, eyes looking down, a small downturned mouth.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E06] Nangis kejer
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_06_nangis_kejer.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: crying hard.
+Face details: eyes squeezed shut, two waterfall streams of light blue tears pouring down, a wide open wobbly crying mouth.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E07] Marah
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_07_marah.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: angry.
+Face details: thick eyebrows slanted down toward the center, narrowed eyes, clenched teeth shown as a white rectangle with vertical lines.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E08] Murka (marah besar)
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_08_murka.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: furious.
+Face details: the whole head tinted flat red, thick slanted eyebrows, glaring eyes, a shouting square mouth, white steam puffs blowing from the top of the head.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E09] Kaget
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_09_kaget.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: surprised.
+Face details: eyes become large white circles with small black pupils, eyebrows raised high, a small round O mouth.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E10] Syok berat
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_10_syok.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: extremely shocked.
+Face details: eyes bulging out huge, jaw dropped extremely low into a long open mouth, short vertical shock lines above the head, the upper half of the face pale light blue.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E11] Bingung
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_11_bingung.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: confused.
+Face details: one eyebrow raised and the other lowered, eyes looking in slightly different directions, a squiggly wavy mouth line, head tilted.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E12] Curiga / sinis
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_12_curiga.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: suspicious.
+Face details: half-closed eyes glancing to the side, one eyebrow lowered, a flat straight mouth pushed to one side.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E13] Malu
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_13_malu.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: shy.
+Face details: eyes looking down to the side, pink blush ovals on both cheeks, a tiny wavy smile, head slightly lowered.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E14] Jatuh cinta
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_14_jatuh_cinta.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: in love.
+Face details: eyes replaced by two red hearts, a dreamy open smile, pink blush, small red hearts floating around the head.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E15] Ngantuk
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_15_ngantuk.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: sleepy.
+Face details: heavy half-closed eyelids, a droopy mouth with a small drop of drool, head tilting to one side.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E16] Takut
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_16_takut.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: terrified.
+Face details: wide shaky eyes with tiny pupils, a wavy trembling mouth, several light blue sweat drops, short vibration lines on both sides of the head.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E17] Jijik
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_17_jijik.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: disgusted.
+Face details: squinted eyes, one corner of the mouth pulled down, tongue sticking out, the face tinted slightly green.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E18] Sombong / bangga
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_18_sombong.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: smug and proud.
+Face details: eyes closed, chin raised high, a one-sided confident smirk, a small sparkle near the head.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E19] Lapar (ngiler)
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_19_lapar.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: hungry and craving.
+Face details: big sparkling eyes with white star highlights, an open mouth with drool dripping.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E20] Pusing
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_20_pusing.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: dizzy.
+Face details: both eyes are black spirals, a wobbly mouth, three small yellow stars circling above the head.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E21] Datar / bete
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_21_datar.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: deadpan and unimpressed.
+Face details: tiny dot eyes and a perfectly straight flat mouth line, completely expressionless.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E22] Senyum licik
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_22_licik.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: an evil scheming grin.
+Face details: eyebrows slanted sharply down, narrowed eyes, a very wide grin showing teeth, the top half of the face slightly darker.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E23] Semangat membara
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_23_semangat.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: fired up and determined.
+Face details: determined slanted eyebrows, bright eyes with white sparkle highlights, a confident clenched smile, small orange flame shapes behind the head.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[E24] Menahan tawa
+Rasio: 1:1 | Tokoh: STIKO | Simpan sebagai: ekspresi_24_tahan_tawa.png
+------------------------------------------------------------------------------
+Create a square 1:1 image: a head-and-shoulders close-up of the stickman character STIKO facing the viewer, showing this expression: trying not to laugh.
+Face details: cheeks puffed out, lips pressed tightly together, eyes watering, the face tinted red.
+Keep the face in the same simple style: only basic shapes and lines for the eyes, mouth and eyebrows (eyebrows only when the emotion needs them), plus the simple cartoon symbols mentioned. The head stays perfectly round and the same size.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
