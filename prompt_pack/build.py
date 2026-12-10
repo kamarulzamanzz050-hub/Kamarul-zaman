@@ -91,6 +91,18 @@ SECTIONS = {
         "belum ada. Tidak perlu upload master (tidak ada tokoh). Simpan dengan nama dari\n"
         "\"Simpan sebagai\" di folder yang disebut di catatan tiap prompt.",
     ),
+    "13_ikon_edukasi": (
+        "13 - IKON EDUKASI v2.1 (props & efek buat konten edukasi / psikologi / keuangan)",
+        "Biar video penjelasan nggak cuma tokoh ngomong: benda yang bisa muncul di samping\n"
+        "tokoh pas narasi nyebut kata kuncinya (otak, dopamin, baterai, grafik, celengan,\n"
+        "kartu kredit, ...). Tidak perlu upload master (tidak ada tokoh).\n"
+        "- Kerjakan [WAJIB] dulu, [PENTING] dan [BONUS] kalau sempat.\n"
+        "- Cek sebelum simpan: TIDAK ada angka / huruf / logo di gambar (Gemini suka\n"
+        "  nambahin angka di kalkulator, kartu, grafik - generate ulang kalau ada).\n"
+        "- Simpan dengan nama \"Simpan sebagai\" di folder yang disebut di catatan, lalu\n"
+        "  jalankan pipeline aset. Begitu filenya ada, mesin langsung bisa pakai namanya\n"
+        "  (props: otak, efek: panah_naik, ...).",
+    ),
 }
 
 _ANIM_INTRO = (
@@ -223,8 +235,18 @@ ISI PAKET
   12_animasi_<tokoh>.txt     -> {sum(v for k, v in counts.items() if k.startswith('12_'))} prompt v2.0: set animasi lengkap semua tokoh
                                 (stiko {counts['12_animasi_stiko']}, emak {counts['12_animasi_emak']}, bimo {counts['12_animasi_bimo']}, pakbos {counts['12_animasi_pakbos']},
                                 adik {counts['12_animasi_adik']}, mira {counts['12_animasi_mira']})
+  13_ikon_edukasi.txt        -> {counts['13_ikon_edukasi']} prompt v2.1: ikon edukasi & keuangan (otak, baterai,
+                                grafik, celengan, kartu, panah tren, uang terbang, ...)
   prompts.json / prompts.csv -> semua prompt dalam format data (buat mesin / otomasi
                                 tahap berikutnya; CSV bisa dibuka di Excel / Sheets)
+
+BARU DI v2.1 - IKON EDUKASI
+  - 13_ikon_edukasi.txt: {sum(1 for i in sections['13_ikon_edukasi'] if i['kategori'] == 'props')} props + {sum(1 for i in sections['13_ikon_edukasi'] if i['kategori'] == 'efek')} efek buat video penjelasan: otak & dopamin,
+    mesin slot, magnet, baterai penuh/habis, jam pasir, grafik naik/turun,
+    celengan, koin, kartu, kalkulator, struk panjang, tagihan, panah tren, uang
+    terbang, tanda larangan, lingkaran sorot, garis fokus manga, hujan koin.
+  - Muncul di samping tokoh pas narator nyebut kata kuncinya = video nggak
+    monoton walau isinya cuma penjelasan.
 
 BARU DI v2.0 - SET ANIMASI LENGKAP
   - 12_animasi_<tokoh>.txt: satu file per tokoh. Isinya:

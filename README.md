@@ -18,7 +18,7 @@
 
 **Download:** [`output/stickman-gemini-prompts.zip`](output/stickman-gemini-prompts.zip)
 
-361 prompt gambar siap copy-paste (+15 prompt perbaikan) untuk Gemini:
+391 prompt gambar siap copy-paste (+15 prompt perbaikan) untuk Gemini:
 6 tokoh original (Stiko, Mira, Bimo, Emak, Pak Bos, Adik), 44 pose, 24 ekspresi,
 30 latar 9:16, 25 props, 26 efek, 10 sprite sheet animasi, 8 cerita storyboard
 (50 adegan), 6 thumbnail, (v1.1) 35 prompt tambahan: pose tokoh pendukung,
@@ -26,7 +26,10 @@ pose cerita Stiko, dan animasi melambai v2, serta (v1.2) 6 prompt latar, props,
 dan efek yang masih kurang untuk cerita S1-S8, serta (v2.0) 97 prompt set animasi
 lengkap untuk keenam tokoh: turnaround 4 sisi, siklus jalan/lari 8 frame, gestur,
 transisi masuk ke tiap pose penting, aksi khas tiap tokoh, serta mulut lip-sync
-dan kedip untuk semua tokoh (`12_animasi_<tokoh>.txt`, berlabel WAJIB/PENTING/BONUS).
+dan kedip untuk semua tokoh (`12_animasi_<tokoh>.txt`, berlabel WAJIB/PENTING/BONUS),
+serta (v2.1) 30 ikon edukasi & keuangan buat video penjelasan: otak, dopamin,
+baterai, jam pasir, grafik naik/turun, celengan, koin, kartu, tagihan, panah
+tren, uang terbang, tanda larangan, garis fokus (`13_ikon_edukasi.txt`).
 Mulai dari `00_MULAI_DISINI.txt` di dalam ZIP.
 
 Semua prompt dirakit dari satu sumber data, `prompt_pack/data.py`. Kalau ingin
@@ -118,7 +121,7 @@ Format lengkap: [`cerita/FORMAT.md`](cerita/FORMAT.md). Contoh (hasilnya di `out
 - [`cerita/s2_sandal_emak.yaml`](cerita/s2_sandal_emak.yaml) — Kekuatan Sandal Emak (22 detik)
 - [`cerita/s5_main_hp_subuh.yaml`](cerita/s5_main_hp_subuh.yaml) — Main HP Sampai Subuh (21 detik)
 - [`cerita/s7_sahur_kesiangan.yaml`](cerita/s7_sahur_kesiangan.yaml) — Sahur Kesiangan (19 detik)
-- [`cerita/e1_susah_berhenti_scroll.yaml`](cerita/e1_susah_berhenti_scroll.yaml) — Kenapa Kamu Susah Berhenti Scroll (46 detik, bernarasi, lihat Tahap 5)
+- [`cerita/e1_susah_berhenti_scroll.yaml`](cerita/e1_susah_berhenti_scroll.yaml) — Kenapa Kamu Susah Berhenti Scroll (44 detik, 17 shot, bernarasi, lihat Tahap 5)
 
 Yang dikerjakan mesin otomatis:
 
@@ -173,19 +176,27 @@ sedang diucapkan.
 ```yaml
 narator:
   suara: denas          # denas | dera | saos | beeard (atau voice_id ElevenLabs)
-  kecepatan: 1.05
+  kecepatan: 1.1
 
 adegan:
   - background: polos_edukasi
-    narasi: "Otak kamu emang lagi **dikerjain**."   # **kata** = kuning di subtitle
+    narasi: "[excited] Otak kamu emang lagi **dikerjain**!"   # [tag emosi], **kata** = kuning
     pembicara: stiko                                # mulut Stiko ikut narasi
     tokoh:
       - {id: stiko, animasi: bicara_gestur}
 ```
 
-- `durasi` boleh dikosongkan: adegan otomatis selama narasinya + jeda 0.35 detik.
+- `durasi` boleh dikosongkan: adegan otomatis selama narasinya + jeda 0.2 detik.
+- Suara pakai model `eleven_v3` yang paling ekspresif, plus tag emosi
+  `[excited]`, `[gasps]`, `[sighs]`, `[laughs]`, `[whispers]` di depan kalimat.
+  Diam yang kepanjangan di tengah kalimat dipotong otomatis (`rapat`), jadi
+  narasi nggak ngantuk.
 - Subtitle 1–3 kata per potong, putih bergaris hitam, kata `**kunci**` kuning
-  (#FFD600), muncul pas katanya diucapkan, di y 1300.
+  (#FFD600), kotak merah di belakang kata yang lagi diucapkan, di y 1300 (turun
+  ke 1610 di shot close-up biar mulut kelihatan).
+- Mode dinamis (otomatis di video bernarasi): kamera membingkai tokoh dan
+  pelan-pelan zoom masuk/keluar, *punch zoom* di tiap potongan adegan & tiap
+  kata kunci, *whoosh* pelan di tiap potongan. Matikan dengan `dinamis: false`.
 - Lip-sync per huruf (A, I/E, O/U, M/B/P, F/V), mulut menutup saat jeda.
   Jalan untuk Stiko, Emak, Bimo, Pak Bos, Adik. Mira menyusul begitu sheet
   mulutnya ada.
@@ -198,12 +209,12 @@ adegan:
   dikira-kira dari bagian yang bersuara.
 
 Contoh: [`cerita/e1_susah_berhenti_scroll.yaml`](cerita/e1_susah_berhenti_scroll.yaml)
-— "Kenapa Kamu Susah Berhenti Scroll" (46 detik, 13 adegan, 114 kata, ±270
-kredit ElevenLabs).
+— "Kenapa Kamu Susah Berhenti Scroll" (44 detik, 17 shot pendek 1,6–4,5 detik
+dengan close-up ekspresi, 106 kata, ±280 kredit ElevenLabs).
 
 ```bash
 python3 engine/narasi.py --kuota                          # sisa kuota ElevenLabs
-python3 engine/narasi.py --tes "Halo semua!" --suara dera # coba suara
+python3 engine/narasi.py --tes "[excited] Halo semua!" --suara dera # coba suara
 ```
 
 API key ElevenLabs: di sesi cloud Claude sudah tersimpan di pengaturan

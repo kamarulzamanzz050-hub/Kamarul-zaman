@@ -13,7 +13,7 @@ bahasa Inggris); judul, catatan, dan teks layar dalam bahasa Indonesia.
 
 PACK_NAME = "Stickman Shorts - Paket Prompt Gambar Gemini"
 PACK_SLUG = "stickman-gemini-prompts"
-PACK_VERSION = "2.0"
+PACK_VERSION = "2.1"
 
 # ---------------------------------------------------------------------------
 # Potongan gaya yang dipakai berulang (STYLE LOCK)
@@ -1395,9 +1395,10 @@ EXTRA_V12 = [
 V12_NUM = {"background": 31, "props": 26, "efek": 27}
 
 
-def build_tambahan_v12():
-    items, nomor = [], dict(V12_NUM)
-    for n, (jenis, slug, judul, desc, cerita) in enumerate(EXTRA_V12, 1):
+def _tambahan(daftar, num, awalan, catatan):
+    """Prompt latar/props/efek tambahan. daftar: (jenis, slug, judul, deskripsi, info)."""
+    items, nomor = [], dict(num)
+    for n, (jenis, slug, judul, desc, info) in enumerate(daftar, 1):
         i = nomor[jenis]
         nomor[jenis] += 1
         if jenis == "background":
@@ -1421,9 +1422,121 @@ def build_tambahan_v12():
                 BG_GREEN,
                 "Do not include: any text, letters or numbers, no people, no watermark.")
             file, rasio, folder = f"efek_{i:02d}_{slug}.png", "1:1", "assets_src/05_efek/"
-        items.append(_item(f"Y{n:02d}", jenis, judul, file, rasio, [], prompt,
-                           catatan=f"Untuk cerita {cerita}. Simpan di {folder}"))
+        items.append(_item(f"{awalan}{n:02d}", jenis, judul, file, rasio, [], prompt,
+                           catatan=catatan(info, folder)))
     return items
+
+
+def build_tambahan_v12():
+    return _tambahan(EXTRA_V12, V12_NUM, "Y", lambda cerita, folder: f"Untuk cerita {cerita}. Simpan di {folder}")
+
+
+# ---------------------------------------------------------------------------
+# 13 IKON EDUKASI v1.3 — props & efek untuk konten edukasi / psikologi / keuangan
+# (penjelasan butuh benda yang bisa "ditunjuk" narator, bukan cuma tokoh ngomong)
+# ---------------------------------------------------------------------------
+
+# (jenis, slug, judul, deskripsi, prioritas)
+EXTRA_V13 = [
+    # --- otak & kebiasaan ---
+    ("props", "otak", "Otak", "a cute pink cartoon brain with soft curvy folds, seen from the side", "WAJIB"),
+    ("props", "otak_dopamin", "Otak kena dopamin",
+     "a pink cartoon brain glowing happily, with small yellow sparkles and tiny lightning sparks popping "
+     "out of its top", "WAJIB"),
+    ("props", "mesin_slot", "Mesin slot",
+     "a classic red slot machine with a lever on the right side and three windows showing cherries, a "
+     "bell and a star, with no numbers or words anywhere", "PENTING"),
+    ("props", "magnet", "Magnet",
+     "a red horseshoe magnet with silver tips and three short curved attraction lines at the tips", "PENTING"),
+    ("props", "kail_hp", "Kail pancing umpan HP",
+     "a curved silver fishing hook on a thin line, with a small smartphone hanging on the hook as bait", "PENTING"),
+    ("props", "kaca_pembesar", "Kaca pembesar",
+     "a magnifying glass with a black handle and a light blue shiny lens", "WAJIB"),
+    # --- produktivitas & waktu ---
+    ("props", "baterai_penuh", "Baterai penuh",
+     "a horizontal battery icon fully filled with bright green bars, with no numbers", "WAJIB"),
+    ("props", "baterai_habis", "Baterai habis",
+     "a horizontal battery icon almost empty, with only one thin red bar at the left end, with no numbers",
+     "WAJIB"),
+    ("props", "jam_pasir", "Jam pasir",
+     "an hourglass with a wooden frame and yellow sand flowing from the top half to the bottom half", "WAJIB"),
+    ("props", "target", "Papan target",
+     "a round red-and-white archery target board with an arrow stuck in the center", "PENTING"),
+    ("props", "gembok", "Gembok", "a closed golden padlock", "BONUS"),
+    ("props", "lonceng_notif", "Lonceng notifikasi",
+     "a yellow notification bell ringing, with short shaking lines and a plain red dot badge on its top "
+     "right, with no number in the dot", "PENTING"),
+    # --- keuangan ---
+    ("props", "grafik_naik", "Grafik naik",
+     "a small white chart board showing a thick green zigzag line going up to the right with a green "
+     "arrow head, with no numbers, no labels and no grid text", "WAJIB"),
+    ("props", "grafik_turun", "Grafik turun",
+     "a small white chart board showing a thick red zigzag line going down to the right with a red "
+     "arrow head, with no numbers, no labels and no grid text", "WAJIB"),
+    ("props", "celengan", "Celengan babi",
+     "a pink ceramic piggy bank seen from the side, with a coin slot on its back", "WAJIB"),
+    ("props", "koin", "Tumpukan koin",
+     "a short stack of plain shiny gold coins with one coin leaning against it, with no symbols or numbers "
+     "on the coins", "WAJIB"),
+    ("props", "kartu_kredit", "Kartu kredit",
+     "a generic blue bank card seen at a slight angle, with a small gold chip and nothing printed on it "
+     "(no numbers, no names, no logos)", "WAJIB"),
+    ("props", "kalkulator", "Kalkulator",
+     "a simple grey calculator with a blank light green display and plain blank buttons (no numbers or "
+     "symbols on the buttons)", "PENTING"),
+    ("props", "struk_panjang", "Struk belanja panjang",
+     "a very long white shopping receipt curling and unrolling down onto the floor, covered in thin grey "
+     "lines instead of text", "PENTING"),
+    ("props", "troli_belanja", "Troli belanja penuh",
+     "a shopping cart overflowing with colorful boxes and bags with no logos", "PENTING"),
+    ("props", "tagihan", "Tumpukan tagihan",
+     "a messy stack of paper bills and envelopes, the top paper covered in thin grey lines instead of "
+     "text with a big red circle stamp mark that has nothing written inside", "PENTING"),
+    ("props", "hadiah", "Kotak hadiah", "a gift box wrapped in blue paper with a red ribbon and a bow", "BONUS"),
+    ("props", "rumah", "Rumah kecil",
+     "a small simple cartoon house with a red roof, a door, two windows and a chimney", "BONUS"),
+    # --- efek layar ---
+    ("efek", "panah_naik", "Panah tren naik",
+     "a big bold green zigzag arrow shooting upward to the top right, with a dark green outline", "WAJIB"),
+    ("efek", "panah_turun", "Panah tren turun",
+     "a big bold red zigzag arrow crashing downward to the bottom right, with a dark red outline", "WAJIB"),
+    ("efek", "uang_terbang", "Uang terbang",
+     "three plain green paper money bills with small white feathered wings flying away, with no text or "
+     "numbers on the bills", "WAJIB"),
+    ("efek", "tanda_larangan", "Tanda larangan",
+     "a thick red prohibition sign: a red ring with one red diagonal bar, completely empty inside", "WAJIB"),
+    ("efek", "lingkaran_sorot", "Lingkaran sorot (coretan)",
+     "a hand-drawn red marker circle, a loose oval stroke that overlaps itself at the end, empty inside, "
+     "like a teacher circling something", "PENTING"),
+    ("efek", "garis_fokus", "Garis fokus manga",
+     "black manga-style speed lines radiating inward from all four edges toward the center, leaving a big "
+     "empty round area in the middle, filling the whole square", "PENTING"),
+    ("efek", "hujan_koin", "Hujan koin",
+     "many plain shiny gold coins falling from above at different angles, with small sparkles, no symbols "
+     "on the coins", "BONUS"),
+]
+V13_NUM = {"background": 35, "props": 27, "efek": 28}
+
+
+def build_ikon_v13():
+    items = _tambahan(EXTRA_V13, V13_NUM, "Z", lambda prio, folder: f"Ikon edukasi. Simpan di {folder}")
+    angka = {"WAJIB": 1, "PENTING": 2, "BONUS": 3}
+    for it, row in zip(items, EXTRA_V13):
+        it["judul"] = f"[{row[4]}] {it['judul']}"
+        it["prioritas"] = angka[row[4]]
+    return items
+
+
+def tambahan_semua():
+    """Semua latar/props/efek tambahan (v1.2 + v1.3): (jenis, slug, judul, nomor). Dipakai manifest."""
+    out = []
+    for daftar, num in ((EXTRA_V12, V12_NUM), (EXTRA_V13, V13_NUM)):
+        nomor = dict(num)
+        for jenis, slug, judul, _desc, _info in daftar:
+            i = nomor[jenis]
+            nomor[jenis] += 1
+            out.append((jenis, slug, judul, i))
+    return out
 
 
 def build_all():
@@ -1439,4 +1552,5 @@ def build_all():
         "10_tambahan": build_tambahan(),
         "11_tambahan_v12": build_tambahan_v12(),
         **__import__("data_animasi").build_animasi_lengkap(),
+        "13_ikon_edukasi": build_ikon_v13(),
     }

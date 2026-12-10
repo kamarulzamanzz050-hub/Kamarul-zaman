@@ -1,0 +1,404 @@
+==============================================================================
+13 - IKON EDUKASI v2.1 (props & efek buat konten edukasi / psikologi / keuangan)
+==============================================================================
+Biar video penjelasan nggak cuma tokoh ngomong: benda yang bisa muncul di samping
+tokoh pas narasi nyebut kata kuncinya (otak, dopamin, baterai, grafik, celengan,
+kartu kredit, ...). Tidak perlu upload master (tidak ada tokoh).
+- Kerjakan [WAJIB] dulu, [PENTING] dan [BONUS] kalau sempat.
+- Cek sebelum simpan: TIDAK ada angka / huruf / logo di gambar (Gemini suka
+  nambahin angka di kalkulator, kartu, grafik - generate ulang kalau ada).
+- Simpan dengan nama "Simpan sebagai" di folder yang disebut di catatan, lalu
+  jalankan pipeline aset. Begitu filenya ada, mesin langsung bisa pakai namanya
+  (props: otak, efek: panah_naik, ...).
+
+Jumlah prompt di file ini: 30
+
+------------------------------------------------------------------------------
+[Z01] [WAJIB] Otak
+Rasio: 1:1 | Simpan sebagai: props_27_otak.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a cute pink cartoon brain with soft curvy folds, seen from the side.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z02] [WAJIB] Otak kena dopamin
+Rasio: 1:1 | Simpan sebagai: props_28_otak_dopamin.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a pink cartoon brain glowing happily, with small yellow sparkles and tiny lightning sparks popping out of its top.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z03] [PENTING] Mesin slot
+Rasio: 1:1 | Simpan sebagai: props_29_mesin_slot.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a classic red slot machine with a lever on the right side and three windows showing cherries, a bell and a star, with no numbers or words anywhere.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z04] [PENTING] Magnet
+Rasio: 1:1 | Simpan sebagai: props_30_magnet.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a red horseshoe magnet with silver tips and three short curved attraction lines at the tips.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z05] [PENTING] Kail pancing umpan HP
+Rasio: 1:1 | Simpan sebagai: props_31_kail_hp.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a curved silver fishing hook on a thin line, with a small smartphone hanging on the hook as bait.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z06] [WAJIB] Kaca pembesar
+Rasio: 1:1 | Simpan sebagai: props_32_kaca_pembesar.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a magnifying glass with a black handle and a light blue shiny lens.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z07] [WAJIB] Baterai penuh
+Rasio: 1:1 | Simpan sebagai: props_33_baterai_penuh.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a horizontal battery icon fully filled with bright green bars, with no numbers.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z08] [WAJIB] Baterai habis
+Rasio: 1:1 | Simpan sebagai: props_34_baterai_habis.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a horizontal battery icon almost empty, with only one thin red bar at the left end, with no numbers.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z09] [WAJIB] Jam pasir
+Rasio: 1:1 | Simpan sebagai: props_35_jam_pasir.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: an hourglass with a wooden frame and yellow sand flowing from the top half to the bottom half.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z10] [PENTING] Papan target
+Rasio: 1:1 | Simpan sebagai: props_36_target.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a round red-and-white archery target board with an arrow stuck in the center.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z11] [BONUS] Gembok
+Rasio: 1:1 | Simpan sebagai: props_37_gembok.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a closed golden padlock.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z12] [PENTING] Lonceng notifikasi
+Rasio: 1:1 | Simpan sebagai: props_38_lonceng_notif.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a yellow notification bell ringing, with short shaking lines and a plain red dot badge on its top right, with no number in the dot.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z13] [WAJIB] Grafik naik
+Rasio: 1:1 | Simpan sebagai: props_39_grafik_naik.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a small white chart board showing a thick green zigzag line going up to the right with a green arrow head, with no numbers, no labels and no grid text.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z14] [WAJIB] Grafik turun
+Rasio: 1:1 | Simpan sebagai: props_40_grafik_turun.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a small white chart board showing a thick red zigzag line going down to the right with a red arrow head, with no numbers, no labels and no grid text.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z15] [WAJIB] Celengan babi
+Rasio: 1:1 | Simpan sebagai: props_41_celengan.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a pink ceramic piggy bank seen from the side, with a coin slot on its back.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z16] [WAJIB] Tumpukan koin
+Rasio: 1:1 | Simpan sebagai: props_42_koin.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a short stack of plain shiny gold coins with one coin leaning against it, with no symbols or numbers on the coins.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z17] [WAJIB] Kartu kredit
+Rasio: 1:1 | Simpan sebagai: props_43_kartu_kredit.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a generic blue bank card seen at a slight angle, with a small gold chip and nothing printed on it (no numbers, no names, no logos).
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z18] [PENTING] Kalkulator
+Rasio: 1:1 | Simpan sebagai: props_44_kalkulator.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a simple grey calculator with a blank light green display and plain blank buttons (no numbers or symbols on the buttons).
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z19] [PENTING] Struk belanja panjang
+Rasio: 1:1 | Simpan sebagai: props_45_struk_panjang.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a very long white shopping receipt curling and unrolling down onto the floor, covered in thin grey lines instead of text.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z20] [PENTING] Troli belanja penuh
+Rasio: 1:1 | Simpan sebagai: props_46_troli_belanja.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a shopping cart overflowing with colorful boxes and bags with no logos.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z21] [PENTING] Tumpukan tagihan
+Rasio: 1:1 | Simpan sebagai: props_47_tagihan.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a messy stack of paper bills and envelopes, the top paper covered in thin grey lines instead of text with a big red circle stamp mark that has nothing written inside.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z22] [BONUS] Kotak hadiah
+Rasio: 1:1 | Simpan sebagai: props_48_hadiah.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a gift box wrapped in blue paper with a red ribbon and a bow.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z23] [BONUS] Rumah kecil
+Rasio: 1:1 | Simpan sebagai: props_49_rumah.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_props/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated prop for a stickman animation: a small simple cartoon house with a red roof, a door, two windows and a chimney.
+
+Draw it in the same style as the stickman characters: thick uniform black outlines, flat solid colors, simple shapes, no shading, no gradients, no 3D.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, brand logos, people or watermark.
+
+------------------------------------------------------------------------------
+[Z24] [WAJIB] Panah tren naik
+Rasio: 1:1 | Simpan sebagai: efek_28_panah_naik.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a big bold green zigzag arrow shooting upward to the top right, with a dark green outline.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.
+
+------------------------------------------------------------------------------
+[Z25] [WAJIB] Panah tren turun
+Rasio: 1:1 | Simpan sebagai: efek_29_panah_turun.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a big bold red zigzag arrow crashing downward to the bottom right, with a dark red outline.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.
+
+------------------------------------------------------------------------------
+[Z26] [WAJIB] Uang terbang
+Rasio: 1:1 | Simpan sebagai: efek_30_uang_terbang.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: three plain green paper money bills with small white feathered wings flying away, with no text or numbers on the bills.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.
+
+------------------------------------------------------------------------------
+[Z27] [WAJIB] Tanda larangan
+Rasio: 1:1 | Simpan sebagai: efek_31_tanda_larangan.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a thick red prohibition sign: a red ring with one red diagonal bar, completely empty inside.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.
+
+------------------------------------------------------------------------------
+[Z28] [PENTING] Lingkaran sorot (coretan)
+Rasio: 1:1 | Simpan sebagai: efek_32_lingkaran_sorot.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: a hand-drawn red marker circle, a loose oval stroke that overlaps itself at the end, empty inside, like a teacher circling something.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.
+
+------------------------------------------------------------------------------
+[Z29] [PENTING] Garis fokus manga
+Rasio: 1:1 | Simpan sebagai: efek_33_garis_fokus.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: black manga-style speed lines radiating inward from all four edges toward the center, leaving a big empty round area in the middle, filling the whole square.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.
+
+------------------------------------------------------------------------------
+[Z30] [BONUS] Hujan koin
+Rasio: 1:1 | Simpan sebagai: efek_34_hujan_koin.png
+Catatan: Ikon edukasi. Simpan di assets_src/05_efek/
+------------------------------------------------------------------------------
+Create a square 1:1 image of a single isolated cartoon effect element for a stickman animation: many plain shiny gold coins falling from above at different angles, with small sparkles, no symbols on the coins.
+
+Keep it bold and simple, flat solid color, no gradients, no 3D.
+
+Background: plain solid flat chroma-key green (#00FF00), perfectly even, no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side, and the subject itself contains no green.
+
+Do not include: any text, letters or numbers, no people, no watermark.

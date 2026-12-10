@@ -122,6 +122,16 @@ PROP_USE = {
     "skuter": ("lantai", 480), "kursi": ("lantai", 430), "meja": ("lantai", 360), "sapu": ("tangan", 560),
     "senter": ("tangan", 110), "kalender": ("dinding", 260), "panci_sendok": ("tangan", 170),
     "hp_notif": ("tangan", 100), "belanjaan": ("tangan", 220),
+    # tambahan v1.2 / ikon edukasi v2.1 (masuk manifest begitu file gambarnya ada)
+    "papan_presentasi": ("lantai", 560),
+    "otak": ("atas_kepala", 200), "otak_dopamin": ("atas_kepala", 230), "mesin_slot": ("lantai", 360),
+    "magnet": ("tangan", 130), "kail_hp": ("atas_kepala", 260), "kaca_pembesar": ("tangan", 150),
+    "baterai_penuh": ("atas_kepala", 110), "baterai_habis": ("atas_kepala", 110), "jam_pasir": ("meja", 170),
+    "target": ("dinding", 240), "gembok": ("tangan", 110), "lonceng_notif": ("atas_kepala", 150),
+    "grafik_naik": ("atas_kepala", 240), "grafik_turun": ("atas_kepala", 240), "celengan": ("tangan", 140),
+    "koin": ("meja", 110), "kartu_kredit": ("tangan", 80), "kalkulator": ("tangan", 130),
+    "struk_panjang": ("tangan", 420), "troli_belanja": ("lantai", 330), "tagihan": ("tangan", 150),
+    "hadiah": ("tangan", 140), "rumah": ("atas_kepala", 220),
 }
 
 # efek: (posisi, lebar saran dalam piksel skala-Stiko)
@@ -135,6 +145,10 @@ FX_PLACE = {
     "petir": ("atas_kepala", 220), "konfeti": ("layar_penuh", 1080), "aura_gelap": ("belakang_badan", 600),
     "api_semangat": ("belakang_badan", 520), "garis_suara": ("samping_mulut", 160), "kepala_meledak": ("atas_kepala", 420),
     "benar_salah": ("samping_tokoh", 200), "panah": ("penunjuk", 220),
+    "bayangan_monster": ("belakang_badan", 700),
+    "panah_naik": ("samping_tokoh", 300), "panah_turun": ("samping_tokoh", 300), "uang_terbang": ("atas_kepala", 360),
+    "tanda_larangan": ("dekat_objek", 260), "lingkaran_sorot": ("dekat_objek", 300), "garis_fokus": ("layar_penuh", 1080),
+    "hujan_koin": ("layar_penuh", 1080),
 }
 
 ANIM_PLAY = {
@@ -394,9 +408,19 @@ def expressions():
     return out
 
 
+def _tambahan(jenis):
+    """Props/efek tambahan (v1.2, ikon v2.1) yang gambarnya sudah dibuat: (nomor, slug, judul)."""
+    out = []
+    for j, slug, title, i in D.tambahan_semua():
+        f = f"{jenis}/{jenis}_{i:02d}_{slug}.png"
+        if j == jenis and f in A and (OUT / f).exists():
+            out.append((i, slug, title))
+    return out
+
+
 def props():
     out = []
-    for i, (slug, title, desc) in enumerate(D.PROPS, start=1):
+    for i, slug, title in [(i, s, t) for i, (s, t, _d) in enumerate(D.PROPS, start=1)] + _tambahan("props"):
         f = f"props/props_{i:02d}_{slug}.png"
         m = A[f]
         use, h = PROP_USE[slug]
@@ -407,7 +431,7 @@ def props():
 
 def effects():
     out = []
-    for i, (slug, title, desc) in enumerate(D.EFFECTS, start=1):
+    for i, slug, title in [(i, s, t) for i, (s, t, _d) in enumerate(D.EFFECTS, start=1)] + _tambahan("efek"):
         f = f"efek/efek_{i:02d}_{slug}.png"
         m = A[f]
         pos, w = FX_PLACE[slug]
@@ -578,6 +602,9 @@ def main():
             "Animasi melambai (A04) gayanya beda (garis tebal): prompt A04 v2 ada di 10_tambahan.",
             "Latar jalur_gunung (S3), mall & restoran (S4), lorong_rumah (S7), props papan_presentasi (S6), "
             "efek bayangan_monster (S8): prompt ada di 11_tambahan_v12.",
+            "Ikon edukasi v2.1 (otak, baterai, grafik, celengan, kartu_kredit, panah_naik, uang_terbang, ...): "
+            "prompt di 13_ikon_edukasi. Simpan gambarnya di assets_src/05_props / 05_efek lalu jalankan pipeline; "
+            "yang sudah ada otomatis masuk manifest.",
             "Set animasi v2.0 Mira: sheet 01_mulut, 02_kedip, 03_jalan dan turnaround belum ada (prompt di "
             "12_animasi_mira). Sampai ada, Mira belum bisa lip-sync/kedip dan belum punya animasi jalan.",
             "Ekspresi close-up (zoom wajah) baru ada untuk Stiko.",

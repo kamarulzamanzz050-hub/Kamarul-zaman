@@ -31,6 +31,7 @@ fps: 30                   # opsional
 narator: {suara: denas}   # opsional, pengaturan suara narasi (lihat "Narasi & subtitle")
 vol_narasi: 1.0           # opsional
 subtitle: true            # opsional; false = tanpa subtitle, atau {y: 1300, ukuran: 84, ...}
+dinamis: true             # opsional; bawaan true kalau ada narasi (kamera gerak + punch zoom, lihat bawah)
 
 adegan:
   - durasi: 3.0           # detik. Wajib, kecuali adegan punya narasi (otomatis ikut narasi)
@@ -126,11 +127,15 @@ tokoh:
 Narasi = suara narator (voice-over) per adegan. Mesin membuat suaranya lewat
 ElevenLabs, lalu otomatis:
 
-- **durasi adegan** = panjang narasi + `jeda` (bawaan 0.35 detik), kalau
+- **durasi adegan** = panjang narasi + `jeda` (bawaan 0.2 detik), kalau
   `durasi` tidak ditulis. Kalau `durasi` ditulis tapi lebih pendek dari
   narasinya, `--cek` memberi tahu.
 - **subtitle** gaya Shorts: 1–3 kata per potong, muncul pas katanya diucapkan,
-  putih bergaris hitam. Kata yang diapit `**...**` jadi kuning (#FFD600).
+  putih bergaris hitam, dengan kotak merah di belakang kata yang sedang
+  diucapkan. Kata yang diapit `**...**` jadi kuning (#FFD600). Di adegan
+  close-up (ekspresi) subtitle otomatis turun ke y 1610 supaya mulut kelihatan.
+- **jeda mati dipotong**: diam lebih dari 0.2 detik di tengah rekaman
+  dipendekkan (`rapat`), jadi narasi nggak kedengeran ngantuk.
 - **lip-sync**: mulut `pembicara` mengikuti huruf yang sedang diucapkan dan
   menutup saat jeda. Tanpa `pembicara`, narasi jadi suara latar (tokoh tidak
   bicara).
@@ -139,11 +144,12 @@ ElevenLabs, lalu otomatis:
 ```yaml
 narator:                  # pengaturan untuk seluruh video (semua opsional)
   suara: denas            # denas | dera | saos | beeard | liam, atau voice_id ElevenLabs
-  model: eleven_multilingual_v2
-  kecepatan: 1.0          # 0.7 - 1.2
-  stabil: 0.5             # 0-1: kecil = lebih ekspresif, besar = lebih datar & konsisten
+  model: eleven_v3        # bawaan; paling ekspresif + bisa tag emosi. Atau eleven_multilingual_v2
+  kecepatan: 1.1          # 0.7 - 1.2 (bawaan 1.0)
+  stabil: 0.0             # 0 = paling ekspresif (bawaan v3); model lain bawaan 0.5
   pembicara: stiko        # tokoh bawaan yang mulutnya ikut narasi (kalau dia ada di adegan)
-  jeda: 0.35              # jeda bawaan sesudah narasi tiap adegan
+  jeda: 0.2               # jeda bawaan sesudah narasi tiap adegan
+  rapat: 0.2              # diam di tengah kalimat dipendekkan jadi maks segini; false = biarkan
 
 subtitle:                 # atau subtitle: false
   y: 1300                 # posisi tengah subtitle
@@ -151,13 +157,15 @@ subtitle:                 # atau subtitle: false
   kapital: false          # true = HURUF BESAR SEMUA
   maks_kata: 3            # kata per potong
   maks_huruf: 18
+  kotak: "#E8352E"        # kotak di belakang kata yang sedang diucapkan; false = tanpa kotak
 
 adegan:
   - background: polos_edukasi
-    narasi: "Tenang, itu bukan karena kamu lemah. Otak kamu emang lagi **dikerjain**."
+    narasi: "[excited] Tenang, itu bukan karena kamu lemah. Otak kamu emang lagi **dikerjain**!"
     pembicara: stiko      # null = narasi adegan ini suara latar saja
     jeda: 0.5             # jeda sesudah narasi adegan ini
-    subtitle: false       # opsional: sembunyikan subtitle di adegan ini
+    subtitle: false       # opsional: sembunyikan subtitle di adegan ini, atau {y: 1500}
+    dinamis: false        # opsional: matikan kamera gerak / punch zoom di adegan ini
     tokoh:
       - {id: stiko, animasi: bicara_gestur}
 
@@ -167,7 +175,8 @@ adegan:
       - teks: "Kalau nggak, nasinya nangis."
         pembicara: emak
         suara: <voice_id> # opsional: suara lain khusus potongan ini (misalnya suara cewek untuk Emak)
-        mulai: 2.4        # opsional; bawaan: 0.25 detik sesudah potongan sebelumnya
+        mulai: 2.4        # opsional; bawaan: 0.2 detik sesudah potongan sebelumnya
+        take: 2           # opsional: minta versi baru kalimat ini kalau intonasinya kurang pas
     tokoh: [...]
 
   - background: kamar_malam   # pakai rekaman sendiri (mp3/wav), misalnya dari AI Studio
@@ -180,9 +189,28 @@ adegan. Durasi tiap adegan dicetak waktu `--cek`.
 Kata sorotan `**...**` boleh lebih dari satu kata (`**mesin slot**`). Tanda
 baca ikut potongan subtitle; koma, titik, dan tanda tanya memotong subtitle.
 
+**Tag emosi** (khusus `eleven_v3`): tulis di dalam kurung siku, contoh
+`[excited]`, `[gasps]`, `[sighs]`, `[laughs]`, `[whispers]`, `[curious]`,
+`[sarcastic]`. Tag mengatur cara baca kalimat sesudahnya dan tidak muncul di
+subtitle. Satu tag di awal kalimat biasanya cukup. Di model lain atau mode
+`file:`, tag dibuang otomatis.
+
+**Mode dinamis** (bawaan untuk video bernarasi; `dinamis: false` untuk
+mematikan):
+
+- adegan tanpa `kamera` dapat kamera otomatis: membingkai tokoh + props/efek,
+  pelan-pelan zoom masuk / keluar bergantian tiap adegan;
+- *punch zoom* kecil di tiap pergantian adegan dan di awal tiap kata
+  `**sorotan**`;
+- bunyi *whoosh* pelan di tiap potongan adegan.
+
+Adegan yang menulis `kamera` sendiri tetap pakai kameranya; punch zoom tetap
+jalan.
+
 Suara dibuat sekali lalu disimpan di `output/narasi/` (mp3 + waktu per huruf).
 Render ulang tidak memakai kuota; mengubah satu kalimat (atau suara /
-kecepatannya) hanya membuat ulang kalimat itu. Kalimat sebelum & sesudahnya
+kecepatannya / `take`) hanya membuat ulang kalimat itu. Mengubah `rapat` atau
+`jeda` tidak memakai kuota. Di model selain v3, kalimat sebelum & sesudahnya
 ikut dikirim ke ElevenLabs supaya intonasi antar adegan nyambung. Biaya
 kasarnya ±0.4 kredit per huruf (video 45 detik ≈ 300 kredit).
 
@@ -192,7 +220,7 @@ dengan yang diucapkan.
 
 ```bash
 python3 engine/narasi.py --kuota                                  # sisa kuota ElevenLabs
-python3 engine/narasi.py --tes "Halo semua!" --suara saos         # dengar contoh suara -> output/narasi/
+python3 engine/narasi.py --tes "[excited] Halo semua!" --suara saos   # dengar contoh suara -> output/narasi/
 ```
 
 ## Efek
@@ -245,6 +273,21 @@ props:
 ```
 
 Tanpa `nempel` dan tanpa `y`, props diletakkan di lantai.
+
+**Ikon edukasi** (otak, otak_dopamin, baterai_habis, grafik_naik, celengan,
+kartu_kredit, ... dan efek panah_naik, uang_terbang, tanda_larangan,
+lingkaran_sorot, garis_fokus): prompt gambarnya ada di paket prompt
+`13_ikon_edukasi.txt`. Begitu gambarnya disimpan dan pipeline aset dijalankan,
+namanya langsung bisa dipakai. Paling enak dimunculkan pas narator menyebut
+kata kuncinya:
+
+```yaml
+  - background: polos_edukasi
+    narasi: "[excited] Tiap kamu scroll, otak dapet **dopamin** gratis."
+    tokoh: [{id: stiko, animasi: menunjuk, x: 360}]
+    props:
+      - {nama: otak_dopamin, x: 760, y: 900, mulai: 1.3, goyang: true}
+```
 
 ## Balon kata
 
