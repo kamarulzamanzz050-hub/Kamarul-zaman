@@ -54,7 +54,12 @@
    "master": "karakter/karakter_mira_master.png",
    "tinggi_px": 689,
    "rasio_tinggi_vs_stiko": 0.96,
-   "kepala": null,
+   "kepala": {
+    "cx": 540.0,
+    "cy": 362.5,
+    "w": 143,
+    "perkiraan": true
+   },
    "bbox": [
     375,
     238,
@@ -69,7 +74,12 @@
    "master": "karakter/karakter_bimo_master.png",
    "tinggi_px": 648,
    "rasio_tinggi_vs_stiko": 0.903,
-   "kepala": null,
+   "kepala": {
+    "cx": 533.5,
+    "cy": 460.5,
+    "w": 206,
+    "perkiraan": true
+   },
    "bbox": [
     391,
     279,
@@ -84,7 +94,12 @@
    "master": "karakter/karakter_emak_master.png",
    "tinggi_px": 736,
    "rasio_tinggi_vs_stiko": 1.025,
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 327.0,
+    "w": 166,
+    "perkiraan": true
+   },
    "bbox": [
     359,
     191,
@@ -99,7 +114,12 @@
    "master": "karakter/karakter_pakbos_master.png",
    "tinggi_px": 818,
    "rasio_tinggi_vs_stiko": 1.139,
-   "kepala": null,
+   "kepala": {
+    "cx": 540.0,
+    "cy": 215.5,
+    "w": 189,
+    "perkiraan": true
+   },
    "bbox": [
     414,
     110,
@@ -1122,7 +1142,12 @@
    ],
    "sudut": "seen from the front",
    "napak_lantai": true,
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192,
+    "perkiraan": true
+   },
    "bbox": [
     309,
     209,
@@ -1149,7 +1174,12 @@
    ],
    "sudut": "seen from a three-quarter view, facing slightly to the right",
    "napak_lantai": true,
-   "kepala": null,
+   "kepala": {
+    "cx": 474.5,
+    "cy": 319.5,
+    "w": 192,
+    "perkiraan": true
+   },
    "bbox": [
     366,
     212,
@@ -1175,7 +1205,12 @@
    ],
    "sudut": "seen from the front",
    "napak_lantai": true,
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192,
+    "perkiraan": true
+   },
    "bbox": [
     395,
     209,
@@ -1202,7 +1237,12 @@
    ],
    "sudut": "seen from the front",
    "napak_lantai": false,
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 317.5,
+    "w": 192,
+    "perkiraan": true
+   },
    "bbox": [
     337,
     209,
@@ -1973,7 +2013,12 @@
     "laugh",
     "funny"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 473.5,
+    "w": 474,
+    "perkiraan": true
+   },
    "bbox": [
     177,
     211,
@@ -2020,7 +2065,12 @@
     "crying",
     "sobbing"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 474.0,
+    "w": 462,
+    "perkiraan": true
+   },
    "bbox": [
     255,
     216,
@@ -2041,7 +2091,12 @@
    "tag_en": [
     "angry"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.0,
+    "cy": 404.0,
+    "w": 475,
+    "perkiraan": true
+   },
    "bbox": [
     217,
     139,
@@ -2063,7 +2118,12 @@
     "furious",
     "rage"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 508.5,
+    "w": 402,
+    "perkiraan": true
+   },
    "bbox": [
     270,
     70,
@@ -2085,9 +2145,10 @@
     "surprised"
    ],
    "kepala": {
-    "cx": 632.0,
-    "cy": 436.5,
-    "w": 103
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
    },
    "bbox": [
     244,
@@ -2111,9 +2172,10 @@
     "terrified"
    ],
    "kepala": {
-    "cx": 442.5,
-    "cy": 421.5,
-    "w": 122
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
    },
    "bbox": [
     244,
@@ -2214,7 +2276,12 @@
     "in love",
     "crush"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
+   },
    "bbox": [
     201,
     128,
@@ -2263,9 +2330,10 @@
     "nervous"
    ],
    "kepala": {
-    "cx": 447.5,
-    "cy": 434.5,
-    "w": 88
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
    },
    "bbox": [
     233,
@@ -2288,7 +2356,12 @@
     "disgusted",
     "gross"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
+   },
    "bbox": [
     244,
     207,
@@ -2336,7 +2409,12 @@
     "hungry",
     "drooling"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
+   },
    "bbox": [
     244,
     207,
@@ -2411,7 +2489,12 @@
     "sly",
     "scheming"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
+   },
    "bbox": [
     244,
     207,
@@ -2433,7 +2516,12 @@
     "fired up",
     "motivated"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
+   },
    "bbox": [
     244,
     49,
@@ -2454,7 +2542,12 @@
    "tag_en": [
     "holding laugh"
    ],
-   "kepala": null,
+   "kepala": {
+    "cx": 539.5,
+    "cy": 449.0,
+    "w": 434,
+    "perkiraan": true
+   },
    "bbox": [
     244,
     207,
@@ -3211,6 +3304,48 @@
    "ms_per_frame": 100,
    "loop": true,
    "skala_dari_mentah": 0.877,
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 304.0,
+     "w": 179
+    },
+    {
+     "cx": 540.5,
+     "cy": 332.5,
+     "w": 178
+    },
+    {
+     "cx": 540.0,
+     "cy": 290.5,
+     "w": 179
+    },
+    {
+     "cx": 539.5,
+     "cy": 264.5,
+     "w": 178
+    },
+    {
+     "cx": 540.0,
+     "cy": 303.5,
+     "w": 179
+    },
+    {
+     "cx": 540.5,
+     "cy": 332.0,
+     "w": 178
+    },
+    {
+     "cx": 540.0,
+     "cy": 290.5,
+     "w": 179
+    },
+    {
+     "cx": 540.0,
+     "cy": 264.5,
+     "w": 179
+    }
+   ],
    "gerak_px_per_siklus": 558,
    "kecepatan_px_per_detik": 698,
    "arah_hadap": "kanan",
@@ -3241,6 +3376,38 @@
    "ms_per_frame": 70,
    "loop": true,
    "skala_dari_mentah": 0.792,
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 363.5,
+     "w": 191
+    },
+    {
+     "cx": 540.5,
+     "cy": 367.5,
+     "w": 190
+    },
+    {
+     "cx": 540.0,
+     "cy": 351.5,
+     "w": 189
+    },
+    {
+     "cx": 539.5,
+     "cy": 396.5,
+     "w": 190
+    },
+    {
+     "cx": 540.0,
+     "cy": 369.5,
+     "w": 191
+    },
+    {
+     "cx": 540.5,
+     "cy": 350.0,
+     "w": 190
+    }
+   ],
    "gerak_px_per_siklus": 842,
    "kecepatan_px_per_detik": 2005,
    "arah_hadap": "kanan",
@@ -3268,7 +3435,34 @@
    ],
    "ms_per_frame": 110,
    "loop": false,
-   "skala_dari_mentah": 1.073
+   "skala_dari_mentah": 1.073,
+   "kepala_per_frame": [
+    {
+     "cx": 622.5,
+     "cy": 415.5,
+     "w": 190
+    },
+    {
+     "cx": 539.0,
+     "cy": 242.5,
+     "w": 189
+    },
+    {
+     "cx": 535.5,
+     "cy": 94.5,
+     "w": 190
+    },
+    {
+     "cx": 558.5,
+     "cy": 210.5,
+     "w": 190
+    },
+    {
+     "cx": 572.5,
+     "cy": 410.5,
+     "w": 190
+    }
+   ]
   },
   {
    "id": "A04",
@@ -3303,7 +3497,29 @@
     1
    ],
    "note": "Gaya garis lebih tebal dari pose (perlu dibuat ulang, prompt A04 v2 di paket prompt).",
-   "skala_dari_mentah": 0.911
+   "skala_dari_mentah": 0.911,
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 246.0,
+     "w": 174
+    },
+    {
+     "cx": 540.0,
+     "cy": 246.0,
+     "w": 175
+    },
+    {
+     "cx": 540.0,
+     "cy": 246.0,
+     "w": 175
+    },
+    {
+     "cx": 541.0,
+     "cy": 245.5,
+     "w": 175
+    }
+   ]
   },
   {
    "id": "A05",
@@ -3326,7 +3542,25 @@
    "ms_per_frame": 400,
    "loop": true,
    "note": "Ganti frame tiap ~0,4 detik selama tokoh bicara.",
-   "skala_dari_mentah": 0.805
+   "skala_dari_mentah": 0.805,
+   "kepala_per_frame": [
+    {
+     "cx": 540.0,
+     "cy": 329.5,
+     "w": 193
+    },
+    null,
+    {
+     "cx": 540.0,
+     "cy": 330.0,
+     "w": 193
+    },
+    {
+     "cx": 540.0,
+     "cy": 329.5,
+     "w": 193
+    }
+   ]
   },
   {
    "id": "A06",
@@ -3348,7 +3582,29 @@
    ],
    "ms_per_frame": 90,
    "loop": false,
-   "skala_dari_mentah": 0.836
+   "skala_dari_mentah": 0.836,
+   "kepala_per_frame": [
+    {
+     "cx": 580.0,
+     "cy": 300.0,
+     "w": 187
+    },
+    {
+     "cx": 610.5,
+     "cy": 320.0,
+     "w": 186
+    },
+    {
+     "cx": 612.5,
+     "cy": 316.0,
+     "w": 186
+    },
+    {
+     "cx": 587.0,
+     "cy": 300.0,
+     "w": 187
+    }
+   ]
   },
   {
    "id": "A07",
@@ -3373,7 +3629,22 @@
    "ms_per_frame": 110,
    "loop": false,
    "hold_last_ms": 800,
-   "skala_dari_mentah": 0.927
+   "skala_dari_mentah": 0.927,
+   "kepala_per_frame": [
+    {
+     "cx": 552.0,
+     "cy": 334.5,
+     "w": 189
+    },
+    null,
+    null,
+    null,
+    {
+     "cx": 288.5,
+     "cy": 743.5,
+     "w": 190
+    }
+   ]
   },
   {
    "id": "A08",
@@ -3395,7 +3666,29 @@
    ],
    "ms_per_frame": 140,
    "loop": false,
-   "skala_dari_mentah": 0.87
+   "skala_dari_mentah": 0.87,
+   "kepala_per_frame": [
+    {
+     "cx": 732.5,
+     "cy": 262.5,
+     "w": 178
+    },
+    {
+     "cx": 720.0,
+     "cy": 294.5,
+     "w": 179
+    },
+    {
+     "cx": 709.0,
+     "cy": 348.0,
+     "w": 179
+    },
+    {
+     "cx": 568.0,
+     "cy": 378.0,
+     "w": 179
+    }
+   ]
   },
   {
    "id": "A09",
@@ -3431,6 +3724,34 @@
    },
    "note": "Lip-sync: pilih frame per bunyi. Ini overlay kepala, tempel di atas ekspresi_01 / pose.",
    "skala_dari_mentah": 0.836,
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 448.5,
+     "w": 434
+    },
+    {
+     "cx": 539.5,
+     "cy": 449.0,
+     "w": 434
+    },
+    {
+     "cx": 540.0,
+     "cy": 449.0,
+     "w": 433
+    },
+    {
+     "cx": 539.5,
+     "cy": 449.5,
+     "w": 434
+    },
+    null,
+    {
+     "cx": 539.5,
+     "cy": 449.0,
+     "w": 434
+    }
+   ],
    "kepala_acuan": {
     "file": "ekspresi/ekspresi_01_netral.png",
     "cx": 539.5,
@@ -3466,6 +3787,23 @@
    ],
    "note": "Kedip tiap 2-4 detik secara acak. Overlay kepala.",
    "skala_dari_mentah": 0.786,
+   "kepala_per_frame": [
+    {
+     "cx": 539.5,
+     "cy": 448.5,
+     "w": 434
+    },
+    {
+     "cx": 539.0,
+     "cy": 448.5,
+     "w": 433
+    },
+    {
+     "cx": 539.5,
+     "cy": 448.5,
+     "w": 434
+    }
+   ],
    "kepala_acuan": {
     "file": "ekspresi/ekspresi_01_netral.png",
     "cx": 539.5,

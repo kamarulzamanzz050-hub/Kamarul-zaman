@@ -1,0 +1,162 @@
+# Contoh naskah: "Alarm Pagi"
+# Render:  python3 engine/render.py cerita/s1_alarm_pagi.yaml
+# Format lengkap: cerita/FORMAT.md
+judul: Alarm Pagi
+
+adegan:
+  # 1 — janji malam hari
+  - durasi: 3.0
+    background: kamar_malam
+    tokoh:
+      - id: stiko
+        pose: main_hp
+        x: 560
+        bicara: [0.4, 2.0]
+    balon:
+      - tokoh: stiko
+        teks: "Malam ini aku tidur cepat. Janji!"
+        mulai: 0.3
+        lebar: 560
+    teks: "Jam 22.00"
+
+  # 2 — "satu video lagi"
+  - durasi: 2.4
+    background: kamar_malam
+    tokoh:
+      - id: stiko
+        pose: main_hp
+        x: 560
+    efek:
+      - nama: keringat
+        nempel: stiko
+        mulai: 1.0
+    teks:
+      - isi: "03.00"
+        gaya: besar
+      - isi: "...satu video lagi."
+        gaya: kecil
+        y: 470
+        mulai: 0.7
+    kamera:
+      zoom: [1.15, 1.3]
+      fokus: stiko
+
+  # 3 — alarm bunyi
+  - durasi: 3.6
+    background: kamar_pagi
+    tokoh:
+      - id: stiko
+        pose: tidur
+        x: 620
+    props:
+      - nama: jam_weker
+        x: 150
+        y: 1470
+        masuk: tidak
+        selesai: 0.8
+      - nama: jam_weker
+        x: 150
+        y: 1470
+        masuk: tidak
+        goyang: true
+        mulai: 0.8
+        selesai: 2.0
+      - nama: jam_weker
+        x: 150
+        y: 1470
+        masuk: tidak
+        putar: 90
+        mulai: 2.0
+    efek:
+      - nama: zzz
+        nempel: stiko
+      - nama: ledakan_pow
+        x: 150
+        y: 1440
+        ukuran: 0.6
+        mulai: 2.0
+        selesai: 2.5
+        suara: bonk
+    suara:
+      - {nama: alarm, t: 0.8, durasi: 1.2}
+    balon:
+      - tokoh: stiko
+        jenis: pikiran
+        teks: "5 menit lagi..."
+        mulai: 2.4
+        lebar: 520
+        suara: false
+    teks:
+      isi: "05.00"
+      gaya: besar
+      mulai: 0.8
+      selesai: 2.0
+
+  # 4 — bangun
+  - durasi: 3.0
+    background: kamar_pagi
+    transisi: hitam
+    tokoh:
+      - id: stiko
+        pose: kaget
+        x: 540
+    efek:
+      - nama: tanda_seru
+        nempel: stiko
+        ukuran: 0.8
+        mulai: 0.3
+      - nama: keringat
+        nempel: stiko
+        mulai: 0.6
+    teks:
+      - isi: "09.47"
+        gaya: besar
+        mulai: 0.3
+      - isi: "(5 menit = 4 jam 47 menit)"
+        gaya: kecil
+        y: 470
+        mulai: 1.2
+    kamera:
+      zoom: [1.0, 1.15]
+      fokus: stiko
+      gaya: cepat
+      goyang: [{t: 0.3, kuat: 22, durasi: 0.4}]
+
+  # 5 — lari
+  - durasi: 2.6
+    background: jalan_kota
+    tokoh:
+      - id: stiko
+        animasi: lari
+        x: -250
+        gerak: [{ke_x: 1330, mulai: 0.1, durasi: 1.9, gaya: linear}]
+    efek:
+      - nama: awan_debu
+        nempel: stiko
+        dx: -170
+        mulai: 0.2
+        selesai: 2.1
+    teks:
+      isi: "TELAAAT!!!"
+      gaya: besar
+
+  # 6 — malamnya...
+  - durasi: 3.4
+    background: kamar_malam
+    transisi: hitam
+    tokoh:
+      - id: stiko
+        pose: rebahan_hp
+        x: 520
+    balon:
+      - tokoh: stiko
+        jenis: pikiran
+        teks: "Besok pasti tidur cepat. Janji!"
+        mulai: 0.7
+        lebar: 560
+    teks:
+      - isi: "Malamnya:"
+      - isi: "Siklus abadi."
+        gaya: kecil
+        y: 420
+        mulai: 2.2

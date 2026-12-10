@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 asset_pipeline/_review/
+output/video/*_cepat.mp4
+output/video/*_lembar.png

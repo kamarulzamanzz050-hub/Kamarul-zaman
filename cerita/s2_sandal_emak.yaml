@@ -1,0 +1,200 @@
+# Contoh naskah: "Kekuatan Sandal Emak"
+# Render:  python3 engine/render.py cerita/s2_sandal_emak.yaml
+# Format lengkap: cerita/FORMAT.md
+judul: Kekuatan Sandal Emak
+
+adegan:
+  # 1 — santai dulu
+  - durasi: 3.0
+    background: ruang_tamu
+    tokoh:
+      - id: stiko
+        pose: rebahan_hp
+        x: 520
+    efek:
+      - nama: hati
+        nempel: stiko
+        mulai: 0.6
+    teks: "Hari Minggu. Mode rebahan: ON."
+
+  # 2 — panggilan dari dapur
+  - durasi: 2.8
+    background: dapur
+    tokoh:
+      - id: emak
+        x: 540
+        masuk: pop
+    balon:
+      - tokoh: emak
+        jenis: teriak
+        teks: "STIKOOO! BELI GARAM!"
+        mulai: 0.4
+        lebar: 640
+    kamera:
+      zoom: [1.0, 1.12]
+      fokus: emak
+
+  # 3 — jawaban paling berbahaya di dunia
+  - durasi: 2.6
+    background: ruang_tamu
+    tokoh:
+      - id: stiko
+        pose: rebahan_hp
+        x: 520
+    balon:
+      - tokoh: stiko
+        teks: "Bentar, Mak... 5 menit lagi."
+        mulai: 0.3
+    teks:
+      isi: "(kesalahan fatal)"
+      gaya: kecil
+      mulai: 1.4
+
+  # 4 — Emak mengambil senjata pamungkas
+  - durasi: 3.2
+    background: dapur
+    suasana: gelap
+    tokoh:
+      - id: emak
+        x: 540
+    efek:
+      - nama: aura_gelap
+        nempel: emak
+      - nama: urat_marah
+        nempel: emak
+        mulai: 0.5
+      - nama: uap_marah
+        nempel: emak
+        mulai: 0.9
+      - nama: kilau
+        nempel: emak
+        posisi: tangan
+        dx: 40
+        mulai: 1.6
+    props:
+      - nama: sandal
+        nempel: emak
+        posisi: tangan
+        mulai: 1.4
+        tinggi: 120
+        putar: -25
+    teks:
+      isi: "Emak mengambil... senjata pamungkas."
+      mulai: 1.2
+    kamera:
+      zoom: [1.0, 1.3]
+      fokus: emak
+
+  # 5 — sandal terbang, tepat sasaran
+  - durasi: 3.2
+    background: ruang_tamu
+    transisi: putih
+    tokoh:
+      - id: stiko
+        pose: rebahan_hp
+        x: 520
+        ganti:
+          - t: 1.0
+            pose: terkapar
+    props:
+      - nama: sandal
+        x: -120
+        y: 820
+        tinggi: 130
+        selesai: 1.0
+        masuk: tidak
+        gerak: {ke: [680, 1220], mulai: 0.0, durasi: 1.0, lengkung: 260, putar: 1440}
+      - nama: sandal
+        x: 680
+        y: 1220
+        tinggi: 130
+        mulai: 1.0
+        masuk: tidak
+        suara: false
+        gerak: {ke: [960, 1480], mulai: 1.0, durasi: 0.5, lengkung: 180, putar: 500, gaya: cepat}
+      - nama: hp
+        x: 720
+        y: 1260
+        mulai: 1.0
+        masuk: tidak
+        suara: false
+        gerak: {ke: [1240, 520], mulai: 1.0, durasi: 0.7, putar: -900, gaya: cepat}
+    efek:
+      - nama: garis_gerak
+        x: 260
+        y: 960
+        putar: -20
+        selesai: 1.0
+      - nama: ledakan_pow
+        nempel: stiko
+        mulai: 1.0
+        selesai: 1.7
+      - nama: bintang_pusing
+        nempel: stiko
+        mulai: 1.5
+    kamera:
+      miring: 3
+      goyang: [{t: 1.0, kuat: 34, durasi: 0.5}]
+    teks:
+      isi: "Tepat sasaran."
+      gaya: besar
+      mulai: 1.8
+
+  # 6 — langsung berangkat
+  - durasi: 2.4
+    background: teras_kampung
+    tokoh:
+      - id: stiko
+        animasi: lari
+        x: -250
+        gerak: [{ke_x: 1330, mulai: 0.2, durasi: 1.6, gaya: linear}]
+    efek:
+      - nama: awan_debu
+        nempel: stiko
+        dx: -170
+        mulai: 0.3
+        selesai: 1.9
+    teks:
+      isi: "SIAP, MAK!"
+      gaya: besar
+      mulai: 0.2
+
+  # 7 — misi selesai
+  - durasi: 3.4
+    background: dapur
+    tokoh:
+      - id: stiko
+        pose: jempol
+        x: 300
+        masuk: kiri
+      - id: emak
+        x: 790
+        hadap: kiri
+    props:
+      - nama: belanjaan
+        nempel: stiko
+        posisi: tangan
+        tinggi: 190
+        mulai: 0.0
+        masuk: tidak
+      - nama: sandal
+        nempel: emak
+        posisi: tangan
+        tinggi: 120
+        putar: -25
+        masuk: tidak
+    efek:
+      - nama: kilau
+        nempel: emak
+        posisi: tangan
+        mulai: 0.8
+    teks:
+      - isi: "Akurasi Emak: 100%."
+        mulai: 0.5
+      - isi: "Kecepatan Stiko: 300%."
+        gaya: kecil
+        y: 420
+        mulai: 1.5
+    suara: ["ding@0.5"]
+    kamera:
+      zoom: [1.0, 1.08]

@@ -71,3 +71,57 @@ Menambah gambar baru dari paket prompt (misalnya `10_tambahan.txt`):
 3. Cek bolongan putih: `python3 asset_pipeline/gaps.py review`, lalu catat nomor
    yang memang bolongan: `python3 asset_pipeline/gaps.py add <file> <nomor...>`.
 4. Jalankan dua perintah build di atas.
+
+## Tahap 3 — Mesin video: naskah → MP4 ✅
+
+Tulis cerita sebagai naskah YAML, mesin yang menyusun semuanya jadi video
+Shorts 1080×1920 30 fps lengkap dengan efek suara:
+
+```bash
+python3 engine/render.py cerita/s2_sandal_emak.yaml            # video final -> output/video/
+python3 engine/render.py cerita/s2_sandal_emak.yaml --cepat    # pratinjau cepat
+python3 engine/render.py cerita/s2_sandal_emak.yaml --lembar   # lembar kontak PNG
+python3 engine/render.py cerita/s2_sandal_emak.yaml --cek      # cek naskah saja
+python3 engine/render.py --daftar                              # semua nama yang bisa dipakai
+```
+
+Potongan naskah:
+
+```yaml
+- durasi: 3.2
+  background: ruang_tamu
+  tokoh:
+    - id: stiko
+      pose: rebahan_hp
+      ganti: [{t: 1.0, pose: terkapar}]
+  props:
+    - nama: sandal
+      x: -120
+      y: 820
+      gerak: {ke: [680, 1220], durasi: 1.0, lengkung: 260, putar: 1440}
+  efek:
+    - {nama: ledakan_pow, nempel: stiko, mulai: 1.0}
+  kamera:
+    goyang: [{t: 1.0, kuat: 34}]
+  teks: {isi: "Tepat sasaran.", gaya: besar, mulai: 1.8}
+```
+
+Format lengkap: [`cerita/FORMAT.md`](cerita/FORMAT.md). Contoh:
+[`cerita/s1_alarm_pagi.yaml`](cerita/s1_alarm_pagi.yaml) (18 detik) dan
+[`cerita/s2_sandal_emak.yaml`](cerita/s2_sandal_emak.yaml) (21 detik), hasilnya
+di `output/video/`.
+
+Yang dikerjakan mesin otomatis:
+
+- Tokoh ditaruh di garis lantai background dengan tinggi sesuai pemeran.
+- Napas halus, kedip mata, dan gerak mulut saat `bicara` (Stiko). Mulut ikut
+  bergeser di wajah tiga perempat.
+- Efek dan props menempel ke kepala/tangan tokoh dan ikut bergerak.
+- Balon kata dengan teks yang otomatis pas, tidak menutupi caption.
+- Kamera zoom, fokus, miring, dan guncang. Suasana gelap/merah/senja/malam.
+- Efek suara dibuat sendiri oleh mesin (tanpa file, tanpa lisensi), plus musik
+  opsional yang otomatis mengecil saat ada efek suara.
+- Tiap adegan dirender paralel. Video 20 detik selesai sekitar 40 detik.
+
+Kebutuhan: Python 3 dengan `pip install -r requirements.txt`, plus `ffmpeg`.
+Font Inter (lisensi OFL) sudah ada di `engine/fonts/`.

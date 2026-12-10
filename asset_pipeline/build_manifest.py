@@ -16,6 +16,9 @@ OUT = REPO / "assets"
 sys.path.insert(0, str(REPO / "prompt_pack"))
 import data as D  # noqa: E402
 
+sys.path.insert(0, str(HERE))
+import imgops as O  # noqa: E402
+
 LOG = json.loads((HERE / "build_log.json").read_text())
 A = LOG["assets"]
 C = LOG["conventions"]
@@ -170,10 +173,36 @@ def rel(p):
     return str(p.relative_to(OUT)).replace("\\", "/")
 
 
-def head_anchor(meta):
+def kepala_kira(f, abu=False):
+    """Cadangan kalau kepala tidak terdeteksi saat build (fitur wajah besar / wajah terpecah kacamata, kumis).
+    abu=True (close-up ekspresi): wajah berwarna/berbayang (merah marah, hijau jijik, abu licik) ikut dihitung."""
+    a = np.array(Image.open(OUT / f).convert("RGBA"))
+    mask = O.white_mask(a)
+    if abu:
+        mask = mask | ((a[..., 3] > 200) & (O.luma(a[..., :3].astype(np.float32)) > 100))
+    comps = O.label_components(mask, min_area=1500)
+    bulat = [c for c in comps if 0.85 < c["aspect"] < 1.18 and c["round"] > 0.6 and c["area"] > 3000]
+    if bulat:
+        besar = max(c["area"] for c in bulat)
+        c = min((c for c in bulat if c["area"] >= 0.5 * besar), key=lambda c: c["bbox"][1])
+        x0, y0, x1, y1 = c["bbox"]
+    else:
+        big = sorted((c for c in comps if c["area"] > 5000), key=lambda c: c["bbox"][1])
+        if not big:
+            return None
+        x0, y0, x1, y1 = big[0]["bbox"]
+        for c in big[1:]:
+            bx0, by0, bx1, by1 = c["bbox"]
+            if (by0 - y1 <= 15 and min(x1, bx1) - max(x0, bx0) > 0.7 * min(x1 - x0, bx1 - bx0)
+                    and max(y1, by1) - y0 <= 1.25 * (max(x1, bx1) - min(x0, bx0))):
+                x0, y0, x1, y1 = min(x0, bx0), y0, max(x1, bx1), max(y1, by1)
+    return dict(cx=round((x0 + x1) / 2, 1), cy=round((y0 + y1) / 2, 1), w=int(x1 - x0 + 1), perkiraan=True)
+
+
+def head_anchor(meta, f=None, abu=False):
     h = meta.get("head")
     if not h:
-        return None
+        return kepala_kira(f, abu) if f else None
     return dict(cx=round(h["cx"], 1), cy=round(h["cy"], 1), w=h["w"])
 
 
@@ -199,7 +228,7 @@ def characters():
         m = A[f]
         out[key] = dict(nama=ch["nama"], peran=ch["peran"], ciri=ch["ciri"], master=f,
                         tinggi_px=m["height_px"], rasio_tinggi_vs_stiko=m["cast_ratio"],
-                        kepala=head_anchor(m), bbox=m["bbox"])
+                        kepala=head_anchor(m, f), bbox=m["bbox"])
     out["stiko"]["turnaround"] = "karakter/karakter_stiko_turnaround.png"
     return out
 
@@ -212,7 +241,7 @@ def poses():
         emo, tid, ten = POSE_TAGS[slug]
         item = dict(id=f"P{i:02d}", slug=slug, judul=title, file=f, tokoh="stiko", emosi=emo,
                     tag=tid, tag_en=ten, sudut=view, napak_lantai=m["grounded"],
-                    kepala=head_anchor(m), bbox=m["bbox"], boleh_dibalik=True)
+                    kepala=head_anchor(m, f), bbox=m["bbox"], boleh_dibalik=True)
         if m.get("cut_edge_x"):
             item["catatan"] = (f"Badan terpotong lurus di x={m['cut_edge_x']} (tembok sudah dibuang). "
                                "Tempel tepi itu ke kusen pintu/tembok/benda di background.")
@@ -227,7 +256,7 @@ def poses():
         m = A[f]
         out.append(dict(id=f"X{n:02d}", slug=slug, judul=title, file=f, tokoh=key, emosi=EXTRA_EMO.get(slug, "netral"),
                         tag=slug.split("_"), tag_en=[], sudut=view, napak_lantai=m["grounded"],
-                        kepala=head_anchor(m), bbox=m["bbox"], boleh_dibalik=True))
+                        kepala=head_anchor(m, f), bbox=m["bbox"], boleh_dibalik=True))
     return out
 
 
@@ -237,8 +266,11 @@ def expressions():
         f = f"ekspresi/ekspresi_{i:02d}_{slug}.png"
         m = A[f]
         emo, tid, ten = EXPR_TAGS[slug]
+        kep = head_anchor(m, f, abu=True)
+        if kep and kep["w"] < 250:  # yang terdeteksi ternyata putih mata (mata melotot), bukan kepala
+            kep = kepala_kira(f, abu=True)
         out.append(dict(id=f"E{i:02d}", slug=slug, judul=title, file=f, emosi=emo, tag=tid, tag_en=ten,
-                        kepala=head_anchor(m), bbox=m["bbox"]))
+                        kepala=kep, bbox=m["bbox"]))
     return out
 
 
@@ -276,6 +308,7 @@ def animations():
                     frames=frames, jumlah_frame=len(frames), keterangan_frame=an[4], **play)
         m0 = A[frames[0]]
         item["skala_dari_mentah"] = m0["scale"]
+        item["kepala_per_frame"] = [head_anchor(A[f]) for f in frames]
         if slug in ("jalan", "lari"):
             st = stride_px(files)
             cycle_s = len(files) * play["ms_per_frame"] / 1000
