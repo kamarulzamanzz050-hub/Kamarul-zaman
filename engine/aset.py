@@ -120,8 +120,9 @@ class Aset:
         return out, x0, y0, W, H
 
     def wajah_geser(self, rel, kep):
-        """Pusat fitur wajah (mata+mulut) relatif pusat kepala, dibagi lebar kepala: (dx, dy).
-        Wajah depan ~(0, 0.06); tiga perempat / samping bergeser ke arah hadap dan sering lebih ke bawah."""
+        """Pusat mata relatif pusat kepala, dibagi lebar kepala: (dx, dy). Cuma mata yang dihitung (bagian
+        gelap di atas 0.12 x lebar kepala dari pusat): mulut yang sedang mangap lebar tidak menggeser hasilnya.
+        Wajah depan ~(0, -0.034); tiga perempat / samping bergeser ke arah hadap."""
         key = ("wajah", rel)
         if key not in self._trim:
             import numpy as np
@@ -132,10 +133,11 @@ class Aset:
             sub = a[y0:cy + r, x0:cx + r]
             yy, xx = np.mgrid[y0:y0 + sub.shape[0], x0:x0 + sub.shape[1]]
             lum = 0.299 * sub[..., 0] + 0.587 * sub[..., 1] + 0.114 * sub[..., 2]
-            gelap = (np.hypot(xx - kep["cx"], yy - kep["cy"]) < r) & (sub[..., 3] > 128) & (lum < 90)
-            if gelap.sum() > 50:
+            gelap = ((np.hypot(xx - kep["cx"], yy - kep["cy"]) < r) & (sub[..., 3] > 128) & (lum < 90)
+                     & (yy - kep["cy"] < 0.12 * kep["w"]))
+            if gelap.sum() > 30:
                 self._trim[key] = (float((xx[gelap].mean() - kep["cx"]) / kep["w"]),
                                    float((yy[gelap].mean() - kep["cy"]) / kep["w"]))
             else:
-                self._trim[key] = (0.0, 0.06)
+                self._trim[key] = (0.0, -0.034)
         return self._trim[key]

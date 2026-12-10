@@ -428,11 +428,12 @@ def animations():
                     jenis="badan" if kind == "body" else "overlay_kepala",
                     tipe="kepala" if kind == "head" else "siklus" if slug in ("jalan", "lari") else "gestur" if play.get("loop") else "sekali",
                     frames=frames, jumlah_frame=len(frames), keterangan_frame=an[4], **play)
-        if kind == "body":
-            item["mulut_overlay"] = item["kedip_overlay"] = True
+        if kind == "body":  # aturan sama dengan set v2: wajah berekspresi khusus / menyamping tidak ditimpa
+            item["mulut_overlay"] = slug in MULUT_OK
+            item["kedip_overlay"] = slug in KEDIP_OK
         m0 = A[frames[0]]
         item["skala_dari_mentah"] = m0["scale"]
-        item["kepala_per_frame"] = [head_anchor(A[f]) for f in frames]
+        item["kepala_per_frame"] = [head_anchor(A[f], f) for f in frames]
         if slug in ("jalan", "lari"):
             st = stride_px(files)
             cycle_s = len(files) * play["ms_per_frame"] / 1000

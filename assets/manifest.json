@@ -3345,8 +3345,8 @@
    ],
    "ms_per_frame": 100,
    "loop": true,
-   "mulut_overlay": true,
-   "kedip_overlay": true,
+   "mulut_overlay": false,
+   "kedip_overlay": false,
    "skala_dari_mentah": 0.877,
    "kepala_per_frame": [
     {
@@ -3421,8 +3421,8 @@
    ],
    "ms_per_frame": 70,
    "loop": true,
-   "mulut_overlay": true,
-   "kedip_overlay": true,
+   "mulut_overlay": false,
+   "kedip_overlay": false,
    "skala_dari_mentah": 0.792,
    "kepala_per_frame": [
     {
@@ -3485,8 +3485,8 @@
    ],
    "ms_per_frame": 110,
    "loop": false,
-   "mulut_overlay": true,
-   "kedip_overlay": true,
+   "mulut_overlay": false,
+   "kedip_overlay": false,
    "skala_dari_mentah": 1.073,
    "kepala_per_frame": [
     {
@@ -3609,7 +3609,12 @@
      "cy": 329.5,
      "w": 193
     },
-    null,
+    {
+     "cx": 540.5,
+     "cy": 329.5,
+     "w": 192,
+     "perkiraan": true
+    },
     {
      "cx": 540.0,
      "cy": 330.0,
@@ -3644,8 +3649,8 @@
    ],
    "ms_per_frame": 90,
    "loop": false,
-   "mulut_overlay": true,
-   "kedip_overlay": true,
+   "mulut_overlay": false,
+   "kedip_overlay": false,
    "skala_dari_mentah": 0.836,
    "kepala_per_frame": [
     {
@@ -3695,8 +3700,8 @@
    "ms_per_frame": 110,
    "loop": false,
    "hold_last_ms": 800,
-   "mulut_overlay": true,
-   "kedip_overlay": true,
+   "mulut_overlay": false,
+   "kedip_overlay": false,
    "skala_dari_mentah": 0.927,
    "kepala_per_frame": [
     {
@@ -3704,9 +3709,24 @@
      "cy": 334.5,
      "w": 189
     },
-    null,
-    null,
-    null,
+    {
+     "cx": 447.0,
+     "cy": 260.0,
+     "w": 189,
+     "perkiraan": true
+    },
+    {
+     "cx": 325.5,
+     "cy": 396.0,
+     "w": 190,
+     "perkiraan": true
+    },
+    {
+     "cx": 331.5,
+     "cy": 659.5,
+     "w": 190,
+     "perkiraan": true
+    },
     {
      "cx": 288.5,
      "cy": 743.5,
@@ -3736,8 +3756,8 @@
    ],
    "ms_per_frame": 140,
    "loop": false,
-   "mulut_overlay": true,
-   "kedip_overlay": true,
+   "mulut_overlay": false,
+   "kedip_overlay": false,
    "skala_dari_mentah": 0.87,
    "kepala_per_frame": [
     {
@@ -3819,7 +3839,12 @@
      "cy": 449.5,
      "w": 434
     },
-    null,
+    {
+     "cx": 539.5,
+     "cy": 449.0,
+     "w": 434,
+     "perkiraan": true
+    },
     {
      "cx": 539.5,
      "cy": 449.0,

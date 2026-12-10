@@ -118,6 +118,7 @@ Format lengkap: [`cerita/FORMAT.md`](cerita/FORMAT.md). Contoh (hasilnya di `out
 - [`cerita/s2_sandal_emak.yaml`](cerita/s2_sandal_emak.yaml) — Kekuatan Sandal Emak (22 detik)
 - [`cerita/s5_main_hp_subuh.yaml`](cerita/s5_main_hp_subuh.yaml) — Main HP Sampai Subuh (21 detik)
 - [`cerita/s7_sahur_kesiangan.yaml`](cerita/s7_sahur_kesiangan.yaml) — Sahur Kesiangan (19 detik)
+- [`cerita/e1_susah_berhenti_scroll.yaml`](cerita/e1_susah_berhenti_scroll.yaml) — Kenapa Kamu Susah Berhenti Scroll (46 detik, bernarasi, lihat Tahap 5)
 
 Yang dikerjakan mesin otomatis:
 
@@ -161,3 +162,49 @@ python3 asset_pipeline/build_assets.py --v2
 python3 asset_pipeline/build_manifest.py
 ```
 Font Inter (lisensi OFL) sudah ada di `engine/fonts/`.
+
+## Tahap 5 — Narasi suara (voice-over) + subtitle ✅
+
+Tulis kalimat narasi di tiap adegan, mesin yang bikin suaranya (ElevenLabs,
+suara bahasa Indonesia), mengatur durasi adegan sesuai panjang suara, memasang
+subtitle gaya Shorts, dan menggerakkan mulut tokoh yang bicara sesuai huruf yang
+sedang diucapkan.
+
+```yaml
+narator:
+  suara: denas          # denas | dera | saos | beeard (atau voice_id ElevenLabs)
+  kecepatan: 1.05
+
+adegan:
+  - background: polos_edukasi
+    narasi: "Otak kamu emang lagi **dikerjain**."   # **kata** = kuning di subtitle
+    pembicara: stiko                                # mulut Stiko ikut narasi
+    tokoh:
+      - {id: stiko, animasi: bicara_gestur}
+```
+
+- `durasi` boleh dikosongkan: adegan otomatis selama narasinya + jeda 0.35 detik.
+- Subtitle 1–3 kata per potong, putih bergaris hitam, kata `**kunci**` kuning
+  (#FFD600), muncul pas katanya diucapkan, di y 1300.
+- Lip-sync per huruf (A, I/E, O/U, M/B/P, F/V), mulut menutup saat jeda.
+  Jalan untuk Stiko, Emak, Bimo, Pak Bos, Adik. Mira menyusul begitu sheet
+  mulutnya ada.
+- Musik otomatis turun saat ada narasi, efek suara sedikit dikecilkan, dan
+  keras suara akhir disamakan ke -14 LUFS (standar Shorts/TikTok).
+- Hasil TTS disimpan di `output/narasi/`. Render ulang tidak memakai kuota
+  lagi; ubah satu kalimat, cuma kalimat itu yang dibuat ulang.
+- Mau pakai rekaman sendiri / suara dari tempat lain (misalnya AI Studio):
+  `narasi: {teks: "...", file: vo/01.wav}`. Waktu subtitle & mulut
+  dikira-kira dari bagian yang bersuara.
+
+Contoh: [`cerita/e1_susah_berhenti_scroll.yaml`](cerita/e1_susah_berhenti_scroll.yaml)
+— "Kenapa Kamu Susah Berhenti Scroll" (46 detik, 13 adegan, 114 kata, ±270
+kredit ElevenLabs).
+
+```bash
+python3 engine/narasi.py --kuota                          # sisa kuota ElevenLabs
+python3 engine/narasi.py --tes "Halo semua!" --suara dera # coba suara
+```
+
+API key ElevenLabs: di sesi cloud Claude sudah tersimpan di pengaturan
+environment. Di komputer sendiri isi env `ELEVENLABS_API_KEY`.

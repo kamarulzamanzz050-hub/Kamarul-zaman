@@ -3,6 +3,7 @@ from pathlib import Path
 
 import yaml
 
+import narasi as N
 from aset import AsetError, saran
 
 POSISI_EFEK = {"atas_kepala", "samping_kepala", "pojok_kepala", "keliling_kepala", "mata", "samping_mulut",
@@ -176,6 +177,92 @@ def _teks(d, dur, where):
     return out
 
 
+KUNCI_NARATOR = {"penyedia", "suara", "model", "kecepatan", "stabil", "mirip", "gaya", "pembicara", "jeda"}
+
+
+def _narator(d):
+    d = d or {}
+    if not isinstance(d, dict):
+        raise NaskahError("'narator' harus berisi pengaturan, contoh: narator: {suara: denas}")
+    salah = set(d) - KUNCI_NARATOR
+    if salah:
+        k = next(iter(salah))
+        raise NaskahError(f"narator: '{k}' tidak dikenal.{saran(k, KUNCI_NARATOR)}")
+    cfg = dict(N.BAWAAN)
+    for k in ("penyedia", "suara", "model"):
+        if k in d:
+            cfg[k] = str(d[k])
+    for k in ("kecepatan", "stabil", "mirip", "gaya"):
+        if k in d:
+            cfg[k] = _num(d[k], k, "narator")
+    _pilih(cfg["penyedia"], N.PENYEDIA, "penyedia", "narator")
+    if not 0.7 <= cfg["kecepatan"] <= 1.2:
+        raise NaskahError("narator: kecepatan suara harus antara 0.7 dan 1.2 (1 = normal).")
+    return cfg, d.get("pembicara"), _num(d.get("jeda"), "jeda", "narator", 0.35)
+
+
+def _narasi_mentah(s, base, where):
+    """Potongan narasi satu adegan (belum ada audionya)."""
+    v = s.get("narasi")
+    if v is None:
+        return []
+    out = []
+    for j, x in enumerate(_list(v), 1):
+        if isinstance(x, str):
+            x = {"teks": x}
+        w = f"{where} narasi #{j}"
+        if not isinstance(x, dict) or not str(x.get("teks", "")).strip():
+            raise NaskahError(f"{w}: narasi butuh 'teks'.")
+        f = x.get("file")
+        if f is not None:
+            f = (base / f) if not Path(f).is_absolute() else Path(f)
+        out.append(dict(teks=str(x["teks"]).strip(), file=f, suara=x.get("suara"), w=w,
+                        pembicara=x.get("pembicara", s.get("pembicara", "_bawaan")),
+                        mulai=None if x.get("mulai") is None else _num(x["mulai"], "mulai", w)))
+    return out
+
+
+def _siapkan_narasi(data, base, cfg, boleh_buat, log):
+    """Buat / ambil dari cache semua narasi naskah, berurutan (teks sebelum & sesudahnya dikirim ke TTS
+    supaya intonasi antar adegan nyambung)."""
+    per = [_narasi_mentah(s, base, f"Adegan {i}") for i, s in enumerate(data["adegan"], 1)]
+    semua = [n for p in per for n in p]
+    for k, n in enumerate(semua):
+        c = dict(cfg, suara=str(n["suara"])) if n["suara"] else cfg
+        if n["file"] is None and c["penyedia"] == "file":
+            raise NaskahError(f"{n['w']}: penyedia 'file' butuh 'file: path/audio.mp3' di tiap narasi.")
+        sebelum = N.pisah_sorot(semua[k - 1]["teks"])[0] if k else ""
+        sesudah = N.pisah_sorot(semua[k + 1]["teks"])[0] if k + 1 < len(semua) else ""
+        try:
+            n.update(N.siapkan(n["teks"], c, sebelum, sesudah, file=n["file"], boleh_buat=boleh_buat, log=log))
+        except N.NarasiError as e:
+            raise NaskahError(f"{n['w']}: {e}")
+    return per
+
+
+def _subtitle_cfg(v):
+    if v is False:
+        return None
+    d = v if isinstance(v, dict) else {}
+    return dict(y=float(d.get("y", 1300)), ukuran=int(d.get("ukuran", 84)), kapital=bool(d.get("kapital", False)),
+                maks_kata=int(d.get("maks_kata", 3)), maks_huruf=int(d.get("maks_huruf", 18)))
+
+
+def _subtitle(segs, dur, cfg):
+    """Potongan subtitle adegan (waktu lokal adegan)."""
+    pot = []
+    for n in segs:
+        for c in N.potong_subtitle(n["kata"], cfg["maks_kata"], cfg["maks_huruf"]):
+            pot.append(dict(t0=n["mulai"] + c[0]["t0"], akhir_kata=n["mulai"] + c[-1]["t1"],
+                            kata=tuple((k["teks"], k["sorot"]) for k in c)))
+    pot.sort(key=lambda p: p["t0"])
+    for i, p in enumerate(pot):
+        nxt = pot[i + 1]["t0"] if i + 1 < len(pot) else dur
+        # tampil sampai potongan berikutnya muncul, kecuali ada jeda panjang
+        p["t1"] = min(dur, nxt if nxt - p["akhir_kata"] < 0.6 else p["akhir_kata"] + 0.35)
+    return pot
+
+
 def _suara(d, where):
     from suara import SFX
     out = []
@@ -207,7 +294,8 @@ def _kamera(d, ids, where):
     return dict(zoom=z, fokus=fokus, goyang=goyang, miring=float(d.get("miring", 0)), gaya=d.get("gaya", "halus"))
 
 
-def muat(path, A):
+def muat(path, A, boleh_buat=True, log=print):
+    """boleh_buat=False: narasi harus sudah ada di cache (dipakai proses render paralel)."""
     path = Path(path)
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -221,11 +309,30 @@ def muat(path, A):
         if not mp.exists():
             raise NaskahError(f"File musik '{musik}' tidak ditemukan.")
         musik = mp
+    cfg, pembicara_bawaan, jeda_bawaan = _narator(data.get("narator"))
+    narasi = _siapkan_narasi(data, path.parent, cfg, boleh_buat, log)
+    ada_narasi = any(narasi)
+    sub = _subtitle_cfg(data.get("subtitle", True)) if ada_narasi else None
     out = dict(judul=data.get("judul", path.stem), musik=musik, vol_musik=float(data.get("vol_musik", 0.22)),
-               fps=int(data.get("fps", 30)), adegan=[])
+               vol_narasi=float(data.get("vol_narasi", 1.0)), fps=int(data.get("fps", 30)), adegan=[],
+               narator=cfg, subtitle=sub)
     for i, s in enumerate(data["adegan"], 1):
         where = f"Adegan {i}"
-        dur = _num(s.get("durasi"), "durasi", where)
+        segs = narasi[i - 1]
+        t = 0.05
+        for n in segs:  # potongan narasi berurutan, kecuali diberi 'mulai'
+            n["mulai"] = t if n["mulai"] is None else n["mulai"]
+            t = n["mulai"] + n["bicara_akhir"] + 0.25
+        akhir = max((n["mulai"] + n["bicara_akhir"] for n in segs), default=0.0)
+        if s.get("durasi") in (None, "auto"):
+            if not segs:
+                raise NaskahError(f"{where}: 'durasi' wajib diisi (adegan tanpa narasi).")
+            dur = round(akhir + _num(s.get("jeda"), "jeda", where, jeda_bawaan), 2)
+        else:
+            dur = _num(s.get("durasi"), "durasi", where)
+            if dur < akhir - 0.05:
+                raise NaskahError(f"{where}: narasinya {akhir:.1f} detik, durasi adegan cuma {dur}. "
+                                  "Hapus 'durasi' biar ngikut narasi, atau perbesar.")
         bg_slug = s.get("background", s.get("latar"))
         try:
             bg = A.cari_bg(bg_slug)
@@ -246,7 +353,21 @@ def muat(path, A):
                   kamera=_kamera(s.get("kamera"), ids, where),
                   suasana=_pilih(s.get("suasana", "normal"), SUASANA, "suasana", where),
                   transisi=_pilih(s.get("transisi", "potong"), TRANSISI, "transisi", where),
-                  suara=_suara(s.get("suara"), where))
+                  suara=_suara(s.get("suara"), where), narasi=[], subtitle=[], subtitle_cfg=sub)
+        for n in segs:
+            pb = n["pembicara"]
+            if pb == "_bawaan":
+                pb = pembicara_bawaan if pembicara_bawaan in ids else None
+            elif pb in (None, False, "tidak"):
+                pb = None
+            elif pb not in ids:
+                raise NaskahError(f"{n['w']}: pembicara '{pb}' tidak ada di adegan ini.{saran(pb, ids)}")
+            if pb and (pb, "mulut") not in A.anim:
+                log(f"  catatan: {where}: {pb} belum punya sheet mulut, narasinya jalan tanpa lip-sync.")
+            sc["narasi"].append(dict(mulai=n["mulai"], durasi=n["durasi"], x=n["x"], vis=n["vis"],
+                                     kata=n["kata"], pembicara=pb, teks=n["teks"]))
+        if sub and s.get("subtitle", True) is not False and segs:
+            sc["subtitle"] = _subtitle(segs, dur, sub)
         for j, b in enumerate(_list(s.get("balon")), 1):
             w = f"{where} balon #{j}"
             if b.get("tokoh") not in ids:

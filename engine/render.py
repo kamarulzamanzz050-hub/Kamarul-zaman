@@ -6,6 +6,9 @@ Pakai:
   python3 engine/render.py cerita/s2_sandal_emak.yaml --lembar   # lembar kontak (cek gambar tanpa video)
   python3 engine/render.py cerita/s2_sandal_emak.yaml --cek      # cuma cek naskah
   python3 engine/render.py --daftar                              # semua nama yang bisa dipakai
+
+Naskah yang punya 'narasi' dibuatkan suaranya (ElevenLabs) waktu cek/render pertama, lalu disimpan
+di output/narasi/. Lihat cerita/FORMAT.md bagian "Narasi & subtitle".
 """
 import argparse
 import math
@@ -22,6 +25,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import cerita as C  # noqa: E402
+import narasi as N  # noqa: E402
 import suara as S  # noqa: E402
 import teks as T  # noqa: E402
 from aset import Aset  # noqa: E402
@@ -86,10 +90,13 @@ class Overlay:
         yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
         w = self.w
         if bagian == "mulut":
-            ex, ey, rx, ry = self.cx, self.cy + 0.22 * w, 0.33 * w, 0.21 * w
+            # kotak membulat 0.07..0.45 x lebar kepala di bawah pusat: menutup mulut 'A' paling tinggi
+            # (mulai 0.10) dan mulut asli yang mangap lebar, tapi tidak menyentuh mata (wajah 3/4 matanya lebih rendah)
+            ex, ey, rx, ry = self.cx, self.cy + 0.26 * w, 0.34 * w, 0.19 * w
+            d = ((np.abs(xx - ex) / rx) ** 4 + (np.abs(yy - ey) / ry) ** 4) ** 0.25
         else:
             ex, ey, rx, ry = self.cx, self.cy - 0.05 * w, 0.38 * w, 0.16 * w
-        d = np.sqrt(((xx - ex) / rx) ** 2 + ((yy - ey) / ry) ** 2)
+            d = np.sqrt(((xx - ex) / rx) ** 2 + ((yy - ey) / ry) ** 2)
         m = np.clip((1 - d) * 8, 0, 1)
         a[..., 3] *= m
         im = Image.fromarray(a.astype(np.uint8))
@@ -275,6 +282,16 @@ class Tokoh:
         while t < dur:
             self.kedip_t.append(t)
             t += self.rng.uniform(2.2, 3.8)
+        # narasi yang diucapkan tokoh ini: (mulai, bentuk mulut 60 Hz)
+        self.narasi = [(n["mulai"], n["vis"]) for n in sc.get("narasi", ()) if n["pembicara"] == d["id"]]
+
+    def mulut_narasi(self, t):
+        """Bentuk mulut dari narasi pada waktu t (0 = mulut asli gambar), None kalau tokoh tidak sedang bernarasi."""
+        for m, vis in self.narasi:
+            k = int((t - m) * 60)
+            if 0 <= k < len(vis):
+                return int(vis[k])
+        return None
 
     def visual_pada(self, t):
         cur = self.d["visual"][0]
@@ -374,7 +391,11 @@ class Tokoh:
         boleh_kedip = (ref.get("kedip_overlay", True) if anim else
                        emosi in ("netral", "santai", "senang", "percaya_diri", "fokus"))
         j = self.kedip_j(t) if self.d["kedip"] and boleh_kedip else 0
-        vi = VISEME_ULANG[int(t / 0.09) % len(VISEME_ULANG)] if bicara and boleh_mulut else 0
+        vn = self.mulut_narasi(t)
+        if vn is not None:
+            vi = vn if boleh_mulut else 0
+        else:
+            vi = VISEME_ULANG[int(t / 0.09) % len(VISEME_ULANG)] if bicara and boleh_mulut else 0
         if self.d["id"] == "stiko" and kep and (vi or j):
             depan = "front" in (sudut or "") or anim
             gx, gy = self.A.wajah_geser(file, kep)  # diukur di gambar asli; tempel() yang membalik
@@ -708,6 +729,15 @@ class Penyusun:
                     s = max(0.02, ease_back(lt / 0.2))
                     img = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
                 paste(out, img, W / 2 - img.width / 2, tx["y"] - img.height / 2)
+        sub = sc.get("subtitle_cfg")
+        for p in sc["subtitle"]:
+            if p["t0"] <= t < p["t1"]:
+                img = T.subtitle(p["kata"], sub["ukuran"], sub["kapital"])
+                lt = t - p["t0"]
+                if lt < 0.12:
+                    s = 0.82 + 0.18 * ease_back(lt / 0.12)
+                    img = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
+                paste(out, img, W / 2 - img.width / 2, sub["y"] - img.height / 2)
         if sc["transisi"] == "hitam" and t < 0.35:
             out.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * (1 - t / 0.35)))))
         elif sc["transisi"] == "putih" and t < 0.2:
@@ -748,10 +778,19 @@ def peristiwa_suara(cer):
     return ev
 
 
+def narasi_trek(cer):
+    out, t0 = [], 0.0
+    for sc in cer["adegan"]:
+        for n in sc["narasi"]:
+            out.append((t0 + n["mulai"], n["x"]))
+        t0 += sc["durasi"]
+    return out
+
+
 def _render_adegan(args):
     naskah, idx, fps, out_path, skala = args
     A = Aset()
-    cer = C.muat(naskah, A)
+    cer = C.muat(naskah, A, boleh_buat=False, log=lambda *_: None)
     sc = cer["adegan"][idx]
     P = Penyusun(A)
     tokoh_obj = [Tokoh(sc, d, A, i) for i, d in enumerate(sc["tokoh"])]
@@ -773,7 +812,7 @@ def _render_adegan(args):
 
 def render(naskah, out, fps=None, skala=1.0, jobs=None):
     A = Aset()
-    cer = C.muat(naskah, A)
+    cer = C.muat(naskah, A, log=lambda *_: None)  # narasi sudah dibuat waktu cek di main()
     fps = fps or cer["fps"]
     total = sum(sc["durasi"] for sc in cer["adegan"])
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -789,17 +828,20 @@ def render(naskah, out, fps=None, skala=1.0, jobs=None):
         lst = td / "daftar.txt"
         lst.write_text("".join(f"file '{s}'\n" for s in segs))
         wav = td / "suara.wav"
-        S.simpan_wav(S.campur(peristiwa_suara(cer), total, cer["musik"], cer["vol_musik"]), wav)
+        S.simpan_wav(S.campur(peristiwa_suara(cer), total, cer["musik"], cer["vol_musik"],
+                              narasi_trek(cer), cer["vol_narasi"]), wav)
+        # video bernarasi: keras suara disamakan ke standar Shorts/TikTok (-14 LUFS)
+        norm = ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(S.SR)] if narasi_trek(cer) else []
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav),
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
-                        "-movflags", "+faststart", str(out)], check=True)
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", *norm, "-c:a", "aac", "-b:a", "192k",
+                        "-shortest", "-movflags", "+faststart", str(out)], check=True)
     print(f"Selesai: {out.relative_to(REPO) if out.is_relative_to(REPO) else out} "
           f"({total:.1f} detik video, {time.time() - t_start:.0f} detik render)")
 
 
 def lembar(naskah, out, per_adegan=3):
     A = Aset()
-    cer = C.muat(naskah, A)
+    cer = C.muat(naskah, A, log=lambda *_: None)
     P = Penyusun(A)
     tiles = []
     for sc in cer["adegan"]:
@@ -834,6 +876,7 @@ def daftar():
     print("PROPS:", ", ".join(A.props))
     print("EFEK:", ", ".join(A.efek))
     print("SUARA:", ", ".join(S.SFX))
+    print("SUARA NARASI (narator: suara):", ", ".join(N.SUARA))
 
 
 def main():
@@ -859,6 +902,12 @@ def main():
         sys.exit(1)
     total = sum(sc["durasi"] for sc in cer["adegan"])
     print(f"'{cer['judul']}': {len(cer['adegan'])} adegan, {total:.1f} detik")
+    nar = [n for sc in cer["adegan"] for n in sc["narasi"]]
+    if nar:
+        kata = sum(len(n["kata"]) for n in nar)
+        print(f"  narasi: {len(nar)} potong, {kata} kata, suara {cer['narator']['suara']}"
+              f" ({cer['narator']['model']}), subtitle {'aktif' if cer['subtitle'] else 'mati'}")
+        print("  durasi adegan: " + " | ".join(f"{sc['no']}:{sc['durasi']:.1f}" for sc in cer["adegan"]))
     if a.cek:
         print("Naskah OK.")
         return

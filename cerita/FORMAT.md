@@ -18,18 +18,24 @@ menyarankan nama yang mirip (contoh: `background 'dapurr' tidak ada. Mungkin
 maksudnya: dapur.`).
 
 Contoh lengkap: [`s1_alarm_pagi.yaml`](s1_alarm_pagi.yaml) dan
-[`s2_sandal_emak.yaml`](s2_sandal_emak.yaml).
+[`s2_sandal_emak.yaml`](s2_sandal_emak.yaml). Contoh bernarasi (voice-over +
+subtitle): [`e1_susah_berhenti_scroll.yaml`](e1_susah_berhenti_scroll.yaml).
 
 ## Kerangka
 
 ```yaml
 judul: Judul Video
 musik: musik/lagu.mp3     # opsional, path relatif dari file naskah. Diulang & di-fade otomatis
-vol_musik: 0.22           # opsional (0-1). Musik otomatis mengecil saat ada efek suara
+vol_musik: 0.22           # opsional (0-1). Musik otomatis mengecil saat ada efek suara / narasi
 fps: 30                   # opsional
+narator: {suara: denas}   # opsional, pengaturan suara narasi (lihat "Narasi & subtitle")
+vol_narasi: 1.0           # opsional
+subtitle: true            # opsional; false = tanpa subtitle, atau {y: 1300, ukuran: 84, ...}
 
 adegan:
-  - durasi: 3.0           # detik (wajib)
+  - durasi: 3.0           # detik. Wajib, kecuali adegan punya narasi (otomatis ikut narasi)
+    narasi: "Teks yang dibacakan, **kata kunci** jadi kuning."   # opsional
+    pembicara: stiko      # opsional: mulut tokoh ini ikut narasi
     background: dapur     # wajib, lihat --daftar
     tokoh: [...]
     efek: [...]
@@ -108,12 +114,86 @@ tokoh:
   ```
 - **ekspresi** (khusus Stiko): wajah close-up (kepala dan bahu) yang otomatis
   ditaruh di bawah layar. Cocok untuk reaksi.
-- **Gerak mulut** (`bicara`) dan **kedip** otomatis jalan untuk Stiko, Emak,
+- **Gerak mulut** (`bicara`, atau `pembicara` di narasi) dan **kedip** otomatis jalan untuk Stiko, Emak,
   Bimo, Pak Bos, dan Adik: di pose master dan di animasi yang wajahnya
   menghadap depan (bicara_gestur, melambai, menunjuk, ngomel, marah_hentak,
   pukul_panci, ...). Di animasi yang wajahnya sudah punya ekspresi khusus
   (tertawa, menangis, mind_blown) atau menyamping, mulut tidak ditimpa. Mira
   belum bisa lip-sync/kedip sampai sheet `01_mulut` & `02_kedip`-nya ada.
+
+## Narasi & subtitle
+
+Narasi = suara narator (voice-over) per adegan. Mesin membuat suaranya lewat
+ElevenLabs, lalu otomatis:
+
+- **durasi adegan** = panjang narasi + `jeda` (bawaan 0.35 detik), kalau
+  `durasi` tidak ditulis. Kalau `durasi` ditulis tapi lebih pendek dari
+  narasinya, `--cek` memberi tahu.
+- **subtitle** gaya Shorts: 1–3 kata per potong, muncul pas katanya diucapkan,
+  putih bergaris hitam. Kata yang diapit `**...**` jadi kuning (#FFD600).
+- **lip-sync**: mulut `pembicara` mengikuti huruf yang sedang diucapkan dan
+  menutup saat jeda. Tanpa `pembicara`, narasi jadi suara latar (tokoh tidak
+  bicara).
+- **musik** turun saat narasi bicara; keras suara akhir disamakan ke -14 LUFS.
+
+```yaml
+narator:                  # pengaturan untuk seluruh video (semua opsional)
+  suara: denas            # denas | dera | saos | beeard | liam, atau voice_id ElevenLabs
+  model: eleven_multilingual_v2
+  kecepatan: 1.0          # 0.7 - 1.2
+  stabil: 0.5             # 0-1: kecil = lebih ekspresif, besar = lebih datar & konsisten
+  pembicara: stiko        # tokoh bawaan yang mulutnya ikut narasi (kalau dia ada di adegan)
+  jeda: 0.35              # jeda bawaan sesudah narasi tiap adegan
+
+subtitle:                 # atau subtitle: false
+  y: 1300                 # posisi tengah subtitle
+  ukuran: 84              # ukuran huruf
+  kapital: false          # true = HURUF BESAR SEMUA
+  maks_kata: 3            # kata per potong
+  maks_huruf: 18
+
+adegan:
+  - background: polos_edukasi
+    narasi: "Tenang, itu bukan karena kamu lemah. Otak kamu emang lagi **dikerjain**."
+    pembicara: stiko      # null = narasi adegan ini suara latar saja
+    jeda: 0.5             # jeda sesudah narasi adegan ini
+    subtitle: false       # opsional: sembunyikan subtitle di adegan ini
+    tokoh:
+      - {id: stiko, animasi: bicara_gestur}
+
+  - background: dapur     # beberapa potong narasi dalam satu adegan
+    narasi:
+      - teks: "Kata Emak, nasi harus habis."
+      - teks: "Kalau nggak, nasinya nangis."
+        pembicara: emak
+        suara: <voice_id> # opsional: suara lain khusus potongan ini (misalnya suara cewek untuk Emak)
+        mulai: 2.4        # opsional; bawaan: 0.25 detik sesudah potongan sebelumnya
+    tokoh: [...]
+
+  - background: kamar_malam   # pakai rekaman sendiri (mp3/wav), misalnya dari AI Studio
+    narasi: {teks: "Isi kalimat yang diucapkan di rekaman.", file: vo/adegan3.wav}
+```
+
+Semua waktu efek/props/balon di adegan bernarasi tetap dihitung dari awal
+adegan. Durasi tiap adegan dicetak waktu `--cek`.
+
+Kata sorotan `**...**` boleh lebih dari satu kata (`**mesin slot**`). Tanda
+baca ikut potongan subtitle; koma, titik, dan tanda tanya memotong subtitle.
+
+Suara dibuat sekali lalu disimpan di `output/narasi/` (mp3 + waktu per huruf).
+Render ulang tidak memakai kuota; mengubah satu kalimat (atau suara /
+kecepatannya) hanya membuat ulang kalimat itu. Kalimat sebelum & sesudahnya
+ikut dikirim ke ElevenLabs supaya intonasi antar adegan nyambung. Biaya
+kasarnya ±0.4 kredit per huruf (video 45 detik ≈ 300 kredit).
+
+Untuk rekaman sendiri (`file:`), waktu subtitle dan mulut dikira-kira dari
+bagian rekaman yang bersuara (meleset rata-rata ±0.1 detik). Teks harus sama
+dengan yang diucapkan.
+
+```bash
+python3 engine/narasi.py --kuota                                  # sisa kuota ElevenLabs
+python3 engine/narasi.py --tes "Halo semua!" --suara saos         # dengar contoh suara -> output/narasi/
+```
 
 ## Efek
 

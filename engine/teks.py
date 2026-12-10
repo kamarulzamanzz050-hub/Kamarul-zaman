@@ -117,3 +117,49 @@ def isi_balon(balon_img, teks, warna=(20, 20, 20, 255)):
     out = balon_img.copy()
     out.alpha_composite(im, (int(x0 + (lebar - im.width) / 2), int(y0 + (tinggi - im.height) / 2)))
     return out
+
+
+KUNING = (255, 214, 0, 255)  # #FFD600, kata yang ditandai **kata** di narasi
+
+
+@lru_cache(maxsize=256)
+def subtitle(kata, ukuran=84, kapital=False, lebar_max=960):
+    """Subtitle gaya Shorts: kata putih bergaris hitam tebal, kata sorotan kuning.
+    kata: tuple (teks, sorot). Kalau kepanjangan dipecah jadi 2 baris, ukuran dikecilkan kalau perlu."""
+    kata = [((t.upper() if kapital else t), s) for t, s in kata]
+    size = ukuran
+    while True:
+        f = font(FONT_TEBAL, size)
+        tebal = max(6, round(size * 0.13))
+        spasi = f.getlength(" ") + tebal
+        baris, cur, w = [], [], 0.0
+        for t, s in kata:
+            lw = f.getlength(t)
+            if cur and w + spasi + lw > lebar_max:
+                baris.append(cur)
+                cur, w = [], 0.0
+            w = w + (spasi if cur else 0) + lw
+            cur.append((t, s, lw))
+        baris.append(cur)
+        if len(baris) <= 2 or size <= 48:
+            break
+        size -= 6
+    asc, desc = f.getmetrics()
+    tb = int((asc + desc) * 1.05)
+    lebar_b = [sum(x[2] for x in b) + spasi * (len(b) - 1) for b in baris]
+    Wd = int(max(lebar_b)) + 2 * tebal + 8
+    Hd = tb * len(baris) + 2 * tebal + 8
+    im = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, (b, lb) in enumerate(zip(baris, lebar_b)):
+        x = (Wd - lb) / 2
+        y = tebal + 4 + i * tb
+        for t, s, lw in b:
+            d.text((x, y), t, font=f, fill=KUNING if s else (255, 255, 255, 255), stroke_width=tebal,
+                   stroke_fill=(0, 0, 0, 255))
+            x += lw + spasi
+    sh = im.getchannel("A").point(lambda v: int(v * 0.5))
+    out = Image.new("RGBA", (Wd + 8, Hd + 10), (0, 0, 0, 0))
+    out.paste(Image.new("RGBA", im.size, (0, 0, 0, 255)), (5, 8), sh)
+    out.alpha_composite(im, (0, 0))
+    return out

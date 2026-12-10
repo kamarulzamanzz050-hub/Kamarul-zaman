@@ -158,8 +158,26 @@ def baca_musik(path, total_s):
     return x
 
 
-def campur(peristiwa, total_s, musik=None, vol_musik=0.22):
-    """peristiwa: list (waktu_detik, nama_sfx, volume, durasi). Hasil: array float mono."""
+def rapikan_vokal(x, rms_target=0.11, puncak=0.89):
+    """Samakan keras suara narasi antar potongan: RMS bagian bersuara ke target, puncak dibatasi."""
+    if len(x) == 0:
+        return x
+    n = int(SR * 0.02)
+    m = len(x) // n
+    if m == 0:
+        return x
+    rms = np.sqrt((x[:m * n].reshape(m, n) ** 2).mean(axis=1))
+    aktif = rms[rms > 0.1 * np.percentile(rms, 95)]
+    if len(aktif) == 0:
+        return x
+    g = rms_target / max(np.sqrt((aktif ** 2).mean()), 1e-6)
+    g = min(g, puncak / max(np.abs(x).max(), 1e-6))
+    return x * g
+
+
+def campur(peristiwa, total_s, musik=None, vol_musik=0.22, narasi=None, vol_narasi=1.0):
+    """peristiwa: list (waktu_detik, nama_sfx, volume, durasi). narasi: list (waktu_detik, sampel mono).
+    Hasil: array float mono."""
     n = int(SR * total_s) + SR
     track = np.zeros(n)
     for t, nama, vol, dur in peristiwa:
@@ -169,12 +187,27 @@ def campur(peristiwa, total_s, musik=None, vol_musik=0.22):
             continue
         m = min(len(x), n - k)
         track[k:k + m] += x[:m]
+    vokal = np.zeros(n)
+    for t, x in narasi or []:
+        k = int(t * SR)
+        if k >= n:
+            continue
+        m = min(len(x), n - k)
+        vokal[k:k + m] += rapikan_vokal(x[:m]) * vol_narasi
+    if narasi:
+        track *= 0.8  # efek suara sedikit mundur supaya narasi tetap jelas
     if musik is not None:
         mus = baca_musik(musik, total_s)
-        # musik mengecil saat ada efek suara (ducking sederhana)
-        env = _lowpass(np.abs(track[:len(mus)]), 2000)
+        L = len(mus)
+        # musik mengecil saat ada efek suara dan (lebih dalam) saat ada narasi
+        env = _lowpass(np.abs(track[:L]), 2000)
         duck = 1 - 0.6 * np.clip(env * 4, 0, 1)
-        track[:len(mus)] += mus * vol_musik * duck
+        if narasi:
+            ada = np.clip(_lowpass(np.abs(vokal[:L]), int(SR * 0.05)) / 0.02, 0, 1)
+            ada = _lowpass(ada, int(SR * 0.35))  # naik-turun halus (~0.35 detik)
+            duck = duck * (1 - 0.7 * np.clip(ada * 1.5, 0, 1))
+        track[:L] += mus * vol_musik * duck
+    track += vokal
     track = np.tanh(track * 1.1) * 0.92
     return track[:int(SR * total_s)]
 
