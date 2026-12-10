@@ -93,6 +93,29 @@ SECTIONS = {
     ),
 }
 
+_ANIM_INTRO = (
+    "Set animasi lengkap v2.0 untuk {nama}: sprite sheet 16:9 yang dipotong otomatis jadi\n"
+    "frame oleh pipeline aset.\n"
+    "{langkah1}"
+    "- Untuk tiap sheet: upload master {nama}{plus}, prompt-nya sudah berisi kalimat\n"
+    "  referensi, tinggal tempel dan kirim. Generate 2-4 kali, pilih yang paling rapi.\n"
+    "- Kerjakan [WAJIB] dulu, lalu [PENTING], [BONUS] kalau sempat.\n"
+    "- Cek sebelum simpan: jumlah figur = jumlah frame, ukuran figur sama, garis tidak lebih\n"
+    "  tebal dari master, tidak ada angka/teks. Kalau ada 1 frame jelek, generate ulang sheet-nya.\n"
+    "- Simpan dengan nama \"Simpan sebagai\" di assets_src/06_sheets/."
+)
+for _key in ["stiko", "emak", "bimo", "pakbos", "adik", "mira"]:
+    _nama = D.CHARACTERS[_key]["nama"]
+    SECTIONS[f"12_animasi_{_key}"] = (
+        f"12 - ANIMASI LENGKAP {_nama} (v2.0)",
+        _ANIM_INTRO.format(
+            nama=_nama,
+            langkah1=("" if _key == "stiko" else
+                      f"- PERTAMA: buat turnaround {_nama} [TR] di paling atas file ini.\n"),
+            plus=" + turnaround" + ("" if _key != "stiko" else " (K02)"),
+        ),
+    )
+
 
 def render_item(it):
     lines = [SUB, f"[{it['id']}] {it['judul']}"]
@@ -197,8 +220,27 @@ ISI PAKET
                                 pose cerita Stiko, melambai v2
   11_tambahan_v12.txt        -> {counts['11_tambahan_v12']} prompt baru v1.2: latar jalur gunung, mal, restoran,
                                 lorong rumah, papan presentasi, bayangan monster
+  12_animasi_<tokoh>.txt     -> {sum(v for k, v in counts.items() if k.startswith('12_'))} prompt v2.0: set animasi lengkap semua tokoh
+                                (stiko {counts['12_animasi_stiko']}, emak {counts['12_animasi_emak']}, bimo {counts['12_animasi_bimo']}, pakbos {counts['12_animasi_pakbos']},
+                                adik {counts['12_animasi_adik']}, mira {counts['12_animasi_mira']})
   prompts.json / prompts.csv -> semua prompt dalam format data (buat mesin / otomasi
                                 tahap berikutnya; CSV bisa dibuka di Excel / Sheets)
+
+BARU DI v2.0 - SET ANIMASI LENGKAP
+  - 12_animasi_<tokoh>.txt: satu file per tokoh. Isinya:
+      turnaround 4 sisi (referensi kedua, WAJIB pertama untuk tokoh pendukung),
+      siklus jalan 8 frame & lari 8 frame, gestur ngobrol, melambai,
+      transisi masuk ke pose (frame 1 selalu pose berdiri netral, frame terakhir
+      pose tujuan -> mesin putar maju untuk masuk pose, mundur untuk kembali),
+      gestur loop (ketawa, nangis, ngomel, marah...), aksi khas tiap tokoh
+      (Emak lempar sandal, Bimo mind blown, Pak Bos nunjuk marah, ...),
+      dan mulut lip-sync 6 bentuk + kedip 3 frame untuk TIAP tokoh.
+  - Tiap prompt diberi label [WAJIB] / [PENTING] / [BONUS]. Kolom "prioritas"
+    dan "frame" ada di prompts.csv: pakai sebagai checklist.
+  - Simpan sheet di assets_src/06_sheets/ pakai nama "Simpan sebagai". Pipeline
+    memotong frame-nya otomatis.
+  - Urutan kerja yang disarankan per tokoh: master (sudah ada) -> turnaround ->
+    mulut + kedip -> jalan -> lari -> sisanya.
 
 BARU DI v1.2
   - 11_tambahan_v12.txt: aset yang masih kurang untuk cerita S1-S8: 4 latar (jalur
@@ -322,7 +364,7 @@ def main():
     }
     write_text(OUT_DIR / "prompts.json", json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
-    cols = ["id", "kategori", "judul", "tokoh", "rasio", "nama_file",
+    cols = ["id", "kategori", "judul", "tokoh", "rasio", "nama_file", "prioritas", "frame",
             "teks_layar", "durasi_detik", "prompt", "status"]
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=cols, lineterminator="\r\n")
@@ -331,7 +373,8 @@ def main():
         w.writerow({
             "id": it["id"], "kategori": it["kategori"], "judul": it["judul"],
             "tokoh": ", ".join(it["tokoh"]), "rasio": it["rasio"],
-            "nama_file": it["nama_file"], "teks_layar": it.get("teks_layar", ""),
+            "nama_file": it["nama_file"], "prioritas": it.get("prioritas", ""), "frame": it.get("frame", ""),
+            "teks_layar": it.get("teks_layar", ""),
             "durasi_detik": it.get("durasi_detik", ""), "prompt": it["prompt"],
             "status": "",
         })

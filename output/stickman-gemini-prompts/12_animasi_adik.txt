@@ -1,0 +1,347 @@
+==============================================================================
+12 - ANIMASI LENGKAP ADIK (v2.0)
+==============================================================================
+Set animasi lengkap v2.0 untuk ADIK: sprite sheet 16:9 yang dipotong otomatis jadi
+frame oleh pipeline aset.
+- PERTAMA: buat turnaround ADIK [TR] di paling atas file ini.
+- Untuk tiap sheet: upload master ADIK + turnaround, prompt-nya sudah berisi kalimat
+  referensi, tinggal tempel dan kirim. Generate 2-4 kali, pilih yang paling rapi.
+- Kerjakan [WAJIB] dulu, lalu [PENTING], [BONUS] kalau sempat.
+- Cek sebelum simpan: jumlah figur = jumlah frame, ukuran figur sama, garis tidak lebih
+  tebal dari master, tidak ada angka/teks. Kalau ada 1 frame jelek, generate ulang sheet-nya.
+- Simpan dengan nama "Simpan sebagai" di assets_src/06_sheets/.
+
+Jumlah prompt di file ini: 14
+
+------------------------------------------------------------------------------
+[TR04] [WAJIB PERTAMA] Turnaround ADIK (depan, 3/4, samping, belakang)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: karakter_adik_turnaround.png
+Catatan: Buat ini dulu sebelum animasi ADIK. Upload master ADIK. Setelah jadi, upload master + turnaround ini sebagai referensi untuk semua animasi ADIK di bawah. Simpan di assets_src/01_karakter/.
+------------------------------------------------------------------------------
+Create a wide 16:9 character turnaround sheet of ADIK: the same character drawn four times side by side, from left to right: front view, three-quarter view facing right, side profile facing right, and back view. All four figures are in the same neutral standing pose, at exactly the same size and proportions, standing on the same invisible baseline and evenly spaced.
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Keep exactly the same head size, body proportions, line thickness and colors as the uploaded master image of this character.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadow. The whole subject is visible and centered, with generous empty margin on every side.
+
+Do not include: any text, letters, numbers, captions or watermark; realistic anatomy, muscles, fingers or detailed hands and feet; extra limbs; extra characters; cast shadows.
+
+------------------------------------------------------------------------------
+[AN66] [WAJIB] ADIK: Bentuk mulut lip-sync 6 frame
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_01_mulut.png
+Catatan: overlay wajah untuk lip-sync/kedip. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sheet of the stickman character ADIK: 6 head-and-shoulders close-ups of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale and position. The sheet shows a lip-sync mouth chart: the same head close-up repeated six times, eyes and everything else unchanged, only the mouth shape changes:
+Frame 1: mouth closed, a flat line (for M, B, P sounds).
+Frame 2: mouth slightly open, a small relaxed opening (rest position).
+Frame 3: mouth wide open, a tall oval (for A sounds).
+Frame 4: mouth a small round circle (for O and U sounds).
+Frame 5: mouth a wide open smile (for E and I sounds).
+Frame 6: mouth a small flat opening with the upper edge pressed down (for F and V sounds).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN67] [WAJIB] ADIK: Kedip mata 3 frame
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_02_kedip.png
+Catatan: overlay wajah untuk lip-sync/kedip. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sheet of the stickman character ADIK: 3 head-and-shoulders close-ups of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale and position. The sheet shows an eye blink: the same head close-up repeated three times, only the eyes change:
+Frame 1: eyes fully open.
+Frame 2: eyes half closed.
+Frame 3: eyes fully closed as short curved lines.
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN68] [WAJIB] ADIK: Siklus jalan 8 frame
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_03_jalan.png
+Catatan: siklus, diulang terus. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 8 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows a smooth, even walk cycle, short quick toddler steps:
+Frame 1: contact: right leg forward with the heel touching the ground, left leg back, left arm swung forward.
+Frame 2: down: body slightly lower, weight settling on the right leg, knees bent a little.
+Frame 3: passing: left leg swinging past the right leg, arms close to the body.
+Frame 4: up: body slightly higher, rising on the straight right leg.
+Frame 5: contact: left leg forward with the heel touching the ground, right leg back, right arm swung forward.
+Frame 6: down: body slightly lower, weight settling on the left leg.
+Frame 7: passing: right leg swinging past the left leg, arms close to the body.
+Frame 8: up: body slightly higher, rising on the straight left leg (the next frame loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN69] [WAJIB] ADIK: Siklus lari 8 frame
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_04_lari.png
+Catatan: siklus, diulang terus. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 8 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows a fast, energetic run cycle, little arms flailing, short quick toddler steps, body leaning forward:
+Frame 1: right foot striking the ground in front, left leg stretched behind, arms swinging opposite.
+Frame 2: right foot under the body, right knee bent absorbing the landing, body lowest.
+Frame 3: pushing off the right foot, left knee driving forward and up.
+Frame 4: flight: both feet off the ground, left leg reaching forward, right leg trailing behind.
+Frame 5: left foot striking the ground in front, right leg stretched behind.
+Frame 6: left foot under the body, left knee bent absorbing the landing, body lowest.
+Frame 7: pushing off the left foot, right knee driving forward and up.
+Frame 8: flight: both feet off the ground, right leg reaching forward (the next frame loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN70] [WAJIB] ADIK: Gestur ngobrol 6 frame (loop)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_05_bicara_gestur.png
+Catatan: gestur, diulang. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 6 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows talking to the viewer with natural, relaxed hand gestures, mouth open in every frame:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference, mouth slightly open.
+Frame 2: one forearm lifting up to chest height, palm side open.
+Frame 3: the same arm opening outward to the side, explaining.
+Frame 4: both arms slightly open at waist height, shrugging lightly.
+Frame 5: one arm pointing forward at the viewer.
+Frame 6: arms lowering back toward the neutral pose (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN71] [WAJIB] ADIK: Melambai 6 frame
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_06_melambai.png
+Catatan: gestur, diulang. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 6 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows a friendly wave to the viewer, smiling:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: one arm rising up beside the head.
+Frame 3: the raised forearm tilted to the left.
+Frame 4: the raised forearm upright.
+Frame 5: the raised forearm tilted to the right.
+Frame 6: the raised forearm upright again (frames 3-6 loop for a continuous wave).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN72] [WAJIB] ADIK: Kaget 5 frame (transisi)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_08_kaget.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 5 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows getting startled:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: a tiny anticipation: shoulders dropping slightly, eyes starting to widen.
+Frame 3: jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open.
+Frame 4: landing with knees bent, arms still up, shocked face.
+Frame 5: standing frozen in shock, arms raised at the sides, mouth open (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN73] [WAJIB] ADIK: Ketawa 4 frame (loop)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_09_tertawa.png
+Catatan: gestur, diulang. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows laughing out loud:
+Frame 1: leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly.
+Frame 2: bending forward a little, laughing, one arm holding the belly.
+Frame 3: leaning back again, laughing harder, head tilted up.
+Frame 4: bending forward a little, laughing (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN74] [WAJIB] ADIK: Ngemil 3 frame (loop)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_12_ngemil.png
+Catatan: gestur, diulang. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 3 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows munching snacks from a big snack bag held in one arm, crumbs on his face:
+Frame 1: one hand inside the snack bag.
+Frame 2: the hand putting a snack into his open mouth.
+Frame 3: chewing happily with puffed cheeks, crumbs flying (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN75] [PENTING] ADIK: Balik badan 5 frame (depan ke samping ke belakang)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_07_balik_badan.png
+Catatan: sekali jalan. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 5 full-body frames of the same character, rotating in place, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows turning around on the spot, rotating smoothly toward his right side:
+Frame 1: front view, standing in the neutral pose.
+Frame 2: three-quarter view facing slightly to the right.
+Frame 3: side profile facing right.
+Frame 4: three-quarter back view (the face is no longer visible).
+Frame 5: back view.
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN76] [PENTING] ADIK: Nangis 4 frame (loop)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_10_menangis.png
+Catatan: gestur, diulang. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows crying sadly:
+Frame 1: shoulders slumped, head down, eyes shut tight, small tear drops falling.
+Frame 2: shoulders shaking up slightly, sobbing, one arm wiping an eye.
+Frame 3: shoulders down again, mouth wobbling, tears falling.
+Frame 4: shoulders shaking up slightly, sobbing (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN77] [PENTING] ADIK: Lompat senang 5 frame
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_11_lompat_senang.png
+Catatan: sekali jalan. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 5 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows jumping for joy:
+Frame 1: crouching slightly, arms down, excited.
+Frame 2: springing up, legs straightening, both arms swinging up.
+Frame 3: at the peak in mid-air, both arms raised high, legs tucked, eyes closed happily.
+Frame 4: coming down, legs reaching for the ground.
+Frame 5: landing in a small squat, arms still up, big smile.
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN78] [BONUS] ADIK: Ngamuk guling-guling 4 frame (loop)
+Rasio: 16:9 | Tokoh: ADIK | Simpan sebagai: anim_adik_13_tantrum.png
+Catatan: gestur, diulang. Upload master ADIK + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character ADIK: 4 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows throwing a tantrum lying on the floor, kicking the legs and crying loudly:
+Frame 1: lying on his back, both legs up kicking, mouth wide open crying.
+Frame 2: legs down, arms flailing up, big tears flying.
+Frame 3: legs up kicking again, fists pounding the floor.
+Frame 4: arms flailing, tears flying (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw ADIK exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: ADIK, Stiko's little brother: a small kid stickman about two-thirds of Stiko's height, with an oversized round white head outlined in thick black, big round black eyes each with a tiny white highlight dot, a small open happy mouth, one curly hair strand on top of his head, short thick black line limbs with rounded tips, and a simple flat yellow t-shirt shape (#FDD835) over the torso.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.

@@ -1,0 +1,453 @@
+==============================================================================
+12 - ANIMASI LENGKAP STIKO (v2.0)
+==============================================================================
+Set animasi lengkap v2.0 untuk STIKO: sprite sheet 16:9 yang dipotong otomatis jadi
+frame oleh pipeline aset.
+- Untuk tiap sheet: upload master STIKO + turnaround (K02), prompt-nya sudah berisi kalimat
+  referensi, tinggal tempel dan kirim. Generate 2-4 kali, pilih yang paling rapi.
+- Kerjakan [WAJIB] dulu, lalu [PENTING], [BONUS] kalau sempat.
+- Cek sebelum simpan: jumlah figur = jumlah frame, ukuran figur sama, garis tidak lebih
+  tebal dari master, tidak ada angka/teks. Kalau ada 1 frame jelek, generate ulang sheet-nya.
+- Simpan dengan nama "Simpan sebagai" di assets_src/06_sheets/.
+
+Jumlah prompt di file ini: 19
+
+------------------------------------------------------------------------------
+[AN01] [WAJIB] STIKO: Kaget 5 frame (transisi)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_12_kaget.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 5 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows getting startled:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: a tiny anticipation: shoulders dropping slightly, eyes starting to widen.
+Frame 3: jumping a little off the ground in shock, arms flung up, eyes bulging, mouth wide open.
+Frame 4: landing with knees bent, arms still up, shocked face.
+Frame 5: standing frozen in shock, arms raised at the sides, mouth open (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN02] [WAJIB] STIKO: Menunjuk ke samping 4 frame (transisi)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_13_menunjuk.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows pointing at something to his right:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: turning the head to the right, the arm starting to rise.
+Frame 3: the arm stretched straight out to the right side, pointing.
+Frame 4: holding the pointing pose, a small confident smile (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN03] [WAJIB] STIKO: Ketawa 4 frame (loop)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_19_tertawa.png
+Catatan: gestur, diulang. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows laughing out loud:
+Frame 1: leaning back slightly, eyes closed in happy arcs, mouth wide open laughing, arms near the belly.
+Frame 2: bending forward a little, laughing, one arm holding the belly.
+Frame 3: leaning back again, laughing harder, head tilted up.
+Frame 4: bending forward a little, laughing (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN04] [WAJIB] STIKO: Bangun dari jatuh 5 frame
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_23_bangun_dari_jatuh.png
+Catatan: sekali jalan. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 5 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows getting back up after falling down:
+Frame 1: lying flat on his back on the ground, dizzy.
+Frame 2: rolling onto one side, one arm pushing on the ground.
+Frame 3: on one knee, pushing up with one arm.
+Frame 4: rising, legs straightening, a little wobbly.
+Frame 5: standing upright again, shaking off the dizziness.
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN05] [PENTING] STIKO: Balik badan 5 frame (depan ke samping ke belakang)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_11_balik_badan.png
+Catatan: sekali jalan. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 5 full-body frames of the same character, rotating in place, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows turning around on the spot, rotating smoothly toward his right side:
+Frame 1: front view, standing in the neutral pose.
+Frame 2: three-quarter view facing slightly to the right.
+Frame 3: side profile facing right.
+Frame 4: three-quarter back view (the face is no longer visible).
+Frame 5: back view.
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN06] [PENTING] STIKO: Berpikir 4 frame (transisi)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_14_berpikir.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows starting to think hard:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: one arm rising toward the chin, eyes looking up.
+Frame 3: the arm tip touching the chin, head tilted, eyes looking up to the side.
+Frame 4: holding the thinking pose, eyebrows raised (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN07] [PENTING] STIKO: Tangan di pinggang 3 frame (transisi)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_15_tangan_pinggang.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 3 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows putting both hands on the hips:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: both arms bending, the tips moving toward the hips.
+Frame 3: both hands on the hips, elbows out, confident (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN08] [PENTING] STIKO: Tangan bersilang 3 frame (transisi)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_16_tangan_bersilang.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 3 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows crossing the arms over the chest:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: both arms rising and moving toward the chest.
+Frame 3: arms crossed firmly over the chest (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN09] [PENTING] STIKO: Facepalm 4 frame (transisi)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_17_facepalm.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows doing a facepalm in disbelief:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: one arm rising, head starting to tilt down, eyes half closed.
+Frame 3: the arm tip covering the face, head bowed.
+Frame 4: holding the facepalm, shoulders slumped, a small sigh mark (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN10] [PENTING] STIKO: Jempol 3 frame (transisi)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_18_jempol.png
+Catatan: transisi dari berdiri; mesin bisa memutar mundur. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 3 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows giving a thumbs up to the viewer:
+Frame 1: standing still in the neutral relaxed front-facing pose exactly like the master reference.
+Frame 2: one arm rising forward, a big smile starting.
+Frame 3: the arm forward giving a thumbs up (a tiny thumb shape on the rounded tip), winking (hold pose).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN11] [PENTING] STIKO: Nangis 4 frame (loop)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_20_menangis.png
+Catatan: gestur, diulang. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows crying sadly:
+Frame 1: shoulders slumped, head down, eyes shut tight, small tear drops falling.
+Frame 2: shoulders shaking up slightly, sobbing, one arm wiping an eye.
+Frame 3: shoulders down again, mouth wobbling, tears falling.
+Frame 4: shoulders shaking up slightly, sobbing (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN12] [PENTING] STIKO: Marah hentak kaki 4 frame (loop)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_21_marah_hentak.png
+Catatan: gestur, diulang. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows angry and stomping the ground, fists clenched, angry eyebrows:
+Frame 1: standing angrily, fists clenched at the sides.
+Frame 2: lifting one leg up high, ready to stomp.
+Frame 3: stomping that foot down hard, a small impact burst at the foot.
+Frame 4: lifting the other leg up, ready to stomp (loops back to frame 2 for repeated stomps).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN13] [PENTING] STIKO: Berdiri dari kursi 4 frame
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_24_berdiri_dari_duduk.png
+Catatan: sekali jalan. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows standing up from a simple wooden chair (the same chair in every frame):
+Frame 1: seated comfortably on the chair.
+Frame 2: leaning forward, hands on the knees.
+Frame 3: pushing up, legs straightening, the body leaving the seat.
+Frame 4: standing upright in front of the chair.
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN14] [PENTING] STIKO: Jalan mengendap 6 frame
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_25_mengendap.png
+Catatan: siklus, diulang terus. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 6 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows sneaking slowly on tiptoe, crouched low, arms raised in front like a cartoon burglar, nervous eyes:
+Frame 1: crouched, right leg stepping far forward on tiptoe.
+Frame 2: weight moving onto the right leg, body lowest.
+Frame 3: left leg lifting high and passing, tiptoe.
+Frame 4: crouched, left leg stepping far forward on tiptoe.
+Frame 5: weight moving onto the left leg, body lowest.
+Frame 6: right leg lifting high and passing, tiptoe (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN15] [PENTING] STIKO: Main HP scroll 3 frame (loop)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_27_main_hp_scroll.png
+Catatan: gestur, diulang. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 3 full-body frames of the same character, three-quarter view facing slightly to the right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows standing and scrolling a smartphone held in one hand, eyes on the screen:
+Frame 1: the thumb tip at the bottom of the phone screen.
+Frame 2: the thumb tip sliding up the screen.
+Frame 3: the thumb tip at the top of the screen (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN16] [BONUS] STIKO: Tepuk tangan 3 frame (loop)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_22_tepuk_tangan.png
+Catatan: gestur, diulang. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 3 full-body frames of the same character, front view, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows clapping happily:
+Frame 1: both arms in front of the chest, apart.
+Frame 2: both arm tips meeting in a clap, a tiny clap burst.
+Frame 3: both arms apart again (loops back to frame 2).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN17] [BONUS] STIKO: Jalan lesu 8 frame
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_26_jalan_lesu.png
+Catatan: siklus, diulang terus. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 8 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows a slow, tired, sad walk cycle: head hanging low, shoulders slumped, arms dangling, small steps:
+Frame 1: contact: right foot forward, head low.
+Frame 2: down: weight on the right leg, body sagging.
+Frame 3: passing: left foot dragging past the right.
+Frame 4: up: body barely rising.
+Frame 5: contact: left foot forward, head low.
+Frame 6: down: weight on the left leg, body sagging.
+Frame 7: passing: right foot dragging past the left.
+Frame 8: up: body barely rising (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN18] [BONUS] STIKO: Ngetik laptop 3 frame (loop)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_28_mengetik.png
+Catatan: gestur, diulang. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 3 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows sitting on a chair at a small desk typing fast on an open laptop (same chair, desk and laptop in every frame):
+Frame 1: both arm tips on the keyboard, the left one pressing.
+Frame 2: both arm tips on the keyboard, the right one pressing.
+Frame 3: both arm tips slightly raised, focused face (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.
+
+------------------------------------------------------------------------------
+[AN19] [BONUS] STIKO: Makan 4 frame (loop)
+Rasio: 16:9 | Tokoh: STIKO | Simpan sebagai: anim_29_makan.png
+Catatan: gestur, diulang. Upload master STIKO + turnaround-nya. Simpan di assets_src/06_sheets/.
+------------------------------------------------------------------------------
+Create a wide 16:9 animation sprite sheet of the stickman character STIKO: 4 full-body frames of the same character, side view facing right, arranged in one single horizontal row from left to right, evenly spaced, all at exactly the same scale, each frame clearly separated by empty space. The sequence shows sitting at a small table eating from a plate with a spoon (same table and plate in every frame):
+Frame 1: the spoon in the plate.
+Frame 2: the spoon rising with food.
+Frame 3: the spoon in the mouth, cheeks puffed, eyes closed happily.
+Frame 4: chewing with puffed cheeks, the spoon lowering (loops back to frame 1).
+
+Use the uploaded image as the exact character reference. Keep the same head shape and size, the same face style, the same line thickness, the same proportions and the same accessories and colors. Only change what this prompt asks for.
+
+IMPORTANT consistency rules: draw STIKO exactly like the uploaded master and turnaround images: the same head size, face style, colors and accessories; the body, arm and leg lines are exactly as thick as the head outline (no thicker); the figure has exactly the same size in every frame; the feet of every standing frame are on the same invisible baseline; only the parts that the frame description mentions change between frames, everything else stays in the same place.
+
+Character: STIKO, the main character: a classic stickman with a perfectly round white head outlined in thick black; a simple friendly face made of two small solid black oval eyes and a short curved black smile line (no nose, no ears, no hair); torso, arms and legs are single thick black lines of the same thickness as the head outline; arms and legs end in small rounded tips instead of hands and feet; the head is about one quarter of his total height; he always wears a small bright red scarf (#E53935) wrapped around his neck with one short tail. Apart from the red scarf he is only black and white.
+
+Art style: clean flat 2D vector cartoon in a classic stickman animation look. Thick, uniform black outlines with rounded line ends, flat solid colors only, no shading, no gradients, no texture, no 3D. Minimalist, bold and easy to read on a small phone screen.
+
+Background: plain solid pure white (#FFFFFF), no floor line, no shadows, no borders or boxes around the frames.
+
+Do not include: frame numbers, arrows, labels, text or watermark; realistic anatomy or detailed hands and feet; extra characters.

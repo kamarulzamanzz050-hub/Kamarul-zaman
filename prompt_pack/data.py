@@ -13,7 +13,7 @@ bahasa Inggris); judul, catatan, dan teks layar dalam bahasa Indonesia.
 
 PACK_NAME = "Stickman Shorts - Paket Prompt Gambar Gemini"
 PACK_SLUG = "stickman-gemini-prompts"
-PACK_VERSION = "1.2"
+PACK_VERSION = "2.0"
 
 # ---------------------------------------------------------------------------
 # Potongan gaya yang dipakai berulang (STYLE LOCK)
@@ -1438,4 +1438,5 @@ def build_all():
         "08_thumbnail": build_thumbnail(),
         "10_tambahan": build_tambahan(),
         "11_tambahan_v12": build_tambahan_v12(),
+        **__import__("data_animasi").build_animasi_lengkap(),
     }

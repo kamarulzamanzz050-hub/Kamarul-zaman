@@ -1,8 +1,12 @@
 """Potong sprite sheet Gemini (frame berjejer ke samping) jadi frame terpisah di assets_src/06_frames/.
 
 Pakai:
+  python3 asset_pipeline/slice_sheet.py --semua
+      potong SEMUA sheet di assets_src/06_sheets/ yang belum punya frame. Jumlah frame diambil
+      dari paket prompt (06_frame_animasi + 12_animasi_*). Tambah --paksa untuk memotong ulang
+      sheet yang frame-nya sudah ada (misalnya setelah sheet di-generate ulang).
   python3 asset_pipeline/slice_sheet.py <sheet.png> <nama_animasi> [jumlah_frame]
-  contoh: python3 asset_pipeline/slice_sheet.py ~/Downloads/anim_04_melambai.png anim_04_melambai 4
+      contoh: python3 asset_pipeline/slice_sheet.py ~/Downloads/anim_04_melambai.png anim_04_melambai 4
 
 Frame lama di folder itu diganti. Tiap frame ditaruh di kanvas 1080x1080 dengan
 telapak di y=979 (sama seperti frame mentah lain), lalu jalankan build_assets.py.
@@ -65,10 +69,48 @@ def main(sheet_path, slug, expected=None):
         oy = round(GROUND - base * s)
         canvas.alpha_composite(crop, (max(0, ox), max(0, oy)), (max(0, -ox), max(0, -oy)))
         canvas.save(out_dir / f"frame_{i:02d}.png")
-    print(f"{len(boxes)} frame -> {out_dir.relative_to(HERE.parent)} (skala {s:.2f})")
+    print(f"{len(boxes)} frame -> 06_frames/{slug} (skala {s:.2f})")
+
+
+def jumlah_frame():
+    """nama sheet -> jumlah frame, dari data paket prompt."""
+    sys.path.insert(0, str(HERE.parent / "prompt_pack"))
+    import data as D
+    import data_animasi as DA
+    t = {f"anim_{i:02d}_{a[0]}": len(a[4]) for i, a in enumerate(D.ANIMATIONS, 1)}
+    t.update({sh["nama"]: len(sh["frames"]) for sh in DA.daftar_sheet()})
+    return t
+
+
+def semua(paksa=False):
+    tabel = jumlah_frame()
+    hasil = {"dipotong": [], "dilewati": [], "gagal": [], "tidak_dikenal": []}
+    for sheet in sorted((SRC / "06_sheets").glob("*.png")):
+        nama = sheet.stem
+        if nama not in tabel:
+            hasil["tidak_dikenal"].append(nama)
+            continue
+        frames = sorted((SRC / "06_frames" / nama).glob("frame_*.png"))
+        if frames and not paksa:  # frame yang sudah ada tidak ditimpa (pakai --paksa untuk potong ulang)
+            hasil["dilewati"].append(nama)
+            continue
+        try:
+            main(sheet, nama, tabel[nama])
+            hasil["dipotong"].append(nama)
+        except SystemExit as e:
+            print(f"  ! {nama}: {e}")
+            hasil["gagal"].append(nama)
+    print(f"dipotong {len(hasil['dipotong'])}, dilewati (sudah ada) {len(hasil['dilewati'])}, "
+          f"gagal {len(hasil['gagal'])}")
+    if hasil["tidak_dikenal"]:
+        print("  nama tidak dikenal (cek 'Simpan sebagai'):", ", ".join(hasil["tidak_dikenal"]))
+    return hasil
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "--semua":
+        semua(paksa="--paksa" in sys.argv)
+        sys.exit(0)
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(1)

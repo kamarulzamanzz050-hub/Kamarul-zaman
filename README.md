@@ -18,13 +18,16 @@
 
 **Download:** [`output/stickman-gemini-prompts.zip`](output/stickman-gemini-prompts.zip)
 
-264 prompt gambar siap copy-paste (+15 prompt perbaikan) untuk Gemini:
+361 prompt gambar siap copy-paste (+15 prompt perbaikan) untuk Gemini:
 6 tokoh original (Stiko, Mira, Bimo, Emak, Pak Bos, Adik), 44 pose, 24 ekspresi,
 30 latar 9:16, 25 props, 26 efek, 10 sprite sheet animasi, 8 cerita storyboard
 (50 adegan), 6 thumbnail, (v1.1) 35 prompt tambahan: pose tokoh pendukung,
 pose cerita Stiko, dan animasi melambai v2, serta (v1.2) 6 prompt latar, props,
-dan efek yang masih kurang untuk cerita S1-S8. Mulai dari `00_MULAI_DISINI.txt`
-di dalam ZIP.
+dan efek yang masih kurang untuk cerita S1-S8, serta (v2.0) 97 prompt set animasi
+lengkap untuk keenam tokoh: turnaround 4 sisi, siklus jalan/lari 8 frame, gestur,
+transisi masuk ke tiap pose penting, aksi khas tiap tokoh, serta mulut lip-sync
+dan kedip untuk semua tokoh (`12_animasi_<tokoh>.txt`, berlabel WAJIB/PENTING/BONUS).
+Mulai dari `00_MULAI_DISINI.txt` di dalam ZIP.
 
 Semua prompt dirakit dari satu sumber data, `prompt_pack/data.py`. Kalau ingin
 mengubah tokoh, gaya, atau cerita, edit file itu lalu bangun ulang paketnya:
@@ -67,8 +70,9 @@ Menambah gambar baru dari paket prompt (misalnya `10_tambahan.txt`):
 
 1. Simpan PNG dari Gemini ke `assets_src/02_pose/` dengan nama dari "Simpan sebagai".
    Latar putih atau hijau dibuang otomatis.
-2. Sprite sheet animasi dipotong dulu:
-   `python3 asset_pipeline/slice_sheet.py <sheet.png> anim_04_melambai 4`
+2. Sprite sheet animasi disimpan di `assets_src/06_sheets/` (nama dari "Simpan
+   sebagai"), lalu dipotong sekaligus: `python3 asset_pipeline/slice_sheet.py --semua`.
+   Jumlah frame tiap sheet diambil dari paket prompt; nama yang salah dilaporkan.
 3. Cek bolongan putih: `python3 asset_pipeline/gaps.py review`, lalu catat nomor
    yang memang bolongan: `python3 asset_pipeline/gaps.py add <file> <nomor...>`.
 4. Jalankan dua perintah build di atas.

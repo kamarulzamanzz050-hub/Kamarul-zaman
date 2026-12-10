@@ -1,7 +1,7 @@
-Stickman Shorts - Paket Prompt Gambar Gemini (v1.2)
+Stickman Shorts - Paket Prompt Gambar Gemini (v2.0)
 ==============================================================================
 
-Total: 264 prompt gambar siap copy-paste + 15 prompt perbaikan.
+Total: 361 prompt gambar siap copy-paste + 15 prompt perbaikan.
 
 ISI PAKET
   00_MULAI_DISINI.txt        -> baca ini dulu
@@ -18,8 +18,27 @@ ISI PAKET
                                 pose cerita Stiko, melambai v2
   11_tambahan_v12.txt        -> 6 prompt baru v1.2: latar jalur gunung, mal, restoran,
                                 lorong rumah, papan presentasi, bayangan monster
+  12_animasi_<tokoh>.txt     -> 97 prompt v2.0: set animasi lengkap semua tokoh
+                                (stiko 19, emak 18, bimo 15, pakbos 16,
+                                adik 14, mira 15)
   prompts.json / prompts.csv -> semua prompt dalam format data (buat mesin / otomasi
                                 tahap berikutnya; CSV bisa dibuka di Excel / Sheets)
+
+BARU DI v2.0 - SET ANIMASI LENGKAP
+  - 12_animasi_<tokoh>.txt: satu file per tokoh. Isinya:
+      turnaround 4 sisi (referensi kedua, WAJIB pertama untuk tokoh pendukung),
+      siklus jalan 8 frame & lari 8 frame, gestur ngobrol, melambai,
+      transisi masuk ke pose (frame 1 selalu pose berdiri netral, frame terakhir
+      pose tujuan -> mesin putar maju untuk masuk pose, mundur untuk kembali),
+      gestur loop (ketawa, nangis, ngomel, marah...), aksi khas tiap tokoh
+      (Emak lempar sandal, Bimo mind blown, Pak Bos nunjuk marah, ...),
+      dan mulut lip-sync 6 bentuk + kedip 3 frame untuk TIAP tokoh.
+  - Tiap prompt diberi label [WAJIB] / [PENTING] / [BONUS]. Kolom "prioritas"
+    dan "frame" ada di prompts.csv: pakai sebagai checklist.
+  - Simpan sheet di assets_src/06_sheets/ pakai nama "Simpan sebagai". Pipeline
+    memotong frame-nya otomatis.
+  - Urutan kerja yang disarankan per tokoh: master (sudah ada) -> turnaround ->
+    mulut + kedip -> jalan -> lari -> sisanya.
 
 BARU DI v1.2
   - 11_tambahan_v12.txt: aset yang masih kurang untuk cerita S1-S8: 4 latar (jalur

@@ -377,6 +377,8 @@ def main():
             "Animasi melambai (A04) gayanya beda (garis tebal): prompt A04 v2 ada di 10_tambahan.",
             "Latar jalur_gunung (S3), mall & restoran (S4), lorong_rumah (S7), props papan_presentasi (S6), "
             "efek bayangan_monster (S8): prompt ada di 11_tambahan_v12.",
+            "Set animasi lengkap v2.0 (turnaround, jalan/lari, gestur, transisi pose, mulut & kedip) untuk "
+            "semua tokoh: prompt ada di 12_animasi_<tokoh>.",
             "Musik latar: belum ada file; isi 'musik:' di naskah dengan file milikmu sendiri.",
         ],
         build=dict(sumber="assets_src/", perintah=["python3 asset_pipeline/build_assets.py",
