@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE))
 import cairo  # noqa: E402
 
 from adegan import bangun, buat_caption  # noqa: E402
-from pena import LH, LW, SKALA  # noqa: E402
+from pena import LH, LW, SKALA, Watermark  # noqa: E402
 
 OUT = REPO / "output" / "whiteboard"
 BUILD = OUT / "build"
@@ -35,6 +35,8 @@ def muat():
     tl = json.loads((BUILD / "timeline.json").read_text())
     F = bangun(tl, naskah["fps"])
     F.caption = buat_caption(tl, F.durasi)
+    if naskah.get("watermark"):
+        F.wm = Watermark(**naskah["watermark"]).siapkan()
     return naskah, tl, F
 
 

@@ -3,13 +3,13 @@
  "verdict": "pass",
  "style": "B9",
  "ratio": "9:16",
- "output_sha256": "42f27c6ec4d800b8103442d92a914e8191008157e10ac8547071e1646178494a",
+ "output_sha256": "8a830646b4405984d148aad9ad2e2da41be279731998b833456a463b53415ae6",
  "reports": [
   {
    "kind": "live-sketch",
    "review": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/b9-review.json",
-    "sha256": "1e5efc5405c6d8d2054789bba45b9d6d15d50c061d8ddaf51fa3f077d4ee682b"
+    "sha256": "70c61de0c314248d561137cde141ba9f7f7201e5e400d5847b57ac2af86fcaea"
    }
   }
  ]

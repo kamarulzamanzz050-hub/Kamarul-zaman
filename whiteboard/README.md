@@ -31,3 +31,11 @@ Butuh `pycairo` (`pip install pycairo`) dan `ffmpeg`.
 
 Musik "Easy Lemon" (Kevin MacLeod, CC BY 4.0): boleh dimonetisasi asal kredit
 di `output/whiteboard/music-credits.md` ditempel di deskripsi video.
+
+## Watermark
+
+Tanda channel **srulix tv** (ikon TV coretan + tulisan abu-abu, "tv" merah) di
+pojok kiri atas, statis di semua frame. Atur di `naskah.json` bagian
+`"watermark"`: `teks`, `aksen`, posisi `x`/`y` (koordinat logis 360×640),
+ukuran `cap`, transparansi `alpha`. Hapus bagian itu kalau nggak mau pakai
+watermark.

@@ -1,14 +1,14 @@
 {
  "standard": "references/b9-live-sketch-acceptance.md",
  "status": "ready_for_user_review",
- "version": "v1 (first delivered cut)",
+ "version": "v2 (v1 + static srulix tv watermark; picture otherwise and audio unchanged)",
  "scope_seconds": [
   0.0,
   47.91
  ],
  "baseline_video": "/root/.claude/skills/directing-stickman-videos/assets/b9/approved-portrait-v30.mp4",
  "output_video": "/home/user/Kamarul-zaman/output/whiteboard/b9_susah_berhenti_scroll.mp4",
- "output_sha256": "42f27c6ec4d800b8103442d92a914e8191008157e10ac8547071e1646178494a",
+ "output_sha256": "8a830646b4405984d148aad9ad2e2da41be279731998b833456a463b53415ae6",
  "format": {
   "aspect_ratio": "9:16",
   "output_size_pixels": [
@@ -96,7 +96,8 @@
    "verdict": "pass",
    "findings": [
     "Six canvases, each a complete explanatory diagram, built top to bottom inside the upper 75 % of the frame so the Shorts/TikTok bottom UI does not cover drawings.",
-    "Red is used only for emphasis (1 jam arc, strike, dopamin, ✓/✗, typed insert, list numbers, stop sign)."
+    "Red is used only for emphasis (1 jam arc, strike, dopamin, ✓/✗, typed insert, list numbers, stop sign).",
+    "Channel watermark 'srulix tv' (hand-drawn TV icon, gray single-line lettering, red accent, 85 % opacity) sits top-left at 54–277 × 75–158 px, inside the band above all drawings (first drawing ink at y=189 px); no drawing comes within 40 px of it in any frame."
    ],
    "evidence": [
     {
@@ -166,9 +167,10 @@
    "verdict": "pass",
    "findings": [
     "H.264 1080×1920 30 fps, 1437 frames; AAC 192k; video 47.567 s, audio 47.56 s; decodes without errors.",
-    "Loudness -14.4 LUFS integrated, true peak -1.3 dBFS; voice -22.2 dBFS, music 15.4 dB under the voice, -32.4 dBFS in pauses.",
+    "Loudness -14.5 LUFS integrated, peak -1.1 dBFS (ebur128 on this file); voice -22.2 dBFS, music 15.4 dB under the voice, -32.4 dBFS in pauses.",
     "Music rights: Easy Lemon (CC BY 4.0) cleared for the declared use with the credit in music-credits.md; SFX Kenney CC0.",
-    "End: the finished k6 canvas holds about 1.2 s with no fade."
+    "End: the finished k6 canvas holds about 1.2 s with no fade.",
+    "v2 vs v1: decoded audio MD5 identical; picture outside the watermark box identical within encoder noise (mean abs diff ≤ 0.004); watermark constant in all 1437 frames."
    ],
    "evidence": [
     {
@@ -410,6 +412,9 @@
   ],
   "arrows_contacts_and_live_edit_coordinates": [
    "Drag source [101.2, 911.1, 259.1, 1057.2] px → destination [731.2, 617.1, 889.1, 763.2] px; path bowed (lengkung 0.36) so it does not cross feed box 3."
+  ],
+  "watermark": [
+   "static channel mark top-left (54–277 × 75–158 px), not part of the single-pen canvas, constant on every frame, clear of drawings and captions; may sit near TikTok's top-left LIVE button on some devices"
   ],
   "ending_accumulation_and_support": [
    "k6 builds the whole closing idea (✓ you hold the phone, ✗ the phone holds you) and holds complete for about 1.2 s."

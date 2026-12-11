@@ -561,6 +561,71 @@ def render_caption(ctx, teks):
             ctx.stroke()
 
 
+# ----------------------------------------------------------------- watermark
+
+@dataclass
+class Watermark:
+    """Tanda channel statis bergaya coretan papan: ikon TV kecil + nama, abu-abu dengan aksen merah.
+    Bukan bagian kanvas (tidak ikut pena tunggal); tampil sama di semua frame."""
+    teks: str = "srulix"
+    aksen: str = "tv"
+    x: float = 18.0        # kiri ikon (logis)
+    y: float = 47.0        # baseline tulisan (logis)
+    cap: float = 9.0
+    alpha: float = 0.85
+    seed: int = 7
+    _goresan: list = field(default_factory=list, repr=False)
+
+    def siapkan(self):
+        rng = np.random.default_rng(self.seed)
+        g = []   # (warna, lebar, [polyline])
+        x, y, c = self.x, self.y, self.cap
+        # ikon TV: layar sudut bulat, antena V, kaki, segitiga play merah
+        w, h = 1.95 * c, 1.5 * c
+        x0, y1 = x, y + 0.15 * c
+        y0 = y1 - h
+        ikon = [goyang(kotak(x0, y0, x0 + w, y1, r=2.6, rng=rng, lebih=3), rng, amp=0.18, gel=(20, 8), step=0.6)]
+        mx = x0 + w / 2
+        ikon.append(goyang(np.array([(mx - 0.42 * c, y0 - 0.78 * c), (mx, y0 - 0.06 * c),
+                                     (mx + 0.48 * c, y0 - 0.86 * c)]), rng, amp=0.12, step=0.6))
+        ikon.append(garis((x0 + 0.28 * w, y1 + 0.05 * c), (x0 + 0.2 * w, y1 + 0.42 * c)))
+        ikon.append(garis((x0 + 0.72 * w, y1 + 0.05 * c), (x0 + 0.8 * w, y1 + 0.42 * c)))
+        g.append((ABU, 1.45, ikon))
+        cy = (y0 + y1) / 2
+        tri = np.array([(mx - 0.26 * c, cy - 0.34 * c), (mx - 0.26 * c, cy + 0.34 * c), (mx + 0.36 * c, cy),
+                        (mx - 0.26 * c, cy - 0.34 * c)])
+        g.append((MERAH, 1.3, [goyang(tri, rng, amp=0.1, step=0.5)]))
+        f = font(FONT)
+        tx = x0 + w + 0.62 * c
+        hur, lb = f.susun(self.teks, c)
+        g.append((ABU, 1.35, [p + (tx, y) for _, ps in hur for p in ps]))
+        if self.aksen:
+            hur2, _ = f.susun(self.aksen, c)
+            g.append((MERAH, 1.35, [p + (tx + lb + 0.55 * c, y) for _, ps in hur2 for p in ps]))
+        self._goresan = g
+        return self
+
+    def bbox(self):
+        return bbox([p for _, _, ps in self._goresan for p in ps])
+
+    def render(self, ctx):
+        if not self._goresan:
+            self.siapkan()
+        ctx.save()
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.push_group()
+        for warna, lebar, ps in self._goresan:
+            ctx.set_source_rgb(*warna)
+            ctx.set_line_width(lebar)
+            for p in ps:
+                _jalur(ctx, p)
+                ctx.stroke()
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(self.alpha)
+        ctx.restore()
+
+
 class Film:
     def __init__(self, durasi, fps=30):
         self.durasi = durasi
@@ -568,6 +633,7 @@ class Film:
         self.kanvas = []
         self.caption = []
         self.sfx = []   # (t, nama, vol)
+        self.wm = None  # Watermark opsional
 
     def kanvas_baru(self, nama, t0, seed=None):
         if self.kanvas:
@@ -614,6 +680,8 @@ class Film:
             ctx.set_line_cap(cairo.LINE_CAP_ROUND)
             ctx.set_line_join(cairo.LINE_JOIN_ROUND)
             render_caption(ctx, c.teks)
+        if self.wm:
+            self.wm.render(ctx)
         s.flush()
         return s
 

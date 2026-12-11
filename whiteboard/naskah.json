@@ -78,5 +78,13 @@
       "gambar": "gambar penutup lengkap"
     }
   ],
-  "ekor": 2.0
+  "ekor": 2.0,
+  "watermark": {
+    "teks": "srulix",
+    "aksen": "tv",
+    "x": 18.0,
+    "y": 47.0,
+    "cap": 10.0,
+    "alpha": 0.85
+  }
 }
