@@ -1,0 +1,16 @@
+{
+ "schema": "b-style-acceptance-index/1",
+ "verdict": "pass",
+ "style": "B9",
+ "ratio": "9:16",
+ "output_sha256": "4b7e58247094182dd99a41d39f8cc626d61c4b164a3b203e98da2f24c6fd6be7",
+ "reports": [
+  {
+   "kind": "live-sketch",
+   "review": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/begadang/b9-review.json",
+    "sha256": "66ba33a5d129828f7560df3d7cfd9e564d4fb7507bdd996ff80dc515edcddc7b"
+   }
+  }
+ ]
+}

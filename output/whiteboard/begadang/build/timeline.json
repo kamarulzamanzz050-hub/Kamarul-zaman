@@ -1,0 +1,625 @@
+{
+ "durasi": 42.7,
+ "sr": 44100,
+ "bagian": [
+  {
+   "id": 1,
+   "teks": "Katanya, tidur empat jam itu cukup, asal udah terbiasa. Bener nggak?",
+   "t0": 0.35,
+   "t1": 4.612,
+   "bicara": [
+    0.35,
+    4.31
+   ],
+   "kata": [
+    {
+     "teks": "Katanya,",
+     "t0": 0.35,
+     "t1": 0.91
+    },
+    {
+     "teks": "tidur",
+     "t0": 1.15,
+     "t1": 1.37
+    },
+    {
+     "teks": "empat",
+     "t0": 1.39,
+     "t1": 1.61
+    },
+    {
+     "teks": "jam",
+     "t0": 1.67,
+     "t1": 1.79
+    },
+    {
+     "teks": "itu",
+     "t0": 1.81,
+     "t1": 1.95
+    },
+    {
+     "teks": "cukup,",
+     "t0": 2.05,
+     "t1": 2.61
+    },
+    {
+     "teks": "asal",
+     "t0": 2.71,
+     "t1": 3.03
+    },
+    {
+     "teks": "udah",
+     "t0": 3.07,
+     "t1": 3.19
+    },
+    {
+     "teks": "terbiasa.",
+     "t0": 3.21,
+     "t1": 3.61
+    },
+    {
+     "teks": "Bener",
+     "t0": 3.95,
+     "t1": 4.13
+    },
+    {
+     "teks": "nggak?",
+     "t0": 4.15,
+     "t1": 4.31
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  },
+  {
+   "id": 2,
+   "teks": "Mitos! Ada penelitian yang ngetes ini selama dua minggu penuh.",
+   "t0": 4.812,
+   "t1": 9.26,
+   "bicara": [
+    5.49,
+    9.05
+   ],
+   "kata": [
+    {
+     "teks": "Mitos!",
+     "t0": 5.49,
+     "t1": 6.35
+    },
+    {
+     "teks": "Ada",
+     "t0": 6.81,
+     "t1": 6.95
+    },
+    {
+     "teks": "penelitian",
+     "t0": 6.99,
+     "t1": 7.45
+    },
+    {
+     "teks": "yang",
+     "t0": 7.49,
+     "t1": 7.55
+    },
+    {
+     "teks": "ngetes",
+     "t0": 7.55,
+     "t1": 7.79
+    },
+    {
+     "teks": "ini",
+     "t0": 7.81,
+     "t1": 7.93
+    },
+    {
+     "teks": "selama",
+     "t0": 7.95,
+     "t1": 8.21
+    },
+    {
+     "teks": "dua",
+     "t0": 8.25,
+     "t1": 8.41
+    },
+    {
+     "teks": "minggu",
+     "t0": 8.47,
+     "t1": 8.65
+    },
+    {
+     "teks": "penuh.",
+     "t0": 8.71,
+     "t1": 9.05
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  },
+  {
+   "id": 3,
+   "teks": "Yang tidur enam jam atau kurang tiap malam, makin hari hasil tes fokusnya makin turun.",
+   "t0": 9.56,
+   "t1": 14.21,
+   "bicara": [
+    9.77,
+    13.93
+   ],
+   "kata": [
+    {
+     "teks": "Yang",
+     "t0": 9.77,
+     "t1": 9.91
+    },
+    {
+     "teks": "tidur",
+     "t0": 9.99,
+     "t1": 10.25
+    },
+    {
+     "teks": "enam",
+     "t0": 10.29,
+     "t1": 10.49
+    },
+    {
+     "teks": "jam",
+     "t0": 10.57,
+     "t1": 10.67
+    },
+    {
+     "teks": "atau",
+     "t0": 10.71,
+     "t1": 10.87
+    },
+    {
+     "teks": "kurang",
+     "t0": 10.89,
+     "t1": 11.11
+    },
+    {
+     "teks": "tiap",
+     "t0": 11.13,
+     "t1": 11.29
+    },
+    {
+     "teks": "malam,",
+     "t0": 11.33,
+     "t1": 11.65
+    },
+    {
+     "teks": "makin",
+     "t0": 11.85,
+     "t1": 12.15
+    },
+    {
+     "teks": "hari",
+     "t0": 12.21,
+     "t1": 12.47
+    },
+    {
+     "teks": "hasil",
+     "t0": 12.61,
+     "t1": 12.91
+    },
+    {
+     "teks": "tes",
+     "t0": 12.93,
+     "t1": 13.05
+    },
+    {
+     "teks": "fokusnya",
+     "t0": 13.09,
+     "t1": 13.35
+    },
+    {
+     "teks": "makin",
+     "t0": 13.39,
+     "t1": 13.57
+    },
+    {
+     "teks": "turun.",
+     "t0": 13.59,
+     "t1": 13.93
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  },
+  {
+   "id": 4,
+   "teks": "Setelah dua minggu, hasilnya bisa sejelek orang yang nggak tidur sampai dua malam!",
+   "t0": 14.41,
+   "t1": 19.14,
+   "bicara": [
+    14.69,
+    18.87
+   ],
+   "kata": [
+    {
+     "teks": "Setelah",
+     "t0": 14.69,
+     "t1": 14.95
+    },
+    {
+     "teks": "dua",
+     "t0": 15.01,
+     "t1": 15.15
+    },
+    {
+     "teks": "minggu,",
+     "t0": 15.23,
+     "t1": 15.55
+    },
+    {
+     "teks": "hasilnya",
+     "t0": 15.73,
+     "t1": 16.19
+    },
+    {
+     "teks": "bisa",
+     "t0": 16.23,
+     "t1": 16.41
+    },
+    {
+     "teks": "sejelek",
+     "t0": 16.45,
+     "t1": 16.83
+    },
+    {
+     "teks": "orang",
+     "t0": 16.91,
+     "t1": 17.21
+    },
+    {
+     "teks": "yang",
+     "t0": 17.25,
+     "t1": 17.35
+    },
+    {
+     "teks": "nggak",
+     "t0": 17.35,
+     "t1": 17.55
+    },
+    {
+     "teks": "tidur",
+     "t0": 17.61,
+     "t1": 17.87
+    },
+    {
+     "teks": "sampai",
+     "t0": 17.95,
+     "t1": 18.31
+    },
+    {
+     "teks": "dua",
+     "t0": 18.37,
+     "t1": 18.49
+    },
+    {
+     "teks": "malam!",
+     "t0": 18.55,
+     "t1": 18.87
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  },
+  {
+   "id": 5,
+   "teks": "Anehnya, mereka sendiri cuma ngerasa agak ngantuk. Ngerasa masih aman!",
+   "t0": 19.34,
+   "t1": 23.61,
+   "bicara": [
+    19.61,
+    23.29
+   ],
+   "kata": [
+    {
+     "teks": "Anehnya,",
+     "t0": 19.61,
+     "t1": 20.01
+    },
+    {
+     "teks": "mereka",
+     "t0": 20.29,
+     "t1": 20.49
+    },
+    {
+     "teks": "sendiri",
+     "t0": 20.53,
+     "t1": 20.73
+    },
+    {
+     "teks": "cuma",
+     "t0": 20.75,
+     "t1": 20.91
+    },
+    {
+     "teks": "ngerasa",
+     "t0": 20.93,
+     "t1": 21.21
+    },
+    {
+     "teks": "agak",
+     "t0": 21.43,
+     "t1": 21.61
+    },
+    {
+     "teks": "ngantuk.",
+     "t0": 21.65,
+     "t1": 22.11
+    },
+    {
+     "teks": "Ngerasa",
+     "t0": 22.37,
+     "t1": 22.61
+    },
+    {
+     "teks": "masih",
+     "t0": 22.65,
+     "t1": 22.81
+    },
+    {
+     "teks": "aman!",
+     "t0": 22.87,
+     "t1": 23.29
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  },
+  {
+   "id": 6,
+   "teks": "Pas tidur, otak ngerapihin ingatan hari itu dan nyiapin fokus buat besok. Kalau tidurnya dipotong, kerjaannya nggak selesai.",
+   "t0": 24.21,
+   "t1": 30.85,
+   "bicara": [
+    24.53,
+    30.55
+   ],
+   "kata": [
+    {
+     "teks": "Pas",
+     "t0": 24.53,
+     "t1": 24.67
+    },
+    {
+     "teks": "tidur,",
+     "t0": 24.71,
+     "t1": 25.19
+    },
+    {
+     "teks": "otak",
+     "t0": 25.37,
+     "t1": 25.63
+    },
+    {
+     "teks": "ngerapihin",
+     "t0": 25.65,
+     "t1": 25.99
+    },
+    {
+     "teks": "ingatan",
+     "t0": 26.03,
+     "t1": 26.27
+    },
+    {
+     "teks": "hari",
+     "t0": 26.29,
+     "t1": 26.43
+    },
+    {
+     "teks": "itu",
+     "t0": 26.51,
+     "t1": 26.73
+    },
+    {
+     "teks": "dan",
+     "t0": 26.77,
+     "t1": 26.89
+    },
+    {
+     "teks": "nyiapin",
+     "t0": 26.91,
+     "t1": 27.19
+    },
+    {
+     "teks": "fokus",
+     "t0": 27.25,
+     "t1": 27.49
+    },
+    {
+     "teks": "buat",
+     "t0": 27.53,
+     "t1": 27.69
+    },
+    {
+     "teks": "besok.",
+     "t0": 27.73,
+     "t1": 28.21
+    },
+    {
+     "teks": "Kalau",
+     "t0": 28.53,
+     "t1": 28.71
+    },
+    {
+     "teks": "tidurnya",
+     "t0": 28.73,
+     "t1": 29.01
+    },
+    {
+     "teks": "dipotong,",
+     "t0": 29.03,
+     "t1": 29.45
+    },
+    {
+     "teks": "kerjaannya",
+     "t0": 29.65,
+     "t1": 29.97
+    },
+    {
+     "teks": "nggak",
+     "t0": 29.99,
+     "t1": 30.11
+    },
+    {
+     "teks": "selesai.",
+     "t0": 30.13,
+     "t1": 30.55
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  },
+  {
+   "id": 7,
+   "teks": "Jadi yang bener: yang terbiasa itu cuma perasaanmu, bukan otakmu. Kamu cuma makin nggak sadar kalau lagi lemot!",
+   "t0": 31.1,
+   "t1": 37.91,
+   "bicara": [
+    31.4,
+    37.48
+   ],
+   "kata": [
+    {
+     "teks": "Jadi",
+     "t0": 31.4,
+     "t1": 31.74
+    },
+    {
+     "teks": "yang",
+     "t0": 31.78,
+     "t1": 31.9
+    },
+    {
+     "teks": "bener:",
+     "t0": 31.94,
+     "t1": 32.34
+    },
+    {
+     "teks": "yang",
+     "t0": 32.62,
+     "t1": 32.72
+    },
+    {
+     "teks": "terbiasa",
+     "t0": 32.74,
+     "t1": 33.16
+    },
+    {
+     "teks": "itu",
+     "t0": 33.2,
+     "t1": 33.32
+    },
+    {
+     "teks": "cuma",
+     "t0": 33.36,
+     "t1": 33.52
+    },
+    {
+     "teks": "perasaanmu,",
+     "t0": 33.58,
+     "t1": 34.32
+    },
+    {
+     "teks": "bukan",
+     "t0": 34.46,
+     "t1": 34.68
+    },
+    {
+     "teks": "otakmu.",
+     "t0": 34.719,
+     "t1": 35.22
+    },
+    {
+     "teks": "Kamu",
+     "t0": 35.56,
+     "t1": 35.74
+    },
+    {
+     "teks": "cuma",
+     "t0": 35.78,
+     "t1": 35.92
+    },
+    {
+     "teks": "makin",
+     "t0": 35.96,
+     "t1": 36.12
+    },
+    {
+     "teks": "nggak",
+     "t0": 36.14,
+     "t1": 36.3
+    },
+    {
+     "teks": "sadar",
+     "t0": 36.36,
+     "t1": 36.82
+    },
+    {
+     "teks": "kalau",
+     "t0": 36.86,
+     "t1": 36.98
+    },
+    {
+     "teks": "lagi",
+     "t0": 37.0,
+     "t1": 37.14
+    },
+    {
+     "teks": "lemot!",
+     "t0": 37.18,
+     "t1": 37.48
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  },
+  {
+   "id": 8,
+   "teks": "Kamu biasanya tidur jam berapa? Tulis di komen!",
+   "t0": 38.11,
+   "t1": 40.5,
+   "bicara": [
+    38.54,
+    40.46
+   ],
+   "kata": [
+    {
+     "teks": "Kamu",
+     "t0": 38.54,
+     "t1": 38.7
+    },
+    {
+     "teks": "biasanya",
+     "t0": 38.72,
+     "t1": 39.0
+    },
+    {
+     "teks": "tidur",
+     "t0": 39.04,
+     "t1": 39.22
+    },
+    {
+     "teks": "jam",
+     "t0": 39.26,
+     "t1": 39.34
+    },
+    {
+     "teks": "berapa?",
+     "t0": 39.36,
+     "t1": 39.58
+    },
+    {
+     "teks": "Tulis",
+     "t0": 39.96,
+     "t1": 40.16
+    },
+    {
+     "teks": "di",
+     "t0": 40.18,
+     "t1": 40.23
+    },
+    {
+     "teks": "komen!",
+     "t0": 40.26,
+     "t1": 40.46
+    }
+   ],
+   "audio": "whiteboard/vo/vo_begadang.wav"
+  }
+ ]
+}

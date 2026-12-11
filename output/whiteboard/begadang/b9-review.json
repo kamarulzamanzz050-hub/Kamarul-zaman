@@ -1,0 +1,610 @@
+{
+ "standard": "references/b9-live-sketch-acceptance.md",
+ "status": "ready_for_user_review",
+ "version": "v1 (third B9 film of the series, framework K2 myth vs fact; the user's own ElevenLabs voice-over used at natural speed; word timing from ElevenLabs speech-to-text; a short laugh between sentences 1 and 2 is kept whole by cutting at the quietest 20 ms point of that gap; 6 boards; pen 2.0x/1.6x; 'srulix tv' watermark; music Investigations from the series rotation. Fixed during review: board content trimmed until no object lagged its word by more than 0.5 s; stamp moved off the 'cukup' descender; stray arrow and moons removed from the graph; thumbs-up redrawn; boards 3-6 start 0.12 s before their first word so a new caption never appears over the previous board; renderer now re-encodes with a lower limiter ceiling when the AAC true peak exceeds -2 dBTP)",
+ "scope_seconds": [
+  0.0,
+  42.7
+ ],
+ "baseline_video": "/root/.claude/skills/directing-stickman-videos/assets/b9/approved-portrait-v30.mp4",
+ "output_video": "/home/user/Kamarul-zaman/output/whiteboard/begadang/b9_mitos_begadang.mp4",
+ "output_sha256": "4b7e58247094182dd99a41d39f8cc626d61c4b164a3b203e98da2f24c6fd6be7",
+ "format": {
+  "aspect_ratio": "9:16",
+  "output_size_pixels": [
+   1080,
+   1920
+  ],
+  "logical_canvas_size": [
+   360,
+   640
+  ],
+  "production_scope": "complete new film, new script (Indonesian), portrait only",
+  "approved_format_baseline": "portrait-v30 (sha256 7285205dda3ce9f894a70564941a092fd69068f879e1d64e23a27086467b3d50)"
+ },
+ "reference_anchors": [
+  "V30 portrait: pen about 8–9 px at 1080×1920; ours 7.65 px for drawings, 5.25 px for lettering",
+  "V30 caption: gray static single line, cap height about 39 px; ours 40.5 px cap height, #565656, 2.3 px pen",
+  "Ctrl+Z v2: drag UI = thin gray selection rectangle with 4 small square handles and a black-outline arrow cursor; reproduced in our drag"
+ ],
+ "preserved_assets_and_prior_checks": [
+  "Same engine, pen, caption font and watermark as the first two B9 films; their outputs are unchanged (the new laugh-aware cut and the true-peak guard were verified not to alter their sentence cuts; their files were not re-rendered)."
+ ],
+ "checks": [
+  {
+   "id": "drawing_process",
+   "verdict": "pass",
+   "findings": [
+    "One global pen per board; every object, letter, arrow and frame grows along its path with pen lifts and speed variation (246 strokes, peak simultaneous writing 1).",
+    "No blank frames at board starts: each cut happens on the frame where the first mark of the next board is visible.",
+    "No ink is removed inside a board except during the declared drag and typing reflow."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      0.3,
+      4.8
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "'tidur 4 jam' → '= cukup' → card frame → typed '+ terbiasa' → red '?', one after another",
+     "reason_for_verdict": "single writing front, readable rhythm"
+    },
+    {
+     "time_seconds": [
+      38.44,
+      42.7
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_09.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "clock → '?' → bubble → 'tidur jam ...?', then held complete to the end",
+     "reason_for_verdict": "late process keeps the same quality as the opening"
+    }
+   ]
+  },
+  {
+   "id": "narration_and_picture",
+   "verdict": "pass",
+   "findings": [
+    "Each object starts on its narration word (word timestamps of the user's voice-over from ElevenLabs speech-to-text; all 103 script words matched, 5 only by spelling: nggak/enggak), e.g. the MITOS stamp on 'Mitos!', the clipboard on 'penelitian', the falling line on 'makin hari', the red circle on 'sejelek', the scissors on 'dipotong', 'terbiasa' dragged to the heart on 'perasaanmu'.",
+    "Added pauses only before board changes (0.25–0.6 s, computed so the pen finishes and the board holds at least 0.33 s); 0.2 s between other sentences, plus the speaker's own pauses. Mean object lag behind its word 0.05 s; maximum 0.35 s ('aman kok!'); 0 of 33 objects lag more than 0.5 s.",
+    "Each board appears 0.02–0.09 s before the first caption of its sentence, so a new caption never sits over the previous board.",
+    "Judged from word timestamps and frames; the narration itself was not listened to."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      14.69,
+      18.87
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_04.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "'hari 14' on 'dua minggu', red circle on 'sejelek', 'nggak tidur' / '2 malam' on their words",
+     "reason_for_verdict": "picture follows the sentence"
+    },
+    {
+     "time_seconds": [
+      2.92,
+      3.42
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "'+ terbiasa' typed while 'asal udah terbiasa' is spoken",
+     "reason_for_verdict": "edit matches the spoken condition"
+    }
+   ]
+  },
+  {
+   "id": "composition_and_richness",
+   "verdict": "pass",
+   "findings": [
+    "Six boards, each a complete explanatory diagram, built inside the upper 75 % of the frame so the Shorts/TikTok bottom UI does not cover drawings.",
+    "Red is used only for emphasis (typed '+ terbiasa', '?', MITOS stamp, '14 hari', circle and label on the graph, the 'lemot' bar, cut line, 'nggak selesai', heart, ✗, 'lemot!').",
+    "Channel watermark 'srulix tv' top-left, constant on every frame (78 ink px in the measured box) and clear of drawings.",
+    "Icons checked at a larger size for misreading after the first render: the stamp overlapped the 'p' of 'cukup' (moved down), a red arrow on the graph read as a stray mark and two moons next to '≤ 6 jam' suggested the wrong group (both removed), and the thumbs-up read as a lollipop (redrawn as a fist with a raised thumb)."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      0.0,
+      42.7
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/papan_akhir_tiap_kanvas.png",
+     "comparison_version_and_time": "",
+     "observed_detail": "final frame of each of the 6 boards, 540×960 each, from the encoded MP4",
+     "reason_for_verdict": "readable relationships at phone size"
+    }
+   ]
+  },
+  {
+   "id": "character_and_pen_shape",
+   "verdict": "pass",
+   "findings": [
+    "The stick figure uses the same round head, simple face and single-line limbs as the earlier films; the thumbs-up hand is attached to the raised arm.",
+    "Fixed pen weight: drawing 7.65 px, lettering 5.25 px, caption 2.3 px gray single-line font (EMSTech, SIL OFL)."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      19.51,
+      24.43
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_05.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "p3 figure drawn head → face → body → raised arm → fist and thumb",
+     "reason_for_verdict": "contact is visible"
+    }
+   ]
+  },
+  {
+   "id": "contact_and_live_editing",
+   "verdict": "pass",
+   "findings": [
+    "One editor drag of a completed owner (p5.terbiasa, the word 'terbiasa'): approach, select, continuous move, land, release; writing paused throughout.",
+    "One live text edit: caret insert of red '+ terbiasa ' at the start of '= cukup', which is pushed right before each glyph appears.",
+    "Normal-speed perceptual timing of both edits was not checked."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      32.98,
+      35.13
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "cursor slides in, selection with 4 handles follows the word through intermediate positions, the word lands under the heart and stays",
+     "reason_for_verdict": "owner drag complete"
+    },
+    {
+     "time_seconds": [
+      2.62,
+      3.82
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "blue text box and caret; '= cukup' pushed right; no glyph overlap in any frame",
+     "reason_for_verdict": "edit readable"
+    }
+   ]
+  },
+  {
+   "id": "technical_and_preservation",
+   "verdict": "pass",
+   "findings": [
+    "H.264 1080×1920 30 fps, 1281 frames; AAC; duration 42.7 s; decodes without errors.",
+    "Loudness -14.3 LUFS integrated, true peak -2.8 dBTP, LRA 2.2 LU (ebur128 on this file). The first encode measured -1.6 dBTP (AAC overshoot on a voice plosive near 32.75 s), so the renderer lowered the limiter ceiling from 0.74 to 0.652 and re-encoded. Voice -22.2 dBFS, music 16.9 dB under the voice, -34.7 dBFS in pauses.",
+    "Music rights: Investigations (Kevin MacLeod, CC BY 4.0) cleared for the declared use with the credit in music-credits.md; SFX Kenney CC0.",
+    "End: the finished board 6 holds about 1.0 s with no fade.",
+    "Narration: the user's own voice-over (whiteboard/vo/vo_begadang.wav, 24 kHz mono, 38.20 s, made by the user in ElevenLabs and uploaded as vo_mitos_tidur_4_jam.wav; its spoken words match the script) used whole: cut only in the silent gaps between sentences (midpoint, or the quietest point where a non-speech sound such as the laugh at 4.42–4.68 s lies in the gap), no tempo change and no pause trimming inside sentences.",
+    "SFX: 20 events, measured on this render against voice+music in an 80 ms window: the stamp tick, plucks, select and drop are audible over the bed or close to it; 9 of the 11 quiet typing clicks under 'asal udah terbiasa' (2.92–3.47 s) are masked by speech (restrained texture, left as is).",
+    "Watermark constant in all 1281 frames (78 ink px each) and clear of drawings."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      41.7,
+      42.7
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_09.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "last second of ink constant",
+     "reason_for_verdict": "end hold stable"
+    }
+   ]
+  }
+ ],
+ "semantic_beats": [
+  {
+   "speech_interval_seconds": [
+    0.35,
+    4.31
+   ],
+   "spoken_text": "Katanya, tidur empat jam itu cukup, asal udah terbiasa. Bener nggak?",
+   "explanatory_goal": "Hook: the common claim that 4 hours of sleep is enough once you are used to it. Is it true?",
+   "first_action_or_contact": "'tidur 4 jam' lettering at 0.3 s",
+   "native_composition_and_reading_order": "p1: card 'tidur 4 jam' / '= cukup'; then '+ terbiasa ' typed in red before '= cukup' (live insert with reflow); red '?' top right",
+   "new_content_and_relationships": [
+    "p1: card 'tidur 4 jam' / '= cukup'; then '+ terbiasa ' typed in red before '= cukup' (live insert with reflow); red '?' top right"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "p1_mitos",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    5.49,
+    9.05
+   ],
+   "spoken_text": "Mitos! Ada penelitian yang ngetes ini selama dua minggu penuh.",
+   "explanatory_goal": "Answer: myth. A study tested this for two full weeks.",
+   "first_action_or_contact": "Red stamp box on 'Mitos!'",
+   "native_composition_and_reading_order": "p1 (continued): red stamp 'MITOS!' under the card; clipboard with three ticked lines (the study); calendar with red '14 hari'",
+   "new_content_and_relationships": [
+    "p1 (continued): red stamp 'MITOS!' under the card; clipboard with three ticked lines (the study); calendar with red '14 hari'"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "0.3 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the board holds 0.33 s or more before the cut",
+   "canvas": "p1_mitos",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_02.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    9.77,
+    13.93
+   ],
+   "spoken_text": "Yang tidur enam jam atau kurang tiap malam, makin hari hasil tes fokusnya makin turun.",
+   "explanatory_goal": "People sleeping 6 hours or less per night scored lower on attention tests day after day.",
+   "first_action_or_contact": "Graph axes at the cut 9.6 s",
+   "native_composition_and_reading_order": "p2: axes 'fokus' (up) and days (right); '≤ 6 jam' title; a 14-day line that keeps dropping, drawn while 'makin hari ... makin turun' is spoken",
+   "new_content_and_relationships": [
+    "p2: axes 'fokus' (up) and days (right); '≤ 6 jam' title; a 14-day line that keeps dropping, drawn while 'makin hari ... makin turun' is spoken"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "p2_grafik",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_03.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    14.69,
+    18.87
+   ],
+   "spoken_text": "Setelah dua minggu, hasilnya bisa sejelek orang yang nggak tidur sampai dua malam!",
+   "explanatory_goal": "After two weeks their results were as bad as people who had not slept for two nights.",
+   "first_action_or_contact": "Tick 'hari 14' on 'dua minggu'",
+   "native_composition_and_reading_order": "p2 (continued): tick and 'hari 14' at the end of the axis; red circle around the last point on 'sejelek'; red arrow from the red label 'nggak tidur / 2 malam' to the circle",
+   "new_content_and_relationships": [
+    "p2 (continued): tick and 'hari 14' at the end of the axis; red circle around the last point on 'sejelek'; red arrow from the red label 'nggak tidur / 2 malam' to the circle"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "p2_grafik",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_04.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    19.61,
+    23.29
+   ],
+   "spoken_text": "Anehnya, mereka sendiri cuma ngerasa agak ngantuk. Ngerasa masih aman!",
+   "explanatory_goal": "Strangely, they only felt slightly sleepy and believed they were fine.",
+   "first_action_or_contact": "Figure head at the cut 19.51 s",
+   "native_composition_and_reading_order": "p3: smiling stick figure with a thumbs-up; bar chart: short black bar 'ngantuk' (what they felt) next to a tall red bar 'lemot' (the measured decline); 'aman kok!' with a speech line to the figure",
+   "new_content_and_relationships": [
+    "p3: smiling stick figure with a thumbs-up; bar chart: short black bar 'ngantuk' (what they felt) next to a tall red bar 'lemot' (the measured decline); 'aman kok!' with a speech line to the figure"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "0.6 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the board holds 0.33 s or more before the cut",
+   "canvas": "p3_aman",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_05.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    24.53,
+    30.55
+   ],
+   "spoken_text": "Pas tidur, otak ngerapihin ingatan hari itu dan nyiapin fokus buat besok. Kalau tidurnya dipotong, kerjaannya nggak selesai.",
+   "explanatory_goal": "During sleep the brain files the day's memories and recharges attention; cut sleep short and the work is unfinished.",
+   "first_action_or_contact": "Pillow at the cut 24.43 s",
+   "native_composition_and_reading_order": "p4: brain lying on a pillow; two neat folders 'ingatan'; full battery 'fokus'; below, a bar 'tidur' cut by a red line with scissors; red 'nggak selesai'",
+   "new_content_and_relationships": [
+    "p4: brain lying on a pillow; two neat folders 'ingatan'; full battery 'fokus'; below, a bar 'tidur' cut by a red line with scissors; red 'nggak selesai'"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "0.25 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the board holds 0.33 s or more before the cut",
+   "canvas": "p4_kerja_otak",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_06.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    31.4,
+    37.48
+   ],
+   "spoken_text": "Jadi yang bener: yang terbiasa itu cuma perasaanmu, bukan otakmu. Kamu cuma makin nggak sadar kalau lagi lemot!",
+   "explanatory_goal": "The truth: only your feeling gets used to it, not your brain. You just stop noticing that you are slow.",
+   "first_action_or_contact": "Brain at the cut 31.3 s",
+   "native_composition_and_reading_order": "p5: brain (left) and red heart (right); 'terbiasa' written under the brain, then dragged under the heart (editor drag) on 'perasaanmu'; red ✗ under the brain on 'bukan otakmu'; snail with 'nggak sadar' above and red 'lemot!' below",
+   "new_content_and_relationships": [
+    "p5: brain (left) and red heart (right); 'terbiasa' written under the brain, then dragged under the heart (editor drag) on 'perasaanmu'; red ✗ under the brain on 'bukan otakmu'; snail with 'nggak sadar' above and red 'lemot!' below"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "p5_terbiasa",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_08.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    38.54,
+    40.46
+   ],
+   "spoken_text": "Kamu biasanya tidur jam berapa? Tulis di komen!",
+   "explanatory_goal": "Question to the viewer: what time do you usually sleep? Answer in the comments.",
+   "first_action_or_contact": "Wall clock at the cut 38.44 s",
+   "native_composition_and_reading_order": "p6: wall clock with a red '?'; comment bubble 'tidur jam ...?'",
+   "new_content_and_relationships": [
+    "p6: wall clock with a red '?'; comment bubble 'tidur jam ...?'"
+   ],
+   "retained_content": [
+    "earlier objects of the same board stay; nothing is erased within a board"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "p6_komen",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_09.jpg"
+   ]
+  }
+ ],
+ "declared_semantic_edits": [
+  {
+   "interval_seconds": [
+    33.48,
+    34.629999999999995
+   ],
+   "current_canvas_object_ids": [
+    "p5.terbiasa"
+   ],
+   "kind": "editor_drag",
+   "semantic_reason": "yang terbiasa itu perasaanmu, bukan otakmu: label pindah dari otak ke hati",
+   "expected_change": "the word 'terbiasa' moves from under the brain to under the heart",
+   "continuous_frame_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_08.jpg"
+   ]
+  },
+  {
+   "interval_seconds": [
+    2.92,
+    3.42
+   ],
+   "current_canvas_object_ids": [
+    "p1.terbiasa",
+    "p1.cukup"
+   ],
+   "kind": "text_insert_with_reflow",
+   "semantic_reason": "the claim adds a condition: 4 hours is enough 'asal udah terbiasa' ('tidur 4 jam = cukup' → 'tidur 4 jam + terbiasa = cukup')",
+   "expected_change": "red '+ terbiasa ' inserted, '= cukup' pushed right",
+   "continuous_frame_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg"
+   ]
+  }
+ ],
+ "format_layout_review": {
+  "verdict": "pass",
+  "native_composition_method": "Authored directly in a 360×640 logical portrait canvas (×3 to 1080×1920); no landscape reflow.",
+  "reading_order_and_relationships": [
+   "Each board reads top to bottom, left to right inside a row; arrows point from label to evidence; the graph reads from the axis labels to the falling line to the circled end point."
+  ],
+  "pen_shape_and_visual_width": [
+   "Drawing 7.65 px, lettering 5.25 px at 1080 px width, close to V30's 8–9 px."
+  ],
+  "caption_semantics_timing_and_safe_area": [
+   "33 cues, every spoken word covered, split by meaning, timed to word timestamps.",
+   "Caption baseline at y=1458 px, higher than V30's anchor, chosen to stay above the Shorts/TikTok/Reels bottom UI."
+  ],
+  "arrows_contacts_and_live_edit_coordinates": [
+   "Drag source [156.1, 639.4, 439.9, 690.1] px → destination [648.1, 639.4, 931.9, 690.1] px; destination directly under the heart, clear of the snail block."
+  ],
+  "watermark": [
+   "static channel mark top-left, not part of the single-pen canvas, constant on every frame, clear of drawings and captions"
+  ],
+  "ending_accumulation_and_support": [
+   "Board 6 builds the viewer question (clock, '?', comment bubble) and holds complete for about 1.0 s."
+  ],
+  "evidence": [
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/papan_akhir_tiap_kanvas.png",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg"
+  ]
+ },
+ "cross_format_review": {
+  "applicable": false,
+  "delivered_format_review_paths": [],
+  "verdict": "not_checked",
+  "semantic_beat_comparisons": [],
+  "audio_preservation_evidence": [],
+  "caption_wording_and_alignment_evidence": [],
+  "unresolved_differences": []
+ },
+ "continuous_review": {
+  "method": "all-frame contact sheets of the encoded MP4 (every frame, 144 per sheet) plus a 6-board final-frame montage and numeric audio measurements; no normal-speed playback",
+  "covered_intervals_seconds": [
+   [
+    0.0,
+    42.7
+   ]
+  ],
+  "normal_speed_playback_observed": false,
+  "all_frame_sequences_if_playback_unavailable": [
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_02.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_03.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_04.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_05.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_06.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_08.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_09.jpg"
+  ],
+  "risk_intervals_and_contact_frames": [
+   [
+    32.98,
+    35.13
+   ],
+   [
+    2.62,
+    3.82
+   ],
+   [
+    4.3,
+    5.6
+   ]
+  ],
+  "encoded_boundary_and_end_checks": [
+   "cuts at 9.6, 19.51, 24.43, 31.3, 38.44 go straight from the finished board to the first new mark, no crossfade",
+   "0 blank content frames; last second constant"
+  ]
+ },
+ "issues": [],
+ "unresolved_limitations": [
+  "Normal-speed playback was not observed; the picture was reviewed frame by frame (all 9 all-frame sheets of this render were viewed).",
+  "The final mix and the user's voice-over were not listened to; audio was checked by measurement only (levels, loudness, true peak, SFX levels, transcript match).",
+  "Commercial-use rights of the voice-over follow the user's own ElevenLabs plan and the voice they chose; not verified here.",
+  "The study claim follows the abstract of Van Dongen et al. 2003 (Sleep 26(2):117-126): 6 h or less per night for 14 days gave cognitive deficits comparable to up to 2 nights of total sleep deprivation, while subjects rated themselves only slightly sleepy. The per-group mapping (6 h vs 4 h) was not checked against the full paper; the script uses the abstract's wording.",
+  "User acceptance not yet requested."
+ ],
+ "user_acceptance": {
+  "status": "not_requested",
+  "quote": "",
+  "scope": ""
+ },
+ "style": "B9 · 白板图解风 · Whiteboard Animation",
+ "single_pen_review": {
+  "verdict": "pass",
+  "schedule_source": "/home/user/Kamarul-zaman/output/whiteboard/begadang/strokes.json",
+  "schedule_report": "/home/user/Kamarul-zaman/output/whiteboard/begadang/stroke-schedule-review.json",
+  "peak_simultaneous_writing": 1,
+  "overlap_intervals_seconds": [],
+  "actual_encoded_tip_and_rhythm_findings": [
+   "One visible writing front in every frame of the encoded video; pen lifts and speed changes visible.",
+   "No writing during the drag or before the typed edit finishes."
+  ],
+  "early_late_continuous_evidence": [
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_01.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_09.jpg"
+  ]
+ },
+ "editor_drag_review": {
+  "production_scope": "complete new film",
+  "verdict": "pass",
+  "operations": [
+   {
+    "owner_id": "p5.terbiasa",
+    "semantic_reason": "yang terbiasa itu perasaanmu, bukan otakmu: label pindah dari otak ke hati",
+    "select_interval_seconds": [
+     33.48,
+     33.63
+    ],
+    "motion_interval_seconds": [
+     33.81,
+     34.31
+    ],
+    "land_interval_seconds": [
+     34.31,
+     34.63
+    ],
+    "release_interval_seconds": [
+     34.63,
+     34.93
+    ],
+    "source_bounds_px": [
+     156.1,
+     639.4,
+     439.9,
+     690.1
+    ],
+    "intermediate_bounds_px": [
+     402.1,
+     639.4,
+     685.9,
+     690.1
+    ],
+    "destination_bounds_px": [
+     648.1,
+     639.4,
+     931.9,
+     690.1
+    ],
+    "cursor_and_selection_follow_owner": "pass",
+    "writing_paused_through_operation": "pass",
+    "landed_result_retained": "pass",
+    "reference_version_and_interval": "Ctrl+Z v2 landscape, operation near 17 s (by function)",
+    "continuous_evidence_including_half_second_context": [
+     "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_07.jpg",
+     "/home/user/Kamarul-zaman/output/whiteboard/begadang/review/semua_frame/papan_08.jpg"
+    ],
+    "normal_speed_perceptual_timing": "not_checked",
+    "verdict": "pass"
+   }
+  ],
+  "normal_speed_perceptual_timing": "not_checked",
+  "unresolved_findings": [
+   "perceptual speed of the drag at normal playback not checked"
+  ]
+ },
+ "music_rights_review": {
+  "verdict": "pass",
+  "production_scope": "complete new film",
+  "music_provenance_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/music-provenance.json",
+  "music_credits_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/music-credits.md",
+  "tracks_actually_used": [
+   {
+    "title": "Investigations",
+    "creator": "Kevin MacLeod",
+    "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+    "used_seconds": [
+     0.0,
+     42.7
+    ]
+   }
+  ],
+  "declared_use_and_distribution": {
+   "platforms": [
+    "YouTube Shorts",
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "commercial": "unknown, covered by CC BY 4.0",
+   "edits": "trim, fades, ducking, sync"
+  },
+  "required_attribution_delivery": [
+   "music-credits.md ready-to-paste text",
+   "written notice in the delivery message"
+  ],
+  "preserved_audio_evidence": [],
+  "unresolved_rights": [],
+  "music_delivery_mode": "automatic_default_track_with_written_notice",
+  "default_track": "Tiptoes — Myuu (Nicolas Gasparini)",
+  "explicit_user_override": "The user asked for a song rotation for the series (\"siapin kerangka alternatif sama rotasi lagunya\"); whiteboard/musik.json assigns Investigations to framework K2 (myth vs fact), and the user then asked for this K2 script.",
+  "default_track_audible_review": {
+   "verdict": "not_checked",
+   "output_file": "/home/user/Kamarul-zaman/output/whiteboard/begadang/b9_mitos_begadang.mp4",
+   "listening_evidence": "not listened; music measured 16.9 dB under the voice and -34.7 dBFS in pauses"
+  },
+  "delivery_classification": "final_delivery_pending_user_review",
+  "publication_permission_status": "allowed under CC BY 4.0 with the credit; not published by Claude",
+  "written_notice_path": "/home/user/Kamarul-zaman/output/whiteboard/begadang/music-credits.md",
+  "delivery_notice_evidence": "notice included in the delivery message to the user"
+ }
+}

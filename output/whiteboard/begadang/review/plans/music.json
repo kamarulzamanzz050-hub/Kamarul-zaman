@@ -1,0 +1,24 @@
+{
+ "component": "music",
+ "style": "B9",
+ "ratio": "9:16",
+ "output_sha256": "4b7e58247094182dd99a41d39f8cc626d61c4b164a3b203e98da2f24c6fd6be7",
+ "items": [
+  {
+   "id": "music-001",
+   "start": 0.0,
+   "end": 42.7,
+   "purpose": "humorous, mysterious bed for the myth-vs-fact framework (series rotation, whiteboard/musik.json), ducked under narration",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/music/bgm-investigations.mp3",
+    "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/licenses/CC-BY-4.0.txt",
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video incl. possible monetization, CC BY 4.0 with credit in music-credits.md"
+  }
+ ]
+}

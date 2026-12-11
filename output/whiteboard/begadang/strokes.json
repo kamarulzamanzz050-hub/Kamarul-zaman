@@ -1,0 +1,2461 @@
+{
+ "strokes": [
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:001",
+   "gid": "p1.tidur",
+   "start": 0.3,
+   "end": 0.37,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:002",
+   "gid": "p1.tidur",
+   "start": 0.3881,
+   "end": 0.4581,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:003",
+   "gid": "p1.tidur",
+   "start": 0.4775,
+   "end": 0.5475,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:004",
+   "gid": "p1.tidur",
+   "start": 0.5728,
+   "end": 0.6448,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:005",
+   "gid": "p1.tidur",
+   "start": 0.6634,
+   "end": 0.7334,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:006",
+   "gid": "p1.tidur",
+   "start": 0.7536,
+   "end": 0.8236,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:007",
+   "gid": "p1.tidur",
+   "start": 0.8457,
+   "end": 0.9157,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:008",
+   "gid": "p1.tidur",
+   "start": 0.9399,
+   "end": 1.0099,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:009",
+   "gid": "p1.tidur",
+   "start": 1.0243,
+   "end": 1.0943,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:010",
+   "gid": "p1.tidur",
+   "start": 1.1218,
+   "end": 1.1918,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:011",
+   "gid": "p1.tidur",
+   "start": 1.216,
+   "end": 1.3122,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:012",
+   "gid": "p1.kartu",
+   "start": 1.4527,
+   "end": 1.8127,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:013",
+   "gid": "p1.cukup",
+   "start": 1.988,
+   "end": 2.058,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:014",
+   "gid": "p1.cukup",
+   "start": 2.0734,
+   "end": 2.1434,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:015",
+   "gid": "p1.cukup",
+   "start": 2.1731,
+   "end": 2.2431,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:016",
+   "gid": "p1.cukup",
+   "start": 2.2647,
+   "end": 2.3347,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:017",
+   "gid": "p1.cukup",
+   "start": 2.3568,
+   "end": 2.4268,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:018",
+   "gid": "p1.cukup",
+   "start": 2.4456,
+   "end": 2.5156,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:019",
+   "gid": "p1.cukup",
+   "start": 2.5346,
+   "end": 2.6214,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:020",
+   "gid": "p1.tanya",
+   "start": 3.85,
+   "end": 3.9218,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:021",
+   "gid": "p1.tanya",
+   "start": 3.9388,
+   "end": 4.0088,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:022",
+   "gid": "p1.cap",
+   "start": 5.3647,
+   "end": 5.5056,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:023",
+   "gid": "p1.cap",
+   "start": 5.5878,
+   "end": 5.6578,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:024",
+   "gid": "p1.cap",
+   "start": 5.6774,
+   "end": 5.7474,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:025",
+   "gid": "p1.cap",
+   "start": 5.7733,
+   "end": 5.8433,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:026",
+   "gid": "p1.cap",
+   "start": 5.8626,
+   "end": 5.9326,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:027",
+   "gid": "p1.cap",
+   "start": 5.9545,
+   "end": 6.027,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:028",
+   "gid": "p1.cap",
+   "start": 6.0514,
+   "end": 6.1214,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:029",
+   "gid": "p1.cap",
+   "start": 6.146,
+   "end": 6.216,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:030",
+   "gid": "p1.cap",
+   "start": 6.2298,
+   "end": 6.2998,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:031",
+   "gid": "p1.klip",
+   "start": 6.9723,
+   "end": 7.1567,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:032",
+   "gid": "p1.klip",
+   "start": 7.1843,
+   "end": 7.2343,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:033",
+   "gid": "p1.klip",
+   "start": 7.2757,
+   "end": 7.3257,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:034",
+   "gid": "p1.klip",
+   "start": 7.3505,
+   "end": 7.4005,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:035",
+   "gid": "p1.klip",
+   "start": 7.4491,
+   "end": 7.4991,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:036",
+   "gid": "p1.klip",
+   "start": 7.5271,
+   "end": 7.5771,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:037",
+   "gid": "p1.klip",
+   "start": 7.6249,
+   "end": 7.6749,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:038",
+   "gid": "p1.klip",
+   "start": 7.7054,
+   "end": 7.7554,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:039",
+   "gid": "p1.kalender",
+   "start": 8.1466,
+   "end": 8.3087,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:040",
+   "gid": "p1.kalender",
+   "start": 8.34,
+   "end": 8.3912,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:041",
+   "gid": "p1.kalender",
+   "start": 8.4378,
+   "end": 8.4878,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:042",
+   "gid": "p1.kalender",
+   "start": 8.529,
+   "end": 8.579,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:043",
+   "gid": "p1.l_kal",
+   "start": 8.675,
+   "end": 8.745,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:044",
+   "gid": "p1.l_kal",
+   "start": 8.7648,
+   "end": 8.8348,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:045",
+   "gid": "p1.l_kal",
+   "start": 8.8536,
+   "end": 8.9236,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:046",
+   "gid": "p1.l_kal",
+   "start": 8.9424,
+   "end": 9.0124,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:047",
+   "gid": "p1.l_kal",
+   "start": 9.0312,
+   "end": 9.1012,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:048",
+   "gid": "p1.l_kal",
+   "start": 9.1164,
+   "end": 9.1864,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p1_mitos",
+   "id": "p1_mitos:049",
+   "gid": "p1.l_kal",
+   "start": 9.2021,
+   "end": 9.2721,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:001",
+   "gid": "p2.sumbu",
+   "start": 9.58,
+   "end": 9.7053,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:002",
+   "gid": "p2.sumbu",
+   "start": 9.7313,
+   "end": 9.8013,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:003",
+   "gid": "p2.sumbu",
+   "start": 9.8857,
+   "end": 9.9893,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:004",
+   "gid": "p2.sumbu",
+   "start": 10.0196,
+   "end": 10.0896,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:005",
+   "gid": "p2.judul",
+   "start": 10.2414,
+   "end": 10.2914,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:006",
+   "gid": "p2.judul",
+   "start": 10.3235,
+   "end": 10.3735,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:007",
+   "gid": "p2.judul",
+   "start": 10.4544,
+   "end": 10.5244,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:008",
+   "gid": "p2.judul",
+   "start": 10.5482,
+   "end": 10.6182,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:009",
+   "gid": "p2.judul",
+   "start": 10.6363,
+   "end": 10.7063,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:010",
+   "gid": "p2.judul",
+   "start": 10.7323,
+   "end": 10.8023,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:011",
+   "gid": "p2.judul",
+   "start": 10.8204,
+   "end": 10.8964,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:012",
+   "gid": "p2.fokus",
+   "start": 11.0052,
+   "end": 11.0752,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:013",
+   "gid": "p2.fokus",
+   "start": 11.0919,
+   "end": 11.1619,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:014",
+   "gid": "p2.fokus",
+   "start": 11.1799,
+   "end": 11.2499,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:015",
+   "gid": "p2.fokus",
+   "start": 11.2717,
+   "end": 11.3417,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:016",
+   "gid": "p2.fokus",
+   "start": 11.3603,
+   "end": 11.4303,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:017",
+   "gid": "p2.garis",
+   "start": 11.8493,
+   "end": 12.5544,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:018",
+   "gid": "p2.h14",
+   "start": 14.8874,
+   "end": 14.9574,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:019",
+   "gid": "p2.h14",
+   "start": 15.0454,
+   "end": 15.1154,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:020",
+   "gid": "p2.h14",
+   "start": 15.1352,
+   "end": 15.2052,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:021",
+   "gid": "p2.h14",
+   "start": 15.2231,
+   "end": 15.2931,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:022",
+   "gid": "p2.h14",
+   "start": 15.3106,
+   "end": 15.3806,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:023",
+   "gid": "p2.h14",
+   "start": 15.3949,
+   "end": 15.4649,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:024",
+   "gid": "p2.h14",
+   "start": 15.4904,
+   "end": 15.5604,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:025",
+   "gid": "p2.h14",
+   "start": 15.5781,
+   "end": 15.6481,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:026",
+   "gid": "p2.lingkar",
+   "start": 16.351,
+   "end": 16.4536,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:027",
+   "gid": "p2.panah",
+   "start": 16.5669,
+   "end": 16.6508,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:028",
+   "gid": "p2.panah",
+   "start": 16.6799,
+   "end": 16.7499,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:029",
+   "gid": "p2.malam",
+   "start": 17.2529,
+   "end": 17.3229,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:030",
+   "gid": "p2.malam",
+   "start": 17.3426,
+   "end": 17.4126,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:031",
+   "gid": "p2.malam",
+   "start": 17.4331,
+   "end": 17.5031,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:032",
+   "gid": "p2.malam",
+   "start": 17.5233,
+   "end": 17.5933,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:033",
+   "gid": "p2.malam",
+   "start": 17.6176,
+   "end": 17.6876,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:034",
+   "gid": "p2.malam",
+   "start": 17.714,
+   "end": 17.784,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:035",
+   "gid": "p2.malam",
+   "start": 17.805,
+   "end": 17.875,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:036",
+   "gid": "p2.malam",
+   "start": 17.8942,
+   "end": 17.9642,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:037",
+   "gid": "p2.malam",
+   "start": 17.985,
+   "end": 18.055,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:038",
+   "gid": "p2.malam",
+   "start": 18.0769,
+   "end": 18.1469,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:039",
+   "gid": "p2.malam",
+   "start": 18.1643,
+   "end": 18.2343,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:040",
+   "gid": "p2.malam",
+   "start": 18.3257,
+   "end": 18.3957,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:041",
+   "gid": "p2.malam",
+   "start": 18.4182,
+   "end": 18.4905,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:042",
+   "gid": "p2.malam",
+   "start": 18.5148,
+   "end": 18.5848,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:043",
+   "gid": "p2.malam",
+   "start": 18.6072,
+   "end": 18.6772,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:044",
+   "gid": "p2.malam",
+   "start": 18.7013,
+   "end": 18.7713,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p2_grafik",
+   "id": "p2_grafik:045",
+   "gid": "p2.malam",
+   "start": 18.7942,
+   "end": 18.874,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:001",
+   "gid": "p3.orang",
+   "start": 19.49,
+   "end": 19.5921,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:002",
+   "gid": "p3.orang",
+   "start": 19.6201,
+   "end": 19.6901,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:003",
+   "gid": "p3.orang",
+   "start": 19.7216,
+   "end": 19.7916,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:004",
+   "gid": "p3.orang",
+   "start": 19.8119,
+   "end": 19.8819,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:005",
+   "gid": "p3.orang",
+   "start": 19.9677,
+   "end": 20.0377,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:006",
+   "gid": "p3.orang",
+   "start": 20.0625,
+   "end": 20.1325,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:007",
+   "gid": "p3.orang",
+   "start": 20.1683,
+   "end": 20.2383,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:008",
+   "gid": "p3.orang",
+   "start": 20.2894,
+   "end": 20.3594,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:009",
+   "gid": "p3.orang",
+   "start": 20.3918,
+   "end": 20.4618,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:010",
+   "gid": "p3.orang",
+   "start": 20.5524,
+   "end": 20.6107,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:011",
+   "gid": "p3.orang",
+   "start": 20.6353,
+   "end": 20.6853,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:012",
+   "gid": "p3.ngantuk",
+   "start": 20.9189,
+   "end": 21.014,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:013",
+   "gid": "p3.ngantuk",
+   "start": 21.0779,
+   "end": 21.1655,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:014",
+   "gid": "p3.l_ngantuk",
+   "start": 21.4264,
+   "end": 21.4964,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:015",
+   "gid": "p3.l_ngantuk",
+   "start": 21.5164,
+   "end": 21.5864,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:016",
+   "gid": "p3.l_ngantuk",
+   "start": 21.6124,
+   "end": 21.6824,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:017",
+   "gid": "p3.l_ngantuk",
+   "start": 21.7002,
+   "end": 21.7702,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:018",
+   "gid": "p3.l_ngantuk",
+   "start": 21.788,
+   "end": 21.858,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:019",
+   "gid": "p3.l_ngantuk",
+   "start": 21.8731,
+   "end": 21.9431,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:020",
+   "gid": "p3.l_ngantuk",
+   "start": 21.9647,
+   "end": 22.0347,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:021",
+   "gid": "p3.lemot",
+   "start": 22.1701,
+   "end": 22.4188,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:022",
+   "gid": "p3.l_lemot",
+   "start": 22.5311,
+   "end": 22.6011,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:023",
+   "gid": "p3.l_lemot",
+   "start": 22.6161,
+   "end": 22.6861,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:024",
+   "gid": "p3.l_lemot",
+   "start": 22.7078,
+   "end": 22.7778,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:025",
+   "gid": "p3.l_lemot",
+   "start": 22.801,
+   "end": 22.871,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:026",
+   "gid": "p3.l_lemot",
+   "start": 22.8948,
+   "end": 22.9648,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:027",
+   "gid": "p3.aman",
+   "start": 23.0705,
+   "end": 23.1405,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:028",
+   "gid": "p3.aman",
+   "start": 23.1622,
+   "end": 23.2322,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:029",
+   "gid": "p3.aman",
+   "start": 23.2563,
+   "end": 23.3263,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:030",
+   "gid": "p3.aman",
+   "start": 23.3498,
+   "end": 23.4198,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:031",
+   "gid": "p3.aman",
+   "start": 23.4453,
+   "end": 23.5153,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:032",
+   "gid": "p3.aman",
+   "start": 23.541,
+   "end": 23.611,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:033",
+   "gid": "p3.aman",
+   "start": 23.6291,
+   "end": 23.6991,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:034",
+   "gid": "p3.aman",
+   "start": 23.7214,
+   "end": 23.7914,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:035",
+   "gid": "p3.aman",
+   "start": 23.8108,
+   "end": 23.8808,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p3_aman",
+   "id": "p3_aman:036",
+   "gid": "p3.aman",
+   "start": 23.9921,
+   "end": 24.0621,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:001",
+   "gid": "p4.bantal",
+   "start": 24.41,
+   "end": 24.5841,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:002",
+   "gid": "p4.otak",
+   "start": 25.2983,
+   "end": 25.4184,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:003",
+   "gid": "p4.otak",
+   "start": 25.4538,
+   "end": 25.5238,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:004",
+   "gid": "p4.otak",
+   "start": 25.5616,
+   "end": 25.6316,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:005",
+   "gid": "p4.otak",
+   "start": 25.6613,
+   "end": 25.7313,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:006",
+   "gid": "p4.otak",
+   "start": 25.7674,
+   "end": 25.8374,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:007",
+   "gid": "p4.map",
+   "start": 25.9524,
+   "end": 26.0916,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:008",
+   "gid": "p4.map",
+   "start": 26.1246,
+   "end": 26.2444,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:009",
+   "gid": "p4.l_ingat",
+   "start": 26.3294,
+   "end": 26.3994,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:010",
+   "gid": "p4.l_ingat",
+   "start": 26.4193,
+   "end": 26.4893,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:011",
+   "gid": "p4.l_ingat",
+   "start": 26.5087,
+   "end": 26.5787,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:012",
+   "gid": "p4.l_ingat",
+   "start": 26.6012,
+   "end": 26.6712,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:013",
+   "gid": "p4.l_ingat",
+   "start": 26.6915,
+   "end": 26.7615,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:014",
+   "gid": "p4.l_ingat",
+   "start": 26.7792,
+   "end": 26.8492,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:015",
+   "gid": "p4.l_ingat",
+   "start": 26.8698,
+   "end": 26.9398,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:016",
+   "gid": "p4.l_ingat",
+   "start": 26.961,
+   "end": 27.031,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:017",
+   "gid": "p4.baterai",
+   "start": 27.1235,
+   "end": 27.2263,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:018",
+   "gid": "p4.baterai",
+   "start": 27.2728,
+   "end": 27.3128,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:019",
+   "gid": "p4.baterai",
+   "start": 27.3601,
+   "end": 27.4001,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:020",
+   "gid": "p4.baterai",
+   "start": 27.4237,
+   "end": 27.4637,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:021",
+   "gid": "p4.baterai",
+   "start": 27.4897,
+   "end": 27.5297,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:022",
+   "gid": "p4.baterai",
+   "start": 27.5618,
+   "end": 27.6018,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:023",
+   "gid": "p4.l_fokus",
+   "start": 27.6915,
+   "end": 27.7615,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:024",
+   "gid": "p4.l_fokus",
+   "start": 27.7797,
+   "end": 27.8497,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:025",
+   "gid": "p4.l_fokus",
+   "start": 27.8716,
+   "end": 27.9416,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:026",
+   "gid": "p4.l_fokus",
+   "start": 27.9594,
+   "end": 28.0294,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:027",
+   "gid": "p4.l_fokus",
+   "start": 28.0523,
+   "end": 28.1223,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:028",
+   "gid": "p4.batang",
+   "start": 28.2681,
+   "end": 28.5186,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:029",
+   "gid": "p4.l_tidur",
+   "start": 28.6023,
+   "end": 28.6723,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:030",
+   "gid": "p4.l_tidur",
+   "start": 28.6942,
+   "end": 28.7642,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:031",
+   "gid": "p4.l_tidur",
+   "start": 28.7827,
+   "end": 28.8527,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:032",
+   "gid": "p4.l_tidur",
+   "start": 28.8738,
+   "end": 28.9438,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:033",
+   "gid": "p4.l_tidur",
+   "start": 28.9624,
+   "end": 29.0324,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:034",
+   "gid": "p4.l_tidur",
+   "start": 29.053,
+   "end": 29.123,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:035",
+   "gid": "p4.potong",
+   "start": 29.2307,
+   "end": 29.3007,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:036",
+   "gid": "p4.gunting",
+   "start": 29.3953,
+   "end": 29.4453,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:037",
+   "gid": "p4.gunting",
+   "start": 29.4755,
+   "end": 29.5255,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:038",
+   "gid": "p4.gunting",
+   "start": 29.5597,
+   "end": 29.6097,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:039",
+   "gid": "p4.gunting",
+   "start": 29.6432,
+   "end": 29.6932,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:040",
+   "gid": "p4.l_belum",
+   "start": 29.7959,
+   "end": 29.8659,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:041",
+   "gid": "p4.l_belum",
+   "start": 29.8879,
+   "end": 29.9579,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:042",
+   "gid": "p4.l_belum",
+   "start": 29.9846,
+   "end": 30.0546,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:043",
+   "gid": "p4.l_belum",
+   "start": 30.076,
+   "end": 30.146,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:044",
+   "gid": "p4.l_belum",
+   "start": 30.1677,
+   "end": 30.2377,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:045",
+   "gid": "p4.l_belum",
+   "start": 30.2608,
+   "end": 30.3308,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:046",
+   "gid": "p4.l_belum",
+   "start": 30.349,
+   "end": 30.419,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:047",
+   "gid": "p4.l_belum",
+   "start": 30.4427,
+   "end": 30.5127,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:048",
+   "gid": "p4.l_belum",
+   "start": 30.5317,
+   "end": 30.6017,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:049",
+   "gid": "p4.l_belum",
+   "start": 30.6234,
+   "end": 30.6934,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:050",
+   "gid": "p4.l_belum",
+   "start": 30.7144,
+   "end": 30.7844,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:051",
+   "gid": "p4.l_belum",
+   "start": 30.8083,
+   "end": 30.8783,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "id": "p4_kerja_otak:052",
+   "gid": "p4.l_belum",
+   "start": 30.8911,
+   "end": 30.9611,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:001",
+   "gid": "p5.otak",
+   "start": 31.28,
+   "end": 31.4172,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:002",
+   "gid": "p5.otak",
+   "start": 31.461,
+   "end": 31.531,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:003",
+   "gid": "p5.otak",
+   "start": 31.5706,
+   "end": 31.6406,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:004",
+   "gid": "p5.otak",
+   "start": 31.6746,
+   "end": 31.7446,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:005",
+   "gid": "p5.otak",
+   "start": 31.7733,
+   "end": 31.8433,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:006",
+   "gid": "p5.hati",
+   "start": 31.9697,
+   "end": 32.0706,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:007",
+   "gid": "p5.terbiasa",
+   "start": 32.5775,
+   "end": 32.6475,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:008",
+   "gid": "p5.terbiasa",
+   "start": 32.6677,
+   "end": 32.7377,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:009",
+   "gid": "p5.terbiasa",
+   "start": 32.7592,
+   "end": 32.8292,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:010",
+   "gid": "p5.terbiasa",
+   "start": 32.8461,
+   "end": 32.9161,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:011",
+   "gid": "p5.terbiasa",
+   "start": 32.9368,
+   "end": 33.0068,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:012",
+   "gid": "p5.terbiasa",
+   "start": 33.0213,
+   "end": 33.0913,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:013",
+   "gid": "p5.terbiasa",
+   "start": 33.1127,
+   "end": 33.1827,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:014",
+   "gid": "p5.terbiasa",
+   "start": 33.2017,
+   "end": 33.2717,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:015",
+   "gid": "p5.terbiasa",
+   "start": 33.2962,
+   "end": 33.3662,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:016",
+   "gid": "p5.bukan",
+   "start": 34.75,
+   "end": 34.82,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:017",
+   "gid": "p5.bukan",
+   "start": 34.8489,
+   "end": 34.9189,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:018",
+   "gid": "p5.siput",
+   "start": 35.5387,
+   "end": 35.6729,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:019",
+   "gid": "p5.siput",
+   "start": 35.7062,
+   "end": 35.8014,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:020",
+   "gid": "p5.siput",
+   "start": 35.8282,
+   "end": 35.8682,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:021",
+   "gid": "p5.siput",
+   "start": 35.8994,
+   "end": 35.9394,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:022",
+   "gid": "p5.siput",
+   "start": 35.9718,
+   "end": 36.0118,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:023",
+   "gid": "p5.siput",
+   "start": 36.0337,
+   "end": 36.0737,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:024",
+   "gid": "p5.sadar",
+   "start": 36.1815,
+   "end": 36.2515,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:025",
+   "gid": "p5.sadar",
+   "start": 36.2728,
+   "end": 36.3428,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:026",
+   "gid": "p5.sadar",
+   "start": 36.367,
+   "end": 36.437,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:027",
+   "gid": "p5.sadar",
+   "start": 36.4584,
+   "end": 36.5284,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:028",
+   "gid": "p5.sadar",
+   "start": 36.5513,
+   "end": 36.6213,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:029",
+   "gid": "p5.sadar",
+   "start": 36.6455,
+   "end": 36.7155,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:030",
+   "gid": "p5.sadar",
+   "start": 36.7349,
+   "end": 36.8049,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:031",
+   "gid": "p5.sadar",
+   "start": 36.826,
+   "end": 36.896,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:032",
+   "gid": "p5.sadar",
+   "start": 36.9183,
+   "end": 36.9883,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:033",
+   "gid": "p5.sadar",
+   "start": 37.0077,
+   "end": 37.0777,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:034",
+   "gid": "p5.lemot",
+   "start": 37.1805,
+   "end": 37.2505,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:035",
+   "gid": "p5.lemot",
+   "start": 37.2709,
+   "end": 37.3409,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:036",
+   "gid": "p5.lemot",
+   "start": 37.3602,
+   "end": 37.4302,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:037",
+   "gid": "p5.lemot",
+   "start": 37.4497,
+   "end": 37.5197,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:038",
+   "gid": "p5.lemot",
+   "start": 37.5406,
+   "end": 37.6106,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:039",
+   "gid": "p5.lemot",
+   "start": 37.6335,
+   "end": 37.7035,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p5_terbiasa",
+   "id": "p5_terbiasa:040",
+   "gid": "p5.lemot",
+   "start": 37.7211,
+   "end": 37.7911,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:001",
+   "gid": "p6.jam",
+   "start": 38.42,
+   "end": 38.5539,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:002",
+   "gid": "p6.jam",
+   "start": 38.5864,
+   "end": 38.6264,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:003",
+   "gid": "p6.jam",
+   "start": 38.6543,
+   "end": 38.6943,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:004",
+   "gid": "p6.jam",
+   "start": 38.7374,
+   "end": 38.7774,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:005",
+   "gid": "p6.jam",
+   "start": 38.8248,
+   "end": 38.8648,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:006",
+   "gid": "p6.jam",
+   "start": 38.9004,
+   "end": 38.9404,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:007",
+   "gid": "p6.tanya",
+   "start": 39.3144,
+   "end": 39.3886,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:008",
+   "gid": "p6.tanya",
+   "start": 39.4073,
+   "end": 39.4773,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:009",
+   "gid": "p6.balon",
+   "start": 39.9465,
+   "end": 40.2366,
+   "kind": "gambar"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:010",
+   "gid": "p6.isi",
+   "start": 40.3233,
+   "end": 40.3933,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:011",
+   "gid": "p6.isi",
+   "start": 40.4103,
+   "end": 40.4803,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:012",
+   "gid": "p6.isi",
+   "start": 40.4936,
+   "end": 40.5636,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:013",
+   "gid": "p6.isi",
+   "start": 40.5895,
+   "end": 40.6595,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:014",
+   "gid": "p6.isi",
+   "start": 40.6807,
+   "end": 40.7507,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:015",
+   "gid": "p6.isi",
+   "start": 40.7759,
+   "end": 40.8459,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:016",
+   "gid": "p6.isi",
+   "start": 40.8658,
+   "end": 40.9358,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:017",
+   "gid": "p6.isi",
+   "start": 40.9558,
+   "end": 41.0258,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:018",
+   "gid": "p6.isi",
+   "start": 41.0491,
+   "end": 41.1191,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:019",
+   "gid": "p6.isi",
+   "start": 41.1409,
+   "end": 41.2109,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:020",
+   "gid": "p6.isi",
+   "start": 41.2333,
+   "end": 41.3033,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:021",
+   "gid": "p6.isi",
+   "start": 41.3255,
+   "end": 41.3955,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:022",
+   "gid": "p6.isi",
+   "start": 41.4164,
+   "end": 41.4864,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:023",
+   "gid": "p6.isi",
+   "start": 41.5122,
+   "end": 41.5822,
+   "kind": "huruf"
+  },
+  {
+   "scene": "p6_komen",
+   "id": "p6_komen:024",
+   "gid": "p6.isi",
+   "start": 41.596,
+   "end": 41.666,
+   "kind": "huruf"
+  }
+ ],
+ "typed": [
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 2.9244,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.0771,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.1355,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.1804,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.2396,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.2839,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.3252,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.3735,
+   "kind": "typed_glyph"
+  },
+  {
+   "scene": "p1_mitos",
+   "gid": "p1.terbiasa",
+   "t": 3.4247,
+   "kind": "typed_glyph"
+  }
+ ],
+ "drags": [
+  {
+   "scene": "p5_terbiasa",
+   "owner": [
+    "p5.terbiasa"
+   ],
+   "approach": 33.48,
+   "select": 33.629999999999995,
+   "move": [
+    33.809999999999995,
+    34.309999999999995
+   ],
+   "release": 34.629999999999995,
+   "delta": [
+    164,
+    0
+   ],
+   "reason": "yang terbiasa itu perasaanmu, bukan otakmu: label pindah dari otak ke hati",
+   "source_bounds": [
+    52.04384008686358,
+    213.1490744666532,
+    146.6442299581986,
+    230.02552287463152
+   ],
+   "destination_bounds": [
+    216.04384008686358,
+    213.1490744666532,
+    310.6442299581986,
+    230.02552287463152
+   ]
+  }
+ ],
+ "canvases": [
+  {
+   "scene": "p1_mitos",
+   "start": 0.0,
+   "end": 9.6,
+   "objects": [
+    {
+     "gid": "p1.tidur",
+     "mulai": 0.3,
+     "selesai": 1.365,
+     "catatan": "anggapan: tidur 4 jam",
+     "jangkar": 0.3
+    },
+    {
+     "gid": "p1.kartu",
+     "mulai": 1.365,
+     "selesai": 1.873,
+     "catatan": "kartu anggapan",
+     "jangkar": null
+    },
+    {
+     "gid": "p1.cukup",
+     "mulai": 1.95,
+     "selesai": 2.674,
+     "catatan": "= cukup",
+     "jangkar": 1.95
+    },
+    {
+     "gid": "p1.tanya",
+     "mulai": 3.85,
+     "selesai": 4.071,
+     "catatan": "bener nggak?",
+     "jangkar": 3.85
+    },
+    {
+     "gid": "p1.cap",
+     "mulai": 5.29,
+     "selesai": 5.566,
+     "catatan": "cap MITOS di kartu",
+     "jangkar": 5.29
+    },
+    {
+     "gid": "p1.cap",
+     "mulai": 5.566,
+     "selesai": 6.352,
+     "catatan": "MITOS!",
+     "jangkar": null
+    },
+    {
+     "gid": "p1.klip",
+     "mulai": 6.89,
+     "selesai": 7.815,
+     "catatan": "papan klip: penelitian",
+     "jangkar": 6.89
+    },
+    {
+     "gid": "p1.kalender",
+     "mulai": 8.1,
+     "selesai": 8.639,
+     "catatan": "kalender",
+     "jangkar": 8.1
+    },
+    {
+     "gid": "p1.l_kal",
+     "mulai": 8.639,
+     "selesai": 9.324,
+     "catatan": "dua minggu = 14 hari",
+     "jangkar": null
+    }
+   ]
+  },
+  {
+   "scene": "p2_grafik",
+   "start": 9.6,
+   "end": 19.509999999999998,
+   "objects": [
+    {
+     "gid": "p2.sumbu",
+     "mulai": 9.58,
+     "selesai": 10.15,
+     "catatan": "sumbu grafik",
+     "jangkar": 9.58
+    },
+    {
+     "gid": "p2.judul",
+     "mulai": 10.15,
+     "selesai": 10.434,
+     "catatan": "tanda kurang-dari-sama-dengan",
+     "jangkar": 10.14
+    },
+    {
+     "gid": "p2.judul",
+     "mulai": 10.434,
+     "selesai": 10.948,
+     "catatan": "kelompok tidur 6 jam atau kurang",
+     "jangkar": null
+    },
+    {
+     "gid": "p2.fokus",
+     "mulai": 10.948,
+     "selesai": 11.482,
+     "catatan": "sumbu fokus",
+     "jangkar": null
+    },
+    {
+     "gid": "p2.garis",
+     "mulai": 11.8,
+     "selesai": 12.614,
+     "catatan": "fokus turun hari demi hari",
+     "jangkar": 11.8
+    },
+    {
+     "gid": "p2.h14",
+     "mulai": 14.86,
+     "selesai": 15.017,
+     "catatan": "tik hari 14",
+     "jangkar": 14.86
+    },
+    {
+     "gid": "p2.h14",
+     "mulai": 15.017,
+     "selesai": 15.7,
+     "catatan": "hari 14",
+     "jangkar": null
+    },
+    {
+     "gid": "p2.lingkar",
+     "mulai": 16.3,
+     "selesai": 16.514,
+     "catatan": "hasil di hari 14 dilingkari",
+     "jangkar": 16.3
+    },
+    {
+     "gid": "p2.panah",
+     "mulai": 16.514,
+     "selesai": 16.81,
+     "catatan": "sama dengan",
+     "jangkar": null
+    },
+    {
+     "gid": "p2.malam",
+     "mulai": 17.2,
+     "selesai": 18.286,
+     "catatan": "nggak tidur",
+     "jangkar": 17.2
+    },
+    {
+     "gid": "p2.malam",
+     "mulai": 18.286,
+     "selesai": 18.926,
+     "catatan": "2 malam",
+     "jangkar": 18.22
+    }
+   ]
+  },
+  {
+   "scene": "p3_aman",
+   "start": 19.509999999999998,
+   "end": 24.43,
+   "objects": [
+    {
+     "gid": "p3.orang",
+     "mulai": 19.49,
+     "selesai": 19.942,
+     "catatan": "orang yang kurang tidur",
+     "jangkar": 19.49
+    },
+    {
+     "gid": "p3.orang",
+     "mulai": 19.942,
+     "selesai": 20.522,
+     "catatan": "badan",
+     "jangkar": null
+    },
+    {
+     "gid": "p3.orang",
+     "mulai": 20.522,
+     "selesai": 20.745,
+     "catatan": "jempol: merasa aman",
+     "jangkar": null
+    },
+    {
+     "gid": "p3.ngantuk",
+     "mulai": 20.83,
+     "selesai": 21.226,
+     "catatan": "batang rasa ngantuk: pendek",
+     "jangkar": 20.83
+    },
+    {
+     "gid": "p3.l_ngantuk",
+     "mulai": 21.4,
+     "selesai": 22.087,
+     "catatan": "label ngantuk",
+     "jangkar": 21.4
+    },
+    {
+     "gid": "p3.lemot",
+     "mulai": 22.087,
+     "selesai": 22.479,
+     "catatan": "batang lemot (hasil tes): tinggi",
+     "jangkar": null
+    },
+    {
+     "gid": "p3.l_lemot",
+     "mulai": 22.479,
+     "selesai": 23.017,
+     "catatan": "label lemot",
+     "jangkar": null
+    },
+    {
+     "gid": "p3.aman",
+     "mulai": 23.017,
+     "selesai": 23.934,
+     "catatan": "ngerasa masih aman",
+     "jangkar": 22.67
+    },
+    {
+     "gid": "p3.aman",
+     "mulai": 23.934,
+     "selesai": 24.122,
+     "catatan": "garis bicara ke kepala",
+     "jangkar": null
+    }
+   ]
+  },
+  {
+   "scene": "p4_kerja_otak",
+   "start": 24.43,
+   "end": 31.3,
+   "objects": [
+    {
+     "gid": "p4.bantal",
+     "mulai": 24.41,
+     "selesai": 24.644,
+     "catatan": "bantal",
+     "jangkar": 24.41
+    },
+    {
+     "gid": "p4.otak",
+     "mulai": 25.27,
+     "selesai": 25.897,
+     "catatan": "otak tidur di bantal",
+     "jangkar": 25.27
+    },
+    {
+     "gid": "p4.map",
+     "mulai": 25.897,
+     "selesai": 26.304,
+     "catatan": "map ingatan tersusun rapi",
+     "jangkar": 25.88
+    },
+    {
+     "gid": "p4.l_ingat",
+     "mulai": 26.304,
+     "selesai": 27.083,
+     "catatan": "label ingatan",
+     "jangkar": null
+    },
+    {
+     "gid": "p4.baterai",
+     "mulai": 27.083,
+     "selesai": 27.662,
+     "catatan": "baterai fokus diisi penuh",
+     "jangkar": 27.05
+    },
+    {
+     "gid": "p4.l_fokus",
+     "mulai": 27.662,
+     "selesai": 28.174,
+     "catatan": "label fokus",
+     "jangkar": null
+    },
+    {
+     "gid": "p4.batang",
+     "mulai": 28.174,
+     "selesai": 28.579,
+     "catatan": "batang waktu tidur",
+     "jangkar": null
+    },
+    {
+     "gid": "p4.l_tidur",
+     "mulai": 28.579,
+     "selesai": 29.175,
+     "catatan": "label tidur",
+     "jangkar": 28.53
+    },
+    {
+     "gid": "p4.potong",
+     "mulai": 29.175,
+     "selesai": 29.361,
+     "catatan": "garis potong",
+     "jangkar": 28.93
+    },
+    {
+     "gid": "p4.gunting",
+     "mulai": 29.361,
+     "selesai": 29.753,
+     "catatan": "gunting memotong tidur",
+     "jangkar": null
+    },
+    {
+     "gid": "p4.l_belum",
+     "mulai": 29.753,
+     "selesai": 31.013,
+     "catatan": "kerjaannya nggak selesai",
+     "jangkar": 29.55
+    }
+   ]
+  },
+  {
+   "scene": "p5_terbiasa",
+   "start": 31.3,
+   "end": 38.440000000000005,
+   "objects": [
+    {
+     "gid": "p5.otak",
+     "mulai": 31.28,
+     "selesai": 31.903,
+     "catatan": "otak",
+     "jangkar": 31.28
+    },
+    {
+     "gid": "p5.hati",
+     "mulai": 31.903,
+     "selesai": 32.131,
+     "catatan": "hati = perasaan",
+     "jangkar": null
+    },
+    {
+     "gid": "p5.terbiasa",
+     "mulai": 32.52,
+     "selesai": 33.418,
+     "catatan": "label terbiasa (di bawah otak)",
+     "jangkar": 32.52
+    },
+    {
+     "gid": "p5.bukan",
+     "mulai": 34.75,
+     "selesai": 34.979,
+     "catatan": "otak tidak terbiasa",
+     "jangkar": 34.41
+    },
+    {
+     "gid": "p5.siput",
+     "mulai": 35.46,
+     "selesai": 36.134,
+     "catatan": "siput: lemot",
+     "jangkar": 35.46
+    },
+    {
+     "gid": "p5.sadar",
+     "mulai": 36.134,
+     "selesai": 37.13,
+     "catatan": "nggak sadar",
+     "jangkar": 35.99
+    },
+    {
+     "gid": "p5.lemot",
+     "mulai": 37.13,
+     "selesai": 37.843,
+     "catatan": "lagi lemot",
+     "jangkar": 37.03
+    }
+   ]
+  },
+  {
+   "scene": "p6_komen",
+   "start": 38.440000000000005,
+   "end": 42.7,
+   "objects": [
+    {
+     "gid": "p6.jam",
+     "mulai": 38.42,
+     "selesai": 39.0,
+     "catatan": "jam dinding",
+     "jangkar": 38.42
+    },
+    {
+     "gid": "p6.tanya",
+     "mulai": 39.26,
+     "selesai": 39.539,
+     "catatan": "jam berapa?",
+     "jangkar": 39.26
+    },
+    {
+     "gid": "p6.balon",
+     "mulai": 39.86,
+     "selesai": 40.297,
+     "catatan": "balon komentar",
+     "jangkar": 39.86
+    },
+    {
+     "gid": "p6.isi",
+     "mulai": 40.297,
+     "selesai": 41.719,
+     "catatan": "isi komentar",
+     "jangkar": null
+    }
+   ]
+  }
+ ]
+}

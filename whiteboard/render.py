@@ -145,15 +145,22 @@ def tulis_wav(path, x):
         w.writeframes((y * 32767).astype("<i2").tobytes())
 
 
-def loudnorm(src, dst, target=-14.0):
+def loudnorm(src, dst, target=-14.0, batas=0.74):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af",
                         f"loudnorm=I={target}:TP=-2.0:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
     af = (f"loudnorm=I={target}:TP=-2.0:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
-          f"linear=true:print_format=summary,alimiter=limit=0.74:attack=1:release=40:level=false")
+          f"linear=true:print_format=summary,alimiter=limit={batas:.4f}:attack=1:release=40:level=false")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ar", str(SR), str(dst)], check=True)
+
+
+def true_peak(path):
+    """True peak (dBTP) audio di file jadi (sesudah encode AAC), dari ebur128."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vn", "-af", "ebur128=peak=true",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(r[r.rindex("Peak:"):].split()[1])
 
 
 # ------------------------------------------------------------------ srt & ledger
@@ -232,13 +239,22 @@ def main():
     mix, log = campur(F, naskah, tl)
     a = int(t0 * SR)
     tulis_wav(BUILD / "mix.wav", mix[a:a + int((t1 - t0) * SR)])
-    loudnorm(BUILD / "mix.wav", BUILD / "mix_norm.wav")
     (OUT / "sfx.json").write_text(json.dumps(log, indent=1))
     out = OUT / f"{args.nama or proyek.nama_video(naskah)}.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video_tmp), "-i", str(BUILD / "mix_norm.wav"),
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{t1 - t0:.3f}", "-movflags", "+faststart",
-                    str(out)],
-                   check=True)
+    # AAC bisa melewati batas limiter (transien tajam, plosif VO): ukur true peak file jadi; kalau > -2 dBTP,
+    # turunkan batas limiter sebesar kelebihannya (+0.2 dB) lalu encode ulang (maks 3 kali)
+    batas = 0.74
+    for _ in range(4):
+        loudnorm(BUILD / "mix.wav", BUILD / "mix_norm.wav", batas=batas)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video_tmp), "-i", str(BUILD / "mix_norm.wav"),
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{t1 - t0:.3f}", "-movflags",
+                        "+faststart", str(out)],
+                       check=True)
+        tp = true_peak(out)
+        if tp <= -2.0:
+            break
+        batas *= 10 ** (-(tp + 2.0 + 0.2) / 20)
+        print(f"  true peak {tp:+.1f} dBTP > -2: batas limiter jadi {batas:.3f}, encode ulang", flush=True)
     kredit = lagu.tulis_kredit(naskah, OUT)
     print(out, f"{time.time() - mulai:.0f}s", f"(lagu: {L['judul']}; kredit di {kredit.name})")
 

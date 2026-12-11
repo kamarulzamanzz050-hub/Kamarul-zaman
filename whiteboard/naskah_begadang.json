@@ -55,7 +55,8 @@
     {
       "id": 2,
       "narasi": "[excited] Mitos! Ada penelitian yang ngetes ini selama dua minggu penuh.",
-      "gambar": "cap merah 'MITOS!' di kartu; papan klip penelitian + kalender '14 hari'"
+      "gambar": "cap merah 'MITOS!' di kartu; papan klip penelitian + kalender '14 hari'",
+      "jeda_sesudah": 0.3
     },
     {
       "id": 3,
@@ -70,12 +71,14 @@
     {
       "id": 5,
       "narasi": "[mischievously] Anehnya, mereka sendiri cuma ngerasa agak ngantuk. Ngerasa masih aman!",
-      "gambar": "stickman jempol 'aman kok'; dua batang: 'rasa ngantuk' pendek vs 'lemot' tinggi merah"
+      "gambar": "stickman jempol 'aman kok'; dua batang: 'rasa ngantuk' pendek vs 'lemot' tinggi merah",
+      "jeda_sesudah": 0.6
     },
     {
       "id": 6,
       "narasi": "[curious] Pas tidur, otak ngerapihin ingatan hari itu dan nyiapin fokus buat besok. [excited] Kalau tidurnya dipotong, kerjaannya nggak selesai.",
-      "gambar": "otak di bantal (zzz) merapikan map ingatan + baterai fokus diisi; gunting memotong batang 'tidur', baterai setengah"
+      "gambar": "otak di bantal (zzz) merapikan map ingatan + baterai fokus diisi; gunting memotong batang 'tidur', baterai setengah",
+      "jeda_sesudah": 0.25
     },
     {
       "id": 7,

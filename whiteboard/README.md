@@ -11,22 +11,23 @@ adegan, folder keluaran dan nama file MP4-nya:
 | --- | --- | --- | --- |
 | Kenapa susah berhenti scroll (42 s) | `naskah.json` | `adegan.py` (6 kanvas) | `output/whiteboard/b9_susah_berhenti_scroll.mp4` |
 | Kenapa kita suka nunda-nunda (55 s) | `naskah_nunda.json` | `adegan_nunda.py` (8 kanvas) | `output/whiteboard/nunda/b9_kenapa_suka_nunda.mp4` |
+| Mitos begadang: tidur 4 jam cukup? (43 s) | `naskah_begadang.json` | `adegan_begadang.py` (6 papan) | `output/whiteboard/begadang/b9_mitos_begadang.mp4` |
 
 ## File
 
 | File | Isi |
 | --- | --- |
-| `naskah.json`, `naskah_nunda.json` | Naskah per video: bagian (teks + tag emosi), narator, jeda, musik, plus `adegan`, `keluaran`, `nama_video` |
+| `naskah.json`, `naskah_nunda.json`, `naskah_begadang.json` | Naskah per video: bagian (teks + tag emosi), narator, jeda, musik, plus `adegan`, `keluaran`, `nama_video` |
 | `proyek.py` | Pilih naskah (`--naskah` atau env `B9_NASKAH`, default `naskah.json`) dan baca modul adegan + folder keluarannya |
 | `KERANGKA.md` | 5 kerangka naskah (K1–K5) + contoh naskah siap rekam + contoh urutan seri |
 | `musik.json`, `lagu.py` | Katalog 7 lagu rotasi (CC BY 4.0) + pemilih lagu dan penulis `music-credits.md` otomatis |
 | `seri.py` | Tabel seri (kerangka + lagu tiap video) dan saran kerangka/lagu buat video berikutnya |
 | `buat_narasi.py` | Narasi dari rekaman VO (`narator.file`) atau TTS ElevenLabs (cache `output/narasi/`), tulis `timeline.json` |
 | `vo/` | Voice-over buatan user + waktu per kata (speech-to-text) |
-| `adegan.py`, `adegan_nunda.py` | Kanvas tiap video; tiap objek mulai di kata narasinya (`Waktu.kata`) |
+| `adegan.py`, `adegan_nunda.py`, `adegan_begadang.py` | Kanvas tiap video; tiap objek mulai di kata narasinya (`Waktu.kata`) |
 | `pena.py` | Mesin goresan: jalur tumbuh, angkat pena, seret, ketik, caption |
 | `huruf.py` + `fonts/` | Font garis tunggal EMS (SIL OFL) |
-| `render.py` | Render video + campur audio + subtitle `.srt` + `strokes.json` |
+| `render.py` | Render video + campur audio + subtitle `.srt` + `strokes.json`; loudness -14 LUFS, true peak dijaga ≤ -2 dBTP |
 
 ## Cara pakai
 
@@ -53,20 +54,26 @@ Butuh `pycairo` (`pip install pycairo`) dan `ffmpeg`.
 
 ## Pakai voice-over sendiri (rekaman jadi)
 
-Narasi kedua video = VO buatan sendiri di ElevenLabs (`vo/vo_dopamin_scrolling.wav`,
-`vo/vo_menunda_tugas.wav`). Langkahnya kalau mau ganti atau nambah VO:
+Narasi semua video = VO buatan sendiri di ElevenLabs (`vo/vo_dopamin_scrolling.wav`,
+`vo/vo_menunda_tugas.wav`, `vo/vo_begadang.wav`). Langkahnya kalau mau ganti atau nambah VO:
 
 1. Taruh file WAV/MP3 di `whiteboard/vo/`. Isi kata-katanya harus sama dengan teks `bagian` di
    file naskahnya (tag emosi boleh tetap ada, otomatis dibuang).
 2. Bikin waktu per kata (ElevenLabs speech-to-text, `scribe_v1`) → simpan sebagai
-   `vo/<nama>.kata.json` dengan isi `{"kata": [[teks, mulai, selesai], ...]}`.
+   `vo/<nama>.kata.json` dengan isi `{"kata": [[teks, mulai, selesai], ...]}`. Suara non-kata dari
+   speech-to-text (tawa, helaan napas) simpan di `"peristiwa": [[label, mulai, selesai], ...]`.
 3. Di file naskah: `narator.file` = path WAV, `narator.waktu_kata` = path JSON tadi,
    `narator.rapat: null` (jeda & helaan napas di dalam kalimat tidak dipotong), `narator.tempo: 1.0`.
 4. `python3 whiteboard/buat_narasi.py --naskah <naskah> --atur-jeda` lalu
    `python3 whiteboard/render.py --naskah <naskah>`.
 
-Rekaman dipotong per bagian di tengah celah diam antar kalimat; kalau ada kata naskah yang
-tidak ketemu di rekaman, `buat_narasi.py` berhenti dan menyebut katanya.
+Rekaman dipotong per bagian di tengah celah diam antar kalimat; kalau di celah itu ada
+`peristiwa` (misalnya tawa), potongnya di titik paling sepi supaya suaranya nggak kebelah. Kalau ada
+kata naskah yang tidak ketemu di rekaman, `buat_narasi.py` berhenti dan menyebut katanya.
+
+Setelah encode, `render.py` mengukur true peak file jadi; kalau lewat -2 dBTP (AAC kadang
+melewati limiter di plosif atau efek suara yang tajam), batas limiter diturunkan dan audio
+di-encode ulang otomatis.
 
 ## Biar narasi semangat (setelan TTS lama di `naskah.json`)
 
