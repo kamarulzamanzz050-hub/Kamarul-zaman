@@ -1,565 +1,565 @@
 {
- "durasi": 47.91,
+ "durasi": 36.823,
  "sr": 44100,
  "bagian": [
   {
    "id": 1,
-   "teks": "[excited] Pernah buka HP cuma mau lihat jam... [gasps] eh, tahu-tahu udah satu jam?",
+   "teks": "Pernah buka HP cuma mau lihat jam... eh, tahu-tahu udah satu jam?!",
    "t0": 0.35,
-   "t1": 4.52,
+   "t1": 4.161,
    "bicara": [
-    0.42,
-    4.44
+    0.35,
+    3.986
    ],
    "kata": [
     {
      "teks": "Pernah",
-     "t0": 0.42,
-     "t1": 0.54
+     "t0": 0.35,
+     "t1": 0.536
     },
     {
      "teks": "buka",
-     "t0": 0.593,
-     "t1": 0.78
+     "t0": 0.581,
+     "t1": 0.74
     },
     {
      "teks": "HP",
-     "t0": 0.94,
-     "t1": 1.26
+     "t0": 0.875,
+     "t1": 1.147
     },
     {
      "teks": "cuma",
-     "t0": 1.34,
-     "t1": 1.66
+     "t0": 1.197,
+     "t1": 1.418
     },
     {
      "teks": "mau",
-     "t0": 1.72,
-     "t1": 1.9
+     "t0": 1.452,
+     "t1": 1.553
     },
     {
      "teks": "lihat",
-     "t0": 1.927,
-     "t1": 2.22
+     "t0": 1.598,
+     "t1": 1.825
     },
     {
      "teks": "jam...",
-     "t0": 2.3,
-     "t1": 2.54
+     "t0": 1.909,
+     "t1": 2.164
     },
     {
      "teks": "eh,",
-     "t0": 3.063,
-     "t1": 3.17
+     "t0": 2.641,
+     "t1": 2.731
     },
     {
      "teks": "tahu-tahu",
-     "t0": 3.29,
-     "t1": 3.64
+     "t0": 2.85,
+     "t1": 3.24
     },
     {
      "teks": "udah",
-     "t0": 3.693,
-     "t1": 3.96
+     "t0": 3.263,
+     "t1": 3.375
     },
     {
      "teks": "satu",
-     "t0": 3.992,
-     "t1": 4.12
+     "t0": 3.43,
+     "t1": 3.647
     },
     {
-     "teks": "jam?",
-     "t0": 4.2,
-     "t1": 4.44
+     "teks": "jam?!",
+     "t0": 3.731,
+     "t1": 3.986
     }
    ],
-   "audio": "output/narasi/76b239a95640db66.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   },
   {
    "id": 2,
-   "teks": "Itu bukan karena kamu lemah. Aplikasinya memang dibikin begitu.",
-   "t0": 6.47,
-   "t1": 10.24,
+   "teks": "Itu bukan karena kamu lemah! Aplikasinya memang dibikin begitu!",
+   "t0": 5.111,
+   "t1": 8.359,
    "bicara": [
-    6.47,
-    9.97
+    5.286,
+    8.164
    ],
    "kata": [
     {
      "teks": "Itu",
-     "t0": 6.47,
-     "t1": 6.64
+     "t0": 5.286,
+     "t1": 5.376
     },
     {
      "teks": "bukan",
-     "t0": 6.693,
-     "t1": 6.96
+     "t0": 5.399,
+     "t1": 5.58
     },
     {
      "teks": "karena",
-     "t0": 7.006,
-     "t1": 7.28
+     "t0": 5.608,
+     "t1": 5.783
     },
     {
      "teks": "kamu",
-     "t0": 7.328,
-     "t1": 7.52
+     "t0": 5.824,
+     "t1": 5.986
     },
     {
-     "teks": "lemah.",
-     "t0": 7.573,
-     "t1": 7.92
+     "teks": "lemah!",
+     "t0": 6.031,
+     "t1": 6.325
     },
     {
      "teks": "Aplikasinya",
-     "t0": 8.04,
-     "t1": 8.77
+     "t0": 6.45,
+     "t1": 7.08
     },
     {
      "teks": "memang",
-     "t0": 8.81,
-     "t1": 9.01
+     "t0": 7.114,
+     "t1": 7.283
     },
     {
      "teks": "dibikin",
-     "t0": 9.05,
-     "t1": 9.41
+     "t0": 7.317,
+     "t1": 7.622
     },
     {
-     "teks": "begitu.",
-     "t0": 9.45,
-     "t1": 9.97
+     "teks": "begitu!",
+     "t0": 7.673,
+     "t1": 8.164
     }
    ],
-   "audio": "output/narasi/1c1d5d37d9fb0a34.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   },
   {
    "id": 3,
-   "teks": "Tiap nemu video seru, otak dapet hadiah kecil: [excited] dopamin!",
-   "t0": 12.34,
-   "t1": 15.91,
+   "teks": "Tiap nemu video seru, otak dapet hadiah kecil: dopamin!",
+   "t0": 9.209,
+   "t1": 12.223,
    "bicara": [
-    12.34,
-    15.75
+    9.245,
+    12.036
    ],
    "kata": [
     {
      "teks": "Tiap",
-     "t0": 12.34,
-     "t1": 12.41
+     "t0": 9.245,
+     "t1": 9.324
     },
     {
      "teks": "nemu",
-     "t0": 12.47,
-     "t1": 12.73
+     "t0": 9.375,
+     "t1": 9.663
     },
     {
      "teks": "video",
-     "t0": 12.77,
-     "t1": 12.97
+     "t0": 9.686,
+     "t1": 9.799
     },
     {
      "teks": "seru,",
-     "t0": 13.05,
-     "t1": 13.37
+     "t0": 9.867,
+     "t1": 10.138
     },
     {
      "teks": "otak",
-     "t0": 13.583,
-     "t1": 13.85
+     "t0": 10.273,
+     "t1": 10.477
     },
     {
      "teks": "dapet",
-     "t0": 13.89,
-     "t1": 14.09
+     "t0": 10.511,
+     "t1": 10.748
     },
     {
      "teks": "hadiah",
-     "t0": 14.13,
-     "t1": 14.41
+     "t0": 10.782,
+     "t1": 10.951
     },
     {
      "teks": "kecil:",
-     "t0": 14.49,
-     "t1": 14.89
+     "t0": 11.019,
+     "t1": 11.358
     },
     {
      "teks": "dopamin!",
-     "t0": 15.305,
-     "t1": 15.75
+     "t0": 11.612,
+     "t1": 12.036
     }
    ],
-   "audio": "output/narasi/eeadeb75ee5ee7ac.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   },
   {
    "id": 4,
-   "teks": "Tapi hadiahnya acak. Kadang seru... [sighs] kadang garing.",
-   "t0": 16.21,
-   "t1": 19.91,
+   "teks": "Tapi hadiahnya acak! Kadang seru, kadang garing!",
+   "t0": 12.573,
+   "t1": 15.209,
    "bicara": [
-    16.21,
-    19.752
+    12.705,
+    15.01
    ],
    "kata": [
     {
      "teks": "Tapi",
-     "t0": 16.21,
-     "t1": 16.42
+     "t0": 12.705,
+     "t1": 12.781
     },
     {
      "teks": "hadiahnya",
-     "t0": 16.48,
-     "t1": 16.9
+     "t0": 12.815,
+     "t1": 13.188
     },
     {
-     "teks": "acak.",
-     "t0": 16.98,
-     "t1": 17.38
+     "teks": "acak!",
+     "t0": 13.279,
+     "t1": 13.595
     },
     {
      "teks": "Kadang",
-     "t0": 17.38,
-     "t1": 17.67
+     "t0": 13.624,
+     "t1": 13.925
     },
     {
-     "teks": "seru...",
-     "t0": 17.75,
-     "t1": 18.39
+     "teks": "seru,",
+     "t0": 13.993,
+     "t1": 14.332
     },
     {
      "teks": "kadang",
-     "t0": 18.972,
-     "t1": 19.272
+     "t0": 14.434,
+     "t1": 14.671
     },
     {
-     "teks": "garing.",
-     "t0": 19.312,
-     "t1": 19.752
+     "teks": "garing!",
+     "t0": 14.705,
+     "t1": 15.01
     }
    ],
-   "audio": "output/narasi/dab6bae492c5ab6f.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   },
   {
    "id": 5,
    "teks": "Karena nggak pasti, otak terus penasaran sama video berikutnya. Persis kayak mesin slot!",
-   "t0": 20.36,
-   "t1": 25.41,
+   "t0": 15.559,
+   "t1": 19.581,
    "bicara": [
-    20.36,
-    25.35
+    15.691,
+    19.554
    ],
    "kata": [
     {
      "teks": "Karena",
-     "t0": 20.36,
-     "t1": 20.49
+     "t0": 15.691,
+     "t1": 15.741
     },
     {
      "teks": "nggak",
-     "t0": 20.543,
-     "t1": 20.73
+     "t0": 15.777,
+     "t1": 15.935
     },
     {
      "teks": "pasti,",
-     "t0": 20.81,
-     "t1": 21.21
+     "t0": 16.003,
+     "t1": 16.342
     },
     {
      "teks": "otak",
-     "t0": 21.423,
-     "t1": 21.77
+     "t0": 16.478,
+     "t1": 16.681
     },
     {
      "teks": "terus",
-     "t0": 21.81,
-     "t1": 22.01
+     "t0": 16.715,
+     "t1": 16.885
     },
     {
      "teks": "penasaran",
-     "t0": 22.07,
-     "t1": 22.65
+     "t0": 16.919,
+     "t1": 17.359
     },
     {
      "teks": "sama",
-     "t0": 22.698,
-     "t1": 22.89
+     "t0": 17.4,
+     "t1": 17.563
     },
     {
      "teks": "video",
-     "t0": 22.943,
-     "t1": 23.21
+     "t0": 17.607,
+     "t1": 17.834
     },
     {
      "teks": "berikutnya.",
-     "t0": 23.25,
-     "t1": 23.77
+     "t0": 17.868,
+     "t1": 18.308
     },
     {
      "teks": "Persis",
-     "t0": 24.0,
-     "t1": 24.31
+     "t0": 18.646,
+     "t1": 18.808
     },
     {
      "teks": "kayak",
-     "t0": 24.35,
-     "t1": 24.55
+     "t0": 18.831,
+     "t1": 18.944
     },
     {
      "teks": "mesin",
-     "t0": 24.59,
-     "t1": 24.87
+     "t0": 18.978,
+     "t1": 19.215
     },
     {
      "teks": "slot!",
-     "t0": 24.966,
-     "t1": 25.35
+     "t0": 19.283,
+     "t1": 19.554
     }
    ],
-   "audio": "output/narasi/a4513f20550a4b48.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   },
   {
    "id": 6,
-   "teks": "Jadi kamu nggak scroll karena seru... tapi karena nungguin yang seru.",
-   "t0": 27.31,
-   "t1": 30.98,
+   "teks": "Jadi kamu nggak scroll karena seru, tapi karena nungguin yang seru!",
+   "t0": 20.881,
+   "t1": 23.878,
    "bicara": [
-    27.31,
-    30.9
+    20.945,
+    23.708
    ],
    "kata": [
     {
      "teks": "Jadi",
-     "t0": 27.31,
-     "t1": 27.55
+     "t0": 20.945,
+     "t1": 21.089
     },
     {
      "teks": "kamu",
-     "t0": 27.598,
-     "t1": 27.79
+     "t0": 21.13,
+     "t1": 21.292
     },
     {
      "teks": "nggak",
-     "t0": 27.817,
-     "t1": 28.03
+     "t0": 21.315,
+     "t1": 21.428
     },
     {
      "teks": "scroll",
-     "t0": 28.087,
-     "t1": 28.43
+     "t0": 21.467,
+     "t1": 21.699
     },
     {
      "teks": "karena",
-     "t0": 28.464,
-     "t1": 28.67
+     "t0": 21.728,
+     "t1": 21.903
     },
     {
-     "teks": "seru...",
-     "t0": 28.73,
-     "t1": 29.07
+     "teks": "seru,",
+     "t0": 21.97,
+     "t1": 22.309
     },
     {
      "teks": "tapi",
-     "t0": 29.284,
-     "t1": 29.54
+     "t0": 22.515,
+     "t1": 22.623
     },
     {
      "teks": "karena",
-     "t0": 29.586,
-     "t1": 29.86
+     "t0": 22.662,
+     "t1": 22.894
     },
     {
      "teks": "nungguin",
-     "t0": 29.9,
-     "t1": 30.42
+     "t0": 22.928,
+     "t1": 23.301
     },
     {
      "teks": "yang",
-     "t0": 30.452,
-     "t1": 30.58
+     "t0": 23.328,
+     "t1": 23.437
     },
     {
-     "teks": "seru.",
-     "t0": 30.62,
-     "t1": 30.9
+     "teks": "seru!",
+     "t0": 23.487,
+     "t1": 23.708
     }
    ],
-   "audio": "output/narasi/aebca157aacf22ce.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   },
   {
    "id": 7,
-   "teks": "[excited] Cara lawannya: satu, taruh HP jauh dari kasur. Dua, pasang batas waktu. Tiga, tiap sadar lagi scroll... berhenti, tarik napas.",
-   "t0": 32.48,
-   "t1": 41.25,
+   "teks": "Cara lawannya: satu, taruh HP jauh dari kasur! Dua, pasang batas waktu! Tiga, tiap sadar lagi scroll, berhenti, tarik napas!",
+   "t0": 24.678,
+   "t1": 31.722,
    "bicara": [
-    32.642,
-    41.09
+    24.78,
+    31.605
    ],
    "kata": [
     {
      "teks": "Cara",
-     "t0": 32.642,
-     "t1": 32.692
+     "t0": 24.78,
+     "t1": 24.834
     },
     {
      "teks": "lawannya:",
-     "t0": 32.72,
-     "t1": 33.16
+     "t0": 24.885,
+     "t1": 25.309
     },
     {
      "teks": "satu,",
-     "t0": 33.474,
-     "t1": 33.73
+     "t0": 25.432,
+     "t1": 25.749
     },
     {
      "teks": "taruh",
-     "t0": 33.91,
-     "t1": 34.21
+     "t0": 25.902,
+     "t1": 26.3
     },
     {
      "teks": "HP",
-     "t0": 34.317,
-     "t1": 34.53
+     "t0": 26.357,
+     "t1": 26.47
     },
     {
      "teks": "jauh",
-     "t0": 34.57,
-     "t1": 34.85
+     "t0": 26.504,
+     "t1": 26.741
     },
     {
      "teks": "dari",
-     "t0": 34.882,
-     "t1": 35.01
+     "t0": 26.768,
+     "t1": 26.877
     },
     {
-     "teks": "kasur.",
-     "t0": 35.09,
-     "t1": 35.49
+     "teks": "kasur!",
+     "t0": 26.944,
+     "t1": 27.283
     },
     {
      "teks": "Dua,",
-     "t0": 35.7,
-     "t1": 35.98
+     "t0": 27.339,
+     "t1": 27.648
     },
     {
      "teks": "pasang",
-     "t0": 36.18,
-     "t1": 36.5
+     "t0": 27.783,
+     "t1": 28.122
     },
     {
      "teks": "batas",
-     "t0": 36.56,
-     "t1": 36.82
+     "t0": 28.156,
+     "t1": 28.393
     },
     {
-     "teks": "waktu.",
-     "t0": 36.887,
-     "t1": 37.22
+     "teks": "waktu!",
+     "t0": 28.45,
+     "t1": 28.732
     },
     {
      "teks": "Tiga,",
-     "t0": 37.38,
-     "t1": 37.75
+     "t0": 28.813,
+     "t1": 29.148
     },
     {
      "teks": "tiap",
-     "t0": 37.97,
-     "t1": 38.24
+     "t0": 29.275,
+     "t1": 29.478
     },
     {
      "teks": "sadar",
-     "t0": 38.28,
-     "t1": 38.56
+     "t0": 29.529,
+     "t1": 29.749
     },
     {
      "teks": "lagi",
-     "t0": 38.608,
-     "t1": 38.8
+     "t0": 29.79,
+     "t1": 29.953
     },
     {
-     "teks": "scroll...",
-     "t0": 38.88,
-     "t1": 39.36
+     "teks": "scroll,",
+     "t0": 30.001,
+     "t1": 30.292
     },
     {
      "teks": "berhenti,",
-     "t0": 39.52,
-     "t1": 40.04
+     "t0": 30.41,
+     "t1": 30.834
     },
     {
      "teks": "tarik",
-     "t0": 40.33,
-     "t1": 40.53
+     "t0": 30.915,
+     "t1": 31.199
     },
     {
-     "teks": "napas.",
-     "t0": 40.61,
-     "t1": 41.09
+     "teks": "napas!",
+     "t0": 31.249,
+     "t1": 31.605
     }
    ],
-   "audio": "output/narasi/eaabf1d7ee3e5ef9.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   },
   {
    "id": 8,
-   "teks": "Ingat: kamu yang pegang HP, bukan HP yang pegang kamu.",
-   "t0": 42.55,
-   "t1": 45.91,
+   "teks": "Ingat: kamu yang pegang HP, bukan HP yang pegang kamu!",
+   "t0": 32.322,
+   "t1": 35.223,
    "bicara": [
-    42.55,
-    45.84
+    32.453,
+    35.157
    ],
    "kata": [
     {
      "teks": "Ingat:",
-     "t0": 42.55,
-     "t1": 42.86
+     "t0": 32.453,
+     "t1": 32.636
     },
     {
      "teks": "kamu",
-     "t0": 43.076,
-     "t1": 43.3
+     "t0": 32.819,
+     "t1": 33.063
     },
     {
      "teks": "yang",
-     "t0": 43.332,
-     "t1": 43.46
+     "t0": 33.091,
+     "t1": 33.199
     },
     {
      "teks": "pegang",
-     "t0": 43.5,
-     "t1": 43.7
+     "t0": 33.233,
+     "t1": 33.47
     },
     {
      "teks": "HP,",
-     "t0": 43.833,
-     "t1": 44.1
+     "t0": 33.583,
+     "t1": 33.809
     },
     {
      "teks": "bukan",
-     "t0": 44.213,
-     "t1": 44.64
+     "t0": 33.856,
+     "t1": 34.14
     },
     {
      "teks": "HP",
-     "t0": 44.747,
-     "t1": 44.96
+     "t0": 34.252,
+     "t1": 34.479
     },
     {
      "teks": "yang",
-     "t0": 44.992,
-     "t1": 45.12
+     "t0": 34.506,
+     "t1": 34.614
     },
     {
      "teks": "pegang",
-     "t0": 45.16,
-     "t1": 45.44
+     "t0": 34.648,
+     "t1": 34.886
     },
     {
-     "teks": "kamu.",
-     "t0": 45.52,
-     "t1": 45.84
+     "teks": "kamu!",
+     "t0": 34.94,
+     "t1": 35.157
     }
    ],
-   "audio": "output/narasi/cba88f3037fae6a5.mp3"
+   "audio": "output/narasi/7c1890d363eea373.mp3"
   }
  ]
 }

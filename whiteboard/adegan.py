@@ -7,7 +7,7 @@ import math
 
 import numpy as np
 
-from pena import (HITAM, MERAH, Caption, Film, bintang, busur, centang, elips, garis, kepala_panah, kotak,
+from pena import (HITAM, MERAH, PACU, Caption, Film, bintang, busur, centang, elips, garis, kepala_panah, kotak,
                   lebar_teks, panah, silang, spline)
 
 
@@ -94,7 +94,9 @@ def orang(c, r, rng, muka="datar"):
 
 # ------------------------------------------------------------------ film
 
-def bangun(tl, fps=30):
+def bangun(tl, fps=30, pena=None):
+    if pena:
+        PACU.update(pena)
     W = Waktu(tl)
     F = Film(tl["durasi"], fps)
     sfx = F.sfx
@@ -135,7 +137,7 @@ def bangun(tl, fps=30):
              catatan="label lemah?")
     kv.gambar("k2.coret", [garis((30, 121), (100, 116), 0.05)], warna=MERAH, laju=340,
               catatan="dicoret: bukan karena lemah")
-    sfx.append((kv.t - 0.05, "tick_001", 0.6))
+    sfx.append((kv.t - 0.05, "tick_001", 1.0))
     tangan = (bahu[0] + 44, bahu[1] + 20)
     kv.gambar("k2.orang", [spline([bahu, (bahu[0] + 22, bahu[1] + 30), tangan], 10)], laju=420,
               at=W.kata(2, "aplikasinya") - 0.1, catatan="tangan kanan memegang HP (aplikasi)")
@@ -176,9 +178,9 @@ def bangun(tl, fps=30):
     kv.gambar("k3.feed3", kotak_video(xs[2], feed_y, fw, fh, r), laju=480, catatan="video ke-3 di feed")
     kv.gambar("k3.tanda2", silang((xs[1] + fw - 4, feed_y + 4), 7), at=W.kata(4, "kadang", 2), laju=260,
               catatan="kadang garing")
-    sfx.append((kv.t - 0.05, "tick_001", 0.55))
+    sfx.append((kv.t - 0.05, "tick_001", 0.85))
     kv.gambar("k3.tanda3", silang((xs[2] + fw - 4, feed_y + 4), 7), laju=260, catatan="garing lagi")
-    sfx.append((kv.t - 0.05, "tick_001", 0.5))
+    sfx.append((kv.t - 0.05, "tick_001", 0.8))
     # video berikutnya: belum pasti
     qx, qy = 34, 304
     kv.gambar("k3.berikut", [kotak(qx, qy, qx + fw, qy + fh, r=5, rng=r)], at=W.kata(5, "karena"), laju=420,
@@ -189,7 +191,7 @@ def bangun(tl, fps=30):
              at=W.kata(5, "penasaran") - 0.3, catatan="otak penasaran")
     op = kv.seret_objek("k3.berikut", (xs[3] - qx, feed_y - qy), at=W.kata(5, "video") - 0.3,
                         alasan="video berikutnya ditarik masuk ke slot feed berikutnya: otak menunggu isinya",
-                        gerak=0.85, lengkung=0.36)
+                        dekat=0.2, pilih=0.24, gerak=0.72, lengkung=0.36)
     sfx.append((op.t_pilih, "select_002", 0.55))
     sfx.append((op.t_gerak1 + 0.02, "drop_002", 0.5))
     # mesin slot
@@ -197,15 +199,15 @@ def bangun(tl, fps=30):
     kv.gambar("k3.slot", [kotak(sx0, sy0, sx1, sy1, r=9, rng=r)], at=W.kata(5, "persis") - 0.1, laju=720,
               mx=0.6, catatan="mesin slot")
     kv.gambar("k3.slot", [garis((sx0 + 45, sy0 + 22), (sx0 + 45, sy1 - 34), 0.01),
-                          garis((sx0 + 89, sy0 + 22), (sx0 + 89, sy1 - 34), -0.01)], laju=420,
+                          garis((sx0 + 89, sy0 + 22), (sx0 + 89, sy1 - 34), -0.01)], laju=600,
               catatan="sekat gulungan")
     kv.gambar("k3.slot", centang((sx0 + 22, sy0 + 52), 8) + silang((sx0 + 67, sy0 + 52), 6.5),
-              laju=300, catatan="hasil acak di gulungan")
-    kv.tulis("k3.slot", "?", sx0 + 111, sy0 + 61, cap=18, warna=MERAH, rata="tengah", laju=280,
+              laju=420, catatan="hasil acak di gulungan")
+    kv.tulis("k3.slot", "?", sx0 + 111, sy0 + 61, cap=18, warna=MERAH, rata="tengah", laju=380,
              catatan="gulungan ketiga belum berhenti")
     kv.gambar("k3.slot", [garis((sx1, sy0 + 70), (sx1 + 22, sy0 + 26), -0.05),
-                          elips((sx1 + 24, sy0 + 20), 6, rng=r)], laju=330, catatan="tuas")
-    sfx.append((kv.t - 0.05, "tick_001", 0.5))
+                          elips((sx1 + 24, sy0 + 20), 6, rng=r)], laju=450, catatan="tuas")
+    sfx.append((kv.t - 0.05, "tick_001", 0.8))
 
     # ============ Kanvas 4 — bukan karena seru, tapi karena NUNGGUIN yang seru
     kv = F.kanvas_baru("k4_nungguin", W.mulai(6))
@@ -260,7 +262,7 @@ def bangun(tl, fps=30):
                     for i in range(9)])
     kv.gambar("k5.stop", [okt], warna=MERAH, laju=320, at=W.kata(7, "berhenti") - 0.2, catatan="tanda berhenti")
     kv.gambar("k5.stop", [garis((116, 362), (132, 362), 0)], warna=MERAH, laju=220, catatan="palang")
-    sfx.append((kv.t - 0.05, "tick_001", 0.5))
+    sfx.append((kv.t - 0.05, "tick_001", 0.8))
     kv.tulis("k5.l3", "tarik napas", 152, 370, cap=14, laju=420, jeda_huruf=0.005,
              at=W.kata(7, "tarik") - 0.2, catatan="label tarik napas")
     kv.gambar("k5.napas", [spline([(156, 384), (172, 378), (188, 384), (204, 378), (220, 384)], 8)], laju=240,
@@ -296,7 +298,7 @@ def bangun(tl, fps=30):
               laju=380, catatan="kamu kecil tergenggam")
     kv.gambar("k6.salah", silang((236, 300), 13), warna=MERAH, laju=300, at=W.kata(8, "kamu", 2) - 0.05,
               catatan="salah: HP yang pegang kamu")
-    sfx.append((kv.t - 0.05, "tick_001", 0.6))
+    sfx.append((kv.t - 0.05, "tick_001", 1.0))
 
     F.tutup()
     return F

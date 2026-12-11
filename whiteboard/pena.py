@@ -26,6 +26,8 @@ BIRU_UI = (0.36, 0.56, 0.82)
 PEN = 2.55          # lebar pena logis (~7.6 px)
 PEN_TEKS = 1.75     # pena tulisan label
 FONT = "EMSTech"
+# kecepatan pena global (pengali): gambar, huruf, dan waktu angkat-pindah pena. Diatur dari naskah.json "pena".
+PACU = dict(gambar=1.3, huruf=1.15, angkat=1.0)
 
 
 # ----------------------------------------------------------------- geometri dasar
@@ -266,8 +268,9 @@ class Kanvas:
         self.n = 0
         self.ujung = None       # posisi pena terakhir (buat jarak pindah)
         self.catatan = []       # rencana per objek (buat ledger)
-        self.pacu_gambar = 1.3  # pengali kecepatan pena (gambar / huruf)
-        self.pacu_huruf = 1.15
+        self.pacu_gambar = PACU["gambar"]  # pengali kecepatan pena (gambar / huruf)
+        self.pacu_huruf = PACU["huruf"]
+        self.angkat = PACU["angkat"]
 
     # ---- antrean pena
     def tunggu(self, t):
@@ -279,9 +282,9 @@ class Kanvas:
         if self.ujung is not None:  # angkat pena + pindah ke awal goresan berikutnya
             jarak = float(np.linalg.norm(p[0] - self.ujung))
             if jenis == "huruf":
-                self.t += 0.018 + min(0.06, jarak / 2600) + self.rng.uniform(0.0, 0.012)
+                self.t += (0.018 + min(0.06, jarak / 2600) + self.rng.uniform(0.0, 0.012)) * self.angkat
             else:
-                self.t += 0.026 + min(0.1, jarak / 2200) + self.rng.uniform(0.0, 0.02)
+                self.t += (0.026 + min(0.1, jarak / 2200) + self.rng.uniform(0.0, 0.02)) * self.angkat
         pacu = self.pacu_huruf if jenis == "huruf" else self.pacu_gambar
         dur = float(np.clip(L / (laju * pacu * self.rng.uniform(0.85, 1.18)), mn, mx))
         self.n += 1
@@ -300,7 +303,8 @@ class Kanvas:
         t_awal = self.t
         out = [self._tambah(gid, p, warna, lebar, laju, "gambar", mn, mx, amp) for p in polys]
         self.t += jeda
-        self.catatan.append(dict(gid=gid, mulai=round(t_awal, 3), selesai=round(self.t, 3), catatan=catatan))
+        self.catatan.append(dict(gid=gid, mulai=round(t_awal, 3), selesai=round(self.t, 3), catatan=catatan,
+                                 jangkar=None if at is None else round(at, 3)))
         return out
 
     def tulis(self, gid, teks, x, y, cap=12.0, warna=HITAM, lebar=PEN_TEKS, rata="kiri", laju=230.0,
@@ -322,7 +326,7 @@ class Kanvas:
                 self.t += jeda_huruf
         self.t += jeda
         self.catatan.append(dict(gid=gid, mulai=round(t_awal, 3), selesai=round(self.t, 3),
-                                 catatan=catatan or f"tulis '{teks}'"))
+                                 catatan=catatan or f"tulis '{teks}'", jangkar=None if at is None else round(at, 3)))
         semua = [p for _, ps in posisi for p in ps]
         return dict(x0=x0, x1=x0 + lb, lebar=lb, bbox=bbox(semua) if semua else [x0, y - cap, x0 + lb, y],
                     posisi=posisi)

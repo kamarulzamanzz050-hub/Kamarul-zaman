@@ -33,7 +33,7 @@ NAMA = "b9_susah_berhenti_scroll"
 def muat():
     naskah = json.loads((HERE / "naskah.json").read_text())
     tl = json.loads((BUILD / "timeline.json").read_text())
-    F = bangun(tl, naskah["fps"])
+    F = bangun(tl, naskah["fps"], naskah.get("pena"))
     F.caption = buat_caption(tl, F.durasi)
     if naskah.get("watermark"):
         F.wm = Watermark(**naskah["watermark"]).siapkan()
@@ -82,9 +82,24 @@ def halus(x, detik):
     return np.interp(np.arange(len(x)), np.arange(len(lo)) * 100, lo)
 
 
+# rantai "suara nendang": buang dengung rendah, kurangi boomy, tambah presence, kompresi rapat
+OLAH_SUARA = ("highpass=f=85,equalizer=f=260:t=q:w=1.0:g=-2.5,equalizer=f=3400:t=q:w=1.2:g=3.5,"
+              "equalizer=f=9000:t=q:w=1.0:g=1.5,acompressor=threshold=0.079:ratio=3.5:attack=4:release=70:makeup=1.6")
+
+
+def olah_suara(x):
+    pr = subprocess.run(["ffmpeg", "-v", "error", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                         "-af", OLAH_SUARA, "-f", "f64le", "-ar", str(SR), "-ac", "1", "-"],
+                        input=x.astype(np.float64).tobytes(), check=True, capture_output=True)
+    y = np.frombuffer(pr.stdout, np.float64)
+    return np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
+
+
 def campur(F, naskah, tl):
     total = int(F.durasi * SR)
     narr = baca(BUILD / "narasi.wav")[:total]
+    if naskah["narator"].get("olah_suara"):
+        narr = olah_suara(narr)
     narr = np.pad(narr, (0, total - len(narr)))
     # selubung suara (buat ducking musik)
     env = np.abs(narr)
@@ -130,7 +145,7 @@ def loudnorm(src, dst, target=-14.0):
     m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
     af = (f"loudnorm=I={target}:TP=-2.0:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
-          f"linear=true:print_format=summary")
+          f"linear=true:print_format=summary,alimiter=limit=0.74:attack=1:release=40:level=false")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ar", str(SR), str(dst)], check=True)
 
 

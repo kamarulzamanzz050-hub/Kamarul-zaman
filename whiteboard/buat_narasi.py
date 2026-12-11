@@ -3,8 +3,12 @@ lalu disambung jadi satu trek + garis waktu kata global.
 
   python3 whiteboard/buat_narasi.py            # buat / pakai cache
   python3 whiteboard/buat_narasi.py --cek      # cuma cek cache, tidak memakai kredit
+  python3 whiteboard/buat_narasi.py --atur-jeda   # hitung jeda di akhir tiap papan supaya pena sempat selesai
 
 Hasil: output/whiteboard/build/narasi.wav  +  output/whiteboard/build/timeline.json
+
+narator.satu_take = true: seluruh naskah dibacakan dalam SATU permintaan (energi & alur konsisten antar
+kalimat), lalu dipotong per bagian memakai waktu per huruf. narator.tempo > 1 mempercepat tanpa ubah nada.
 """
 import argparse
 import json
@@ -31,11 +35,95 @@ def tulis_wav(path, x, sr=N.SR):
         w.writeframes((y * 32767).astype("<i2").tobytes())
 
 
+def potong_take(naskah, cfg, cek, log=print):
+    """Satu tarikan untuk seluruh naskah -> list per bagian: dict(teks, x, waktu) (waktu relatif potongan)."""
+    teks_bag = [N.pisah_sorot(b["narasi"])[0] for b in naskah["bagian"]]
+    full = " ".join(teks_bag)
+    take = int(naskah["narator"].get("take", 1))
+    N.CACHE.mkdir(parents=True, exist_ok=True)
+    key = N._kunci_cache(full, cfg, take)
+    audio, meta = N.CACHE / f"{key}.mp3", N.CACHE / f"{key}.json"
+    if not (audio.exists() and meta.exists()):
+        if cek:
+            raise N.NarasiError(f"narasi satu tarikan belum dibuat (cache {key} tidak ada).")
+        mp3, waktu, biaya = N.tts_elevenlabs(full, cfg, seed=7 + 1000 * (take - 1))
+        audio.write_bytes(mp3)
+        meta.write_text(json.dumps(dict(teks=full, suara=cfg["suara"], voice_id=N.voice_id(cfg["suara"]),
+                                        model=cfg["model"], kecepatan=cfg["kecepatan"], biaya=biaya,
+                                        huruf=[[round(a, 3), round(b, 3)] for a, b in waktu]),
+                                   ensure_ascii=False, indent=0))
+        log(f"  narasi satu tarikan baru ({cfg['suara']}, {biaya} kredit)")
+    waktu = [tuple(w) for w in json.loads(meta.read_text())["huruf"]]
+    x = N.baca_audio(audio)
+    tg = N.topeng_tag(full)
+    rentang, off = [], 0
+    for t in teks_bag:
+        idx = [i for i in range(off, off + len(t)) if not tg[i] and full[i].isalnum()]
+        rentang.append((off, off + len(t), waktu[idx[0]][0], max(waktu[i][1] for i in idx)))
+        off += len(t) + 1
+    # titik potong: tengah celah antara huruf terakhir bagian ini dan huruf pertama bagian berikutnya
+    potong = [0.0] + [(rentang[i][3] + rentang[i + 1][2]) / 2 for i in range(len(rentang) - 1)] + [len(x) / N.SR]
+    f = int(N.SR * 0.005)
+    out = []
+    for i, (a, b, _, _) in enumerate(rentang):
+        c0, c1 = potong[i], potong[i + 1]
+        seg = x[int(c0 * N.SR):int(c1 * N.SR)].copy()
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-f:] *= np.linspace(1, 0, f)
+        w = [(max(0.0, p - c0), max(0.0, q - c0)) for p, q in waktu[a:b]]
+        out.append(dict(teks=full[a:b], x=seg, waktu=w, audio=audio))
+    return out
+
+
+def atur_jeda(putaran=4):
+    """Jeda antar kalimat dibuat pendek (jeda_antar_bagian); hanya sebelum pergantian papan ditambah seperlunya
+    agar pena selesai dan papan jadi terlihat `tahan_papan` detik. Hasil ditulis ke naskah.json (jeda_sesudah)."""
+    sys.path.insert(0, str(HERE))
+    from adegan import bangun
+    p = HERE / "naskah.json"
+    naskah = json.loads(p.read_text())
+    for b in naskah["bagian"]:
+        b.pop("jeda_sesudah", None)
+    p.write_text(json.dumps(naskah, ensure_ascii=False, indent=2) + "\n")
+    for _ in range(putaran):
+        naskah = json.loads(p.read_text())
+        tl = buat(naskah, cek=True, log=lambda *a: None)
+        F = bangun(tl, naskah["fps"], naskah.get("pena"))
+        base, tahan = float(naskah["jeda_antar_bagian"]), float(naskah.get("tahan_papan", 0.4))
+        berubah = False
+        for kv in F.kanvas[:-1]:
+            selesai = max(g.end for g in kv.goresan)
+            ops = [op.t_lepas for op in kv.seret] + [e.t1 for e in kv.edit_teks]
+            selesai = max([selesai] + ops)
+            kurang = tahan - (kv.t1 - selesai)
+            # papan berikutnya mulai di bagian ke-i (bisa di tengah kalimat): jeda masuk sebelum bagian itu
+            i = max(j for j, b in enumerate(tl["bagian"]) if b["t0"] <= kv.t1 + 0.05)
+            b = naskah["bagian"][i - 1]
+            lama = float(b.get("jeda_sesudah", base))
+            baru = round(max(base, lama + kurang) / 0.05) * 0.05
+            if abs(baru - lama) > 0.02:
+                b["jeda_sesudah"] = round(baru, 2)
+                berubah = True
+        p.write_text(json.dumps(naskah, ensure_ascii=False, indent=2) + "\n")
+        if not berubah:
+            break
+    tl = buat(json.loads(p.read_text()), cek=True)
+    for b in json.loads(p.read_text())["bagian"]:
+        print(f"  bagian {b['id']}: jeda sesudah {b.get('jeda_sesudah', '-')}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cek", action="store_true")
+    ap.add_argument("--atur-jeda", action="store_true")
     args = ap.parse_args()
-    naskah = json.loads((HERE / "naskah.json").read_text())
+    if args.atur_jeda:
+        atur_jeda()
+        return
+    buat(json.loads((HERE / "naskah.json").read_text()), cek=args.cek)
+
+
+def buat(naskah, cek=False, log=print):
     cfg = dict(N.BAWAAN)
     for k in ("suara", "model", "kecepatan", "rapat"):
         cfg[k] = naskah["narator"][k]
@@ -43,8 +131,17 @@ def main():
     lead = 0.35  # papan kosong sebentar sebelum suara pertama
     BUILD.mkdir(parents=True, exist_ok=True)
     potong, bagian, t = [np.zeros(int(lead * N.SR))], [], lead
+    take1 = potong_take(naskah, cfg, cek, log) if naskah["narator"].get("satu_take") else None
+    tempo = float(naskah["narator"].get("tempo", 1.0))
     for i, b in enumerate(naskah["bagian"]):
-        n = N.siapkan(b["narasi"], cfg, boleh_buat=not args.cek, take=b.get("take", 1))
+        if take1:
+            p = take1[i]
+            xs, w = N.rapatkan(p["x"], p["waktu"], cfg["rapat"])
+            xs, w = N.ubah_tempo(xs, w, tempo)
+            kt = N.kata_kata(p["teks"], w, [False] * len(p["teks"]))
+            n = dict(teks=N.buang_tag(p["teks"])[0], x=xs, kata=kt, durasi=len(xs) / N.SR, audio=p["audio"])
+        else:
+            n = N.siapkan(b["narasi"], cfg, boleh_buat=not cek, log=log, take=b.get("take", 1))
         kata = [dict(teks=k["teks"], t0=round(t + k["t0"], 3), t1=round(t + k["t1"], 3)) for k in n["kata"]]
         bagian.append(dict(id=b["id"], teks=n["teks"], t0=round(t, 3), t1=round(t + n["durasi"], 3),
                            bicara=[kata[0]["t0"], kata[-1]["t1"]], kata=kata, audio=str(n["audio"].relative_to(REPO))))
@@ -59,11 +156,12 @@ def main():
     x = np.concatenate(potong)
     tulis_wav(BUILD / "narasi.wav", x)
     total = len(x) / N.SR
-    (BUILD / "timeline.json").write_text(json.dumps(dict(durasi=round(total, 3), sr=N.SR, bagian=bagian),
-                                                    ensure_ascii=False, indent=1))
+    tl = dict(durasi=round(total, 3), sr=N.SR, bagian=bagian)
+    (BUILD / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1))
     for b in bagian:
-        print(f"{b['id']}: {b['t0']:6.2f}-{b['t1']:6.2f}  {b['teks']}")
-    print(f"total {total:.2f}s")
+        log(f"{b['id']}: {b['t0']:6.2f}-{b['t1']:6.2f}  {b['teks']}")
+    log(f"total {total:.2f}s")
+    return tl
 
 
 if __name__ == "__main__":

@@ -3,9 +3,19 @@
   "project": "B9 whiteboard — kenapa susah berhenti scroll (9:16)",
   "output_video": "b9_susah_berhenti_scroll.mp4",
   "intended_use": {
-    "destinations": ["YouTube Shorts", "TikTok", "Instagram Reels"],
+    "destinations": [
+      "YouTube Shorts",
+      "TikTok",
+      "Instagram Reels"
+    ],
     "commercial_or_monetized": "unknown — not stated by the user; the license below allows commercial use either way",
-    "edits": ["trimmed to 0–47.9 s of the track", "0.5 s fade-in, 2.2 s fade-out", "ducked under narration (about 15 dB below the voice)", "synchronized with picture", "loudness-normalized as part of the final mix"],
+    "edits": [
+      "trimmed to 0–47.9 s of the track",
+      "0.5 s fade-in, 2.2 s fade-out",
+      "ducked under narration (about 15 dB below the voice)",
+      "synchronized with picture",
+      "loudness-normalized as part of the final mix"
+    ],
     "repository_distribution": "Original MP3 kept unchanged in this repository at audio/audio/music/bgm-easy-lemon.mp3, with CREDITS.md and the CC BY 4.0 legal text, as exported from the skill's bundled audio library."
   },
   "selection": {
@@ -33,7 +43,10 @@
         "audio/audio-selection.json"
       ],
       "checked_at": "2026-11-14 (skill library verification, reused unchanged; file hash re-checked 2026-12-11)",
-      "used_interval_seconds": [0.0, 47.91],
+      "used_interval_seconds": [
+        0.0,
+        36.82
+      ],
       "required_attribution": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
       "modifications": "trimmed, faded in/out, ducked and mixed under narration, synchronized with picture",
       "why_covered": "CC BY 4.0 allows sharing and adapting for any purpose, including commercial, if credit is given, the license is linked and changes are indicated. The credit in music-credits.md covers all three.",
@@ -47,13 +60,17 @@
       "creator": "Kenney",
       "source": "https://kenney.nl/assets/interface-sounds",
       "license": "CC0 1.0",
-      "evidence": ["audio/licenses/CC0-1.0-legalcode.html.txt", "audio/evidence/kenney-interface/original-license-1.txt", "audio/evidence/kenney-interface/acquisition.json"],
+      "evidence": [
+        "audio/licenses/CC0-1.0-legalcode.html.txt",
+        "audio/evidence/kenney-interface/original-license-1.txt",
+        "audio/evidence/kenney-interface/acquisition.json"
+      ],
       "attribution_required": false,
       "decision": "cleared_for_declared_use"
     }
   ],
   "narration": {
-    "source": "ElevenLabs text-to-speech, voice Denas, model eleven_v3, generated with the user's own ElevenLabs account",
+    "source": "ElevenLabs text-to-speech, voice Denas, model eleven_v3, one take for the whole script (v3), generated with the user's own ElevenLabs account; tempo x1.18 and compression/EQ applied in the mix",
     "note": "Use is governed by the user's ElevenLabs plan terms."
   }
 }

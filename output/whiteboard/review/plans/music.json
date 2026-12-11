@@ -2,12 +2,12 @@
  "component": "music",
  "style": "B9",
  "ratio": "9:16",
- "output_sha256": "8a830646b4405984d148aad9ad2e2da41be279731998b833456a463b53415ae6",
+ "output_sha256": "799efe290d47982e5884b3a587a07d52a270554ddb074d9348fcfc0823fb59fd",
  "items": [
   {
    "id": "music-001",
    "start": 0.0,
-   "end": 47.91,
+   "end": 36.833333,
    "purpose": "bright calm bed under the whole explainer, ducked under narration",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/music/bgm-easy-lemon.mp3",
