@@ -20,6 +20,7 @@ REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 import cairo  # noqa: E402
 
+import lagu  # noqa: E402
 import proyek  # noqa: E402
 from pena import LH, LW, SKALA, Watermark  # noqa: E402
 
@@ -107,11 +108,15 @@ def campur(F, naskah, tl):
     env = np.abs(narr)
     aktif = halus((halus(env, 0.05) > 0.01).astype(float), 0.35)
     aktif = np.clip(aktif * 1.6, 0, 1)
-    musik = baca(AUDIO / "music" / "bgm-easy-lemon.mp3", ch=2)
-    off = int(naskah["musik"].get("mulai_detik", 0.0) * SR)
+    L = lagu.pilih(naskah)  # lagu dari katalog rotasi (whiteboard/musik.json)
+    musik = baca(L["file"], ch=2)
+    off = int(L["mulai_detik"] * SR)
     musik = musik[off:off + total]
     if len(musik) < total:
-        musik = np.pad(musik, ((0, total - len(musik)), (0, 0)))
+        raise SystemExit(f"Lagu {L['judul']} cuma {(len(musik) + off) / SR:.1f} s (mulai {L['mulai_detik']} s), "
+                         f"video {F.durasi:.1f} s: pilih lagu yang lebih panjang di naskah musik.lagu")
+    if L["gain_db"]:
+        musik = musik * 10 ** (L["gain_db"] / 20)
     vol = naskah["musik"].get("vol_bawah_suara", 0.13) * aktif + naskah["musik"].get("vol_jeda", 0.24) * (1 - aktif)
     fin = np.clip(np.arange(total) / (0.5 * SR), 0, 1)
     fout = np.clip((total - np.arange(total)) / (2.2 * SR), 0, 1)
@@ -200,6 +205,10 @@ def main():
             simpan_png(F, t, p)
             print(p)
         return
+    L = lagu.pilih(naskah)  # cek lagu dulu, sebelum render lama
+    if L["durasi"] and L["durasi"] - L["mulai_detik"] < F.durasi:
+        raise SystemExit(f"Lagu {L['judul']} ({L['durasi']} s, mulai {L['mulai_detik']} s) lebih pendek dari video "
+                         f"{F.durasi:.1f} s: ganti musik.lagu di naskah (lihat python3 whiteboard/seri.py)")
     ledger(F, OUT / "strokes.json")
     srt(F, OUT / "captions-id.srt")
     fps = F.fps
@@ -230,7 +239,8 @@ def main():
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{t1 - t0:.3f}", "-movflags", "+faststart",
                     str(out)],
                    check=True)
-    print(out, f"{time.time() - mulai:.0f}s")
+    kredit = lagu.tulis_kredit(naskah, OUT)
+    print(out, f"{time.time() - mulai:.0f}s", f"(lagu: {L['judul']}; kredit di {kredit.name})")
 
 
 if __name__ == "__main__":

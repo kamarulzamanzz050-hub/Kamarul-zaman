@@ -68,3 +68,69 @@ Creator: Kenney
 Source: https://kenney.nl/assets/interface-sounds
 License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
 Attribution is not required by the recorded license.
+
+## Morning (bgm-morning)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Morning" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## BossaBossa (bgm-bossabossa)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "BossaBossa" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Carefree (bgm-carefree)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Carefree" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Impact Moderato (bgm-impact-moderato)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100618
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Impact Moderato" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100618
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Investigations (bgm-investigations)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Investigations" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Sneaky Snitch (bgm-sneaky-snitch)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Sneaky Snitch" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.

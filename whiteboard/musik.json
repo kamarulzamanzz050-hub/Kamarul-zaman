@@ -1,0 +1,74 @@
+{
+  "catatan": "Daftar lagu rotasi channel. Semua Kevin MacLeod (incompetech.com), CC BY 4.0: boleh komersial asal kredit ditempel. File + bukti lisensi ada di output/whiteboard/audio/ (diekspor dari library skill). gain_db menyamakan kerasnya lagu ke Easy Lemon (LUFS 70 detik pertama, lalu dicek di bawah VO nunda: musik 15-17 dB di bawah suara; lagu yang banyak isi di pita suara diturunkan sedikit lagi); Easy Lemon 0 supaya video lama tidak berubah.",
+  "acuan_lufs": -16.2,
+  "lagu": {
+    "bgm-easy-lemon": {
+      "judul": "Easy Lemon",
+      "suasana": "cerah, santai, ramah narasi (82 bpm)",
+      "cocok_kerangka": ["K1"],
+      "cocok_topik": "penjelasan umum, kebiasaan sehari-hari",
+      "gain_db": 0.0,
+      "mulai_detik": 0.0,
+      "durasi": 126.4
+    },
+    "bgm-morning": {
+      "judul": "Morning",
+      "suasana": "tenang, pelan, hangat (60 bpm)",
+      "cocok_kerangka": ["K5", "K1"],
+      "cocok_topik": "tidur, bangun pagi, energi, topik yang menenangkan",
+      "gain_db": 1.3,
+      "mulai_detik": 0.0,
+      "durasi": 153.3
+    },
+    "bgm-bossabossa": {
+      "judul": "BossaBossa",
+      "suasana": "jazz bossa santai, groovy (77 bpm)",
+      "cocok_kerangka": ["K4", "K1"],
+      "cocok_topik": "uang, belanja, kerja",
+      "gain_db": -0.6,
+      "mulai_detik": 0.0,
+      "durasi": 167.3
+    },
+    "bgm-carefree": {
+      "judul": "Carefree",
+      "suasana": "ceria, memantul, optimis (96 bpm)",
+      "cocok_kerangka": ["K3", "K4"],
+      "cocok_topik": "cerita tokoh, tips ringan",
+      "gain_db": 2.8,
+      "mulai_detik": 0.0,
+      "durasi": 205.1
+    },
+    "bgm-impact-moderato": {
+      "judul": "Impact Moderato",
+      "suasana": "groove santai, rapi (100 bpm); pendek, cukup buat video sampai 70 detik",
+      "cocok_kerangka": ["K5", "K1"],
+      "cocok_topik": "angka, riset, timeline",
+      "gain_db": -2.6,
+      "mulai_detik": 1.4,
+      "durasi": 75.7
+    },
+    "bgm-investigations": {
+      "judul": "Investigations",
+      "suasana": "lucu-misterius, kayak detektif (94 bpm)",
+      "cocok_kerangka": ["K2"],
+      "cocok_topik": "mitos vs fakta, bongkar kebiasaan",
+      "gain_db": 2.7,
+      "mulai_detik": 0.0,
+      "durasi": 93.5
+    },
+    "bgm-sneaky-snitch": {
+      "judul": "Sneaky Snitch",
+      "suasana": "lucu, usil, mengendap-endap (87 bpm)",
+      "cocok_kerangka": ["K3", "K2"],
+      "cocok_topik": "jebakan (paylater, diskon, FOMO), cerita tokoh yang kena tipu",
+      "gain_db": 1.3,
+      "mulai_detik": 0.0,
+      "durasi": 136.6
+    }
+  },
+  "tidak_dipakai": {
+    "bgm-local-forecast-elevator": "melodinya tepat di pita suara (1-4 kHz), bentrok sama narasi",
+    "bgm-cipher": "naik-turun volumenya besar (13.5 dB), bikin musik tiba-tiba keras",
+    "bgm-getting-it-done": "padat dan keras (-11 LUFS), paling banyak isi di pita suara"
+  }
+}

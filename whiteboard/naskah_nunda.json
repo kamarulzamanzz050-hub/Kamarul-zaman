@@ -1,5 +1,7 @@
 {
   "judul": "Kenapa Kita Suka Nunda-nunda (whiteboard)",
+  "seri_ke": 2,
+  "kerangka": "K1",
   "gaya": "B9 · Whiteboard Animation (directing-stickman-videos)",
   "rasio": "9:16",
   "ukuran": [
@@ -25,11 +27,7 @@
   },
   "jeda_antar_bagian": 0.2,
   "musik": {
-    "judul": "Easy Lemon",
-    "artis": "Kevin MacLeod (incompetech.com)",
-    "lisensi": "CC BY 4.0",
-    "catatan": "Pengganti Tiptoes (Tiptoes hanya untuk non-komersial); Easy Lemon boleh komersial asal ada kredit.",
-    "mulai_detik": 0.0,
+    "lagu": "bgm-easy-lemon",
     "vol_bawah_suara": 0.11,
     "vol_jeda": 0.24
   },

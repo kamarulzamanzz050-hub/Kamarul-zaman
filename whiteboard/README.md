@@ -18,6 +18,9 @@ adegan, folder keluaran dan nama file MP4-nya:
 | --- | --- |
 | `naskah.json`, `naskah_nunda.json` | Naskah per video: bagian (teks + tag emosi), narator, jeda, musik, plus `adegan`, `keluaran`, `nama_video` |
 | `proyek.py` | Pilih naskah (`--naskah` atau env `B9_NASKAH`, default `naskah.json`) dan baca modul adegan + folder keluarannya |
+| `KERANGKA.md` | 5 kerangka naskah (K1–K5) + contoh naskah siap rekam + contoh urutan seri |
+| `musik.json`, `lagu.py` | Katalog 7 lagu rotasi (CC BY 4.0) + pemilih lagu dan penulis `music-credits.md` otomatis |
+| `seri.py` | Tabel seri (kerangka + lagu tiap video) dan saran kerangka/lagu buat video berikutnya |
 | `buat_narasi.py` | Narasi dari rekaman VO (`narator.file`) atau TTS ElevenLabs (cache `output/narasi/`), tulis `timeline.json` |
 | `vo/` | Voice-over buatan user + waktu per kata (speech-to-text) |
 | `adegan.py`, `adegan_nunda.py` | Kanvas tiap video; tiap objek mulai di kata narasinya (`Waktu.kata`) |
@@ -77,11 +80,23 @@ tidak ketemu di rekaman, `buat_narasi.py` berhenti dan menyebut katanya.
   `--atur-jeda` supaya pena selesai dan papan jadi kelihatan `tahan_papan` detik.
 - `pena` — kecepatan pena: `gambar`, `huruf`, `angkat` (waktu angkat-pindah pena).
 
+## Rotasi kerangka & lagu (biar nggak kena "konten berulang")
+
+```bash
+python3 whiteboard/seri.py                 # video yang sudah ada + saran kerangka & lagu berikutnya
+python3 whiteboard/seri.py --kerangka K3   # saran lagu buat kerangka pilihanmu
+python3 whiteboard/seri.py lagu            # 7 lagu rotasi + suasananya
+```
+
+Di naskah: `"seri_ke"`, `"kerangka"` (K1–K5, lihat `KERANGKA.md`) dan `"musik": {"lagu": "<id>"}`.
+`render.py` ambil lagunya dari `musik.json` (volume tiap lagu sudah disamakan), cek lagunya cukup
+panjang sebelum render, lalu menulis `music-credits.md` yang sesuai di folder video.
+
 ## Catatan musik
 
-Musik "Easy Lemon" (Kevin MacLeod, CC BY 4.0): boleh dimonetisasi asal kredit
-di `output/whiteboard/music-credits.md` (video nunda: `output/whiteboard/nunda/music-credits.md`,
-isinya sama) ditempel di deskripsi video.
+Semua lagu rotasi dari Kevin MacLeod (incompetech.com), CC BY 4.0: boleh dimonetisasi asal kredit
+di `music-credits.md` folder video ditempel di deskripsi. File, lisensi dan bukti asal lagu ada di
+`output/whiteboard/audio/` (diekspor dari library skill, file asli tidak diubah).
 
 ## Watermark
 

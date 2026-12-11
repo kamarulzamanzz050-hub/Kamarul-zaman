@@ -1,5 +1,7 @@
 # Kredit musik — tempel di deskripsi video
 
+Lagu video ini: **Easy Lemon** (`bgm-easy-lemon`).
+
 Tempel teks ini di deskripsi YouTube Shorts / TikTok / Reels (wajib, syarat lisensi CC BY 4.0):
 
 ```
@@ -20,4 +22,4 @@ Music: "Easy Lemon" Kevin MacLeod (incompetech.com) · CC BY 4.0 creativecommons
 - Boleh dipakai buat konten yang dimonetisasi, asal kredit di atas dicantumkan.
 - Lisensi tidak menjamin video bebas klaim Content ID otomatis. Kalau muncul klaim, ajukan sanggahan dengan kredit dan link lisensi di atas.
 - Efek suara: Kenney "Interface Sounds" (CC0). Tidak wajib dikredit.
-- Detail bukti lisensi: `music-provenance.json` dan folder `audio/`.
+- Detail bukti lisensi: `music-provenance.json` di folder ini dan `output/whiteboard/audio/` (CREDITS.md, licenses/, evidence/).

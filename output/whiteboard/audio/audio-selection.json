@@ -510,6 +510,361 @@
         "B7",
         "B9"
       ]
+    },
+    {
+      "id": "bgm-morning",
+      "title": "Morning",
+      "kind": "music",
+      "category": "warm",
+      "tags": [
+        "warm",
+        "calm",
+        "hopeful"
+      ],
+      "recommended_use_zh": "温暖落点、平静叙述、安静晨间",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-morning",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003",
+      "path": "audio/music/bgm-morning.mp3",
+      "sha256": "25a18be2e8b47ee75c336d9e27ac709bf71f0409806d696ab49ea2bddc113d80",
+      "original_sha256": "25a18be2e8b47ee75c336d9e27ac709bf71f0409806d696ab49ea2bddc113d80",
+      "original_filename": "Morning.mp3",
+      "bytes": 3068475,
+      "duration": 153.31265,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-morning/official-record.json",
+          "evidence/bgm-morning/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Morning\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:02:33",
+        "bpm": "60",
+        "instruments": "Classical Guitar, Harp, Flutes",
+        "feel": "Bright, Calming, Relaxed",
+        "uploaded": "2023-08-15"
+      },
+      "roles": [
+        "warm-bed"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B9"
+      ]
+    },
+    {
+      "id": "bgm-bossabossa",
+      "title": "BossaBossa",
+      "kind": "music",
+      "category": "jazz",
+      "tags": [
+        "jazz",
+        "bossa-nova",
+        "warm"
+      ],
+      "recommended_use_zh": "温暖咖啡馆、都市日常、较轻的爵士律动",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-bossabossa",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055",
+      "path": "audio/music/bgm-bossabossa.mp3",
+      "sha256": "a89ec158f9113531e7cbd98955cdd1a557e88e19713a3ef8a5084e2f9f039a12",
+      "original_sha256": "a89ec158f9113531e7cbd98955cdd1a557e88e19713a3ef8a5084e2f9f039a12",
+      "original_filename": "BossaBossa.mp3",
+      "bytes": 5355450,
+      "duration": 167.288188,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-bossabossa/official-record.json",
+          "evidence/bgm-bossabossa/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"BossaBossa\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:02:47",
+        "bpm": "77",
+        "instruments": "Piano, Bass, Drums, Guitar",
+        "feel": "Calming, Grooving, Bright",
+        "uploaded": "2016-10-02"
+      },
+      "roles": [
+        "warm-bed"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B9"
+      ]
+    },
+    {
+      "id": "bgm-carefree",
+      "title": "Carefree",
+      "kind": "music",
+      "category": "upbeat",
+      "tags": [
+        "upbeat",
+        "friendly",
+        "light"
+      ],
+      "recommended_use_zh": "日常说明、友善开场、积极结尾",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-carefree",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+      "path": "audio/music/bgm-carefree.mp3",
+      "sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+      "original_sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+      "original_filename": "Carefree.mp3",
+      "bytes": 6566713,
+      "duration": 205.139625,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-carefree/official-record.json",
+          "evidence/bgm-carefree/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Carefree\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:03:25",
+        "bpm": "96",
+        "instruments": "Ukulele, Guitar, Marimba, Glockenspiel, Percussion",
+        "feel": "Bouncy, Bright, Calming, Uplifting",
+        "uploaded": "2014-08-16"
+      },
+      "roles": [
+        "comic-bed",
+        "warm-bed"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B6",
+        "B9"
+      ]
+    },
+    {
+      "id": "bgm-impact-moderato",
+      "title": "Impact Moderato",
+      "kind": "music",
+      "category": "laid-back",
+      "tags": [
+        "laid-back",
+        "guitar",
+        "grooving"
+      ],
+      "recommended_use_zh": "松弛日常、暖色生活场景、慢节奏解释",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-impact-moderato",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100618",
+      "path": "audio/music/bgm-impact-moderato.mp3",
+      "sha256": "a85d378af027d75014be4a95b43007b19e03b06693c4b4ad72594cf392f4bc1c",
+      "original_sha256": "a85d378af027d75014be4a95b43007b19e03b06693c4b4ad72594cf392f4bc1c",
+      "original_filename": "Impact Moderato.mp3",
+      "bytes": 3031166,
+      "duration": 75.67675,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-impact-moderato/official-record.json",
+          "evidence/bgm-impact-moderato/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Impact Moderato\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100618\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:01:16",
+        "bpm": "100",
+        "instruments": "Percussion, Guitar, Synths",
+        "feel": "Calming, Grooving",
+        "uploaded": "2009-11-01"
+      },
+      "roles": [
+        "information-bed",
+        "warm-bed"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B9"
+      ]
+    },
+    {
+      "id": "bgm-investigations",
+      "title": "Investigations",
+      "kind": "music",
+      "category": "comedy",
+      "tags": [
+        "comedy",
+        "investigation",
+        "mysterious"
+      ],
+      "recommended_use_zh": "疑点揭示、搞怪侦查、对白下的好奇感",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-investigations",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646",
+      "path": "audio/music/bgm-investigations.mp3",
+      "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+      "original_sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+      "original_filename": "Investigations.mp3",
+      "bytes": 3745876,
+      "duration": 93.5445,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-investigations/official-record.json",
+          "evidence/bgm-investigations/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Investigations\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:01:34",
+        "bpm": "94",
+        "instruments": "Pizzicato Strings, English Horn, Bassoon, Marimba, Glockenspiel, Cowbells",
+        "feel": "Humorous, Mysterious",
+        "uploaded": "2009-12-29"
+      },
+      "roles": [
+        "caper-bed",
+        "tension-bed"
+      ],
+      "style_hints": [
+        "B4",
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "bgm-sneaky-snitch",
+      "title": "Sneaky Snitch",
+      "kind": "music",
+      "category": "comedy",
+      "tags": [
+        "comedy",
+        "sneaking",
+        "mysterious"
+      ],
+      "recommended_use_zh": "鬼祟计划、偷看、调查中的笑点",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-sneaky-snitch",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772",
+      "path": "audio/music/bgm-sneaky-snitch.mp3",
+      "sha256": "db1710333d68a215277f77e4e17e1a64bf4ed38f87c70f8d0f56b16b6aa4f884",
+      "original_sha256": "db1710333d68a215277f77e4e17e1a64bf4ed38f87c70f8d0f56b16b6aa4f884",
+      "original_filename": "Sneaky Snitch.mp3",
+      "bytes": 5466943,
+      "duration": 136.620425,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-sneaky-snitch/official-record.json",
+          "evidence/bgm-sneaky-snitch/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Sneaky Snitch\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:02:17",
+        "bpm": "87",
+        "instruments": "Oboe, Strings, Snare Drum",
+        "feel": "Bouncy, Dark, Humorous, Mysterious",
+        "uploaded": "2010-11-25"
+      },
+      "roles": [
+        "caper-bed",
+        "comic-bed",
+        "meme-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
     }
   ],
   "sources": [
@@ -544,6 +899,84 @@
         "evidence/kenney-interface/original-license-1.txt",
         "evidence/kenney-interface/acquisition.json"
       ]
+    },
+    {
+      "id": "bgm-morning",
+      "title": "Morning",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-morning/official-record.json",
+        "evidence/bgm-morning/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-bossabossa",
+      "title": "BossaBossa",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/BossaBossa.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-bossabossa/official-record.json",
+        "evidence/bgm-bossabossa/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-carefree",
+      "title": "Carefree",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-carefree/official-record.json",
+        "evidence/bgm-carefree/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-impact-moderato",
+      "title": "Impact Moderato",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100618",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Impact%20Moderato.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-impact-moderato/official-record.json",
+        "evidence/bgm-impact-moderato/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-investigations",
+      "title": "Investigations",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-investigations/official-record.json",
+        "evidence/bgm-investigations/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-sneaky-snitch",
+      "title": "Sneaky Snitch",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-sneaky-snitch/official-record.json",
+        "evidence/bgm-sneaky-snitch/acquisition.json"
+      ]
     }
   ],
   "evidence_files": [
@@ -570,6 +1003,54 @@
     {
       "path": "evidence/kenney-interface/acquisition.json",
       "sha256": "8d194a2b1223cd00c62b564861a31fb92594bd9437b7f070d16237ffdbb41499"
+    },
+    {
+      "path": "evidence/bgm-morning/official-record.json",
+      "sha256": "5fc5b47c85fd56f51e07555d4ada9f5354696bf60dbac9be643580f2724530c9"
+    },
+    {
+      "path": "evidence/bgm-morning/acquisition.json",
+      "sha256": "a3218e87824dd2b1c367f35cb4970f002e221bb20b9a460a39ba3be53da74869"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/official-record.json",
+      "sha256": "c4c1075cd07cbbcc5dc7c595466dffbabf047874f3c87c444256798d5f6ad2c7"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/acquisition.json",
+      "sha256": "5ef6dde7f84c6c0a1db3fb59dbb4be28c333f9753ec19fbed5e5974d7ef45647"
+    },
+    {
+      "path": "evidence/bgm-carefree/official-record.json",
+      "sha256": "1bb2f64bc3be9609fbe24b7eb10717fbbd6fbd60f108fb80fc40b95e808c510e"
+    },
+    {
+      "path": "evidence/bgm-carefree/acquisition.json",
+      "sha256": "9792c37e1c176e2af2749ab5abcd814dda3d24be391688f48b85b134cd8472d8"
+    },
+    {
+      "path": "evidence/bgm-impact-moderato/official-record.json",
+      "sha256": "48acce8908894a0a0a9d46d27bd7f055504115bbf7b6cac67f12e055316283ba"
+    },
+    {
+      "path": "evidence/bgm-impact-moderato/acquisition.json",
+      "sha256": "754e9af95d1a2c9f48393ebfa6f40e3bf49576d3801366908f87bbbeaea51512"
+    },
+    {
+      "path": "evidence/bgm-investigations/official-record.json",
+      "sha256": "b4b729affe7e14d3ed61e64c597b86df176569ba008943315bbf16ed50f9daf1"
+    },
+    {
+      "path": "evidence/bgm-investigations/acquisition.json",
+      "sha256": "ac7153710feccd2a5dbc1d742e2760cc8990c34a18f826e077a76ce4b745aa8d"
+    },
+    {
+      "path": "evidence/bgm-sneaky-snitch/official-record.json",
+      "sha256": "ab2bd76a42efd7a2476d42c6e805b64a1d83333f6ccd991f2c7d9756f27bb11a"
+    },
+    {
+      "path": "evidence/bgm-sneaky-snitch/acquisition.json",
+      "sha256": "cf352fd8a73ed2239deaa7cb78043584f396ba6f5bb47da05a543b9556558a93"
     }
   ],
   "required_credits_path": "CREDITS.md",
@@ -665,9 +1146,117 @@
       "role": "audio"
     },
     {
+      "path": "audio/music/bgm-morning.mp3",
+      "sha256": "25a18be2e8b47ee75c336d9e27ac709bf71f0409806d696ab49ea2bddc113d80",
+      "bytes": 3068475,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-morning/official-record.json",
+      "sha256": "5fc5b47c85fd56f51e07555d4ada9f5354696bf60dbac9be643580f2724530c9",
+      "bytes": 1052,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-morning/acquisition.json",
+      "sha256": "a3218e87824dd2b1c367f35cb4970f002e221bb20b9a460a39ba3be53da74869",
+      "bytes": 1063,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-bossabossa.mp3",
+      "sha256": "a89ec158f9113531e7cbd98955cdd1a557e88e19713a3ef8a5084e2f9f039a12",
+      "bytes": 5355450,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/official-record.json",
+      "sha256": "c4c1075cd07cbbcc5dc7c595466dffbabf047874f3c87c444256798d5f6ad2c7",
+      "bytes": 850,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/acquisition.json",
+      "sha256": "5ef6dde7f84c6c0a1db3fb59dbb4be28c333f9753ec19fbed5e5974d7ef45647",
+      "bytes": 1075,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-carefree.mp3",
+      "sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+      "bytes": 6566713,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-carefree/official-record.json",
+      "sha256": "1bb2f64bc3be9609fbe24b7eb10717fbbd6fbd60f108fb80fc40b95e808c510e",
+      "bytes": 672,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-carefree/acquisition.json",
+      "sha256": "9792c37e1c176e2af2749ab5abcd814dda3d24be391688f48b85b134cd8472d8",
+      "bytes": 1098,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-impact-moderato.mp3",
+      "sha256": "a85d378af027d75014be4a95b43007b19e03b06693c4b4ad72594cf392f4bc1c",
+      "bytes": 3031166,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-impact-moderato/official-record.json",
+      "sha256": "48acce8908894a0a0a9d46d27bd7f055504115bbf7b6cac67f12e055316283ba",
+      "bytes": 649,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-impact-moderato/acquisition.json",
+      "sha256": "754e9af95d1a2c9f48393ebfa6f40e3bf49576d3801366908f87bbbeaea51512",
+      "bytes": 1095,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-investigations.mp3",
+      "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+      "bytes": 3745876,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-investigations/official-record.json",
+      "sha256": "b4b729affe7e14d3ed61e64c597b86df176569ba008943315bbf16ed50f9daf1",
+      "bytes": 833,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-investigations/acquisition.json",
+      "sha256": "ac7153710feccd2a5dbc1d742e2760cc8990c34a18f826e077a76ce4b745aa8d",
+      "bytes": 1137,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-sneaky-snitch.mp3",
+      "sha256": "db1710333d68a215277f77e4e17e1a64bf4ed38f87c70f8d0f56b16b6aa4f884",
+      "bytes": 5466943,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-sneaky-snitch/official-record.json",
+      "sha256": "ab2bd76a42efd7a2476d42c6e805b64a1d83333f6ccd991f2c7d9756f27bb11a",
+      "bytes": 1002,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-sneaky-snitch/acquisition.json",
+      "sha256": "cf352fd8a73ed2239deaa7cb78043584f396ba6f5bb47da05a543b9556558a93",
+      "bytes": 1100,
+      "role": "license_evidence"
+    },
+    {
       "path": "CREDITS.md",
-      "sha256": "c28f3190a4424af6b1a7ab16174e244bab01932a09b0c1a98e48c76bea921062",
-      "bytes": 2535,
+      "sha256": "fe167bbc97ad21ed743a4a42a735d2d20bdc93dd25dc7d32aa1393e8ae375b4c",
+      "bytes": 5844,
       "role": "credits"
     }
   ]
