@@ -242,3 +242,14 @@ taman, dan efek di kata kunci (notif di "HP", dun-dun di "satu jam!", ketawa +
 krik-krik di "lucu... garing", ka-ching di "mesin slot", piringan berhenti di
 "berhenti"). Narasi tetap ±17 dB di atas musik. Cara pakai lengkap:
 [`cerita/FORMAT.md`](cerita/FORMAT.md) bagian "Musik & suasana".
+
+## Tahap 7 — Gaya B9 whiteboard (papan tulis) ✅
+
+Video pertama gaya **B9 · Whiteboard** dari skill *directing-stickman-videos*:
+"Kenapa susah berhenti scroll", 9:16, 47,9 detik, narasi Denas.
+
+- Hasil: `output/whiteboard/b9_susah_berhenti_scroll.mp4`
+- Kredit musik siap tempel: `output/whiteboard/music-credits.md`
+  ("Easy Lemon" Kevin MacLeod, CC BY 4.0, wajib dicantumkan)
+- Mesin gambar pena tunggal: folder `whiteboard/` (lihat
+  [`whiteboard/README.md`](whiteboard/README.md))

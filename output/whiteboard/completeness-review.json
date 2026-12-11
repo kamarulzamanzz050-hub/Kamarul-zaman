@@ -1,0 +1,392 @@
+{
+ "schema_version": 1,
+ "style": "B9",
+ "ratio": "9:16",
+ "delivery_classification": "final_delivery",
+ "output": {
+  "file": "/home/user/Kamarul-zaman/output/whiteboard/b9_susah_berhenti_scroll.mp4",
+  "sha256": "42f27c6ec4d800b8103442d92a914e8191008157e10ac8547071e1646178494a",
+  "duration": 47.91,
+  "width": 1080,
+  "height": 1920
+ },
+ "reference": {
+  "file": "/root/.claude/skills/directing-stickman-videos/assets/b9/approved-portrait-v30.mp4",
+  "sha256": "7285205dda3ce9f894a70564941a092fd69068f879e1d64e23a27086467b3d50",
+  "study_observations": "V30 portrait 1080×1920, 24 fps, 48.7 s: single global pen, growing paths with lifts, pen about 8–9 px, gray static single-line caption with about 39 px cap height and 2 px stroke; Ctrl+Z v2 drag UI (gray selection rect, 4 handles, arrow cursor) studied for the editor drag."
+ },
+ "approved_script": {
+  "file": "/home/user/Kamarul-zaman/whiteboard/naskah.json",
+  "sha256": "1eba526682c163225fb206b03ceab5ff99145b55039710906612fa6a9254bb50"
+ },
+ "reviewer": {
+  "id": "Claude (agent)",
+  "inspected_at": "2026-12-11T00:00:00Z",
+  "actual_picture_playback": false,
+  "actual_encoded_audio_listening": false
+ },
+ "full_scope_review": {
+  "verdict": "not_checked",
+  "ranges": [],
+  "note": "Every frame 0–47.9 s was inspected on all-frame sheets (review/semua_frame/papan_01..10.jpg), but not at normal speed; audio measured, not listened."
+ },
+ "components": {
+  "captions": {
+   "verdict": "pass",
+   "plan": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/review/plans/captions.json",
+    "sha256": "8f43f8716c98f4ab8fb75a7eb1d286ced97152756eb418cd22ea362012c63df2"
+   },
+   "items": [
+    {
+     "id": "cue-001",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_01.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-002",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_01.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-003",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_02.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-004",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_02.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-005",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_03.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-006",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_03.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-007",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_04.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-008",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_04.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-009",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_05.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-010",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_05.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-011",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_05.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-012",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_05.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-013",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_06.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-014",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_07.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-015",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_07.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-016",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_07.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-017",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_08.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-018",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_08.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-019",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_09.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-020",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_09.jpg; matches the script text and the spoken word times"
+    },
+    {
+     "id": "cue-021",
+     "verdict": "pass",
+     "present_in_candidate": true,
+     "observation": "burned-in gray handwritten line seen on papan_10.jpg; matches the script text and the spoken word times"
+    }
+   ],
+   "all_planned_items_checked": true,
+   "rendered_in_candidate": true,
+   "encoded_review": {
+    "verdict": "pass",
+    "observation": "21 cues cover every spoken word in order with no repeats; single line, #565656, y=1458 px, inside the frame on every frame."
+   },
+   "user_override": null
+  },
+  "sfx": {
+   "verdict": "not_checked",
+   "plan": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/review/plans/sfx.json",
+    "sha256": "8017734a95332205962d9811a7fff53763ceae627a5c5c066c85f1f1e21c5441"
+   },
+   "items": [
+    {
+     "id": "sfx-001",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 5.918 s (a finished emphasis mark lands); not listened"
+    },
+    {
+     "id": "sfx-002",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 9.016 s (a red ✗/strike or lever is ticked); not listened"
+    },
+    {
+     "id": "sfx-003",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 15.009 s (dopamine star sparkles); not listened"
+    },
+    {
+     "id": "sfx-004",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 17.923 s (a finished emphasis mark lands); not listened"
+    },
+    {
+     "id": "sfx-005",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 19.21 s (a red ✗/strike or lever is ticked); not listened"
+    },
+    {
+     "id": "sfx-006",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 19.519 s (a red ✗/strike or lever is ticked); not listened"
+    },
+    {
+     "id": "sfx-007",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 22.913 s (editor selects the box before the drag); not listened"
+    },
+    {
+     "id": "sfx-008",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 24.063 s (dragged box lands in its slot); not listened"
+    },
+    {
+     "id": "sfx-009",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 26.607 s (a red ✗/strike or lever is ticked); not listened"
+    },
+    {
+     "id": "sfx-010",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 29.844 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-011",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 29.924 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-012",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 29.992 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-013",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.043 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-014",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.107 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-015",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.167 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-016",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.22 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-017",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.281 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-018",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.347 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-019",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.427 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-020",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.506 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-021",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.569 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-022",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.618 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-023",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 30.688 s (keystroke of the typed insert); not listened"
+    },
+    {
+     "id": "sfx-024",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 39.765 s (a red ✗/strike or lever is ticked); not listened"
+    },
+    {
+     "id": "sfx-025",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 41.709 s (a finished emphasis mark lands); not listened"
+    },
+    {
+     "id": "sfx-026",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 44.571 s (a finished emphasis mark lands); not listened"
+    },
+    {
+     "id": "sfx-027",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "onset measured in the encoded audio at 46.534 s (a red ✗/strike or lever is ticked); not listened"
+    }
+   ],
+   "all_planned_items_checked": false,
+   "rendered_in_candidate": true,
+   "encoded_review": {
+    "verdict": "not_checked",
+    "observation": "27 events measured in the final AAC: band-energy onsets for pluck/tick/glass, waveform correlation 0.81 (select) and 0.98 (drop); clicks quieter, under the voice. Causality and taste need listening."
+   },
+   "user_override": null
+  },
+  "music": {
+   "verdict": "not_checked",
+   "plan": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/review/plans/music.json",
+    "sha256": "c1ee20a0bac165dd5b22514852d96a6d936138ad69adf23a37f874ee351430a3"
+   },
+   "items": [
+    {
+     "id": "music-001",
+     "verdict": "not_checked",
+     "present_in_candidate": true,
+     "observation": "music measured at -37.5 dBFS under voice and -32.4 dBFS in pauses across 0–47.9 s; not listened"
+    }
+   ],
+   "all_planned_items_checked": false,
+   "rendered_in_candidate": true,
+   "encoded_review": {
+    "verdict": "not_checked",
+    "observation": "level and coverage measured; fit and balance need listening"
+   },
+   "user_override": null,
+   "intentional_silence": []
+  }
+ },
+ "style_specific_acceptance": {
+  "verdict": "pass",
+  "style": "B9",
+  "ratio": "9:16",
+  "output_sha256": "42f27c6ec4d800b8103442d92a914e8191008157e10ac8547071e1646178494a",
+  "evidence": {
+   "file": "/home/user/Kamarul-zaman/output/whiteboard/review/style-acceptance-index.json",
+   "sha256": "038b3a93ddcc38b966bfeee9b2ddb6d81658639373a1da158220bd5486f6bde8"
+  }
+ },
+ "unresolved_issues": [
+  "No normal-speed playback and no listening of the final encode yet (the user's own watch-through is the remaining check)."
+ ],
+ "note": "All fields start unchecked. Populate only after actual playback/listening. This gate never substitutes for style-specific visual/motion/text/audio, rights or user-approval gates."
+}

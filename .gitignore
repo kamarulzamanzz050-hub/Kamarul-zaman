@@ -3,3 +3,5 @@ __pycache__/
 asset_pipeline/_review/
 output/video/*_cepat.mp4
 output/video/*_lembar.png
+output/whiteboard/build/*.wav
+output/whiteboard/build/*.mp4

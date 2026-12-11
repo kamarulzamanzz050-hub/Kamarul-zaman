@@ -1,0 +1,440 @@
+{
+ "component": "sfx",
+ "style": "B9",
+ "ratio": "9:16",
+ "output_sha256": "42f27c6ec4d800b8103442d92a914e8191008157e10ac8547071e1646178494a",
+ "items": [
+  {
+   "id": "sfx-001",
+   "start": 5.918,
+   "end": 6.168,
+   "purpose": "a finished emphasis mark lands",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
+    "sha256": "be97ec4893a02d6eccfb678daa76c83e34cb2583b834ec2593d2641def739fa4"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-002",
+   "start": 9.016,
+   "end": 9.266,
+   "purpose": "a red ✗/strike or lever is ticked",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-003",
+   "start": 15.009,
+   "end": 15.259,
+   "purpose": "dopamine star sparkles",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/glass_001.ogg",
+    "sha256": "183eebee20eb0a532b0b85104d139cbf2673eb66d95c3cc733ac9ea98362e7e8"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-004",
+   "start": 17.923,
+   "end": 18.173,
+   "purpose": "a finished emphasis mark lands",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
+    "sha256": "be97ec4893a02d6eccfb678daa76c83e34cb2583b834ec2593d2641def739fa4"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-005",
+   "start": 19.21,
+   "end": 19.46,
+   "purpose": "a red ✗/strike or lever is ticked",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-006",
+   "start": 19.519,
+   "end": 19.769,
+   "purpose": "a red ✗/strike or lever is ticked",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-007",
+   "start": 22.913,
+   "end": 23.163,
+   "purpose": "editor selects the box before the drag",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/select_002.ogg",
+    "sha256": "4cc6ac5341b9b2c86fef80c347de028e9ab9f2e037586ac7d9fa59a403a1c012"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-008",
+   "start": 24.063,
+   "end": 24.313,
+   "purpose": "dragged box lands in its slot",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/drop_002.ogg",
+    "sha256": "4ac4d1cef7e936965cbf795852ca2020300b9e2ba7daa59f2bf4f1f7bf416218"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-009",
+   "start": 26.607,
+   "end": 26.857,
+   "purpose": "a red ✗/strike or lever is ticked",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-010",
+   "start": 29.844,
+   "end": 30.094,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-011",
+   "start": 29.924,
+   "end": 30.174,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-012",
+   "start": 29.992,
+   "end": 30.242,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-013",
+   "start": 30.043,
+   "end": 30.293,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-014",
+   "start": 30.107,
+   "end": 30.357,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-015",
+   "start": 30.167,
+   "end": 30.417,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-016",
+   "start": 30.22,
+   "end": 30.47,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-017",
+   "start": 30.281,
+   "end": 30.531,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-018",
+   "start": 30.347,
+   "end": 30.597,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-019",
+   "start": 30.427,
+   "end": 30.677,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-020",
+   "start": 30.506,
+   "end": 30.756,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-021",
+   "start": 30.569,
+   "end": 30.819,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-022",
+   "start": 30.618,
+   "end": 30.868,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-023",
+   "start": 30.688,
+   "end": 30.938,
+   "purpose": "keystroke of the typed insert",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-024",
+   "start": 39.765,
+   "end": 40.015,
+   "purpose": "a red ✗/strike or lever is ticked",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-025",
+   "start": 41.709,
+   "end": 41.959,
+   "purpose": "a finished emphasis mark lands",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
+    "sha256": "be97ec4893a02d6eccfb678daa76c83e34cb2583b834ec2593d2641def739fa4"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-026",
+   "start": 44.571,
+   "end": 44.821,
+   "purpose": "a finished emphasis mark lands",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
+    "sha256": "be97ec4893a02d6eccfb678daa76c83e34cb2583b834ec2593d2641def739fa4"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  },
+  {
+   "id": "sfx-027",
+   "start": 46.534,
+   "end": 46.784,
+   "purpose": "a red ✗/strike or lever is ticked",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/evidence/kenney-interface/original-license-1.txt",
+    "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video, CC0"
+  }
+ ]
+}

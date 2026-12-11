@@ -1,0 +1,216 @@
+"""Render film whiteboard B9 -> MP4 1080x1920 (gambar + narasi + musik + efek + caption tertanam).
+
+  python3 whiteboard/render.py                 # render penuh
+  python3 whiteboard/render.py --lembar 1.0    # lembar kontak (1 frame tiap 1 detik), tanpa video
+  python3 whiteboard/render.py --frame 12.3    # satu frame PNG
+
+Keluaran: output/whiteboard/ (video, strokes.json, captions.srt, sfx.json, lembar kontak)
+"""
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+sys.path.insert(0, str(HERE))
+import cairo  # noqa: E402
+
+from adegan import bangun, buat_caption  # noqa: E402
+from pena import LH, LW, SKALA  # noqa: E402
+
+OUT = REPO / "output" / "whiteboard"
+BUILD = OUT / "build"
+AUDIO = OUT / "audio" / "audio"
+SR = 44100
+NAMA = "b9_susah_berhenti_scroll"
+
+
+def muat():
+    naskah = json.loads((HERE / "naskah.json").read_text())
+    tl = json.loads((BUILD / "timeline.json").read_text())
+    F = bangun(tl, naskah["fps"])
+    F.caption = buat_caption(tl, F.durasi)
+    return naskah, tl, F
+
+
+def ke_array(surface):
+    W, H = surface.get_width(), surface.get_height()
+    buf = np.frombuffer(surface.get_data(), np.uint8).reshape(H, surface.get_stride() // 4, 4)[:, :W, :3]
+    return buf[:, :, ::-1]  # BGRx -> RGB
+
+
+def simpan_png(F, t, path):
+    F.frame(t).write_to_png(str(path))
+
+
+def lembar(F, langkah, path, kolom=8, skala=0.25):
+    from PIL import Image, ImageDraw
+    ts = np.arange(0, F.durasi, langkah)
+    w, h = int(LW * SKALA * skala), int(LH * SKALA * skala)
+    baris = int(np.ceil(len(ts) / kolom))
+    img = Image.new("RGB", (kolom * w, baris * (h + 18)), (200, 200, 200))
+    d = ImageDraw.Draw(img)
+    for i, t in enumerate(ts):
+        fr = Image.fromarray(ke_array(F.frame(float(t)))).resize((w, h), Image.LANCZOS)
+        x, y = (i % kolom) * w, (i // kolom) * (h + 18)
+        img.paste(fr, (x, y))
+        d.text((x + 4, y + h + 2), f"{t:.2f}s", fill=(0, 0, 0))
+    img.save(path, quality=88)
+
+
+# ------------------------------------------------------------------ audio
+
+def baca(path, ch=1):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", str(ch), "-ar", str(SR), "-"],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64)
+    return x.reshape(-1, ch) if ch > 1 else x
+
+
+def halus(x, detik):
+    n = max(1, int(detik * SR / 100))
+    k = np.ones(n) / n
+    lo = x[::100]
+    lo = np.convolve(lo, k, mode="same")
+    return np.interp(np.arange(len(x)), np.arange(len(lo)) * 100, lo)
+
+
+def campur(F, naskah, tl):
+    total = int(F.durasi * SR)
+    narr = baca(BUILD / "narasi.wav")[:total]
+    narr = np.pad(narr, (0, total - len(narr)))
+    # selubung suara (buat ducking musik)
+    env = np.abs(narr)
+    aktif = halus((halus(env, 0.05) > 0.01).astype(float), 0.35)
+    aktif = np.clip(aktif * 1.6, 0, 1)
+    musik = baca(AUDIO / "music" / "bgm-easy-lemon.mp3", ch=2)
+    off = int(naskah["musik"].get("mulai_detik", 0.0) * SR)
+    musik = musik[off:off + total]
+    if len(musik) < total:
+        musik = np.pad(musik, ((0, total - len(musik)), (0, 0)))
+    vol = naskah["musik"].get("vol_bawah_suara", 0.13) * aktif + naskah["musik"].get("vol_jeda", 0.24) * (1 - aktif)
+    fin = np.clip(np.arange(total) / (0.5 * SR), 0, 1)
+    fout = np.clip((total - np.arange(total)) / (2.2 * SR), 0, 1)
+    musik = musik * (vol * fin * fout)[:, None]
+    sfx = np.zeros(total)
+    log = []
+    for t, nama, v in sorted(F.sfx):
+        x = baca(AUDIO / "kenney-interface" / f"{nama}.ogg")
+        i = int(t * SR)
+        n = min(len(x), total - i)
+        if n > 0:
+            sfx[i:i + n] += x[:n] * v
+        log.append(dict(t=round(t, 3), sfx=nama, vol=v))
+    mono = narr + sfx
+    mix = musik + mono[:, None]
+    return mix, log
+
+
+def tulis_wav(path, x):
+    import wave
+    y = np.clip(x, -1, 1)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(y.shape[1])
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((y * 32767).astype("<i2").tobytes())
+
+
+def loudnorm(src, dst, target=-14.0):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af",
+                        f"loudnorm=I={target}:TP=-2.0:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
+    af = (f"loudnorm=I={target}:TP=-2.0:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
+          f"linear=true:print_format=summary")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ar", str(SR), str(dst)], check=True)
+
+
+# ------------------------------------------------------------------ srt & ledger
+
+def srt(F, path):
+    def ts(t):
+        ms = int(round(t * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    rows = [f"{i + 1}\n{ts(c.t0)} --> {ts(c.t1)}\n{c.teks}\n" for i, c in enumerate(F.caption)]
+    path.write_text("\n".join(rows), encoding="utf-8")
+
+
+def ledger(F, path):
+    rows = F.ledger()
+    ketik = [dict(scene=kv.nama, gid=k.gid, t=k.t, kind="typed_glyph") for kv in F.kanvas for k in kv.ketikan]
+    seret = [dict(scene=kv.nama, owner=op.gid, approach=op.t_dekat, select=op.t_pilih, move=[op.t_gerak0, op.t_gerak1],
+                  release=op.t_lepas, delta=op.delta, reason=op.alasan, source_bounds=kv.bbox_gid(op.gid),
+                  destination_bounds=[a + b for a, b in zip(kv.bbox_gid(op.gid), list(op.delta) * 2)])
+             for kv in F.kanvas for op in kv.seret]
+    rencana = [dict(scene=kv.nama, start=kv.t0, end=kv.t1, objects=kv.catatan) for kv in F.kanvas]
+    path.write_text(json.dumps(dict(strokes=rows, typed=ketik, drags=seret, canvases=rencana), ensure_ascii=False,
+                               indent=1))
+
+
+# ------------------------------------------------------------------ main
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lembar", type=float)
+    ap.add_argument("--frame", type=float, nargs="*")
+    ap.add_argument("--dari", type=float, default=0.0)
+    ap.add_argument("--sampai", type=float)
+    ap.add_argument("--nama", default=NAMA)
+    args = ap.parse_args()
+    naskah, tl, F = muat()
+    OUT.mkdir(parents=True, exist_ok=True)
+    rev = OUT / "review"
+    rev.mkdir(exist_ok=True)
+    if args.lembar:
+        p = rev / f"lembar_{args.lembar:g}s.jpg"
+        lembar(F, args.lembar, p)
+        print(p)
+        return
+    if args.frame:
+        for t in args.frame:
+            p = rev / f"frame_{t:06.2f}.png"
+            simpan_png(F, t, p)
+            print(p)
+        return
+    ledger(F, OUT / "strokes.json")
+    srt(F, OUT / "captions-id.srt")
+    fps = F.fps
+    t0, t1 = args.dari, args.sampai or F.durasi
+    n = int(round((t1 - t0) * fps))
+    W, H = int(LW * SKALA), int(LH * SKALA)
+    video_tmp = BUILD / "video_tanpa_suara.mp4"
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
+                            "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+                            "-pix_fmt", "yuv420p", "-tune", "animation", str(video_tmp)], stdin=subprocess.PIPE)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    mulai = time.time()
+    for i in range(n):
+        t = t0 + i / fps
+        F.frame(t, s)
+        enc.stdin.write(bytes(s.get_data()))
+        if i % 150 == 0:
+            print(f"  frame {i}/{n}  ({time.time() - mulai:.0f}s)", flush=True)
+    enc.stdin.close()
+    enc.wait()
+    mix, log = campur(F, naskah, tl)
+    a = int(t0 * SR)
+    tulis_wav(BUILD / "mix.wav", mix[a:a + int((t1 - t0) * SR)])
+    loudnorm(BUILD / "mix.wav", BUILD / "mix_norm.wav")
+    (OUT / "sfx.json").write_text(json.dumps(log, indent=1))
+    out = OUT / f"{args.nama}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video_tmp), "-i", str(BUILD / "mix_norm.wav"),
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{t1 - t0:.3f}", "-movflags", "+faststart",
+                    str(out)],
+                   check=True)
+    print(out, f"{time.time() - mulai:.0f}s")
+
+
+if __name__ == "__main__":
+    main()

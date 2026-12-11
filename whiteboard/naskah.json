@@ -1,0 +1,82 @@
+{
+  "judul": "Kenapa Susah Berhenti Scroll (whiteboard)",
+  "gaya": "B9 · Whiteboard Animation (directing-stickman-videos)",
+  "rasio": "9:16",
+  "ukuran": [
+    1080,
+    1920
+  ],
+  "logis": [
+    360,
+    640
+  ],
+  "fps": 30,
+  "bahasa": "id",
+  "narator": {
+    "suara": "denas",
+    "model": "eleven_v3",
+    "kecepatan": 1.1,
+    "rapat": 0.2,
+    "catatan": "Pilihan user: suara Denas energik seperti e1 (tag emosi eleven_v3), bukan suara bawaan gaya."
+  },
+  "jeda_antar_bagian": 0.3,
+  "musik": {
+    "judul": "Easy Lemon",
+    "artis": "Kevin MacLeod (incompetech.com)",
+    "lisensi": "CC BY 4.0",
+    "catatan": "Pengganti Tiptoes (Tiptoes hanya untuk non-komersial); Easy Lemon boleh komersial asal ada kredit.",
+    "mulai_detik": 0.0,
+    "vol_bawah_suara": 0.11,
+    "vol_jeda": 0.24
+  },
+  "bagian": [
+    {
+      "id": 1,
+      "narasi": "[excited] Pernah buka HP cuma mau lihat jam... [gasps] eh, tahu-tahu udah satu jam?",
+      "gambar": "HP + jam kecil, panah, jam besar satu jam",
+      "jeda_sesudah": 1.95
+    },
+    {
+      "id": 2,
+      "narasi": "Itu bukan karena kamu lemah. Aplikasinya memang dibikin begitu.",
+      "gambar": "orang lidi pegang HP, tulisan 'dirancang'",
+      "jeda_sesudah": 2.1
+    },
+    {
+      "id": 3,
+      "narasi": "Tiap nemu video seru, otak dapet hadiah kecil: [excited] dopamin!",
+      "gambar": "otak + bintang hadiah, label dopamin",
+      "jeda_sesudah": 0.3
+    },
+    {
+      "id": 4,
+      "narasi": "Tapi hadiahnya acak. Kadang seru... [sighs] kadang garing.",
+      "gambar": "deretan kotak video, centang/silang, satu kotak di-drag masuk barisan",
+      "jeda_sesudah": 0.45
+    },
+    {
+      "id": 5,
+      "narasi": "Karena nggak pasti, otak terus penasaran sama video berikutnya. Persis kayak mesin slot!",
+      "gambar": "panah putar scroll, tanda tanya, mesin slot",
+      "jeda_sesudah": 1.9
+    },
+    {
+      "id": 6,
+      "narasi": "Jadi kamu nggak scroll karena seru... tapi karena nungguin yang seru.",
+      "gambar": "tulisan 'karena seru' diedit jadi 'karena nungguin yang seru'",
+      "jeda_sesudah": 1.5
+    },
+    {
+      "id": 7,
+      "narasi": "[excited] Cara lawannya: satu, taruh HP jauh dari kasur. Dua, pasang batas waktu. Tiga, tiap sadar lagi scroll... berhenti, tarik napas.",
+      "gambar": "daftar 1-2-3 turun ke bawah",
+      "jeda_sesudah": 1.3
+    },
+    {
+      "id": 8,
+      "narasi": "Ingat: kamu yang pegang HP, bukan HP yang pegang kamu.",
+      "gambar": "gambar penutup lengkap"
+    }
+  ],
+  "ekor": 2.0
+}

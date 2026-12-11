@@ -1,0 +1,601 @@
+{
+ "standard": "references/b9-live-sketch-acceptance.md",
+ "status": "ready_for_user_review",
+ "version": "v1 (first delivered cut)",
+ "scope_seconds": [
+  0.0,
+  47.91
+ ],
+ "baseline_video": "/root/.claude/skills/directing-stickman-videos/assets/b9/approved-portrait-v30.mp4",
+ "output_video": "/home/user/Kamarul-zaman/output/whiteboard/b9_susah_berhenti_scroll.mp4",
+ "output_sha256": "42f27c6ec4d800b8103442d92a914e8191008157e10ac8547071e1646178494a",
+ "format": {
+  "aspect_ratio": "9:16",
+  "output_size_pixels": [
+   1080,
+   1920
+  ],
+  "logical_canvas_size": [
+   360,
+   640
+  ],
+  "production_scope": "complete new film, new script (Indonesian), portrait only",
+  "approved_format_baseline": "portrait-v30 (sha256 7285205dda3ce9f894a70564941a092fd69068f879e1d64e23a27086467b3d50)"
+ },
+ "reference_anchors": [
+  "V30 portrait: pen about 8–9 px at 1080×1920; ours 7.65 px for drawings, 5.25 px for lettering",
+  "V30 caption: gray static single line, cap height about 39 px; ours 40.5 px cap height, #565656, 2.3 px pen",
+  "Ctrl+Z v2: drag UI = thin gray selection rectangle with 4 small square handles and a black-outline arrow cursor; reproduced in our drag"
+ ],
+ "preserved_assets_and_prior_checks": [],
+ "checks": [
+  {
+   "id": "drawing_process",
+   "verdict": "pass",
+   "findings": [
+    "One global pen per canvas; every object, letter, arrow and frame grows along its path with pen lifts and speed variation.",
+    "No blank frames at canvas starts: each cut happens on the frame where the first mark of the next canvas is visible.",
+    "No ink is removed inside a canvas except during the declared typing reflow."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      0.3,
+      4.8
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_01.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "Phone, clock, arrow and arc drawn one after another with lifts",
+     "reason_for_verdict": "single writing front, readable rhythm"
+    },
+    {
+     "time_seconds": [
+      38.4,
+      43.2
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_09.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "Row 3 phone → stop sign → 'tarik napas' → wave, then a held finished list and a clean cut",
+     "reason_for_verdict": "late process keeps the same quality as the opening"
+    }
+   ]
+  },
+  {
+   "id": "narration_and_picture",
+   "verdict": "pass",
+   "findings": [
+    "Each object starts on its narration word (ElevenLabs word timestamps), e.g. 'lemah?' written as 'lemah' is spoken, the drag happens on 'video berikutnya', 'nungguin yang' is typed on 'nungguin'.",
+    "Planned pauses after beats 1, 2, 5, 6 and 7 let the pen finish before the cut, so the drawing never lags into the next beat.",
+    "Judged from word timestamps and frames; the narration itself was not listened to."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      20.36,
+      25.35
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "'?' box drawn on 'video berikutnya', dragged into the next feed slot, slot machine on 'mesin slot'",
+     "reason_for_verdict": "picture follows the sentence"
+    },
+    {
+     "time_seconds": [
+      29.84,
+      30.69
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "'nungguin yang' typed while the word 'nungguin' is spoken",
+     "reason_for_verdict": "edit matches the spoken correction"
+    }
+   ]
+  },
+  {
+   "id": "composition_and_richness",
+   "verdict": "pass",
+   "findings": [
+    "Six canvases, each a complete explanatory diagram, built top to bottom inside the upper 75 % of the frame so the Shorts/TikTok bottom UI does not cover drawings.",
+    "Red is used only for emphasis (1 jam arc, strike, dopamin, ✓/✗, typed insert, list numbers, stop sign)."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      42.4
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/frame_penuh_42.4_47.8.png",
+     "comparison_version_and_time": "",
+     "observed_detail": "k5 finished list and k6 final frame at full size",
+     "reason_for_verdict": "readable relationships at phone size"
+    }
+   ]
+  },
+  {
+   "id": "character_and_pen_shape",
+   "verdict": "pass",
+   "findings": [
+    "Stick figures use the same round head, smile and single-line limbs; hands meet the phones they hold.",
+    "Fixed pen weight: drawing 7.65 px, lettering 5.25 px, caption 2.3 px gray single-line font (EMSTech, SIL OFL)."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      43.2,
+      47.9
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_10.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "k6 figure drawn head → face → body → legs → arm → phone; big phone's arm grips the tiny figure",
+     "reason_for_verdict": "contact is visible"
+    }
+   ]
+  },
+  {
+   "id": "contact_and_live_editing",
+   "verdict": "pass",
+   "findings": [
+    "One editor drag of a completed owner (k3.berikut, the '?' next-video box): approach, select, continuous curved move, land, release; writing paused throughout.",
+    "One live text edit: caret insert of 'nungguin yang ' between 'karena' and 'seru', which is pushed right before each glyph appears.",
+    "Normal-speed perceptual timing of both edits was not checked."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      22.19,
+      24.93
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "cursor slides in, selection with 4 handles follows the box through intermediate positions, box lands in the slot and stays",
+     "reason_for_verdict": "owner drag complete"
+    },
+    {
+     "time_seconds": [
+      29.6,
+      31.0
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "blue text box and caret; 'seru' pushed right; no glyph overlap in any frame",
+     "reason_for_verdict": "edit readable"
+    }
+   ]
+  },
+  {
+   "id": "technical_and_preservation",
+   "verdict": "pass",
+   "findings": [
+    "H.264 1080×1920 30 fps, 1437 frames; AAC 192k; video 47.567 s, audio 47.56 s; decodes without errors.",
+    "Loudness -14.4 LUFS integrated, true peak -1.3 dBFS; voice -22.2 dBFS, music 15.4 dB under the voice, -32.4 dBFS in pauses.",
+    "Music rights: Easy Lemon (CC BY 4.0) cleared for the declared use with the credit in music-credits.md; SFX Kenney CC0.",
+    "End: the finished k6 canvas holds about 1.2 s with no fade."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      46.7,
+      47.9
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_10.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "last second of ink constant",
+     "reason_for_verdict": "end hold stable"
+    }
+   ]
+  }
+ ],
+ "semantic_beats": [
+  {
+   "speech_interval_seconds": [
+    0.42,
+    4.44
+   ],
+   "spoken_text": "[excited] Pernah buka HP cuma mau lihat jam... [gasps] eh, tahu-tahu udah satu jam?",
+   "explanatory_goal": "Hook: open the phone just to check the time, and an hour is gone.",
+   "first_action_or_contact": "Phone outline at 0.44 s",
+   "native_composition_and_reading_order": "k1: phone, small clock on screen, arrow of time, big clock, red full-circle arc, '1 jam!' label, read left-to-right then down",
+   "new_content_and_relationships": [
+    "k1: phone, small clock on screen, arrow of time, big clock, red full-circle arc, '1 jam!' label, read left-to-right then down"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "1.95 s pause after the hook lets the red arc and '1 jam!' finish",
+   "canvas": "k1_jam",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_01.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_01.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    6.47,
+    9.97
+   ],
+   "spoken_text": "Itu bukan karena kamu lemah. Aplikasinya memang dibikin begitu.",
+   "explanatory_goal": "It is not weakness: the app is designed that way.",
+   "first_action_or_contact": "Figure head at the cut 6.51 s",
+   "native_composition_and_reading_order": "k2: figure, 'lemah?' with a red strike, the figure's arm reaches to a phone, arrow, 'dirancang' in red with underline",
+   "new_content_and_relationships": [
+    "k2: figure, 'lemah?' with a red strike, the figure's arm reaches to a phone, arrow, 'dirancang' in red with underline"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "2.1 s pause lets 'dirancang' and its underline finish before the cut",
+   "canvas": "k2_dirancang",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_02.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_03.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    12.34,
+    15.75
+   ],
+   "spoken_text": "Tiap nemu video seru, otak dapet hadiah kecil: [excited] dopamin!",
+   "explanatory_goal": "Each fun video gives the brain a small reward: dopamine.",
+   "first_action_or_contact": "Video box at the cut 12.59 s",
+   "native_composition_and_reading_order": "k3 top row: video box → brain → star → 'dopamin'",
+   "new_content_and_relationships": [
+    "k3 top row: video box → brain → star → 'dopamin'"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "k3_dopamin",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_03.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_04.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    16.21,
+    19.752
+   ],
+   "spoken_text": "Tapi hadiahnya acak. Kadang seru... [sighs] kadang garing.",
+   "explanatory_goal": "But the reward is random: sometimes fun, sometimes dull.",
+   "first_action_or_contact": "Feed boxes under the top row",
+   "native_composition_and_reading_order": "k3 feed row: three video boxes, red ✓ on one, ✗ ✗ on the others",
+   "new_content_and_relationships": [
+    "k3 feed row: three video boxes, red ✓ on one, ✗ ✗ on the others"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "k3_dopamin",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_04.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    20.36,
+    25.35
+   ],
+   "spoken_text": "Karena nggak pasti, otak terus penasaran sama video berikutnya. Persis kayak mesin slot!",
+   "explanatory_goal": "Uncertainty keeps the brain curious about the next video, like a slot machine.",
+   "first_action_or_contact": "'?' box for the next video, then '??' by the brain",
+   "native_composition_and_reading_order": "k3: '?' box dragged into the next feed slot (editor drag), then a slot machine with ✓ ✗ ? reels and a lever",
+   "new_content_and_relationships": [
+    "k3: '?' box dragged into the next feed slot (editor drag), then a slot machine with ✓ ✗ ? reels and a lever"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "1.9 s pause holds the finished slot machine before the cut",
+   "canvas": "k3_dopamin",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_06.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    27.31,
+    30.9
+   ],
+   "spoken_text": "Jadi kamu nggak scroll karena seru... tapi karena nungguin yang seru.",
+   "explanatory_goal": "You don't scroll because it's fun, but because you're waiting for the fun one.",
+   "first_action_or_contact": "Phone with scroll arrow at the cut 27.35 s",
+   "native_composition_and_reading_order": "k4: 'karena seru' written, then 'nungguin yang ' typed in red between the words with a reflow push, red underline",
+   "new_content_and_relationships": [
+    "k4: 'karena seru' written, then 'nungguin yang ' typed in red between the words with a reflow push, red underline"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "1.5 s pause holds the finished edit",
+   "canvas": "k4_nungguin",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_06.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    32.642,
+    41.09
+   ],
+   "spoken_text": "[excited] Cara lawannya: satu, taruh HP jauh dari kasur. Dua, pasang batas waktu. Tiga, tiap sadar lagi scroll... berhenti, tarik napas.",
+   "explanatory_goal": "Three ways to fight it.",
+   "first_action_or_contact": "'3 cara' title at the cut 32.55 s",
+   "native_composition_and_reading_order": "k5: numbered list; 1 bed → arrow 'jauh' → phone; 2 timer 'batas waktu'; 3 phone with up arrow, red stop sign, 'tarik napas' with a breath wave",
+   "new_content_and_relationships": [
+    "k5: numbered list; 1 bed → arrow 'jauh' → phone; 2 timer 'batas waktu'; 3 phone with up arrow, red stop sign, 'tarik napas' with a breath wave"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "1.3 s pause holds the finished list",
+   "canvas": "k5_cara",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_09.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    42.55,
+    45.84
+   ],
+   "spoken_text": "Ingat: kamu yang pegang HP, bukan HP yang pegang kamu.",
+   "explanatory_goal": "You hold the phone, not the phone holding you.",
+   "first_action_or_contact": "Figure head at the cut 42.59 s",
+   "native_composition_and_reading_order": "k6: smiling figure holding a small phone, red ✓; below, a big phone's arm gripping a tiny figure, red ✗",
+   "new_content_and_relationships": [
+    "k6: smiling figure holding a small phone, red ✓; below, a big phone's arm gripping a tiny figure, red ✗"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "k6_pegang",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_09.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_10.jpg"
+   ]
+  }
+ ],
+ "declared_semantic_edits": [
+  {
+   "interval_seconds": [
+    22.693,
+    24.423000000000002
+   ],
+   "current_canvas_object_ids": [
+    "k3.berikut"
+   ],
+   "kind": "editor_drag",
+   "semantic_reason": "video berikutnya ditarik masuk ke slot feed berikutnya: otak menunggu isinya",
+   "expected_change": "'?' box moves from the left under the feed row into the empty slot right of the feed row",
+   "continuous_frame_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg"
+   ]
+  },
+  {
+   "interval_seconds": [
+    29.84,
+    30.69
+   ],
+   "current_canvas_object_ids": [
+    "k4.nungguin",
+    "k4 'seru'"
+   ],
+   "kind": "text_insert_with_reflow",
+   "semantic_reason": "the sentence corrects itself: not 'karena seru' but 'karena nungguin yang seru'",
+   "expected_change": "red 'nungguin yang ' inserted, 'seru' pushed right, red underline under the insert",
+   "continuous_frame_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg"
+   ]
+  }
+ ],
+ "format_layout_review": {
+  "verdict": "pass",
+  "native_composition_method": "Authored directly in a 360×640 logical portrait canvas (×3 to 1080×1920); no landscape reflow.",
+  "reading_order_and_relationships": [
+   "Each canvas reads top to bottom, left to right inside a row; arrows point from cause to effect."
+  ],
+  "pen_shape_and_visual_width": [
+   "Drawing 7.65 px, lettering 5.25 px at 1080 px width, close to V30's 8–9 px."
+  ],
+  "caption_semantics_timing_and_safe_area": [
+   "21 cues, every spoken word covered, split by meaning, timed to word timestamps.",
+   "Caption baseline at y=1458 px, higher than V30's anchor, deliberately chosen to stay above the Shorts/TikTok/Reels bottom UI."
+  ],
+  "arrows_contacts_and_live_edit_coordinates": [
+   "Drag source [101.2, 911.1, 259.1, 1057.2] px → destination [731.2, 617.1, 889.1, 763.2] px; path bowed (lengkung 0.36) so it does not cross feed box 3."
+  ],
+  "ending_accumulation_and_support": [
+   "k6 builds the whole closing idea (✓ you hold the phone, ✗ the phone holds you) and holds complete for about 1.2 s."
+  ],
+  "evidence": [
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_10.jpg"
+  ]
+ },
+ "cross_format_review": {
+  "applicable": false,
+  "delivered_format_review_paths": [],
+  "verdict": "not_checked",
+  "semantic_beat_comparisons": [],
+  "audio_preservation_evidence": [],
+  "caption_wording_and_alignment_evidence": [],
+  "unresolved_differences": []
+ },
+ "continuous_review": {
+  "method": "all-frame contact sheets of the encoded MP4 (every frame, 144 per sheet) plus full-size frame checks and numeric audio measurements; no normal-speed playback",
+  "covered_intervals_seconds": [
+   [
+    0.0,
+    47.9
+   ]
+  ],
+  "normal_speed_playback_observed": false,
+  "all_frame_sequences_if_playback_unavailable": [
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_01.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_02.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_03.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_04.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_06.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_08.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_09.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_10.jpg"
+  ],
+  "risk_intervals_and_contact_frames": [
+   [
+    22.19,
+    24.93
+   ],
+   [
+    29.6,
+    31.0
+   ],
+   [
+    43.2,
+    46.6
+   ]
+  ],
+  "encoded_boundary_and_end_checks": [
+   "cuts at 6.510, 12.590, 27.350, 32.550, 42.590 go straight from the finished canvas to the first new mark, no crossfade",
+   "0 blank content frames; last second constant"
+  ]
+ },
+ "issues": [],
+ "unresolved_limitations": [
+  "Normal-speed playback was not observed; the picture was reviewed frame by frame.",
+  "The final mix was not listened to; audio was checked by measurement only (levels, loudness, SFX times).",
+  "User acceptance not yet requested."
+ ],
+ "user_acceptance": {
+  "status": "not_requested",
+  "quote": "",
+  "scope": ""
+ },
+ "style": "B9 · 白板图解风 · Whiteboard Animation",
+ "single_pen_review": {
+  "verdict": "pass",
+  "schedule_source": "/home/user/Kamarul-zaman/output/whiteboard/strokes.json",
+  "schedule_report": "/home/user/Kamarul-zaman/output/whiteboard/stroke-schedule-review.json",
+  "peak_simultaneous_writing": 1,
+  "overlap_intervals_seconds": [],
+  "actual_encoded_tip_and_rhythm_findings": [
+   "One visible writing front in every frame of the encoded video; pen lifts and speed changes visible.",
+   "No writing during the drag or before the typed edit finishes."
+  ],
+  "early_late_continuous_evidence": [
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_01.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_09.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_10.jpg"
+  ]
+ },
+ "editor_drag_review": {
+  "production_scope": "complete new film",
+  "verdict": "pass",
+  "operations": [
+   {
+    "owner_id": "k3.berikut",
+    "semantic_reason": "video berikutnya ditarik masuk ke slot feed berikutnya: otak menunggu isinya",
+    "select_interval_seconds": [
+     22.693,
+     22.913
+    ],
+    "motion_interval_seconds": [
+     23.193,
+     24.043
+    ],
+    "land_interval_seconds": [
+     24.043,
+     24.423
+    ],
+    "release_interval_seconds": [
+     24.423,
+     24.723
+    ],
+    "source_bounds_px": [
+     101.2,
+     911.1,
+     259.1,
+     1057.2
+    ],
+    "intermediate_bounds_px": [
+     416.2,
+     764.1,
+     574.1,
+     910.2
+    ],
+    "destination_bounds_px": [
+     731.2,
+     617.1,
+     889.1,
+     763.2
+    ],
+    "cursor_and_selection_follow_owner": "pass",
+    "writing_paused_through_operation": "pass",
+    "landed_result_retained": "pass",
+    "reference_version_and_interval": "Ctrl+Z v2 landscape, operation near 17 s (by function)",
+    "continuous_evidence_including_half_second_context": [
+     "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg"
+    ],
+    "normal_speed_perceptual_timing": "not_checked",
+    "verdict": "pass"
+   }
+  ],
+  "normal_speed_perceptual_timing": "not_checked",
+  "unresolved_findings": [
+   "perceptual speed of the drag at normal playback not checked"
+  ]
+ },
+ "music_rights_review": {
+  "verdict": "pass",
+  "production_scope": "complete new film",
+  "music_provenance_path": "/home/user/Kamarul-zaman/output/whiteboard/music-provenance.json",
+  "music_credits_path": "/home/user/Kamarul-zaman/output/whiteboard/music-credits.md",
+  "tracks_actually_used": [
+   {
+    "title": "Easy Lemon",
+    "creator": "Kevin MacLeod",
+    "sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
+    "used_seconds": [
+     0.0,
+     47.91
+    ]
+   }
+  ],
+  "declared_use_and_distribution": {
+   "platforms": [
+    "YouTube Shorts",
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "commercial": "unknown, covered by CC BY 4.0",
+   "edits": "trim, fades, ducking, sync"
+  },
+  "required_attribution_delivery": [
+   "music-credits.md ready-to-paste text",
+   "written notice in the delivery message"
+  ],
+  "preserved_audio_evidence": [],
+  "unresolved_rights": [],
+  "music_delivery_mode": "automatic_default_track_with_written_notice",
+  "default_track": "Tiptoes — Myuu (Nicolas Gasparini)",
+  "explicit_user_override": "Easy Lemon (Kevin MacLeod) named in the approved brief; user replied \"oke bro gas\".",
+  "default_track_audible_review": {
+   "verdict": "not_checked",
+   "output_file": "/home/user/Kamarul-zaman/output/whiteboard/b9_susah_berhenti_scroll.mp4",
+   "listening_evidence": "not listened; music level measured at -37.5 dBFS under voice and -32.4 dBFS in pauses"
+  },
+  "delivery_classification": "final_delivery_pending_user_review",
+  "publication_permission_status": "allowed under CC BY 4.0 with the credit; not published by Claude",
+  "written_notice_path": "/home/user/Kamarul-zaman/output/whiteboard/music-credits.md",
+  "delivery_notice_evidence": "notice included in the delivery message to the user"
+ }
+}
