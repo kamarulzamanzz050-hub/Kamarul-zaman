@@ -100,14 +100,26 @@ def potong_file(naskah, log=print):
         if not p.exists():
             raise N.NarasiError(f"file VO belum ada: {p.relative_to(REPO)} (rekam dulu, taruh di whiteboard/vo/, "
                                 f"lalu bikin waktu kata pakai speech-to-text); TTS tidak dipakai")
-    kata = json.loads((REPO / nr["waktu_kata"]).read_text())["kata"]
+    wk = json.loads((REPO / nr["waktu_kata"]).read_text())
+    kata = wk["kata"]
+    peristiwa = [(float(e[1]), float(e[2])) for e in wk.get("peristiwa", [])]  # tawa, helaan napas, dll.
     teks_bag = [N.buang_tag(N.pisah_sorot(b["narasi"])[0])[0] for b in naskah["bagian"]]
     full = " ".join(teks_bag)
     log(f"  narasi dari file {nr['file']}")
-    return _potong(full, teks_bag, N.baca_audio(audio), _waktu_dari_kata(full, kata), [False] * len(full), audio)
+    return _potong(full, teks_bag, N.baca_audio(audio), _waktu_dari_kata(full, kata), [False] * len(full), audio,
+                   peristiwa)
 
 
-def _potong(full, teks_bag, x, waktu, tg, audio):
+def _titik_sepi(x, a, b, win=0.02):
+    """Tengah jendela 20 ms paling sepi di antara detik a dan b."""
+    n, i0, i1 = int(win * N.SR), int(a * N.SR), int(b * N.SR)
+    if i1 - i0 <= n:
+        return (a + b) / 2
+    e = np.convolve(x[i0:i1] ** 2, np.ones(n), "valid")
+    return (i0 + int(np.argmin(e)) + n // 2) / N.SR
+
+
+def _potong(full, teks_bag, x, waktu, tg, audio, peristiwa=()):
     rentang, off = [], 0
     for t in teks_bag:
         idx = [i for i in range(off, off + len(t)) if not tg[i] and full[i].isalnum()]
@@ -115,6 +127,12 @@ def _potong(full, teks_bag, x, waktu, tg, audio):
         off += len(t) + 1
     # titik potong: tengah celah antara huruf terakhir bagian ini dan huruf pertama bagian berikutnya
     potong = [0.0] + [(rentang[i][3] + rentang[i + 1][2]) / 2 for i in range(len(rentang) - 1)] + [len(x) / N.SR]
+    # kalau di celah itu ada suara non-kata (tawa, helaan napas), tengah celah bisa membelah suaranya:
+    # potong di titik paling sepi di celah itu saja
+    for i in range(len(rentang) - 1):
+        a, b = rentang[i][3], rentang[i + 1][2]
+        if any(s < b and e > a for s, e in peristiwa):
+            potong[i + 1] = _titik_sepi(x, a + 0.02, b - 0.02)
     f = int(N.SR * 0.005)
     out = []
     for i, (a, b, _, _) in enumerate(rentang):
