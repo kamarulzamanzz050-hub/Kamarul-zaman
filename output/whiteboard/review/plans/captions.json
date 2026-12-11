@@ -2,152 +2,152 @@
  "component": "captions",
  "style": "B9",
  "ratio": "9:16",
- "output_sha256": "799efe290d47982e5884b3a587a07d52a270554ddb074d9348fcfc0823fb59fd",
+ "output_sha256": "eeb03de10556e79b0e4476ed1484e3807481edfcbb7c96fd7190781732afbdc4",
  "items": [
   {
    "id": "cue-001",
    "start": 0.27,
-   "end": 2.561,
+   "end": 2.569,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Pernah buka HP cuma mau lihat jam..."
   },
   {
    "id": "cue-002",
-   "start": 2.561,
-   "end": 4.436,
+   "start": 2.569,
+   "end": 4.537,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "eh, tahu-tahu udah satu jam?!"
   },
   {
    "id": "cue-003",
-   "start": 5.206,
-   "end": 6.37,
+   "start": 5.282,
+   "end": 6.657,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Itu bukan karena kamu lemah!"
   },
   {
    "id": "cue-004",
-   "start": 6.37,
-   "end": 8.614,
+   "start": 6.657,
+   "end": 8.685,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Aplikasinya memang dibikin begitu!"
   },
   {
    "id": "cue-005",
-   "start": 9.165,
-   "end": 10.193,
+   "start": 9.318,
+   "end": 10.492,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Tiap nemu video seru,"
   },
   {
    "id": "cue-006",
-   "start": 10.193,
-   "end": 12.625,
+   "start": 10.492,
+   "end": 13.178,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "otak dapet hadiah kecil: dopamin!"
   },
   {
    "id": "cue-007",
-   "start": 12.625,
-   "end": 13.544,
+   "start": 13.178,
+   "end": 14.366,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Tapi hadiahnya acak!"
   },
   {
    "id": "cue-008",
-   "start": 13.544,
-   "end": 15.611,
+   "start": 14.366,
+   "end": 16.379,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Kadang seru, kadang garing!"
   },
   {
    "id": "cue-009",
-   "start": 15.611,
-   "end": 16.398,
+   "start": 16.379,
+   "end": 17.396,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Karena nggak pasti,"
   },
   {
    "id": "cue-010",
-   "start": 16.398,
-   "end": 17.32,
+   "start": 17.396,
+   "end": 18.318,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "otak terus penasaran"
   },
   {
    "id": "cue-011",
-   "start": 17.32,
-   "end": 18.566,
+   "start": 18.318,
+   "end": 19.606,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "sama video berikutnya."
   },
   {
    "id": "cue-012",
-   "start": 18.566,
-   "end": 20.004,
+   "start": 19.606,
+   "end": 21.032,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Persis kayak mesin slot!"
   },
   {
    "id": "cue-013",
-   "start": 20.865,
-   "end": 22.435,
+   "start": 21.924,
+   "end": 23.771,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Jadi kamu nggak scroll karena seru,"
   },
   {
    "id": "cue-014",
-   "start": 22.435,
-   "end": 24.158,
+   "start": 23.771,
+   "end": 25.522,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "tapi karena nungguin yang seru!"
   },
   {
    "id": "cue-015",
-   "start": 24.7,
-   "end": 25.352,
+   "start": 25.8,
+   "end": 26.505,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Cara lawannya:"
   },
   {
    "id": "cue-016",
-   "start": 25.352,
-   "end": 27.259,
+   "start": 26.505,
+   "end": 28.39,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "satu, taruh HP jauh dari kasur!"
   },
   {
    "id": "cue-017",
-   "start": 27.259,
-   "end": 28.733,
+   "start": 28.39,
+   "end": 30.223,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Dua, pasang batas waktu!"
   },
   {
    "id": "cue-018",
-   "start": 28.733,
-   "end": 30.33,
+   "start": 30.223,
+   "end": 31.601,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Tiga, tiap sadar lagi scroll,"
   },
   {
    "id": "cue-019",
-   "start": 30.33,
-   "end": 32.055,
+   "start": 31.601,
+   "end": 34.094,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "berhenti, tarik napas!"
   },
   {
    "id": "cue-020",
-   "start": 32.373,
-   "end": 33.776,
+   "start": 34.486,
+   "end": 35.98,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "Ingat: kamu yang pegang HP,"
   },
   {
    "id": "cue-021",
-   "start": 33.776,
-   "end": 35.607,
+   "start": 35.98,
+   "end": 37.746,
    "purpose": "semantic narration phrase, gray static single line",
    "text": "bukan HP yang pegang kamu!"
   }

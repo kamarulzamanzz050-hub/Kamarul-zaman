@@ -35,24 +35,24 @@
   "bagian": [
     {
       "id": 1,
-      "narasi": "[excited] Pernah buka HP cuma mau lihat jam... [gasps] eh, tahu-tahu udah satu jam?!",
+      "narasi": "[curious] Pernah buka HP cuma mau lihat jam... [gasps] eh, [excited] tahu-tahu udah satu jam?!",
       "gambar": "HP + jam kecil, panah, jam besar satu jam",
       "jeda_sesudah": 0.95
     },
     {
       "id": 2,
-      "narasi": "[excited] Itu bukan karena kamu lemah! Aplikasinya memang dibikin begitu!",
+      "narasi": "[excited] Itu bukan karena kamu lemah! [mischievously] Aplikasinya memang dibikin begitu!",
       "gambar": "orang lidi pegang HP, tulisan 'dirancang'",
-      "jeda_sesudah": 0.85
+      "jeda_sesudah": 0.9
     },
     {
       "id": 3,
-      "narasi": "[excited] Tiap nemu video seru, otak dapet hadiah kecil: dopamin!",
+      "narasi": "[curious] Tiap nemu video seru, otak dapet hadiah kecil: [excited] dopamin!",
       "gambar": "otak + bintang hadiah, label dopamin"
     },
     {
       "id": 4,
-      "narasi": "[excited] Tapi hadiahnya acak! Kadang seru, kadang garing!",
+      "narasi": "[mischievously] Tapi hadiahnya acak! [excited] Kadang seru, [sarcastic] kadang garing!",
       "gambar": "deretan kotak video, centang/silang, satu kotak di-drag masuk barisan"
     },
     {
@@ -63,19 +63,19 @@
     },
     {
       "id": 6,
-      "narasi": "[excited] Jadi kamu nggak scroll karena seru, tapi karena nungguin yang seru!",
+      "narasi": "[excited] Jadi kamu nggak scroll karena seru, [mischievously] tapi karena nungguin yang seru!",
       "gambar": "tulisan 'karena seru' diedit jadi 'karena nungguin yang seru'",
-      "jeda_sesudah": 0.8
+      "jeda_sesudah": 0.5
     },
     {
       "id": 7,
-      "narasi": "[excited] Cara lawannya: satu, taruh HP jauh dari kasur! Dua, pasang batas waktu! Tiga, tiap sadar lagi scroll, berhenti, tarik napas!",
+      "narasi": "[excited] Cara lawannya: satu, taruh HP jauh dari kasur! Dua, pasang batas waktu! [excited] Tiga, tiap sadar lagi scroll, berhenti, [exhales] tarik napas!",
       "gambar": "daftar 1-2-3 turun ke bawah",
-      "jeda_sesudah": 0.6
+      "jeda_sesudah": 0.65
     },
     {
       "id": 8,
-      "narasi": "[excited] Ingat: kamu yang pegang HP, bukan HP yang pegang kamu!",
+      "narasi": "[happy] Ingat: kamu yang pegang HP, [excited] bukan HP yang pegang kamu!",
       "gambar": "gambar penutup lengkap"
     }
   ],
