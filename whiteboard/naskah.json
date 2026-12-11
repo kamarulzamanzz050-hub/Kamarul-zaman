@@ -13,16 +13,14 @@
   "fps": 30,
   "bahasa": "id",
   "narator": {
-    "suara": "denas",
-    "model": "eleven_v3",
-    "kecepatan": 1.1,
-    "rapat": 0.2,
-    "catatan": "Pilihan user: suara Denas energik (tag emosi eleven_v3). v2: user bilang suara kurang semangat -> semua kalimat diberi tag semangat, dibuat satu tarikan, tempo dinaikkan, jeda antar kalimat dipangkas.",
-    "satu_take": true,
-    "tempo": 1.18,
-    "olah_suara": true
+    "file": "whiteboard/vo/vo_dopamin_scrolling.wav",
+    "waktu_kata": "whiteboard/vo/vo_dopamin_scrolling.kata.json",
+    "rapat": null,
+    "tempo": 1.0,
+    "olah_suara": true,
+    "catatan": "v5: narasi = voice-over buatan user sendiri di ElevenLabs (file diunggah user), dibacakan dari teks bertag yang kuberikan. Kecepatan & jeda di dalam kalimat dipertahankan apa adanya (termasuk helaan napas). Waktu kata dari ElevenLabs speech-to-text. Pengaturan TTS lama (Denas eleven_v3, satu take, tempo 1.18) tidak dipakai lagi; cache-nya masih di output/narasi/."
   },
-  "jeda_antar_bagian": 0.35,
+  "jeda_antar_bagian": 0.2,
   "musik": {
     "judul": "Easy Lemon",
     "artis": "Kevin MacLeod (incompetech.com)",
@@ -37,13 +35,12 @@
       "id": 1,
       "narasi": "[curious] Pernah buka HP cuma mau lihat jam... [gasps] eh, [excited] tahu-tahu udah satu jam?!",
       "gambar": "HP + jam kecil, panah, jam besar satu jam",
-      "jeda_sesudah": 0.95
+      "jeda_sesudah": 0.9
     },
     {
       "id": 2,
       "narasi": "[excited] Itu bukan karena kamu lemah! [mischievously] Aplikasinya memang dibikin begitu!",
-      "gambar": "orang lidi pegang HP, tulisan 'dirancang'",
-      "jeda_sesudah": 0.9
+      "gambar": "orang lidi pegang HP, tulisan 'dirancang'"
     },
     {
       "id": 3,
@@ -59,13 +56,12 @@
       "id": 5,
       "narasi": "[curious] Karena nggak pasti, otak terus penasaran sama video berikutnya. [excited] Persis kayak mesin slot!",
       "gambar": "panah putar scroll, tanda tanya, mesin slot",
-      "jeda_sesudah": 1.3
+      "jeda_sesudah": 0.9
     },
     {
       "id": 6,
       "narasi": "[excited] Jadi kamu nggak scroll karena seru, [mischievously] tapi karena nungguin yang seru!",
-      "gambar": "tulisan 'karena seru' diedit jadi 'karena nungguin yang seru'",
-      "jeda_sesudah": 0.5
+      "gambar": "tulisan 'karena seru' diedit jadi 'karena nungguin yang seru'"
     },
     {
       "id": 7,

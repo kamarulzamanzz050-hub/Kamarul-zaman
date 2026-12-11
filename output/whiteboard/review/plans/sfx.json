@@ -2,12 +2,12 @@
  "component": "sfx",
  "style": "B9",
  "ratio": "9:16",
- "output_sha256": "eeb03de10556e79b0e4476ed1484e3807481edfcbb7c96fd7190781732afbdc4",
+ "output_sha256": "5393b97b45c0737d1a4c546a4a0c7b66739d2a55a2aa3920c75135bc5dbc3ea8",
  "items": [
   {
    "id": "sfx-001",
-   "start": 4.849,
-   "end": 5.099,
+   "start": 4.974,
+   "end": 5.224,
    "purpose": "a finished emphasis mark lands",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
@@ -22,8 +22,8 @@
   },
   {
    "id": "sfx-002",
-   "start": 7.178,
-   "end": 7.428,
+   "start": 7.261,
+   "end": 7.511,
    "purpose": "a red ✗/strike or lever is ticked",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
@@ -38,8 +38,8 @@
   },
   {
    "id": "sfx-003",
-   "start": 11.607,
-   "end": 11.857,
+   "start": 12.325,
+   "end": 12.575,
    "purpose": "dopamine star sparkles",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/glass_001.ogg",
@@ -54,8 +54,8 @@
   },
   {
    "id": "sfx-004",
-   "start": 14.567,
-   "end": 14.817,
+   "start": 15.451,
+   "end": 15.701,
    "purpose": "a finished emphasis mark lands",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
@@ -70,8 +70,8 @@
   },
   {
    "id": "sfx-005",
-   "start": 15.597,
-   "end": 15.847,
+   "start": 16.377,
+   "end": 16.627,
    "purpose": "a red ✗/strike or lever is ticked",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
@@ -86,8 +86,8 @@
   },
   {
    "id": "sfx-006",
-   "start": 15.868,
-   "end": 16.118,
+   "start": 16.648,
+   "end": 16.898,
    "purpose": "a red ✗/strike or lever is ticked",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
@@ -102,8 +102,8 @@
   },
   {
    "id": "sfx-007",
-   "start": 18.556,
-   "end": 18.806,
+   "start": 19.7,
+   "end": 19.95,
    "purpose": "editor selects the box before the drag",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/select_002.ogg",
@@ -118,8 +118,8 @@
   },
   {
    "id": "sfx-008",
-   "start": 19.536,
-   "end": 19.786,
+   "start": 20.68,
+   "end": 20.93,
    "purpose": "dragged box lands in its slot",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/drop_002.ogg",
@@ -134,8 +134,8 @@
   },
   {
    "id": "sfx-009",
-   "start": 21.577,
-   "end": 21.827,
+   "start": 22.721,
+   "end": 22.971,
    "purpose": "a red ✗/strike or lever is ticked",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
@@ -150,8 +150,8 @@
   },
   {
    "id": "sfx-010",
-   "start": 23.951,
-   "end": 24.201,
+   "start": 25.25,
+   "end": 25.5,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -166,8 +166,8 @@
   },
   {
    "id": "sfx-011",
-   "start": 24.031,
-   "end": 24.281,
+   "start": 25.33,
+   "end": 25.58,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -182,8 +182,8 @@
   },
   {
    "id": "sfx-012",
-   "start": 24.099,
-   "end": 24.349,
+   "start": 25.398,
+   "end": 25.648,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -198,8 +198,8 @@
   },
   {
    "id": "sfx-013",
-   "start": 24.15,
-   "end": 24.4,
+   "start": 25.449,
+   "end": 25.699,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -214,8 +214,8 @@
   },
   {
    "id": "sfx-014",
-   "start": 24.214,
-   "end": 24.464,
+   "start": 25.513,
+   "end": 25.763,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -230,8 +230,8 @@
   },
   {
    "id": "sfx-015",
-   "start": 24.274,
-   "end": 24.524,
+   "start": 25.573,
+   "end": 25.823,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -246,8 +246,8 @@
   },
   {
    "id": "sfx-016",
-   "start": 24.327,
-   "end": 24.577,
+   "start": 25.626,
+   "end": 25.876,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -262,8 +262,8 @@
   },
   {
    "id": "sfx-017",
-   "start": 24.388,
-   "end": 24.638,
+   "start": 25.687,
+   "end": 25.937,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -278,8 +278,8 @@
   },
   {
    "id": "sfx-018",
-   "start": 24.454,
-   "end": 24.704,
+   "start": 25.753,
+   "end": 26.003,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -294,8 +294,8 @@
   },
   {
    "id": "sfx-019",
-   "start": 24.534,
-   "end": 24.784,
+   "start": 25.833,
+   "end": 26.083,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -310,8 +310,8 @@
   },
   {
    "id": "sfx-020",
-   "start": 24.613,
-   "end": 24.863,
+   "start": 25.912,
+   "end": 26.162,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -326,8 +326,8 @@
   },
   {
    "id": "sfx-021",
-   "start": 24.676,
-   "end": 24.926,
+   "start": 25.975,
+   "end": 26.225,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -342,8 +342,8 @@
   },
   {
    "id": "sfx-022",
-   "start": 24.725,
-   "end": 24.975,
+   "start": 26.024,
+   "end": 26.274,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -358,8 +358,8 @@
   },
   {
    "id": "sfx-023",
-   "start": 24.795,
-   "end": 25.045,
+   "start": 26.094,
+   "end": 26.344,
    "purpose": "keystroke of the typed insert",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/click_002.ogg",
@@ -374,8 +374,8 @@
   },
   {
    "id": "sfx-024",
-   "start": 31.819,
-   "end": 32.069,
+   "start": 34.128,
+   "end": 34.378,
    "purpose": "a red ✗/strike or lever is ticked",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",
@@ -390,8 +390,8 @@
   },
   {
    "id": "sfx-025",
-   "start": 34.102,
-   "end": 34.352,
+   "start": 36.852,
+   "end": 37.102,
    "purpose": "a finished emphasis mark lands",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
@@ -406,8 +406,8 @@
   },
   {
    "id": "sfx-026",
-   "start": 35.923,
-   "end": 36.173,
+   "start": 38.906,
+   "end": 39.156,
    "purpose": "a finished emphasis mark lands",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/pluck_001.ogg",
@@ -422,8 +422,8 @@
   },
   {
    "id": "sfx-027",
-   "start": 37.423,
-   "end": 37.673,
+   "start": 40.543,
+   "end": 40.793,
    "purpose": "a red ✗/strike or lever is ticked",
    "source": {
     "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/kenney-interface/tick_001.ogg",

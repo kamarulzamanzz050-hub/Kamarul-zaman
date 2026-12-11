@@ -45,7 +45,7 @@
       "checked_at": "2026-11-14 (skill library verification, reused unchanged; file hash re-checked 2026-12-11)",
       "used_interval_seconds": [
         0.0,
-        39.02
+        42.01
       ],
       "required_attribution": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
       "modifications": "trimmed, faded in/out, ducked and mixed under narration, synchronized with picture",
@@ -70,7 +70,7 @@
     }
   ],
   "narration": {
-    "source": "ElevenLabs text-to-speech, voice Denas, model eleven_v3, one take for the whole script (v4, varied emotion tags), generated with the user's own ElevenLabs account; tempo x1.18 and compression/EQ applied in the mix",
-    "note": "Use is governed by the user's ElevenLabs plan terms."
+    "source": "User-supplied voice-over file (whiteboard/vo/vo_dopamin_scrolling.wav), made by the user in ElevenLabs and uploaded to this session (v5); word timing from ElevenLabs speech-to-text (scribe_v1). Used at natural speed, cut only between sentences; voice EQ/compression applied in the mix.",
+    "note": "Use is governed by the user's ElevenLabs plan terms and the chosen voice's terms; not verified here."
   }
 }

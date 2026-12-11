@@ -9,7 +9,8 @@ sisipan ketikan. Subtitle abu-abu tulisan tangan, satu baris.
 | File | Isi |
 | --- | --- |
 | `naskah.json` | Naskah 8 bagian (teks + tag emosi), suara, jeda, musik |
-| `buat_narasi.py` | Bikin narasi ElevenLabs per bagian (pakai cache `output/narasi/`), tulis `timeline.json` |
+| `buat_narasi.py` | Narasi dari rekaman VO (`narator.file`) atau TTS ElevenLabs (cache `output/narasi/`), tulis `timeline.json` |
+| `vo/` | Voice-over buatan user + waktu per kata (speech-to-text) |
 | `adegan.py` | 6 kanvas; tiap objek mulai di kata narasinya (`Waktu.kata`) |
 | `pena.py` | Mesin goresan: jalur tumbuh, angkat pena, seret, ketik, caption |
 | `huruf.py` + `fonts/` | Font garis tunggal EMS (SIL OFL) |
@@ -28,7 +29,23 @@ python3 whiteboard/render.py --lembar 1    # lembar kontak tiap 1 detik
 
 Butuh `pycairo` (`pip install pycairo`) dan `ffmpeg`.
 
-## Biar narasi semangat (setelan di `naskah.json`)
+## Pakai voice-over sendiri (rekaman jadi)
+
+Narasi video sekarang = VO buatan sendiri di ElevenLabs (`vo/vo_dopamin_scrolling.wav`).
+Langkahnya kalau mau ganti VO:
+
+1. Taruh file WAV/MP3 di `whiteboard/vo/`. Isi kata-katanya harus sama dengan teks `bagian` di
+   `naskah.json` (tag emosi boleh tetap ada, otomatis dibuang).
+2. Bikin waktu per kata (ElevenLabs speech-to-text, `scribe_v1`) → simpan sebagai
+   `vo/<nama>.kata.json` dengan isi `{"kata": [[teks, mulai, selesai], ...]}`.
+3. Di `naskah.json`: `narator.file` = path WAV, `narator.waktu_kata` = path JSON tadi,
+   `narator.rapat: null` (jeda & helaan napas di dalam kalimat tidak dipotong), `narator.tempo: 1.0`.
+4. `python3 whiteboard/buat_narasi.py --atur-jeda` lalu `python3 whiteboard/render.py`.
+
+Rekaman dipotong per bagian di tengah celah diam antar kalimat; kalau ada kata naskah yang
+tidak ketemu di rekaman, `buat_narasi.py` berhenti dan menyebut katanya.
+
+## Biar narasi semangat (setelan TTS lama di `naskah.json`)
 
 - `narator.satu_take: true` — seluruh naskah dibaca dalam satu tarikan (energi nyambung antar
   kalimat), lalu dipotong otomatis di jeda antar kalimat.

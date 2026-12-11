@@ -1,14 +1,14 @@
 {
  "standard": "references/b9-live-sketch-acceptance.md",
  "status": "ready_for_user_review",
- "version": "v4 (v3 + varied emotion tags per sentence, one-take eleven_v3 read, tempo x1.18, short pauses, voice compression/EQ; pen 2.0x/1.6x; watermark kept)",
+ "version": "v5 (narration replaced by the user's own ElevenLabs voice-over file, kept at its natural speed with in-sentence pauses and the sigh intact; word timing from ElevenLabs speech-to-text; pauses before canvas changes recomputed; pen 2.0x/1.6x; watermark kept)",
  "scope_seconds": [
   0.0,
-  39.017
+  42.01
  ],
  "baseline_video": "/root/.claude/skills/directing-stickman-videos/assets/b9/approved-portrait-v30.mp4",
  "output_video": "/home/user/Kamarul-zaman/output/whiteboard/b9_susah_berhenti_scroll.mp4",
- "output_sha256": "eeb03de10556e79b0e4476ed1484e3807481edfcbb7c96fd7190781732afbdc4",
+ "output_sha256": "5393b97b45c0737d1a4c546a4a0c7b66739d2a55a2aa3920c75135bc5dbc3ea8",
  "format": {
   "aspect_ratio": "9:16",
   "output_size_pixels": [
@@ -50,12 +50,12 @@
     },
     {
      "time_seconds": [
-      28.8,
-      33.6
+      32.1,
+      37.2
      ],
-     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_07.jpg",
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_08.jpg",
      "comparison_version_and_time": "",
-     "observed_detail": "Row 3 phone → stop sign → 'tarik napas' → wave, then a held finished list and a clean cut at 32.36",
+     "observed_detail": "Row 3 phone → stop sign → pen waits during the sigh → 'tarik napas' → wave, then a held finished list and a clean cut at 37.17",
      "reason_for_verdict": "late process keeps the same quality as the opening"
     }
    ]
@@ -64,15 +64,15 @@
    "id": "narration_and_picture",
    "verdict": "pass",
    "findings": [
-    "Each object starts on its narration word (ElevenLabs word timestamps), e.g. 'lemah?' written as 'lemah' is spoken, the drag happens on 'video berikutnya', 'nungguin yang' is typed on 'nungguin'.",
-    "Pauses only before canvas changes (0.5–1.3 s, computed so the pen finishes and the canvas holds 0.35 s); 0.35 s between sentences on the same canvas. Mean object lag behind its word 0.07 s.",
+    "Each object starts on its narration word (word timestamps of the user's voice-over from ElevenLabs speech-to-text; all 91 script words matched, 3 only by spelling: dapet/dapat, nggak/enggak ×2), e.g. 'lemah?' written as 'lemah' is spoken, the drag happens on 'video berikutnya', 'nungguin yang' is typed on 'nungguin'.",
+    "Added pauses only before canvas changes (0.65–0.9 s, computed so the pen finishes and the canvas holds at least 0.33 s); 0.2 s between sentences on the same canvas, plus the speaker's own pauses. Mean object lag behind its word 0.05 s, none over 0.5 s.",
     "Judged from word timestamps and frames; the narration itself was not listened to."
    ],
    "evidence": [
     {
      "time_seconds": [
-      16.459,
-      20.582
+      17.31,
+      21.89
      ],
      "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_04.jpg",
      "comparison_version_and_time": "",
@@ -81,8 +81,8 @@
     },
     {
      "time_seconds": [
-      23.95,
-      24.73
+      25.25,
+      26.02
      ],
      "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
      "comparison_version_and_time": "",
@@ -102,12 +102,12 @@
    "evidence": [
     {
      "time_seconds": [
-      32.2,
-      36.7
+      37.1,
+      41.9
      ],
-     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/frame_penuh_32.2_36.7.png",
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/frame_penuh_37.1_41.9.png",
      "comparison_version_and_time": "",
-     "observed_detail": "k5 finished list and k6 final frame at full size",
+     "observed_detail": "k5 finished list and k6 final frame at full size, from the encoded MP4",
      "reason_for_verdict": "readable relationships at phone size"
     }
    ]
@@ -122,10 +122,10 @@
    "evidence": [
     {
      "time_seconds": [
-      32.36,
-      39.017
+      37.17,
+      42.01
      ],
-     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_08.jpg",
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_09.jpg",
      "comparison_version_and_time": "",
      "observed_detail": "k6 figure drawn head → face → body → legs → arm → phone; big phone's arm grips the tiny figure",
      "reason_for_verdict": "contact is visible"
@@ -143,8 +143,8 @@
    "evidence": [
     {
      "time_seconds": [
-      17.86,
-      20.4
+      19.0,
+      21.54
      ],
      "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_04.jpg",
      "comparison_version_and_time": "",
@@ -153,8 +153,8 @@
     },
     {
      "time_seconds": [
-      23.65,
-      25.13
+      24.95,
+      26.42
      ],
      "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
      "comparison_version_and_time": "",
@@ -167,19 +167,19 @@
    "id": "technical_and_preservation",
    "verdict": "pass",
    "findings": [
-    "H.264 1080×1920 30 fps, 1171 frames; AAC 192k; video 39.033 s, audio 39.017 s; decodes without errors.",
-    "Loudness -14.14 LUFS integrated, true peak -2.30 dBTP (loudnorm measurement on this file); voice -23.4 dBFS, music 14.3 dB under the voice, -33.2 dBFS in pauses.",
+    "H.264 1080×1920 30 fps, 1260 frames; AAC 192k; video 42.01 s, audio 42.01 s; decodes without errors.",
+    "Loudness -14.16 LUFS integrated, true peak -1.50 dBTP (loudnorm measurement on this file); voice -21.1 dBFS, music 16.1 dB under the voice, -34.3 dBFS in pauses.",
     "Music rights: Easy Lemon (CC BY 4.0) cleared for the declared use with the credit in music-credits.md; SFX Kenney CC0.",
     "End: the finished k6 canvas holds about 1.6 s with no fade.",
-    "v4 narration: one take (311 credits) with varied emotion tags per sentence, cut at silent sentence gaps; 3.03 words/s (v1: 2.62); silence 8.9 s of 39.0 s (v1: 13.1 s of 47.9 s); longest pause 1.3 s (v1: 2.1 s). Pitch variation measured 3.95 semitones (v3 same-script tags: 3.29); energy judged by measurement only, not by listening.",
-    "SFX: 27 events scheduled (same files and levels as the previous render, where waveform correlation 0.58–0.96 was measured); not re-measured on this render.",
-    "Watermark constant in all 1171 frames and clear of drawings."
+    "v5 narration: the user's own voice-over (whiteboard/vo/vo_dopamin_scrolling.wav, 24 kHz mono, 36.81 s, made by the user in ElevenLabs and uploaded to this session; its spoken words match the script) used whole: cut only at the midpoints of the silent gaps between sentences, no tempo change and no pause trimming inside sentences, so the summed beat audio is exactly 36.81 s; the sigh before 'tarik napas' is kept. 2.76 words/s over speech (v4: 3.03); added silence only between sentences; longest pause inside the film 1.29 s (before a canvas change). Source has 5 near-full-scale samples at 14.1 s; the mix limiter keeps the output at -1.50 dBTP. The same voice EQ/compression as v4 is applied in the mix.",
+    "SFX: 27 events, re-measured on this render against voice+music in an 80 ms window: ticks, plucks, drop and select clear the voice in the band above 3 kHz; 7 of the 12 quiet typing clicks under 'tapi karena nungguin' (25.4–25.8 s) are masked by speech in that band (restrained texture, left as is).",
+    "Watermark constant in all 1260 frames (78 ink px each) and clear of drawings."
    ],
    "evidence": [
     {
      "time_seconds": [
-      37.52,
-      39.017
+      40.51,
+      42.01
      ],
      "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_08.jpg",
      "comparison_version_and_time": "",
@@ -193,7 +193,7 @@
   {
    "speech_interval_seconds": [
     0.35,
-    4.087
+    4.09
    ],
    "spoken_text": "Pernah buka HP cuma mau lihat jam... eh, tahu-tahu udah satu jam?!",
    "explanatory_goal": "Hook: open the phone just to check the time, and an hour is gone.",
@@ -205,7 +205,7 @@
    "retained_content": [
     "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
    ],
-   "planned_pause_or_edit_reason": "0.95 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "planned_pause_or_edit_reason": "0.9 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
    "canvas": "k1_jam",
    "start_middle_end_evidence": [
     "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_01.jpg",
@@ -214,12 +214,12 @@
   },
   {
    "speech_interval_seconds": [
-    5.362,
-    8.235
+    5.51,
+    9.49
    ],
    "spoken_text": "Itu bukan karena kamu lemah! Aplikasinya memang dibikin begitu!",
    "explanatory_goal": "It is not weakness: the app is designed that way.",
-   "first_action_or_contact": "Figure head at the cut 6.51 s",
+   "first_action_or_contact": "Figure head at the cut 5.29 s",
    "native_composition_and_reading_order": "k2: figure, 'lemah?' with a red strike, the figure's arm reaches to a phone, arrow, 'dirancang' in red with underline",
    "new_content_and_relationships": [
     "k2: figure, 'lemah?' with a red strike, the figure's arm reaches to a phone, arrow, 'dirancang' in red with underline"
@@ -227,7 +227,7 @@
    "retained_content": [
     "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
    ],
-   "planned_pause_or_edit_reason": "0.9 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "planned_pause_or_edit_reason": "none",
    "canvas": "k2_dirancang",
    "start_middle_end_evidence": [
     "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_02.jpg",
@@ -236,12 +236,12 @@
   },
   {
    "speech_interval_seconds": [
-    9.398,
-    12.544
+    10.01,
+    13.45
    ],
    "spoken_text": "Tiap nemu video seru, otak dapet hadiah kecil: dopamin!",
    "explanatory_goal": "Each fun video gives the brain a small reward: dopamine.",
-   "first_action_or_contact": "Video box at the cut 12.59 s",
+   "first_action_or_contact": "Video box at the cut 10.27 s",
    "native_composition_and_reading_order": "k3 top row: video box → brain → star → 'dopamin'",
    "new_content_and_relationships": [
     "k3 top row: video box → brain → star → 'dopamin'"
@@ -252,14 +252,14 @@
    "planned_pause_or_edit_reason": "none",
    "canvas": "k3_dopamin",
    "start_middle_end_evidence": [
-    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_02.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_03.jpg",
     "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_03.jpg"
    ]
   },
   {
    "speech_interval_seconds": [
-    13.258,
-    15.895
+    13.99,
+    16.83
    ],
    "spoken_text": "Tapi hadiahnya acak! Kadang seru, kadang garing!",
    "explanatory_goal": "But the reward is random: sometimes fun, sometimes dull.",
@@ -280,8 +280,8 @@
   },
   {
    "speech_interval_seconds": [
-    16.459,
-    20.582
+    17.31,
+    21.89
    ],
    "spoken_text": "Karena nggak pasti, otak terus penasaran sama video berikutnya. Persis kayak mesin slot!",
    "explanatory_goal": "Uncertainty keeps the brain curious about the next video, like a slot machine.",
@@ -293,7 +293,7 @@
    "retained_content": [
     "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
    ],
-   "planned_pause_or_edit_reason": "1.3 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "planned_pause_or_edit_reason": "0.9 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
    "canvas": "k3_dopamin",
    "start_middle_end_evidence": [
     "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_04.jpg",
@@ -302,12 +302,12 @@
   },
   {
    "speech_interval_seconds": [
-    22.004,
-    25.072
+    23.23,
+    27.09
    ],
    "spoken_text": "Jadi kamu nggak scroll karena seru, tapi karena nungguin yang seru!",
    "explanatory_goal": "You don't scroll because it's fun, but because you're waiting for the fun one.",
-   "first_action_or_contact": "Phone with scroll arrow at the cut 27.35 s",
+   "first_action_or_contact": "Phone with scroll arrow at the cut 23.05 s",
    "native_composition_and_reading_order": "k4: 'karena seru' written, then 'nungguin yang ' typed in red between the words with a reflow push, red underline",
    "new_content_and_relationships": [
     "k4: 'karena seru' written, then 'nungguin yang ' typed in red between the words with a reflow push, red underline"
@@ -315,7 +315,7 @@
    "retained_content": [
     "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
    ],
-   "planned_pause_or_edit_reason": "0.5 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "planned_pause_or_edit_reason": "none",
    "canvas": "k4_nungguin",
    "start_middle_end_evidence": [
     "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_05.jpg",
@@ -324,12 +324,12 @@
   },
   {
    "speech_interval_seconds": [
-    25.88,
-    33.644
+    27.65,
+    36.23
    ],
    "spoken_text": "Cara lawannya: satu, taruh HP jauh dari kasur! Dua, pasang batas waktu! Tiga, tiap sadar lagi scroll, berhenti, tarik napas!",
    "explanatory_goal": "Three ways to fight it.",
-   "first_action_or_contact": "'3 cara' title at the cut 32.55 s",
+   "first_action_or_contact": "'3 cara' title at the cut 27.54 s",
    "native_composition_and_reading_order": "k5: numbered list; 1 bed → arrow 'jauh' → phone; 2 timer 'batas waktu'; 3 phone with up arrow, red stop sign, 'tarik napas' with a breath wave",
    "new_content_and_relationships": [
     "k5: numbered list; 1 bed → arrow 'jauh' → phone; 2 timer 'batas waktu'; 3 phone with up arrow, red stop sign, 'tarik napas' with a breath wave"
@@ -346,12 +346,12 @@
   },
   {
    "speech_interval_seconds": [
-    34.566,
-    37.296
+    37.38,
+    40.36
    ],
    "spoken_text": "Ingat: kamu yang pegang HP, bukan HP yang pegang kamu!",
    "explanatory_goal": "You hold the phone, not the phone holding you.",
-   "first_action_or_contact": "Figure head at the cut 42.59 s",
+   "first_action_or_contact": "Figure head at the cut 37.17 s",
    "native_composition_and_reading_order": "k6: smiling figure holding a small phone, red ✓; below, a big phone's arm gripping a tiny figure, red ✗",
    "new_content_and_relationships": [
     "k6: smiling figure holding a small phone, red ✓; below, a big phone's arm gripping a tiny figure, red ✗"
@@ -363,15 +363,15 @@
    "canvas": "k6_pegang",
    "start_middle_end_evidence": [
     "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_08.jpg",
-    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_08.jpg"
+    "/home/user/Kamarul-zaman/output/whiteboard/review/semua_frame/papan_09.jpg"
    ]
   }
  ],
  "declared_semantic_edits": [
   {
    "interval_seconds": [
-    18.356,
-    19.895999999999997
+    19.5,
+    21.039999999999996
    ],
    "current_canvas_object_ids": [
     "k3.berikut"
@@ -385,8 +385,8 @@
   },
   {
    "interval_seconds": [
-    23.95,
-    24.73
+    25.25,
+    26.02
    ],
    "current_canvas_object_ids": [
     "k4.nungguin",
@@ -442,7 +442,7 @@
   "covered_intervals_seconds": [
    [
     0.0,
-    39.017
+    42.01
    ]
   ],
   "normal_speed_playback_observed": false,
@@ -459,27 +459,28 @@
   ],
   "risk_intervals_and_contact_frames": [
    [
-    17.86,
-    20.4
+    19.0,
+    21.54
    ],
    [
-    23.65,
-    25.13
+    24.95,
+    26.42
    ],
    [
-    32.36,
-    35.4
+    33.9,
+    36.9
    ]
   ],
   "encoded_boundary_and_end_checks": [
-   "cuts at 5.207, 9.579, 21.931, 25.777, 34.420 go straight from the finished canvas to the first new mark, no crossfade",
+   "cuts at 5.29, 10.27, 23.05, 27.54, 37.17 go straight from the finished canvas to the first new mark, no crossfade",
    "0 blank content frames; last second constant"
   ]
  },
  "issues": [],
  "unresolved_limitations": [
-  "Normal-speed playback was not observed; the picture was reviewed frame by frame (all-frame sheets). For this version the drawing is unchanged from v3 apart from timing; sheets 04 and 06 were viewed again, the rest are covered by the ink/schedule/hold checks only.",
-  "The final mix was not listened to; audio was checked by measurement only (levels, loudness, SFX times).",
+  "Normal-speed playback was not observed; the picture was reviewed frame by frame (all 9 all-frame sheets of this render were viewed).",
+  "The final mix and the user's voice-over were not listened to; audio was checked by measurement only (levels, loudness, SFX levels, transcript match).",
+  "Commercial-use rights of the voice-over follow the user's own ElevenLabs plan and the voice they chose; not verified here.",
   "User acceptance not yet requested."
  ],
  "user_acceptance": {
@@ -512,20 +513,20 @@
     "owner_id": "k3.berikut",
     "semantic_reason": "video berikutnya ditarik masuk ke slot feed berikutnya: otak menunggu isinya",
     "select_interval_seconds": [
-     18.356,
-     18.556
+     19.5,
+     19.7
     ],
     "motion_interval_seconds": [
-     18.796,
-     19.516
+     19.94,
+     20.66
     ],
     "land_interval_seconds": [
-     19.516,
-     19.896
+     20.66,
+     21.04
     ],
     "release_interval_seconds": [
-     19.896,
-     20.196
+     21.04,
+     21.34
     ],
     "source_bounds_px": [
      101.2,
@@ -573,7 +574,7 @@
     "sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
     "used_seconds": [
      0.0,
-     39.017
+     42.01
     ]
    }
   ],
@@ -598,7 +599,7 @@
   "default_track_audible_review": {
    "verdict": "not_checked",
    "output_file": "/home/user/Kamarul-zaman/output/whiteboard/b9_susah_berhenti_scroll.mp4",
-   "listening_evidence": "not listened; music level measured at -37.5 dBFS under voice and -32.4 dBFS in pauses"
+   "listening_evidence": "not listened; music measured 16.1 dB under the voice and -34.3 dBFS in pauses"
   },
   "delivery_classification": "final_delivery_pending_user_review",
   "publication_permission_status": "allowed under CC BY 4.0 with the credit; not published by Claude",

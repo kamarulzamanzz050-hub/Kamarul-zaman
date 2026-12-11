@@ -7,11 +7,17 @@ lalu disambung jadi satu trek + garis waktu kata global.
 
 Hasil: output/whiteboard/build/narasi.wav  +  output/whiteboard/build/timeline.json
 
+narator.file + narator.waktu_kata: pakai rekaman voice-over jadi (mis. buatan sendiri di ElevenLabs) dan waktu
+kata hasil speech-to-text; rekaman dipotong per bagian di tengah celah antar kalimat. Isi naskah harus sama
+dengan yang diucapkan. narator.rapat = null membiarkan jeda di dalam kalimat (helaan napas dll.) utuh.
+
 narator.satu_take = true: seluruh naskah dibacakan dalam SATU permintaan (energi & alur konsisten antar
 kalimat), lalu dipotong per bagian memakai waktu per huruf. narator.tempo > 1 mempercepat tanpa ubah nada.
 """
 import argparse
+import difflib
 import json
+import re
 import sys
 import wave
 from pathlib import Path
@@ -54,8 +60,50 @@ def potong_take(naskah, cfg, cek, log=print):
                                    ensure_ascii=False, indent=0))
         log(f"  narasi satu tarikan baru ({cfg['suara']}, {biaya} kredit)")
     waktu = [tuple(w) for w in json.loads(meta.read_text())["huruf"]]
-    x = N.baca_audio(audio)
-    tg = N.topeng_tag(full)
+    return _potong(full, teks_bag, N.baca_audio(audio), waktu, N.topeng_tag(full), audio)
+
+
+def _waktu_dari_kata(full, kata):
+    """Waktu per huruf untuk `full` dari waktu per kata (hasil speech-to-text). Kata naskah dicocokkan
+    berurutan dengan kata yang terdengar; ejaan beda (nggak/enggak) tetap dipasangkan satu-satu."""
+    norm = lambda s: re.sub(r"[^0-9a-z-]", "", s.lower())  # noqa: E731
+    tok = [(m.start(), m.end()) for m in re.finditer(r"\S+", full)]
+    kw, ks = [norm(full[a:b]) for a, b in tok], [norm(k[0]) for k in kata]
+    pas = [None] * len(tok)
+    for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, kw, ks, autojunk=False).get_opcodes():
+        if op in ("equal", "replace") and i1 - i0 == j1 - j0:
+            for d in range(i1 - i0):
+                pas[i0 + d] = (kata[j0 + d][1], kata[j0 + d][2])
+    hilang = [full[a:b] for (a, b), p in zip(tok, pas) if p is None]
+    if hilang:
+        raise N.NarasiError(f"kata naskah tidak ketemu di rekaman: {hilang[:8]} (cek ulang teks naskah)")
+    waktu = [None] * len(full)
+    for (a, b), (t0, t1) in zip(tok, pas):
+        huruf = [i for i in range(a, b) if full[i].isalnum()] or list(range(a, b))
+        for k, i in enumerate(huruf):
+            waktu[i] = (t0 + (t1 - t0) * k / len(huruf), t0 + (t1 - t0) * (k + 1) / len(huruf))
+        for i in range(a, b):
+            if waktu[i] is None:  # tanda baca: menempel di ujung kata
+                waktu[i] = (t1, t1)
+    for n, (a, b) in enumerate(tok[:-1]):  # spasi: celah antar kata
+        for i in range(b, tok[n + 1][0]):
+            waktu[i] = (pas[n][1], pas[n + 1][0])
+    return waktu
+
+
+def potong_file(naskah, log=print):
+    """Rekaman voice-over jadi (narator.file) + waktu kata (narator.waktu_kata) -> list per bagian seperti
+    potong_take. Tag emosi di naskah dibuang (sudah dibawakan di rekamannya)."""
+    nr = naskah["narator"]
+    audio = REPO / nr["file"]
+    kata = json.loads((REPO / nr["waktu_kata"]).read_text())["kata"]
+    teks_bag = [N.buang_tag(N.pisah_sorot(b["narasi"])[0])[0] for b in naskah["bagian"]]
+    full = " ".join(teks_bag)
+    log(f"  narasi dari file {nr['file']}")
+    return _potong(full, teks_bag, N.baca_audio(audio), _waktu_dari_kata(full, kata), [False] * len(full), audio)
+
+
+def _potong(full, teks_bag, x, waktu, tg, audio):
     rentang, off = [], 0
     for t in teks_bag:
         idx = [i for i in range(off, off + len(t)) if not tg[i] and full[i].isalnum()]
@@ -126,17 +174,24 @@ def main():
 def buat(naskah, cek=False, log=print):
     cfg = dict(N.BAWAAN)
     for k in ("suara", "model", "kecepatan", "rapat"):
-        cfg[k] = naskah["narator"][k]
+        cfg[k] = naskah["narator"].get(k, cfg.get(k))
     jeda = float(naskah["jeda_antar_bagian"])
     lead = 0.35  # papan kosong sebentar sebelum suara pertama
     BUILD.mkdir(parents=True, exist_ok=True)
     potong, bagian, t = [np.zeros(int(lead * N.SR))], [], lead
-    take1 = potong_take(naskah, cfg, cek, log) if naskah["narator"].get("satu_take") else None
+    if naskah["narator"].get("file"):
+        take1 = potong_file(naskah, log)
+    elif naskah["narator"].get("satu_take"):
+        take1 = potong_take(naskah, cfg, cek, log)
+    else:
+        take1 = None
     tempo = float(naskah["narator"].get("tempo", 1.0))
     for i, b in enumerate(naskah["bagian"]):
         if take1:
             p = take1[i]
-            xs, w = N.rapatkan(p["x"], p["waktu"], cfg["rapat"])
+            xs, w = p["x"], p["waktu"]
+            if cfg["rapat"]:  # rapat = null: jeda di dalam kalimat dibiarkan apa adanya
+                xs, w = N.rapatkan(xs, w, cfg["rapat"])
             xs, w = N.ubah_tempo(xs, w, tempo)
             kt = N.kata_kata(p["teks"], w, [False] * len(p["teks"]))
             n = dict(teks=N.buang_tag(p["teks"])[0], x=xs, kata=kt, durasi=len(xs) / N.SR, audio=p["audio"])
