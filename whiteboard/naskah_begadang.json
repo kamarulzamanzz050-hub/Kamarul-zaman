@@ -1,0 +1,91 @@
+{
+  "judul": "Mitos Begadang: Tidur 4 Jam Cukup? (whiteboard)",
+  "seri_ke": 3,
+  "kerangka": "K2",
+  "gaya": "B9 · Whiteboard Animation (directing-stickman-videos)",
+  "rasio": "9:16",
+  "ukuran": [
+    1080,
+    1920
+  ],
+  "logis": [
+    360,
+    640
+  ],
+  "fps": 30,
+  "bahasa": "id",
+  "adegan": "adegan_begadang",
+  "keluaran": "output/whiteboard/begadang",
+  "nama_video": "b9_mitos_begadang",
+  "narator": {
+    "file": "whiteboard/vo/vo_begadang.wav",
+    "waktu_kata": "whiteboard/vo/vo_begadang.kata.json",
+    "rapat": null,
+    "tempo": 1.0,
+    "olah_suara": true,
+    "catatan": "Menunggu VO user (ElevenLabs, suara yang sama). File belum ada: buat_narasi.py akan berhenti (tidak memakai TTS/kredit) sampai WAV + waktu kata ditaruh di whiteboard/vo/. Fakta: Van Dongen dkk. 2003, Sleep 26(2):117-126 (tidur <=6 jam selama 14 hari -> defisit setara sampai 2 malam tanpa tidur; rasa ngantuk cuma naik sedikit)."
+  },
+  "jeda_antar_bagian": 0.2,
+  "musik": {
+    "lagu": "bgm-investigations",
+    "vol_bawah_suara": 0.11,
+    "vol_jeda": 0.24
+  },
+  "ekor": 2.2,
+  "watermark": {
+    "teks": "srulix",
+    "aksen": "tv",
+    "x": 18.0,
+    "y": 47.0,
+    "cap": 10.0,
+    "alpha": 0.85
+  },
+  "pena": {
+    "gambar": 2.0,
+    "huruf": 1.6,
+    "angkat": 0.65
+  },
+  "tahan_papan": 0.35,
+  "bagian": [
+    {
+      "id": 1,
+      "narasi": "[curious] Katanya, tidur empat jam itu cukup, asal udah terbiasa. [mischievously] Bener nggak?",
+      "gambar": "bantal + jam '4 jam'; kartu 'tidur 4 jam = cukup' lalu SISIPAN ketik '+ terbiasa'; tanda tanya merah"
+    },
+    {
+      "id": 2,
+      "narasi": "[excited] Mitos! Ada penelitian yang ngetes ini selama dua minggu penuh.",
+      "gambar": "cap merah 'MITOS!' di kartu; papan klip penelitian + kalender '14 hari'"
+    },
+    {
+      "id": 3,
+      "narasi": "[curious] Yang tidur enam jam atau kurang tiap malam, makin hari hasil tes fokusnya makin turun.",
+      "gambar": "grafik: sumbu 'fokus' dan 'hari', label '≤ 6 jam', garis turun hari demi hari"
+    },
+    {
+      "id": 4,
+      "narasi": "[excited] Setelah dua minggu, hasilnya bisa sejelek orang yang nggak tidur sampai dua malam!",
+      "gambar": "ujung garis dilingkari merah '= 2 malam nggak tidur' + dua bulan"
+    },
+    {
+      "id": 5,
+      "narasi": "[mischievously] Anehnya, mereka sendiri cuma ngerasa agak ngantuk. Ngerasa masih aman!",
+      "gambar": "stickman jempol 'aman kok'; dua batang: 'rasa ngantuk' pendek vs 'lemot' tinggi merah"
+    },
+    {
+      "id": 6,
+      "narasi": "[curious] Pas tidur, otak ngerapihin ingatan hari itu dan nyiapin fokus buat besok. [excited] Kalau tidurnya dipotong, kerjaannya nggak selesai.",
+      "gambar": "otak di bantal (zzz) merapikan map ingatan + baterai fokus diisi; gunting memotong batang 'tidur', baterai setengah"
+    },
+    {
+      "id": 7,
+      "narasi": "[happy] Jadi yang bener: yang terbiasa itu cuma perasaanmu, bukan otakmu. [excited] Kamu cuma makin nggak sadar kalau lagi lemot!",
+      "gambar": "otak dan hati; label 'terbiasa' di otak lalu DISERET ke hati; siput merah 'lemot' + 'nggak sadar'"
+    },
+    {
+      "id": 8,
+      "narasi": "[curious] Kamu biasanya tidur jam berapa? [excited] Tulis di komen!",
+      "gambar": "jam dinding + balon komentar 'tidur jam berapa?'"
+    }
+  ]
+}

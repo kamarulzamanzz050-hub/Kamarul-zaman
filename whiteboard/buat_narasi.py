@@ -96,6 +96,10 @@ def potong_file(naskah, log=print):
     potong_take. Tag emosi di naskah dibuang (sudah dibawakan di rekamannya)."""
     nr = naskah["narator"]
     audio = REPO / nr["file"]
+    for p in (audio, REPO / nr["waktu_kata"]):
+        if not p.exists():
+            raise N.NarasiError(f"file VO belum ada: {p.relative_to(REPO)} (rekam dulu, taruh di whiteboard/vo/, "
+                                f"lalu bikin waktu kata pakai speech-to-text); TTS tidak dipakai")
     kata = json.loads((REPO / nr["waktu_kata"]).read_text())["kata"]
     teks_bag = [N.buang_tag(N.pisah_sorot(b["narasi"])[0])[0] for b in naskah["bagian"]]
     full = " ".join(teks_bag)

@@ -50,24 +50,28 @@ Paling gampang dibuat, tapi **pakai paling banyak 1 dari 3 video** biar polanya 
 
 **Papan:** kartu MITOS besar → cap merah ✗ → grafik/angka fakta → orang yang "ngerasa baik-baik aja" →
 gambar otak → kartu FAKTA ✓.
-**Seret:** kartu mitos diseret masuk kotak/tempat sampah "MITOS".
-**Sisipan:** angka yang direvisi, misal "= 1 malam begadang" → disisipi jadi "= **sampai 2** malam begadang".
+**Seret:** kartu mitos diseret masuk kotak "MITOS", atau satu label dipindah ke gambar yang benar
+(di video begadang: label "terbiasa" diseret dari otak ke hati).
+**Sisipan:** syarat yang bikin mitos kedengeran masuk akal, misal "tidur 4 jam = cukup" → "tidur 4 jam **+ terbiasa** = cukup".
 
 ### Contoh: begadang (topik #2)
 
 ```
 [curious] Katanya, tidur empat jam itu cukup, asal udah terbiasa. [mischievously] Bener nggak?
 [excited] Mitos! Ada penelitian yang ngetes ini selama dua minggu penuh.
-[curious] Orang yang tiap malam cuma tidur enam jam, makin hari hasil tes fokusnya makin turun.
-[excited] Di akhir, hasilnya setara orang yang nggak tidur semalaman, bahkan sampai dua malam!
-[mischievously] Anehnya, mereka sendiri ngerasa baik-baik aja.
-[curious] Pas tidur, otak ngerapihin ingatan hari itu dan nyiapin fokus buat besok. [excited] Kalau tidurnya dipotong, kerjaan itu nggak selesai.
-[happy] Jadi yang bener: badan nggak bisa dibiasain kurang tidur. [excited] Kamu cuma makin nggak sadar kalau lagi lemot!
-[curious] Kamu biasanya tidur jam berapa? Tulis di komen!
+[curious] Yang tidur enam jam atau kurang tiap malam, makin hari hasil tes fokusnya makin turun.
+[excited] Setelah dua minggu, hasilnya bisa sejelek orang yang nggak tidur sampai dua malam!
+[mischievously] Anehnya, mereka sendiri cuma ngerasa agak ngantuk. Ngerasa masih aman!
+[curious] Pas tidur, otak ngerapihin ingatan hari itu dan nyiapin fokus buat besok. [excited] Kalau tidurnya dipotong, kerjaannya nggak selesai.
+[happy] Jadi yang bener: yang terbiasa itu cuma perasaanmu, bukan otakmu. [excited] Kamu cuma makin nggak sadar kalau lagi lemot!
+[curious] Kamu biasanya tidur jam berapa? [excited] Tulis di komen!
 ```
+
+Dipakai di video #3: `naskah_begadang.json` (rencana papannya ada di kolom `gambar` tiap bagian).
 
 Sumber fakta: Van Dongen dkk. 2003 (jurnal *Sleep*): tidur 6 jam atau kurang selama 14 hari →
 penurunan fokus setara sampai 2 malam tanpa tidur, padahal rasa ngantuk yang dilaporkan cuma naik sedikit.
+Hook-nya nyebut 4 jam, faktanya "6 jam atau kurang": kalau 6 jam aja udah turun, 4 jam jelas nggak cukup.
 
 ---
 
