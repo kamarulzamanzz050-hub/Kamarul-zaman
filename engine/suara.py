@@ -1,10 +1,15 @@
-"""Efek suara kartun dibuat langsung dari rumus (tanpa file), lalu dicampur jadi satu trek."""
+"""Efek suara kartun dibuat langsung dari rumus (tanpa file), plus pustaka suara suasana (musik latar,
+suara latar tempat, efek stinger) dari assets/suara/, lalu semuanya dicampur jadi satu trek."""
+import functools
+import json
 import subprocess
 import wave
+from pathlib import Path
 
 import numpy as np
 
 SR = 44100
+PUSTAKA_F = Path(__file__).resolve().parent.parent / "assets" / "suara" / "suara.json"
 
 
 def _t(dur):
@@ -138,24 +143,82 @@ SFX = {"pop": pop, "plak": plak, "bonk": bonk, "whoosh": whoosh, "ding": ding, "
 DUR_SFX = {"whoosh", "alarm", "gemuruh"}  # boleh diberi durasi
 
 
+@functools.lru_cache(maxsize=1)
+def pustaka():
+    """Index pustaka suara suasana: {'musik': {...}, 'latar': {...}, 'efek': {...}, 'latar_background': {...}}."""
+    kosong = dict(musik={}, latar={}, efek={}, latar_background={})
+    if not PUSTAKA_F.exists():
+        return kosong
+    return {**kosong, **json.loads(PUSTAKA_F.read_text())}
+
+
+def file_pustaka(jenis, nama):
+    it = pustaka()[jenis].get(nama)
+    return PUSTAKA_F.parent.parent / it["file"] if it else None
+
+
+def nama_efek():
+    """Semua nama efek suara: rumus + stinger dari pustaka."""
+    return list(SFX) + [k for k in pustaka()["efek"] if k not in SFX]
+
+
+def ada_efek(nama):
+    return nama in SFX or nama in pustaka()["efek"]
+
+
 def buat_sfx(nama, durasi=None):
+    if nama not in SFX:
+        x = baca_audio(file_pustaka("efek", nama))
+        if durasi and int(SR * durasi) < len(x):
+            x = x[:int(SR * durasi)]
+            f = min(len(x), int(SR * 0.08))
+            x[-f:] *= np.linspace(1, 0, f)
+        return x
     f = SFX[nama]
     return f(durasi) if (durasi and nama in DUR_SFX) else f()
 
 
-def baca_musik(path, total_s):
-    """Decode file musik (mp3/wav/...) pakai ffmpeg jadi mono float32, diulang/dipotong sepanjang video."""
+@functools.lru_cache(maxsize=64)
+def _baca(path):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                          check=True, capture_output=True).stdout
     x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
-    n = int(SR * total_s)
-    if len(x) == 0:
-        return np.zeros(n)
-    reps = int(np.ceil(n / len(x)))
-    x = np.tile(x, reps)[:n]
-    fade = min(n, int(SR * 1.5))
-    x[-fade:] *= np.linspace(1, 0, fade)
+    x.setflags(write=False)
     return x
+
+
+def baca_audio(path):
+    """Decode file audio (mp3/wav/...) pakai ffmpeg jadi mono float (disimpan di cache)."""
+    return _baca(str(path)).copy()
+
+
+def baca_musik(path, total_s):
+    """Decode file musik, diulang/dipotong sepanjang video, fade-out 1.5 detik di akhir."""
+    return trek_ulang([(0.0, total_s, path, 1.0)], total_s)
+
+
+def trek_ulang(segmen, total_s, silang=0.8):
+    """Trek dari potongan suara yang diulang (musik / suara latar). segmen: list (t0, t1, file, vol).
+    Pergantian antar potongan disilang (crossfade) `silang` detik; awal video fade-in pendek, akhir video
+    fade-out 1.5 detik."""
+    n = int(SR * total_s)
+    out = np.zeros(n)
+    for t0, t1, f, vol in segmen:
+        x = baca_audio(f)
+        if len(x) == 0:
+            continue
+        akhir = t1 >= total_s - 1e-6
+        a = int(SR * t0)
+        b = n if akhir else min(n, int(SR * (t1 + silang)))
+        if b <= a:
+            continue
+        y = np.tile(x, int(np.ceil((b - a) / len(x))))[:b - a] * vol
+        fi = min(b - a, int(SR * (silang if t0 > 0 else 0.05)))
+        y[:fi] *= np.sqrt(np.linspace(0, 1, fi))
+        fo = min(b - a, int(SR * (1.5 if akhir else silang)))
+        y[-fo:] *= np.sqrt(np.linspace(1, 0, fo))
+        out[a:b] += y
+    return out
 
 
 def rapikan_vokal(x, rms_target=0.11, puncak=0.89):
@@ -175,9 +238,10 @@ def rapikan_vokal(x, rms_target=0.11, puncak=0.89):
     return x * g
 
 
-def campur(peristiwa, total_s, musik=None, vol_musik=0.22, narasi=None, vol_narasi=1.0):
+def campur(peristiwa, total_s, musik=None, vol_musik=0.22, narasi=None, vol_narasi=1.0, latar=None, vol_latar=0.25):
     """peristiwa: list (waktu_detik, nama_sfx, volume, durasi). narasi: list (waktu_detik, sampel mono).
-    Hasil: array float mono."""
+    musik: path satu file (diulang sepanjang video) atau list segmen (t0, t1, file, vol) untuk ganti musik
+    per adegan. latar: list segmen suara latar tempat (ambience). Hasil: array float mono."""
     n = int(SR * total_s) + SR
     track = np.zeros(n)
     for t, nama, vol, dur in peristiwa:
@@ -196,16 +260,24 @@ def campur(peristiwa, total_s, musik=None, vol_musik=0.22, narasi=None, vol_nara
         vokal[k:k + m] += rapikan_vokal(x[:m]) * vol_narasi
     if narasi:
         track *= 0.8  # efek suara sedikit mundur supaya narasi tetap jelas
-    if musik is not None:
-        mus = baca_musik(musik, total_s)
-        L = len(mus)
+    if isinstance(musik, (str, Path)):
+        musik = [(0.0, total_s, musik, 1.0)]
+    L = int(SR * total_s)
+    bicara = None
+    if narasi:
+        bicara = np.clip(_lowpass(np.abs(vokal[:L]), int(SR * 0.05)) / 0.02, 0, 1)
+        bicara = np.clip(_lowpass(bicara, int(SR * 0.35)) * 1.5, 0, 1)  # naik-turun halus (~0.35 detik)
+    env = _lowpass(np.abs(track[:L]), 2000)  # efek suara saja (sebelum suara latar masuk)
+    if latar:
+        amb = trek_ulang(latar, total_s, silang=0.3)  # suara tempat ikut potongan adegan
+        duck = 1 - 0.5 * bicara if bicara is not None else 1.0
+        track[:L] += amb * vol_latar * duck
+    if musik:
+        mus = trek_ulang(musik, total_s)
         # musik mengecil saat ada efek suara dan (lebih dalam) saat ada narasi
-        env = _lowpass(np.abs(track[:L]), 2000)
         duck = 1 - 0.6 * np.clip(env * 4, 0, 1)
-        if narasi:
-            ada = np.clip(_lowpass(np.abs(vokal[:L]), int(SR * 0.05)) / 0.02, 0, 1)
-            ada = _lowpass(ada, int(SR * 0.35))  # naik-turun halus (~0.35 detik)
-            duck = duck * (1 - 0.7 * np.clip(ada * 1.5, 0, 1))
+        if bicara is not None:
+            duck = duck * (1 - 0.7 * bicara)
         track[:L] += mus * vol_musik * duck
     track += vokal
     track = np.tanh(track * 1.1) * 0.92

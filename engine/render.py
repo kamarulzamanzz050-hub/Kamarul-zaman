@@ -768,11 +768,11 @@ def peristiwa_suara(cer):
             ev.append((t0 + s["t"], s["nama"], s["vol"], s["durasi"]))
         for e in sc["efek"]:
             nama = e["suara"] if e["suara"] is not None else FX_SUARA.get(e["ref"]["slug"])
-            if nama and nama in S.SFX:
+            if nama and S.ada_efek(nama):
                 ev.append((t0 + e["mulai"], nama, 0.8, None))
         for b in sc["balon"]:
             nama = b["suara"] if b["suara"] is not None else "pop"
-            if nama and nama in S.SFX:
+            if nama and S.ada_efek(nama):
                 ev.append((t0 + b["mulai"], nama, 0.7, None))
         for p in sc["props"]:
             if p["gerak"] and p["suara"] is not False:
@@ -846,7 +846,7 @@ def render(naskah, out, fps=None, skala=1.0, jobs=None):
         lst.write_text("".join(f"file '{s}'\n" for s in segs))
         wav = td / "suara.wav"
         S.simpan_wav(S.campur(peristiwa_suara(cer), total, cer["musik"], cer["vol_musik"],
-                              narasi_trek(cer), cer["vol_narasi"]), wav)
+                              narasi_trek(cer), cer["vol_narasi"], cer["latar"], cer["vol_latar"]), wav)
         # video bernarasi: keras suara disamakan ke standar Shorts/TikTok (-14 LUFS)
         norm = ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(S.SR)] if narasi_trek(cer) else []
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav),
@@ -892,7 +892,14 @@ def daftar():
         print(f"ANIMASI {t} ({lip}):", ", ".join(badan) or "-")
     print("PROPS:", ", ".join(A.props))
     print("EFEK:", ", ".join(A.efek))
-    print("SUARA:", ", ".join(S.SFX))
+    print("SUARA (efek, rumus):", ", ".join(S.SFX))
+    P = S.pustaka()
+    if P["efek"]:
+        print("SUARA (efek suasana, pustaka):", ", ".join(P["efek"]))
+        print("MUSIK (musik: <nama>):", ", ".join(P["musik"]))
+        print("LATAR SUARA (latar_suara: <nama> / otomatis):", ", ".join(P["latar"]))
+    else:
+        print("Pustaka musik & suara suasana belum dibuat: python3 asset_pipeline/buat_suara.py")
     print("SUARA NARASI (narator: suara):", ", ".join(N.SUARA))
 
 
@@ -925,6 +932,19 @@ def main():
         print(f"  narasi: {len(nar)} potong, {kata} kata, suara {cer['narator']['suara']}"
               f" ({cer['narator']['model']}), subtitle {'aktif' if cer['subtitle'] else 'mati'}")
         print("  durasi adegan: " + " | ".join(f"{sc['no']}:{sc['durasi']:.1f}" for sc in cer["adegan"]))
+    for kunci, label in (("musik", "musik"), ("latar_suara", "suara latar")):
+        bag, mulai = [], None
+        for sc in cer["adegan"] + [None]:  # kelompokkan adegan berurutan yang sama
+            f = sc[kunci] if sc else object()
+            if mulai is None or f != mulai[1]:
+                if mulai and mulai[1] is not None:
+                    rentang = f"{mulai[0]}" if mulai[0] == akhir else f"{mulai[0]}-{akhir}"
+                    bag.append(f"{Path(mulai[1]).stem} (adegan {rentang})")
+                mulai = (sc["no"], f) if sc else None
+            if sc:
+                akhir = sc["no"]
+        if bag:
+            print(f"  {label}: " + " -> ".join(bag))
     if a.cek:
         print("Naskah OK.")
         return

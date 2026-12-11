@@ -1,0 +1,435 @@
+{
+ "catatan": "Dibuat oleh asset_pipeline/buat_suara.py (ElevenLabs Sound Effects). Jangan diedit manual.",
+ "musik": {
+  "lucu": {
+   "judul": "Lucu / jahil",
+   "file": "suara/musik/lucu.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Playful comedic cartoon background music: bouncy pizzicato strings, ukulele and light glockenspiel, 110 bpm, cheerful and mischievous. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": -1.9,
+   "kredit": 600
+  },
+  "penasaran": {
+   "judul": "Penasaran (edukasi)",
+   "file": "suara/musik/penasaran.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Curious and intriguing background music for an educational explainer video: light plucked synth arpeggio, soft marimba, gentle kick and finger snaps, 100 bpm, makes you want to know more. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": -4.5,
+   "kredit": 300
+  },
+  "tegang": {
+   "judul": "Tegang",
+   "file": "suara/musik/tegang.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Tense suspense background music: low pulsing synth bass, ticking hi-hat, string tremolo, 120 bpm, rising anxiety but not horror. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": 3.6,
+   "kredit": 300
+  },
+  "sedih": {
+   "judul": "Sedih",
+   "file": "suara/musik/sedih.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Sad emotional background music: slow soft piano melody over a warm string pad, 70 bpm, melancholic and gentle. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": -0.1,
+   "kredit": 300
+  },
+  "semangat": {
+   "judul": "Semangat / motivasi",
+   "file": "suara/musik/semangat.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Upbeat motivational background music: energetic pop drums, hand claps, bright electric guitar and synth, 128 bpm, positive and driving. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": -6.6,
+   "kredit": 300
+  },
+  "santai": {
+   "judul": "Santai (lo-fi)",
+   "file": "suara/musik/santai.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Chill lo-fi hip hop background music: mellow electric piano chords, soft dusty drums, light vinyl crackle, 80 bpm, relaxed. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": 2.9,
+   "kredit": 300
+  },
+  "horor": {
+   "judul": "Horor ringan",
+   "file": "suara/musik/horor.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Light spooky background music for a funny horror scene: eerie music box melody over a low dark drone, creepy but a little playful, slow. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": -1.0,
+   "kredit": 300
+  },
+  "epik": {
+   "judul": "Epik / menang",
+   "file": "suara/musik/epik.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Epic triumphant background music: big orchestral drums, heroic brass and soaring strings, 110 bpm, victorious and inspiring. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": -2.7,
+   "kredit": 300
+  },
+  "panik": {
+   "judul": "Panik / kejar-kejaran",
+   "file": "suara/musik/panik.mp3",
+   "durasi": 30.0,
+   "ulang": true,
+   "prompt": "Frantic comedic chase music: fast staccato strings, xylophone runs, busy percussion, 160 bpm, panic and hurry like being late. Instrumental only, no vocals, no singing. Steady from start to end, no intro and no ending, seamless loop.",
+   "gain_db": -3.7,
+   "kredit": 300
+  }
+ },
+ "latar": {
+  "malam": {
+   "judul": "Malam (jangkrik)",
+   "file": "suara/latar/malam.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Night ambience outside a house: loud, clear crickets chirping steadily, an occasional gecko call far away, otherwise calm. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -1.7,
+   "kredit": 150
+  },
+  "pagi": {
+   "judul": "Pagi (burung)",
+   "file": "suara/latar/pagi.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Morning ambience: cheerful birds chirping and singing clearly, a rooster crowing once in the distance, light breeze. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -4.0,
+   "kredit": 150
+  },
+  "kota": {
+   "judul": "Jalan kota",
+   "file": "suara/latar/kota.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Busy city street ambience during the day: steady traffic of cars and motorbikes passing by, distant horns, city hum. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -2.1,
+   "kredit": 150
+  },
+  "macet": {
+   "judul": "Macet",
+   "file": "suara/latar/macet.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Traffic jam ambience: idling car and motorbike engines, many impatient car horns honking, stop and go traffic. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -9.1,
+   "kredit": 150
+  },
+  "hujan": {
+   "judul": "Hujan",
+   "file": "suara/latar/hujan.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Steady rain falling on a window and a roof, soft distant thunder rumble, cozy and a little sad. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": 7.9,
+   "kredit": 150
+  },
+  "dapur": {
+   "judul": "Dapur",
+   "file": "suara/latar/dapur.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Home kitchen ambience: oil sizzling in a frying pan, a spoon stirring a pot, gentle bubbling. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -3.6,
+   "kredit": 150
+  },
+  "kantor": {
+   "judul": "Kantor",
+   "file": "suara/latar/kantor.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Office ambience: air conditioning hum, people typing on keyboards, mouse clicks, a phone ringing once far away, soft murmur. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -3.9,
+   "kredit": 150
+  },
+  "kelas": {
+   "judul": "Ruang kelas",
+   "file": "suara/latar/kelas.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Classroom ambience: students chattering softly in the background, chairs scraping, pencils writing, playful murmurs. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": 6.4,
+   "kredit": 150
+  },
+  "keramaian": {
+   "judul": "Keramaian (warung / toko / mal)",
+   "file": "suara/latar/keramaian.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Indoor crowd ambience in a busy shop or food stall: many people murmuring, plates and cutlery clinking, footsteps. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -0.6,
+   "kredit": 150
+  },
+  "alam": {
+   "judul": "Alam (sawah / gunung)",
+   "file": "suara/latar/alam.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Countryside nature ambience: gentle wind across open fields, rustling leaves, distant birds, a small flowing stream. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": 19.4,
+   "kredit": 150
+  },
+  "pantai": {
+   "judul": "Pantai",
+   "file": "suara/latar/pantai.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Beach ambience: gentle ocean waves rolling onto the shore, seagulls in the distance, soft wind. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": 4.8,
+   "kredit": 150
+  },
+  "rumah_sakit": {
+   "judul": "Rumah sakit",
+   "file": "suara/latar/rumah_sakit.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Hospital room ambience: a clearly audible electronic heart monitor beeping steadily once every second, soft air conditioning hum underneath. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": 6.1,
+   "kredit": 300
+  },
+  "gym": {
+   "judul": "Gym",
+   "file": "suara/latar/gym.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Gym ambience: metal weights clanking, a treadmill running, people exhaling hard during exercise. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -1.6,
+   "kredit": 150
+  },
+  "angker": {
+   "judul": "Rumah sepi malam (seram)",
+   "file": "suara/latar/angker.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Creepy quiet house at night: low wind howling outside, old wooden floor creaking, a slow clock ticking, a dog howling far away. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": -0.1,
+   "kredit": 150
+  },
+  "sore": {
+   "judul": "Sore di kampung",
+   "file": "suara/latar/sore.mp3",
+   "durasi": 15.0,
+   "ulang": true,
+   "prompt": "Calm late afternoon village ambience: birds settling in the trees, light breeze, a motorbike passing far away, children playing in the distance. No music, no clear speech. Steady and continuous, seamless loop.",
+   "gain_db": 10.3,
+   "kredit": 150
+  }
+ },
+ "efek": {
+  "tegang_naik": {
+   "judul": "Naik tegang (riser)",
+   "file": "suara/efek/tegang_naik.mp3",
+   "durasi": 1.75,
+   "ulang": false,
+   "prompt": "Cinematic tension riser: a whoosh and strings that steadily rise in pitch and volume over three seconds, then cut off abruptly at the peak.",
+   "gain_db": -9.3,
+   "kredit": 70
+  },
+  "dun_dun": {
+   "judul": "Dun dun duuun",
+   "file": "suara/efek/dun_dun.mp3",
+   "durasi": 2.05,
+   "ulang": false,
+   "prompt": "Dramatic comedy reveal stinger: three heavy orchestral hits 'dun dun duuun' with timpani.",
+   "gain_db": -4.4,
+   "kredit": 30
+  },
+  "krik_krik": {
+   "judul": "Krik krik (garing)",
+   "file": "suara/efek/krik_krik.mp3",
+   "durasi": 2.99,
+   "ulang": false,
+   "prompt": "Awkward silence joke: a few lonely crickets chirping in an empty, quiet room.",
+   "gain_db": 4.9,
+   "kredit": 30
+  },
+  "gagal": {
+   "judul": "Terompet gagal",
+   "file": "suara/efek/gagal.mp3",
+   "durasi": 2.77,
+   "ulang": false,
+   "prompt": "Sad trombone 'wah wah wah wahhh', comedic failure sound.",
+   "gain_db": -7.9,
+   "kredit": 30
+  },
+  "tada": {
+   "judul": "Ta-da",
+   "file": "suara/efek/tada.mp3",
+   "durasi": 1.91,
+   "ulang": false,
+   "prompt": "Short triumphant success fanfare 'ta-da' with bright brass and a cymbal crash.",
+   "gain_db": -7.3,
+   "kredit": 25
+  },
+  "aha": {
+   "judul": "Aha / dapet ide",
+   "file": "suara/efek/aha.mp3",
+   "durasi": 1.79,
+   "ulang": false,
+   "prompt": "Magical realization sound: a bright sparkling chime glissando, an 'aha' idea moment.",
+   "gain_db": -1.0,
+   "kredit": 20
+  },
+  "kaching": {
+   "judul": "Ka-ching",
+   "file": "suara/efek/kaching.mp3",
+   "durasi": 1.48,
+   "ulang": false,
+   "prompt": "Cash register 'ka-ching' with coins jingling.",
+   "gain_db": -1.4,
+   "kredit": 15
+  },
+  "detak_jantung": {
+   "judul": "Detak jantung",
+   "file": "suara/efek/detak_jantung.mp3",
+   "durasi": 4.0,
+   "ulang": false,
+   "prompt": "Nervous heartbeat thumping loudly, getting a little faster.",
+   "gain_db": -7.9,
+   "kredit": 40
+  },
+  "jam_tik": {
+   "judul": "Jam berdetak",
+   "file": "suara/efek/jam_tik.mp3",
+   "durasi": 4.0,
+   "ulang": false,
+   "prompt": "A clock ticking fast and loud, urgent countdown.",
+   "gain_db": -8.7,
+   "kredit": 40
+  },
+  "glitch": {
+   "judul": "Glitch",
+   "file": "suara/efek/glitch.mp3",
+   "durasi": 1.09,
+   "ulang": false,
+   "prompt": "Short digital glitch and static burst, like a phone screen glitching.",
+   "gain_db": -8.9,
+   "kredit": 15
+  },
+  "notif": {
+   "judul": "Notifikasi HP",
+   "file": "suara/efek/notif.mp3",
+   "durasi": 1.0,
+   "ulang": false,
+   "prompt": "A smartphone notification chime, one short bright pleasant ping.",
+   "gain_db": 3.1,
+   "kredit": 10
+  },
+  "ketawa": {
+   "judul": "Penonton ketawa",
+   "file": "suara/efek/ketawa.mp3",
+   "durasi": 2.87,
+   "ulang": false,
+   "prompt": "A small studio audience laughing together briefly, sitcom laugh track.",
+   "gain_db": -8.7,
+   "kredit": 30
+  },
+  "ooh": {
+   "judul": "Penonton 'ooh'",
+   "file": "suara/efek/ooh.mp3",
+   "durasi": 2.25,
+   "ulang": false,
+   "prompt": "A small crowd going 'ooooh' in amazement together.",
+   "gain_db": -11.2,
+   "kredit": 25
+  },
+  "rekam_stop": {
+   "judul": "Piringan berhenti",
+   "file": "suara/efek/rekam_stop.mp3",
+   "durasi": 1.48,
+   "ulang": false,
+   "prompt": "A vinyl record scratch that suddenly stops the music.",
+   "gain_db": -9.7,
+   "kredit": 15
+  },
+  "boom": {
+   "judul": "Boom sinematik",
+   "file": "suara/efek/boom.mp3",
+   "durasi": 2.23,
+   "ulang": false,
+   "prompt": "A deep cinematic boom impact with a long rumbling tail.",
+   "gain_db": -10.3,
+   "kredit": 30
+  },
+  "swipe": {
+   "judul": "Usap layar HP",
+   "file": "suara/efek/swipe.mp3",
+   "durasi": 0.41,
+   "ulang": false,
+   "prompt": "A crisp, clearly audible quick swoosh of a finger flicking across a phone touchscreen.",
+   "gain_db": -14.0,
+   "kredit": 20
+  },
+  "drum_roll": {
+   "judul": "Drum roll",
+   "file": "suara/efek/drum_roll.mp3",
+   "durasi": 2.55,
+   "ulang": false,
+   "prompt": "A snare drum roll building suspense, ending with a cymbal hit.",
+   "gain_db": -12.1,
+   "kredit": 30
+  },
+  "perut_lapar": {
+   "judul": "Perut keroncongan",
+   "file": "suara/efek/perut_lapar.mp3",
+   "durasi": 1.87,
+   "ulang": false,
+   "prompt": "A loud funny hungry stomach growling and gurgling.",
+   "gain_db": -6.0,
+   "kredit": 20
+  },
+  "ngorok": {
+   "judul": "Ngorok",
+   "file": "suara/efek/ngorok.mp3",
+   "durasi": 2.49,
+   "ulang": false,
+   "prompt": "A person snoring loudly in deep sleep, two slow comedic snores.",
+   "gain_db": -5.8,
+   "kredit": 30
+  },
+  "ketuk_pintu": {
+   "judul": "Ketuk pintu",
+   "file": "suara/efek/ketuk_pintu.mp3",
+   "durasi": 1.21,
+   "ulang": false,
+   "prompt": "Three firm knocks on a wooden door.",
+   "gain_db": -0.2,
+   "kredit": 15
+  }
+ },
+ "latar_background": {
+  "kamar_pagi": "pagi",
+  "kamar_malam": "malam",
+  "dapur": "dapur",
+  "ruang_makan_malam": "malam",
+  "teras_kampung": "sore",
+  "kelas": "kelas",
+  "kantor": "kantor",
+  "ruang_bos": "kantor",
+  "jalan_kota": "kota",
+  "jalan_malam": "kota",
+  "macet": "macet",
+  "warung": "keramaian",
+  "minimarket": "keramaian",
+  "taman": "pagi",
+  "desa_sawah": "alam",
+  "pantai": "pantai",
+  "puncak_gunung": "alam",
+  "masjid_senja": "sore",
+  "rumah_sakit": "rumah_sakit",
+  "gym": "gym",
+  "kamar_gamer": "malam",
+  "halte": "kota",
+  "lorong_horor": "angker",
+  "jendela_hujan": "hujan",
+  "jalur_gunung": "alam",
+  "mall": "keramaian",
+  "restoran": "keramaian",
+  "lorong_rumah": "malam"
+ }
+}

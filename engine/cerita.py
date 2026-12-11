@@ -4,6 +4,7 @@ from pathlib import Path
 import yaml
 
 import narasi as N
+import suara as S
 from aset import AsetError, saran
 
 POSISI_EFEK = {"atas_kepala", "samping_kepala", "pojok_kepala", "keliling_kepala", "mata", "samping_mulut",
@@ -135,7 +136,8 @@ def _efek(A, d, dur, where, ids):
         _pilih(anim, ANIMASI_EFEK, "animasi", where)
     return dict(ref=ref, nempel=nempel, posisi=posisi, x=d.get("x"), y=d.get("y"), dx=float(d.get("dx", 0)),
                 dy=float(d.get("dy", 0)), ukuran=float(d.get("ukuran", 1.0)), mulai=mulai, selesai=selesai,
-                animasi=anim, suara=d.get("suara"), balik=bool(d.get("balik", False)), putar=float(d.get("putar", 0)))
+                animasi=anim, suara=_nama_suara(d.get("suara"), where), balik=bool(d.get("balik", False)),
+                putar=float(d.get("putar", 0)))
 
 
 def _props(A, d, dur, where, ids):
@@ -161,7 +163,7 @@ def _props(A, d, dur, where, ids):
     return dict(ref=ref, x=d.get("x"), y=d.get("y"), tinggi=d.get("tinggi"), putar=float(d.get("putar", 0)),
                 mulai=mulai, selesai=selesai, nempel=nempel, posisi=d.get("posisi", "atas_kepala"),
                 lapisan=d.get("lapisan", "depan"), balik=bool(d.get("balik", False)), goyang=bool(d.get("goyang", False)),
-                masuk=d.get("masuk", "pop"), gerak=gerak, suara=d.get("suara"))
+                masuk=d.get("masuk", "pop"), gerak=gerak, suara=_nama_suara(d.get("suara"), where))
 
 
 def _teks(d, dur, where):
@@ -299,17 +301,74 @@ def _subtitle(segs, dur, cfg):
     return pot
 
 
+def _nama_suara(v, where):
+    """Nama efek suara (rumus atau stinger pustaka); None = bawaan, False = tanpa suara."""
+    if v is None or v is False:
+        return v
+    if not S.ada_efek(str(v)):
+        pil = S.nama_efek()
+        raise NaskahError(f"{where}: suara '{v}' tidak ada.{saran(str(v), pil)} (pilihan: {', '.join(pil)})")
+    return str(v)
+
+
 def _suara(d, where):
-    from suara import SFX
     out = []
     for x in _list(d):
         if isinstance(x, str):
             nama, _, t = x.partition("@")
             x = {"nama": nama.strip(), "t": t or 0}
-        nama = x.get("nama")
-        if nama not in SFX:
-            raise NaskahError(f"{where}: suara '{nama}' tidak ada.{saran(nama, SFX)} (pilihan: {', '.join(SFX)})")
+        nama = _nama_suara(x.get("nama"), where)
+        if not nama:
+            raise NaskahError(f"{where}: suara butuh 'nama'.")
         out.append(dict(nama=nama, t=float(x.get("t", 0)), vol=float(x.get("vol", 1.0)), durasi=x.get("durasi")))
+    return out
+
+
+_BELUM_PUSTAKA = " Pustaka suara belum dibuat: python3 asset_pipeline/buat_suara.py"
+
+
+def _musik(v, base, where):
+    """Nama musik pustaka (lucu, tegang, ...) atau path file sendiri -> Path. False / 'tidak' = hening."""
+    if v in (None, False, "tidak"):
+        return None
+    v = str(v)
+    f = S.file_pustaka("musik", v)
+    if f:
+        return f
+    mp = Path(v) if Path(v).is_absolute() else base / v
+    if mp.exists():
+        return mp
+    pil = list(S.pustaka()["musik"])
+    raise NaskahError(f"{where}: musik '{v}' tidak ada di pustaka dan file-nya tidak ditemukan.{saran(v, pil)}"
+                      + (f" (pilihan: {', '.join(pil)})" if pil else _BELUM_PUSTAKA))
+
+
+def _latar_suara(v, bg_slug, where):
+    """Suara latar tempat (ambience): nama pustaka, 'otomatis' (ikut background), atau False."""
+    if v in (None, False, "tidak"):
+        return None
+    v = str(v)
+    if v == "otomatis":
+        nama = S.pustaka()["latar_background"].get(bg_slug)
+        return S.file_pustaka("latar", nama) if nama else None
+    f = S.file_pustaka("latar", v)
+    if not f:
+        pil = list(S.pustaka()["latar"])
+        raise NaskahError(f"{where}: latar_suara '{v}' tidak ada.{saran(v, pil)}"
+                          + (f" (pilihan: otomatis, {', '.join(pil)})" if pil else _BELUM_PUSTAKA))
+    return f
+
+
+def _segmen(isi):
+    """[(durasi, file|None), ...] per adegan -> segmen (t0, t1, file, vol); adegan berurutan dengan file sama
+    digabung supaya musik tidak mulai ulang."""
+    out, t = [], 0.0
+    for dur, f in isi:
+        if f is not None and out and out[-1][2] == f and abs(out[-1][1] - t) < 1e-6:
+            out[-1] = (out[-1][0], t + dur, f, 1.0)
+        elif f is not None:
+            out.append((t, t + dur, f, 1.0))
+        t += dur
     return out
 
 
@@ -339,20 +398,18 @@ def muat(path, A, boleh_buat=True, log=print):
         raise NaskahError(f"Format YAML salah di {path.name}: {e}")
     if not isinstance(data, dict) or not data.get("adegan"):
         raise NaskahError(f"{path.name}: butuh 'judul' dan daftar 'adegan'.")
-    musik = data.get("musik")
-    if musik:
-        mp = (path.parent / musik) if not Path(musik).is_absolute() else Path(musik)
-        if not mp.exists():
-            raise NaskahError(f"File musik '{musik}' tidak ditemukan.")
-        musik = mp
+    musik = _musik(data.get("musik"), path.parent, "musik")
+    latar_bawaan = data.get("latar_suara", False)
     cfg, pembicara_bawaan, jeda_bawaan = _narator(data.get("narator"))
     narasi = _siapkan_narasi(data, path.parent, cfg, boleh_buat, log)
     ada_narasi = any(narasi)
     sub = _subtitle_cfg(data.get("subtitle", True)) if ada_narasi else None
     dinamis = bool(data.get("dinamis", ada_narasi))
-    out = dict(judul=data.get("judul", path.stem), musik=musik, vol_musik=float(data.get("vol_musik", 0.22)),
+    out = dict(judul=data.get("judul", path.stem), musik=[], vol_musik=float(data.get("vol_musik", 0.22)),
+               latar=[], vol_latar=float(data.get("vol_latar", 0.25)),
                vol_narasi=float(data.get("vol_narasi", 1.0)), fps=int(data.get("fps", 30)), adegan=[],
                narator=cfg, subtitle=sub, dinamis=dinamis)
+    isi_musik, isi_latar = [], []
     for i, s in enumerate(data["adegan"], 1):
         where = f"Adegan {i}"
         segs = narasi[i - 1]
@@ -375,6 +432,10 @@ def muat(path, A, boleh_buat=True, log=print):
             bg = A.cari_bg(bg_slug)
         except AsetError as e:
             raise NaskahError(f"{where}: {e}")
+        if "musik" in s:  # ganti suasana musik mulai adegan ini (berlaku ke adegan berikutnya)
+            musik = _musik(s["musik"], path.parent, f"{where} musik")
+        isi_musik.append((dur, musik))
+        isi_latar.append((dur, _latar_suara(s.get("latar_suara", latar_bawaan), bg["slug"], f"{where} latar_suara")))
         stand_y, char_scale = bg["stand_y"], bg["char_scale"]
         if bg.get("wilayah"):
             wi = int(s.get("wilayah", 0))
@@ -426,6 +487,8 @@ def muat(path, A, boleh_buat=True, log=print):
             jenis = _pilih(b.get("jenis", "kata"), {"kata", "teriak", "pikiran"}, "jenis", w)
             sc["balon"].append(dict(tokoh=b["tokoh"], teks=str(b.get("teks", "")), jenis=jenis, mulai=mulai,
                                     selesai=selesai, lebar=float(b.get("lebar", 600)),
-                                    sisi=b.get("sisi", "auto"), suara=b.get("suara")))
+                                    sisi=b.get("sisi", "auto"), suara=_nama_suara(b.get("suara"), w)))
+        sc["musik"], sc["latar_suara"] = musik, isi_latar[-1][1]
         out["adegan"].append(sc)
+    out["musik"], out["latar"] = _segmen(isi_musik), _segmen(isi_latar)
     return out

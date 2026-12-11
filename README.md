@@ -219,3 +219,26 @@ python3 engine/narasi.py --tes "[excited] Halo semua!" --suara dera # coba suara
 
 API key ElevenLabs: di sesi cloud Claude sudah tersimpan di pengaturan
 environment. Di komputer sendiri isi env `ELEVENLABS_API_KEY`.
+
+## Tahap 6 — Musik & suara suasana ✅
+
+Pustaka 44 suara pemancing suasana di `assets/suara/`, dibuat lewat ElevenLabs
+Sound Effects (bebas royalti di paket berbayar):
+
+- **9 musik latar** yang bisa diulang mulus: `lucu`, `penasaran`, `tegang`,
+  `sedih`, `semangat`, `santai`, `horor`, `epik`, `panik`. Bisa ganti per
+  adegan (`musik: tegang`), disilang halus, otomatis mengecil saat narasi.
+- **15 suara latar tempat**: jangkrik malam, burung pagi, lalu lintas, macet,
+  hujan, dapur, kantor, kelas, keramaian, alam, pantai, rumah sakit, gym, rumah
+  angker, sore di kampung. `latar_suara: otomatis` memilih sesuai background.
+- **20 efek pemancing suasana**: riser tegang, "dun dun duuun", krik-krik
+  garing, terompet gagal, ta-da, aha, ka-ching, detak jantung, jam berdetak,
+  glitch, notifikasi HP, penonton ketawa / "ooh", piringan berhenti, boom, drum
+  roll, perut keroncongan, ngorok, ketuk pintu.
+
+Contoh: e1 sekarang pakai musik `penasaran` → `tegang` (bagian "otak
+dikerjain") → `semangat` (bagian tips), jangkrik di adegan kamar, burung di
+taman, dan efek di kata kunci (notif di "HP", dun-dun di "satu jam!", ketawa +
+krik-krik di "lucu... garing", ka-ching di "mesin slot", piringan berhenti di
+"berhenti"). Narasi tetap ±17 dB di atas musik. Cara pakai lengkap:
+[`cerita/FORMAT.md`](cerita/FORMAT.md) bagian "Musik & suasana".

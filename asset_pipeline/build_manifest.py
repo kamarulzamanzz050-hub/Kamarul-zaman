@@ -608,7 +608,8 @@ def main():
             "Set animasi v2.0 Mira: sheet 01_mulut, 02_kedip, 03_jalan dan turnaround belum ada (prompt di "
             "12_animasi_mira). Sampai ada, Mira belum bisa lip-sync/kedip dan belum punya animasi jalan.",
             "Ekspresi close-up (zoom wajah) baru ada untuk Stiko.",
-            "Musik latar: belum ada file; isi 'musik:' di naskah dengan file milikmu sendiri.",
+            "Musik & suara suasana: pustaka ada di assets/suara/ (suara.json); tambah lewat "
+            "asset_pipeline/buat_suara.py. 'musik:' juga boleh file milikmu sendiri.",
         ],
         build=dict(sumber="assets_src/", perintah=["python3 asset_pipeline/build_assets.py",
                                                     "python3 asset_pipeline/build_manifest.py"]),

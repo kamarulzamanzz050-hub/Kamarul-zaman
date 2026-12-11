@@ -25,8 +25,10 @@ subtitle): [`e1_susah_berhenti_scroll.yaml`](e1_susah_berhenti_scroll.yaml).
 
 ```yaml
 judul: Judul Video
-musik: musik/lagu.mp3     # opsional, path relatif dari file naskah. Diulang & di-fade otomatis
+musik: penasaran          # opsional: nama musik pustaka, atau file sendiri (musik/lagu.mp3). Diulang otomatis
 vol_musik: 0.22           # opsional (0-1). Musik otomatis mengecil saat ada efek suara / narasi
+latar_suara: otomatis     # opsional: suara tempat ikut background (lihat "Musik & suasana")
+vol_latar: 0.25           # opsional
 fps: 30                   # opsional
 narator: {suara: denas}   # opsional, pengaturan suara narasi (lihat "Narasi & subtitle")
 vol_narasi: 1.0           # opsional
@@ -36,6 +38,7 @@ dinamis: true             # opsional; bawaan true kalau ada narasi (kamera gerak
 adegan:
   - durasi: 3.0           # detik. Wajib, kecuali adegan punya narasi (otomatis ikut narasi)
     narasi: "Teks yang dibacakan, **kata kunci** jadi kuning."   # opsional
+    musik: tegang         # opsional: ganti musik mulai adegan ini (false = hening)
     pembicara: stiko      # opsional: mulut tokoh ini ikut narasi
     background: dapur     # wajib, lihat --daftar
     tokoh: [...]
@@ -348,9 +351,17 @@ suara:
   - {nama: alarm, t: 0.8, durasi: 1.2, vol: 1.0}
 ```
 
-Pilihan: `pop`, `plak`, `bonk`, `whoosh`, `ding`, `ting`, `boing`, `alarm`,
-`gemuruh`, `cuit`, `gedebuk`, `tik`, `jreng`. Semua dibuat langsung oleh mesin,
-jadi tidak ada masalah lisensi.
+Efek rumus (dibuat langsung oleh mesin, tanpa file): `pop`, `plak`, `bonk`,
+`whoosh`, `ding`, `ting`, `boing`, `alarm`, `gemuruh`, `cuit`, `gedebuk`, `tik`,
+`jreng`.
+
+Efek pemancing suasana (pustaka, lihat di bawah): `tegang_naik`, `dun_dun`,
+`krik_krik`, `gagal`, `tada`, `aha`, `kaching`, `detak_jantung`, `jam_tik`,
+`glitch`, `notif`, `ketawa`, `ooh`, `rekam_stop`, `boom`, `swipe`, `drum_roll`,
+`perut_lapar`, `ngorok`, `ketuk_pintu`. `durasi` memotong efek yang panjang.
+
+Nama efek mana pun juga boleh dipakai di `suara:` milik efek, props, dan balon
+(contoh: `efek: [{nama: konfeti, suara: tada}]`).
 
 Suara otomatis (tidak perlu ditulis):
 
@@ -359,3 +370,58 @@ Suara otomatis (tidak perlu ditulis):
 - props bergerak → whoosh, props muncul dengan pop → pop
 - tokoh masuk dengan pop → pop; dari samping/bawah → whoosh; loncat → boing
 - teks gaya `besar` → pop
+
+## Musik & suasana
+
+Pustaka suara suasana ada di `assets/suara/` (dibuat lewat ElevenLabs Sound
+Effects, bebas royalti di paket berbayar; daftar lengkap: `--daftar`).
+
+**Musik latar** (diulang mulus, otomatis mengecil saat narasi / efek suara):
+
+| nama | suasana |
+|---|---|
+| `lucu` | jahil, kartun |
+| `penasaran` | hook & penjelasan edukasi |
+| `tegang` | ada yang nggak beres |
+| `sedih` | piano pelan |
+| `semangat` | motivasi, tips, penutup |
+| `santai` | lo-fi |
+| `horor` | seram tapi lucu |
+| `epik` | menang, sukses |
+| `panik` | telat, kejar-kejaran |
+
+`musik:` di atas naskah = musik pembuka. `musik:` di satu adegan = ganti musik
+mulai adegan itu sampai ada pergantian lagi (disilang 0.8 detik). `musik: false`
+= hening mulai adegan itu. Adegan berurutan dengan musik sama tidak mulai ulang.
+
+**Suara latar tempat** (`latar_suara`): `malam` (jangkrik), `pagi` (burung),
+`kota`, `macet`, `hujan`, `dapur`, `kantor`, `kelas`, `keramaian`, `alam`,
+`pantai`, `rumah_sakit`, `gym`, `angker`, `sore`. Dengan `otomatis`, tiap adegan
+memakai suara yang cocok dengan background-nya (kamar malam → jangkrik, dapur →
+desis masak, jalan kota → lalu lintas, ...); background polos / abstrak tanpa
+suara latar. Tulis di satu adegan untuk menimpa: `latar_suara: hujan` atau
+`latar_suara: false`. Suara latar mengecil separuh saat narasi bicara.
+
+```yaml
+musik: penasaran
+latar_suara: otomatis
+adegan:
+  - background: kamar_malam          # jangkrik
+    narasi: "Kamu pernah nggak, buka HP cuma mau lihat **jam**..."
+    suara: [notif@1.4]
+  - background: khayalan
+    musik: tegang                    # suasana berubah mulai di sini
+    narasi: "Otak kamu emang lagi **dikerjain**."
+    suara: [glitch@1.05]
+  - background: polos_edukasi
+    narasi: "Justru karena **nggak pasti**, otak makin penasaran."
+    suara: [tegang_naik@1.24]        # riser 1.75 detik: puncaknya pas pindah adegan
+```
+
+Tips: taruh efek tepat di kata kuncinya. Waktu tiap kata bisa dilihat di
+subtitle `--lembar`, atau kira-kira dari durasi adegan di `--cek`.
+
+Mau nambah / ganti suara pustaka: edit daftar di `asset_pipeline/buat_suara.py`,
+lalu `python3 asset_pipeline/buat_suara.py` (cuma membuat yang belum ada, ±10
+kredit per detik suara). `--ulang <nama>` membuat ulang satu suara kalau hasilnya
+kurang pas.

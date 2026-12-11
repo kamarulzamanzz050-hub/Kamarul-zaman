@@ -3,9 +3,16 @@
 # Gaya "dinamis" (otomatis untuk video bernarasi): kamera bergerak, punch zoom di tiap potongan &
 # kata **sorotan**, kotak di kata yang sedang diucapkan, desir di tiap potongan.
 # Tag emosi [excited] [gasps] [sighs] [laughs] [whispers] dibaca model eleven_v3, tidak tampil di subtitle.
+# Suasana: musik pustaka berganti per bagian (penasaran -> tegang -> semangat), suara latar ikut tempat
+# (jangkrik di kamar malam, burung di taman), efek pemancing suasana di kata kunci.
 # Render:  python3 engine/render.py cerita/e1_susah_berhenti_scroll.yaml
 # Format lengkap: cerita/FORMAT.md (bagian "Narasi & subtitle")
 judul: Kenapa Kamu Susah Berhenti Scroll
+
+musik: penasaran         # pustaka: lucu, penasaran, tegang, sedih, semangat, santai, horor, epik, panik
+vol_musik: 0.3
+latar_suara: otomatis     # suara tempat ikut background (kamar malam = jangkrik, taman = burung)
+vol_latar: 0.25
 
 narator:
   suara: denas            # denas | dera | saos | beeard (atau voice_id ElevenLabs)
@@ -15,6 +22,7 @@ adegan:
   # 1 — hook
   - background: kamar_malam
     narasi: "[excited] Kamu pernah nggak, buka HP cuma mau lihat **jam**..."
+    suara: [notif@1.4]
     tokoh:
       - id: stiko
         animasi: main_hp_scroll
@@ -28,6 +36,7 @@ adegan:
   - background: kamar_malam
     suasana: gelap
     narasi: "[gasps] eh, tahu-tahu udah **satu jam**!"
+    suara: [dun_dun@1.1]
     tokoh:
       - id: stiko
         ekspresi: kaget
@@ -49,6 +58,8 @@ adegan:
   # 4 — otak dikerjain
   - background: khayalan
     narasi: "Otak kamu emang lagi **dikerjain**."
+    musik: tegang         # mulai bagian 'otak dikerjain'
+    suara: [glitch@1.05]
     tokoh:
       - id: stiko
         ekspresi: curiga
@@ -72,6 +83,7 @@ adegan:
   # 6 — dopamin
   - background: garis_kecepatan
     narasi: "[excited] namanya **dopamin**!"
+    suara: [aha@0.6]
     tokoh:
       - id: stiko
         ekspresi: senang_banget
@@ -104,6 +116,9 @@ adegan:
   # 8 — garing
   - background: kamar_malam
     narasi: "Kadang lucu... [sighs] kadang **garing**."
+    suara:
+      - {nama: ketawa, t: 0.3, durasi: 1.0}
+      - {nama: krik_krik, t: 1.45, durasi: 1.6}
     tokoh:
       - id: stiko
         ekspresi: datar
@@ -116,6 +131,7 @@ adegan:
   # 9 — ketidakpastian
   - background: polos_edukasi
     narasi: "Justru karena **nggak pasti**, otak makin penasaran."
+    suara: [tegang_naik@1.24]   # puncaknya pas pindah ke adegan mesin slot
     pembicara: stiko
     tokoh:
       - id: stiko
@@ -128,6 +144,7 @@ adegan:
   # 10 — mesin slot
   - background: panggung_spotlight
     narasi: "Ini trik yang sama kayak **mesin slot** di kasino!"
+    suara: [kaching@1.4]
     pembicara: stiko
     tokoh:
       - id: stiko
@@ -155,6 +172,7 @@ adegan:
   - background: kamar_malam
     suasana: gelap
     narasi: "tapi karena **nungguin** yang seru."
+    suara: [{nama: boom, t: 0.6, vol: 0.7}]
     tokoh:
       - id: stiko
         ekspresi: pusing
@@ -162,6 +180,7 @@ adegan:
   # 13 — masuk ke tips
   - background: garis_kecepatan
     narasi: "[excited] Cara lawannya gampang!"
+    musik: semangat       # bagian tips
     pembicara: stiko
     tokoh:
       - id: stiko
@@ -174,6 +193,7 @@ adegan:
   # 14 — tips 1
   - background: kamar_malam
     narasi: "Satu, taruh HP **jauh dari kasur**."
+    suara: [ting@0.03]
     tokoh:
       - id: stiko
         animasi: melambai
@@ -191,6 +211,7 @@ adegan:
   # 15 — tips 2
   - background: polos_edukasi
     narasi: "Dua, pasang **batas waktu** di aplikasinya."
+    suara: [ting@0.03, {nama: jam_tik, t: 0.95, durasi: 1.4}]
     pembicara: stiko
     tokoh:
       - id: stiko
@@ -209,6 +230,7 @@ adegan:
   # 16 — tips 3
   - background: taman
     narasi: "Tiga, tiap sadar lagi scroll... **berhenti**, tarik napas."
+    suara: [ting@0.03, rekam_stop@2.55]   # musik 'direm' pas kata berhenti
     tokoh:
       - id: stiko
         pose: duduk_bersila
@@ -242,3 +264,4 @@ adegan:
         y: 560
         ukuran: 0.75
         mulai: 2.6
+        suara: tada

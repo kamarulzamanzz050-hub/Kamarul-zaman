@@ -12456,7 +12456,7 @@
   "Ikon edukasi v2.1 (otak, baterai, grafik, celengan, kartu_kredit, panah_naik, uang_terbang, ...): prompt di 13_ikon_edukasi. Simpan gambarnya di assets_src/05_props / 05_efek lalu jalankan pipeline; yang sudah ada otomatis masuk manifest.",
   "Set animasi v2.0 Mira: sheet 01_mulut, 02_kedip, 03_jalan dan turnaround belum ada (prompt di 12_animasi_mira). Sampai ada, Mira belum bisa lip-sync/kedip dan belum punya animasi jalan.",
   "Ekspresi close-up (zoom wajah) baru ada untuk Stiko.",
-  "Musik latar: belum ada file; isi 'musik:' di naskah dengan file milikmu sendiri."
+  "Musik & suara suasana: pustaka ada di assets/suara/ (suara.json); tambah lewat asset_pipeline/buat_suara.py. 'musik:' juga boleh file milikmu sendiri."
  ],
  "build": {
   "sumber": "assets_src/",

@@ -250,14 +250,16 @@ def _kunci():
     return os.environ.get("ELEVENLABS_API_KEY") or "proxy-injected"
 
 
-def _minta(metode, url, data=None, coba=4):
+def _minta(metode, url, data=None, coba=4, biner=False):
+    """biner=True: kembalikan isi mentah (mis. audio) alih-alih JSON."""
     body = json.dumps(data).encode() if data is not None else None
     for i in range(coba):
         req = urllib.request.Request(url, data=body, method=metode,
                                      headers={"xi-api-key": _kunci(), "Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.loads(r.read()), dict(r.headers)
+            with urllib.request.urlopen(req, timeout=180) as r:
+                isi = r.read()
+                return (isi if biner else json.loads(isi)), dict(r.headers)
         except urllib.error.HTTPError as e:
             pesan = e.read().decode("utf-8", "replace")[:400]
             if e.code in (429, 500, 502, 503) and i < coba - 1:
