@@ -1,0 +1,660 @@
+{
+ "durasi": 55.08,
+ "sr": 44100,
+ "bagian": [
+  {
+   "id": 1,
+   "teks": "Niatnya ngerjain tugas dari pagi... eh, tahu-tahu udah malem, belum mulai juga?!",
+   "t0": 0.35,
+   "t1": 5.24,
+   "bicara": [
+    0.39,
+    4.99
+   ],
+   "kata": [
+    {
+     "teks": "Niatnya",
+     "t0": 0.39,
+     "t1": 0.73
+    },
+    {
+     "teks": "ngerjain",
+     "t0": 0.77,
+     "t1": 1.05
+    },
+    {
+     "teks": "tugas",
+     "t0": 1.09,
+     "t1": 1.27
+    },
+    {
+     "teks": "dari",
+     "t0": 1.31,
+     "t1": 1.45
+    },
+    {
+     "teks": "pagi...",
+     "t0": 1.51,
+     "t1": 1.81
+    },
+    {
+     "teks": "eh,",
+     "t0": 2.41,
+     "t1": 2.69
+    },
+    {
+     "teks": "tahu-tahu",
+     "t0": 2.81,
+     "t1": 3.15
+    },
+    {
+     "teks": "udah",
+     "t0": 3.15,
+     "t1": 3.29
+    },
+    {
+     "teks": "malem,",
+     "t0": 3.35,
+     "t1": 3.79
+    },
+    {
+     "teks": "belum",
+     "t0": 4.13,
+     "t1": 4.27
+    },
+    {
+     "teks": "mulai",
+     "t0": 4.31,
+     "t1": 4.49
+    },
+    {
+     "teks": "juga?!",
+     "t0": 4.55,
+     "t1": 4.99
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  },
+  {
+   "id": 2,
+   "teks": "Tenang, itu bukan karena kamu males! Otakmu lagi kabur dari rasa nggak enak!",
+   "t0": 6.19,
+   "t1": 11.44,
+   "bicara": [
+    6.44,
+    10.92
+   ],
+   "kata": [
+    {
+     "teks": "Tenang,",
+     "t0": 6.44,
+     "t1": 6.94
+    },
+    {
+     "teks": "itu",
+     "t0": 7.08,
+     "t1": 7.26
+    },
+    {
+     "teks": "bukan",
+     "t0": 7.3,
+     "t1": 7.52
+    },
+    {
+     "teks": "karena",
+     "t0": 7.54,
+     "t1": 7.72
+    },
+    {
+     "teks": "kamu",
+     "t0": 7.76,
+     "t1": 7.92
+    },
+    {
+     "teks": "males!",
+     "t0": 7.96,
+     "t1": 8.6
+    },
+    {
+     "teks": "Otakmu",
+     "t0": 8.74,
+     "t1": 9.1
+    },
+    {
+     "teks": "lagi",
+     "t0": 9.12,
+     "t1": 9.28
+    },
+    {
+     "teks": "kabur",
+     "t0": 9.339,
+     "t1": 9.74
+    },
+    {
+     "teks": "dari",
+     "t0": 9.78,
+     "t1": 9.94
+    },
+    {
+     "teks": "rasa",
+     "t0": 9.98,
+     "t1": 10.12
+    },
+    {
+     "teks": "nggak",
+     "t0": 10.14,
+     "t1": 10.3
+    },
+    {
+     "teks": "enak!",
+     "t0": 10.4,
+     "t1": 10.92
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  },
+  {
+   "id": 3,
+   "teks": "Tugas berat bikin cemas, bosen, atau takut gagal. Otak pengen rasa itu hilang, sekarang juga!",
+   "t0": 11.74,
+   "t1": 19.06,
+   "bicara": [
+    12.26,
+    18.78
+   ],
+   "kata": [
+    {
+     "teks": "Tugas",
+     "t0": 12.26,
+     "t1": 12.5
+    },
+    {
+     "teks": "berat",
+     "t0": 12.52,
+     "t1": 12.88
+    },
+    {
+     "teks": "bikin",
+     "t0": 12.92,
+     "t1": 13.12
+    },
+    {
+     "teks": "cemas,",
+     "t0": 13.16,
+     "t1": 13.72
+    },
+    {
+     "teks": "bosen,",
+     "t0": 13.94,
+     "t1": 14.54
+    },
+    {
+     "teks": "atau",
+     "t0": 14.68,
+     "t1": 14.8
+    },
+    {
+     "teks": "takut",
+     "t0": 14.84,
+     "t1": 15.02
+    },
+    {
+     "teks": "gagal.",
+     "t0": 15.06,
+     "t1": 15.5
+    },
+    {
+     "teks": "Otak",
+     "t0": 16.04,
+     "t1": 16.44
+    },
+    {
+     "teks": "pengen",
+     "t0": 16.5,
+     "t1": 16.74
+    },
+    {
+     "teks": "rasa",
+     "t0": 16.8,
+     "t1": 16.94
+    },
+    {
+     "teks": "itu",
+     "t0": 16.98,
+     "t1": 17.1
+    },
+    {
+     "teks": "hilang,",
+     "t0": 17.14,
+     "t1": 17.54
+    },
+    {
+     "teks": "sekarang",
+     "t0": 17.8,
+     "t1": 18.46
+    },
+    {
+     "teks": "juga!",
+     "t0": 18.5,
+     "t1": 18.78
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  },
+  {
+   "id": 4,
+   "teks": "Makanya kamu tiba-tiba buka HP, beres-beres meja, ngemil! Apa aja, asal bukan tugasnya!",
+   "t0": 19.26,
+   "t1": 25.4,
+   "bicara": [
+    19.54,
+    25.1
+   ],
+   "kata": [
+    {
+     "teks": "Makanya",
+     "t0": 19.54,
+     "t1": 19.9
+    },
+    {
+     "teks": "kamu",
+     "t0": 19.94,
+     "t1": 20.1
+    },
+    {
+     "teks": "tiba-tiba",
+     "t0": 20.12,
+     "t1": 20.44
+    },
+    {
+     "teks": "buka",
+     "t0": 20.48,
+     "t1": 20.66
+    },
+    {
+     "teks": "HP,",
+     "t0": 20.72,
+     "t1": 21.12
+    },
+    {
+     "teks": "beres-beres",
+     "t0": 21.4,
+     "t1": 21.8
+    },
+    {
+     "teks": "meja,",
+     "t0": 21.86,
+     "t1": 22.24
+    },
+    {
+     "teks": "ngemil!",
+     "t0": 22.48,
+     "t1": 23.0
+    },
+    {
+     "teks": "Apa",
+     "t0": 23.36,
+     "t1": 23.56
+    },
+    {
+     "teks": "aja,",
+     "t0": 23.68,
+     "t1": 23.98
+    },
+    {
+     "teks": "asal",
+     "t0": 24.22,
+     "t1": 24.44
+    },
+    {
+     "teks": "bukan",
+     "t0": 24.46,
+     "t1": 24.58
+    },
+    {
+     "teks": "tugasnya!",
+     "t0": 24.62,
+     "t1": 25.1
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  },
+  {
+   "id": 5,
+   "teks": "Pas nunda, rasanya lega. Nah, lega itu hadiah, bikin otak ketagihan nunda!",
+   "t0": 25.75,
+   "t1": 31.19,
+   "bicara": [
+    26.05,
+    30.89
+   ],
+   "kata": [
+    {
+     "teks": "Pas",
+     "t0": 26.05,
+     "t1": 26.21
+    },
+    {
+     "teks": "nunda,",
+     "t0": 26.27,
+     "t1": 26.59
+    },
+    {
+     "teks": "rasanya",
+     "t0": 26.77,
+     "t1": 27.01
+    },
+    {
+     "teks": "lega.",
+     "t0": 27.05,
+     "t1": 27.45
+    },
+    {
+     "teks": "Nah,",
+     "t0": 27.91,
+     "t1": 28.25
+    },
+    {
+     "teks": "lega",
+     "t0": 28.59,
+     "t1": 28.79
+    },
+    {
+     "teks": "itu",
+     "t0": 28.83,
+     "t1": 28.95
+    },
+    {
+     "teks": "hadiah,",
+     "t0": 28.99,
+     "t1": 29.39
+    },
+    {
+     "teks": "bikin",
+     "t0": 29.73,
+     "t1": 29.95
+    },
+    {
+     "teks": "otak",
+     "t0": 30.03,
+     "t1": 30.19
+    },
+    {
+     "teks": "ketagihan",
+     "t0": 30.21,
+     "t1": 30.57
+    },
+    {
+     "teks": "nunda!",
+     "t0": 30.59,
+     "t1": 30.89
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  },
+  {
+   "id": 6,
+   "teks": "Masalahnya, tugasnya nggak hilang. Makin mepet, makin panik!",
+   "t0": 32.39,
+   "t1": 37.22,
+   "bicara": [
+    32.69,
+    36.67
+   ],
+   "kata": [
+    {
+     "teks": "Masalahnya,",
+     "t0": 32.69,
+     "t1": 33.33
+    },
+    {
+     "teks": "tugasnya",
+     "t0": 33.49,
+     "t1": 33.91
+    },
+    {
+     "teks": "nggak",
+     "t0": 33.93,
+     "t1": 34.15
+    },
+    {
+     "teks": "hilang.",
+     "t0": 34.21,
+     "t1": 34.69
+    },
+    {
+     "teks": "Makin",
+     "t0": 34.91,
+     "t1": 35.19
+    },
+    {
+     "teks": "mepet,",
+     "t0": 35.25,
+     "t1": 35.69
+    },
+    {
+     "teks": "makin",
+     "t0": 35.829,
+     "t1": 36.109
+    },
+    {
+     "teks": "panik!",
+     "t0": 36.17,
+     "t1": 36.67
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  },
+  {
+   "id": 7,
+   "teks": "Cara lawannya: satu, mulai dari langkah paling kecil, dua menit aja! Dua, taruh HP jauh! Tiga, kalau kemarin nunda, maafin diri sendiri, terus mulai lagi!",
+   "t0": 37.87,
+   "t1": 47.94,
+   "bicara": [
+    38.42,
+    47.66
+   ],
+   "kata": [
+    {
+     "teks": "Cara",
+     "t0": 38.42,
+     "t1": 38.6
+    },
+    {
+     "teks": "lawannya:",
+     "t0": 38.64,
+     "t1": 39.12
+    },
+    {
+     "teks": "satu,",
+     "t0": 39.34,
+     "t1": 39.6
+    },
+    {
+     "teks": "mulai",
+     "t0": 39.96,
+     "t1": 40.2
+    },
+    {
+     "teks": "dari",
+     "t0": 40.24,
+     "t1": 40.38
+    },
+    {
+     "teks": "langkah",
+     "t0": 40.4,
+     "t1": 40.62
+    },
+    {
+     "teks": "paling",
+     "t0": 40.66,
+     "t1": 40.82
+    },
+    {
+     "teks": "kecil,",
+     "t0": 40.86,
+     "t1": 41.3
+    },
+    {
+     "teks": "dua",
+     "t0": 41.56,
+     "t1": 41.66
+    },
+    {
+     "teks": "menit",
+     "t0": 41.68,
+     "t1": 41.86
+    },
+    {
+     "teks": "aja!",
+     "t0": 41.92,
+     "t1": 42.24
+    },
+    {
+     "teks": "Dua,",
+     "t0": 42.7,
+     "t1": 42.92
+    },
+    {
+     "teks": "taruh",
+     "t0": 43.18,
+     "t1": 43.32
+    },
+    {
+     "teks": "HP",
+     "t0": 43.36,
+     "t1": 43.48
+    },
+    {
+     "teks": "jauh!",
+     "t0": 43.52,
+     "t1": 43.78
+    },
+    {
+     "teks": "Tiga,",
+     "t0": 44.12,
+     "t1": 44.4
+    },
+    {
+     "teks": "kalau",
+     "t0": 44.6,
+     "t1": 44.76
+    },
+    {
+     "teks": "kemarin",
+     "t0": 44.78,
+     "t1": 45.02
+    },
+    {
+     "teks": "nunda,",
+     "t0": 45.08,
+     "t1": 45.36
+    },
+    {
+     "teks": "maafin",
+     "t0": 45.62,
+     "t1": 46.08
+    },
+    {
+     "teks": "diri",
+     "t0": 46.12,
+     "t1": 46.24
+    },
+    {
+     "teks": "sendiri,",
+     "t0": 46.26,
+     "t1": 46.58
+    },
+    {
+     "teks": "terus",
+     "t0": 46.84,
+     "t1": 47.04
+    },
+    {
+     "teks": "mulai",
+     "t0": 47.08,
+     "t1": 47.32
+    },
+    {
+     "teks": "lagi!",
+     "t0": 47.36,
+     "t1": 47.66
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  },
+  {
+   "id": 8,
+   "teks": "Inget: kamu nggak perlu semangat dulu buat mulai. Mulai dulu, semangatnya nyusul!",
+   "t0": 48.44,
+   "t1": 52.88,
+   "bicara": [
+    48.72,
+    52.84
+   ],
+   "kata": [
+    {
+     "teks": "Inget:",
+     "t0": 48.72,
+     "t1": 48.94
+    },
+    {
+     "teks": "kamu",
+     "t0": 49.26,
+     "t1": 49.42
+    },
+    {
+     "teks": "nggak",
+     "t0": 49.44,
+     "t1": 49.58
+    },
+    {
+     "teks": "perlu",
+     "t0": 49.6,
+     "t1": 49.74
+    },
+    {
+     "teks": "semangat",
+     "t0": 49.78,
+     "t1": 50.04
+    },
+    {
+     "teks": "dulu",
+     "t0": 50.08,
+     "t1": 50.3
+    },
+    {
+     "teks": "buat",
+     "t0": 50.34,
+     "t1": 50.46
+    },
+    {
+     "teks": "mulai.",
+     "t0": 50.5,
+     "t1": 50.84
+    },
+    {
+     "teks": "Mulai",
+     "t0": 51.14,
+     "t1": 51.38
+    },
+    {
+     "teks": "dulu,",
+     "t0": 51.44,
+     "t1": 51.72
+    },
+    {
+     "teks": "semangatnya",
+     "t0": 51.98,
+     "t1": 52.4
+    },
+    {
+     "teks": "nyusul!",
+     "t0": 52.42,
+     "t1": 52.84
+    }
+   ],
+   "audio": "whiteboard/vo/vo_menunda_tugas.wav"
+  }
+ ]
+}

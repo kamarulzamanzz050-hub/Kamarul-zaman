@@ -323,12 +323,14 @@ def _norm(x):
     return x.lower().strip(".,:!?")
 
 
-def buat_caption(tl, durasi):
+def buat_caption(tl, durasi, peta=None):
+    """peta: {id bagian: [(kata awal, kata akhir), ...]} — potongan caption per makna (bawaan CAPTION)."""
+    peta = peta or CAPTION
     rows = []
     for b in tl["bagian"]:
         kata = b["kata"]
         i = 0
-        for a, z in CAPTION[b["id"]]:
+        for a, z in peta[b["id"]]:
             while _norm(kata[i]["teks"]) != _norm(a):
                 i += 1
             j = i

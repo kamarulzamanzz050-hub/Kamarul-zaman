@@ -5,7 +5,8 @@ lalu disambung jadi satu trek + garis waktu kata global.
   python3 whiteboard/buat_narasi.py --cek      # cuma cek cache, tidak memakai kredit
   python3 whiteboard/buat_narasi.py --atur-jeda   # hitung jeda di akhir tiap papan supaya pena sempat selesai
 
-Hasil: output/whiteboard/build/narasi.wav  +  output/whiteboard/build/timeline.json
+Hasil: <keluaran>/build/narasi.wav + <keluaran>/build/timeline.json (keluaran dari naskah, bawaan output/whiteboard).
+Video lain: tambah --naskah whiteboard/naskah_xxx.json (lihat proyek.py).
 
 narator.file + narator.waktu_kata: pakai rekaman voice-over jadi (mis. buatan sendiri di ElevenLabs) dan waktu
 kata hasil speech-to-text; rekaman dipotong per bagian di tengah celah antar kalimat. Isi naskah harus sama
@@ -28,8 +29,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(REPO / "engine"))
 import narasi as N  # noqa: E402
-
-BUILD = REPO / "output" / "whiteboard" / "build"
+import proyek  # noqa: E402
 
 
 def tulis_wav(path, x, sr=N.SR):
@@ -126,10 +126,9 @@ def _potong(full, teks_bag, x, waktu, tg, audio):
 def atur_jeda(putaran=4):
     """Jeda antar kalimat dibuat pendek (jeda_antar_bagian); hanya sebelum pergantian papan ditambah seperlunya
     agar pena selesai dan papan jadi terlihat `tahan_papan` detik. Hasil ditulis ke naskah.json (jeda_sesudah)."""
-    sys.path.insert(0, str(HERE))
-    from adegan import bangun
-    p = HERE / "naskah.json"
+    p = proyek.path_naskah()
     naskah = json.loads(p.read_text())
+    bangun = proyek.adegan(naskah).bangun
     for b in naskah["bagian"]:
         b.pop("jeda_sesudah", None)
     p.write_text(json.dumps(naskah, ensure_ascii=False, indent=2) + "\n")
@@ -164,11 +163,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cek", action="store_true")
     ap.add_argument("--atur-jeda", action="store_true")
+    ap.add_argument("--naskah", help="file naskah (bawaan whiteboard/naskah.json atau $B9_NASKAH)")
     args = ap.parse_args()
+    proyek.pakai(args.naskah)
     if args.atur_jeda:
         atur_jeda()
         return
-    buat(json.loads((HERE / "naskah.json").read_text()), cek=args.cek)
+    buat(proyek.baca(), cek=args.cek)
 
 
 def buat(naskah, cek=False, log=print):
@@ -177,6 +178,7 @@ def buat(naskah, cek=False, log=print):
         cfg[k] = naskah["narator"].get(k, cfg.get(k))
     jeda = float(naskah["jeda_antar_bagian"])
     lead = 0.35  # papan kosong sebentar sebelum suara pertama
+    BUILD = proyek.keluaran(naskah) / "build"
     BUILD.mkdir(parents=True, exist_ok=True)
     potong, bagian, t = [np.zeros(int(lead * N.SR))], [], lead
     if naskah["narator"].get("file"):

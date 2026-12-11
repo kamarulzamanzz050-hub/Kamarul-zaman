@@ -1,0 +1,616 @@
+{
+ "standard": "references/b9-live-sketch-acceptance.md",
+ "status": "ready_for_user_review",
+ "version": "v1 (second B9 film; the user's own ElevenLabs voice-over file used at natural speed; word timing from ElevenLabs speech-to-text; pauses before canvas changes computed; pen 2.0x/1.6x; 'srulix tv' watermark; after the first render the k4 cookie was redrawn with a bite so it no longer reads as a face, and the k3 stack was started at the sentence start so 'cemas' is written while it is spoken)",
+ "scope_seconds": [
+  0.0,
+  55.08
+ ],
+ "baseline_video": "/root/.claude/skills/directing-stickman-videos/assets/b9/approved-portrait-v30.mp4",
+ "output_video": "/home/user/Kamarul-zaman/output/whiteboard/nunda/b9_kenapa_suka_nunda.mp4",
+ "output_sha256": "7d4421826226330f4a796cec4fb5c465e533a738ada401756c16cc1c8aff684a",
+ "format": {
+  "aspect_ratio": "9:16",
+  "output_size_pixels": [
+   1080,
+   1920
+  ],
+  "logical_canvas_size": [
+   360,
+   640
+  ],
+  "production_scope": "complete new film, new script (Indonesian), portrait only",
+  "approved_format_baseline": "portrait-v30 (sha256 7285205dda3ce9f894a70564941a092fd69068f879e1d64e23a27086467b3d50)"
+ },
+ "reference_anchors": [
+  "V30 portrait: pen about 8–9 px at 1080×1920; ours 7.65 px for drawings, 5.25 px for lettering",
+  "V30 caption: gray static single line, cap height about 39 px; ours 40.5 px cap height, #565656, 2.3 px pen",
+  "Ctrl+Z v2: drag UI = thin gray selection rectangle with 4 small square handles and a black-outline arrow cursor; reproduced in our drag"
+ ],
+ "preserved_assets_and_prior_checks": [
+  "Same engine, pen, caption font, watermark and music as the first B9 film (b9_susah_berhenti_scroll.mp4, unchanged)."
+ ],
+ "checks": [
+  {
+   "id": "drawing_process",
+   "verdict": "pass",
+   "findings": [
+    "One global pen per canvas; every object, letter, arrow and frame grows along its path with pen lifts and speed variation.",
+    "No blank frames at canvas starts: each cut happens on the frame where the first mark of the next canvas is visible.",
+    "No ink is removed inside a canvas except during the declared drag and typing reflow."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      0.4,
+      6.2
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_01.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "Paper, 'tugas', sun, 'pagi', arrow, moon, stars, 'malem', red 'belum mulai?!' drawn one after another with lifts",
+     "reason_for_verdict": "single writing front, readable rhythm"
+    },
+    {
+     "time_seconds": [
+      48.5,
+      55.08
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_11.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "k8 flame → arrow → 'mulai' → red strike and ✗, then walking figure → arrow → flame → 'nyusul!' ✓, held complete to the end",
+     "reason_for_verdict": "late process keeps the same quality as the opening"
+    }
+   ]
+  },
+  {
+   "id": "narration_and_picture",
+   "verdict": "pass",
+   "findings": [
+    "Each object starts on its narration word (word timestamps of the user's voice-over from ElevenLabs speech-to-text; all 110 script words matched, 3 only by spelling: nggak/enggak ×3), e.g. the HP, desk and cookie are drawn on 'buka HP', 'beres-beres meja', 'ngemil'; the task paper is dragged away on 'asal bukan tugasnya'; 'nggak' is typed as 'nggak hilang' is spoken.",
+    "Added pauses only before canvas changes (0.3–1.2 s, computed so the pen finishes and the canvas holds at least 0.33 s); 0.2 s between sentences on the same canvas, plus the speaker's own pauses. Mean object lag behind its word 0.10 s; 2 of 44 objects lag 0.50–0.55 s (k1 'belum mulai?!', k6 'panik!'), both still drawn while their sentence is on screen.",
+    "Judged from word timestamps and frames; the narration itself was not listened to."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      19.54,
+      25.1
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_05.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "phone, desk and cookie drawn on their words; task paper dragged to the corner on 'asal bukan tugasnya'",
+     "reason_for_verdict": "picture follows the sentence"
+    },
+    {
+     "time_seconds": [
+      33.98,
+      34.24
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_08.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "'nggak' typed while 'tugasnya nggak hilang' is spoken",
+     "reason_for_verdict": "edit matches the spoken correction"
+    }
+   ]
+  },
+  {
+   "id": "composition_and_richness",
+   "verdict": "pass",
+   "findings": [
+    "Eight canvases, each a complete explanatory diagram, built inside the upper 75 % of the frame so the Shorts/TikTok bottom UI does not cover drawings.",
+    "Red is used only for emphasis (belum mulai?!, strikes, nggak enak, ✗/✓, sekarang!, hadiah, ketagihan!, typed insert, calendar circle, panik!, list numbers, heart, mulai lagi, flames, nyusul!).",
+    "Channel watermark 'srulix tv' top-left, constant on every frame (78 ink px in the measured box) and clear of drawings.",
+    "Icons checked at a larger size for misreading: the cookie was redrawn with a bite and scattered chips after the first render, because three dots in a circle read as a sad face."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      0.0,
+      55.08
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/papan_akhir_tiap_kanvas.png",
+     "comparison_version_and_time": "",
+     "observed_detail": "final frame of each of the 8 canvases, 540×960 each, from the encoded MP4",
+     "reason_for_verdict": "readable relationships at phone size"
+    }
+   ]
+  },
+  {
+   "id": "character_and_pen_shape",
+   "verdict": "pass",
+   "findings": [
+    "Stick figures use the same round head, simple face and single-line limbs; arrows start at the figure's hands in k4; the walking figure in k8 has a stepping pose.",
+    "Fixed pen weight: drawing 7.65 px, lettering 5.25 px, caption 2.3 px gray single-line font (EMSTech, SIL OFL)."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      19.3,
+      26.09
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_05.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "k4 figure drawn head → face → body → arms; arrows leave the hands toward phone, desk and cookie",
+     "reason_for_verdict": "contact is visible"
+    }
+   ]
+  },
+  {
+   "id": "contact_and_live_editing",
+   "verdict": "pass",
+   "findings": [
+    "One editor drag of a completed owner (k4.tugas, the task paper with its label): approach, select, continuous move, land, release; writing paused throughout.",
+    "One live text edit: caret insert of red 'nggak ' between 'tugas' and 'hilang', which is pushed right before each glyph appears; red underline after.",
+    "Normal-speed perceptual timing of both edits was not checked."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      23.71,
+      26.23
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_06.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "cursor slides in, selection with 4 handles follows the paper through intermediate positions, paper lands in the lower-right corner and stays",
+     "reason_for_verdict": "owner drag complete"
+    },
+    {
+     "time_seconds": [
+      33.68,
+      34.64
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_08.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "blue text box and caret; 'hilang' pushed right; no glyph overlap in any frame",
+     "reason_for_verdict": "edit readable"
+    }
+   ]
+  },
+  {
+   "id": "technical_and_preservation",
+   "verdict": "pass",
+   "findings": [
+    "H.264 1080×1920 30 fps, 1652 frames; AAC; duration 55.08 s; decodes without errors.",
+    "Loudness -14.1 LUFS integrated, true peak -2.3 dBTP, LRA 2.6 LU (loudnorm measurement on this file); voice -21.8 dBFS, music 15.5 dB under the voice, -32.8 dBFS in pauses.",
+    "Music rights: Easy Lemon (CC BY 4.0) cleared for the declared use with the credit in music-credits.md; SFX Kenney CC0.",
+    "End: the finished k8 canvas holds about 1.8 s with no fade.",
+    "Narration: the user's own voice-over (whiteboard/vo/vo_menunda_tugas.wav, 24 kHz mono, 48.38 s, made by the user in ElevenLabs and uploaded to this session; its spoken words match the script) used whole: cut only at the midpoints of the silent gaps between sentences, no tempo change and no pause trimming inside sentences. 2.54 words/s over speech; longest silence between sentences 1.8 s (before canvas 6, music continues). The same voice EQ/compression as the first film is applied in the mix.",
+    "SFX: 17 events, measured on this render against voice+music in an 80 ms window: ticks, plucks, select and drop are audible over the bed; 5 of the 6 quiet typing clicks under 'nggak' (33.98–34.29 s) are masked by speech, and the glass shimmer at 29.16 s sits under the voice in the band above 3 kHz (restrained texture, left as is).",
+    "Watermark constant in all 1652 frames (78 ink px each) and clear of drawings."
+   ],
+   "evidence": [
+    {
+     "time_seconds": [
+      53.58,
+      55.08
+     ],
+     "absolute_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_12.jpg",
+     "comparison_version_and_time": "",
+     "observed_detail": "last 1.5 s of ink constant",
+     "reason_for_verdict": "end hold stable"
+    }
+   ]
+  }
+ ],
+ "semantic_beats": [
+  {
+   "speech_interval_seconds": [
+    0.39,
+    4.99
+   ],
+   "spoken_text": "Niatnya ngerjain tugas dari pagi... eh, tahu-tahu udah malem, belum mulai juga?!",
+   "explanatory_goal": "Hook: you meant to do the task in the morning, and suddenly it is night and you have not started.",
+   "first_action_or_contact": "Task paper outline at 0.7 s",
+   "native_composition_and_reading_order": "k1: paper 'tugas' at top; sun 'pagi' → curved arrow → moon with stars 'malem'; red 'belum mulai?!' below",
+   "new_content_and_relationships": [
+    "k1: paper 'tugas' at top; sun 'pagi' → curved arrow → moon with stars 'malem'; red 'belum mulai?!' below"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "0.95 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "canvas": "k1_pagi_malem",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_01.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_02.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    6.44,
+    10.92
+   ],
+   "spoken_text": "Tenang, itu bukan karena kamu males! Otakmu lagi kabur dari rasa nggak enak!",
+   "explanatory_goal": "It is not laziness: the brain is running away from an unpleasant feeling.",
+   "first_action_or_contact": "Figure head at the cut 6.23 s",
+   "native_composition_and_reading_order": "k2: figure; 'males?' with a red strike; brain with running legs and speed lines fleeing a scribbled cloud labelled red 'nggak enak'",
+   "new_content_and_relationships": [
+    "k2: figure; 'males?' with a red strike; brain with running legs and speed lines fleeing a scribbled cloud labelled red 'nggak enak'"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "0.3 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "canvas": "k2_kabur",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_02.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_03.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    12.26,
+    18.78
+   ],
+   "spoken_text": "Tugas berat bikin cemas, bosen, atau takut gagal. Otak pengen rasa itu hilang, sekarang juga!",
+   "explanatory_goal": "A heavy task brings anxiety, boredom or fear of failing; the brain wants that feeling gone right now.",
+   "first_action_or_contact": "Paper stack at the cut 11.78 s",
+   "native_composition_and_reading_order": "k3: paper stack 'berat' with three arrows to 'cemas', 'bosen', 'takut gagal' + red ✗; below, brain with speech bubble red 'sekarang!'",
+   "new_content_and_relationships": [
+    "k3: paper stack 'berat' with three arrows to 'cemas', 'bosen', 'takut gagal' + red ✗; below, brain with speech bubble red 'sekarang!'"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "k3_rasa",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_03.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_04.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    19.54,
+    25.1
+   ],
+   "spoken_text": "Makanya kamu tiba-tiba buka HP, beres-beres meja, ngemil! Apa aja, asal bukan tugasnya!",
+   "explanatory_goal": "So you suddenly open your phone, tidy the desk, snack: anything but the task.",
+   "first_action_or_contact": "Figure head at the cut 19.3 s",
+   "native_composition_and_reading_order": "k4: figure in the middle with arrows to phone (left), desk with stars (right) and a bitten cookie (lower left); task paper under the figure, then dragged away to the corner (editor drag)",
+   "new_content_and_relationships": [
+    "k4: figure in the middle with arrows to phone (left), desk with stars (right) and a bitten cookie (lower left); task paper under the figure, then dragged away to the corner (editor drag)"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "0.35 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "canvas": "k4_kabur_ke",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_05.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_06.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    26.05,
+    30.89
+   ],
+   "spoken_text": "Pas nunda, rasanya lega. Nah, lega itu hadiah, bikin otak ketagihan nunda!",
+   "explanatory_goal": "Putting it off feels like relief, and that relief is a reward that makes the brain hooked on delaying.",
+   "first_action_or_contact": "'nunda' lettering at the cut 26.09 s",
+   "native_composition_and_reading_order": "k5: cycle nunda → lega → gift box red 'hadiah' → back to nunda; small brain in the centre; red 'ketagihan!' below",
+   "new_content_and_relationships": [
+    "k5: cycle nunda → lega → gift box red 'hadiah' → back to nunda; small brain in the centre; red 'ketagihan!' below"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "1.2 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "canvas": "k5_lingkaran",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_06.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_07.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    32.69,
+    36.67
+   ],
+   "spoken_text": "Masalahnya, tugasnya nggak hilang. Makin mepet, makin panik!",
+   "explanatory_goal": "The task does not disappear; the closer the deadline, the bigger the panic.",
+   "first_action_or_contact": "'tugas' lettering at the cut 32.43 s",
+   "native_composition_and_reading_order": "k6: 'tugas hilang' written, then 'nggak ' typed in red between the words with a reflow push and underline; calendar with the last day circled red; worried face with sweat drops, red 'panik!'",
+   "new_content_and_relationships": [
+    "k6: 'tugas hilang' written, then 'nggak ' typed in red between the words with a reflow push and underline; calendar with the last day circled red; worried face with sweat drops, red 'panik!'"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "0.65 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "canvas": "k6_mepet",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_07.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_08.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    38.42,
+    47.66
+   ],
+   "spoken_text": "Cara lawannya: satu, mulai dari langkah paling kecil, dua menit aja! Dua, taruh HP jauh! Tiga, kalau kemarin nunda, maafin diri sendiri, terus mulai lagi!",
+   "explanatory_goal": "Three ways to fight it: tiny 2-minute first step, phone far away, forgive yourself and start again.",
+   "first_action_or_contact": "'3 cara' title at the cut 38.29 s",
+   "native_composition_and_reading_order": "k7: '3 cara' title + underline; 1 stairs with red dot on the first step, timer '2 menit'; 2 long arrow 'jauh' → phone; 3 red heart 'maafin diri', curved arrow → red 'mulai lagi'",
+   "new_content_and_relationships": [
+    "k7: '3 cara' title + underline; 1 stairs with red dot on the first step, timer '2 menit'; 2 long arrow 'jauh' → phone; 3 red heart 'maafin diri', curved arrow → red 'mulai lagi'"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "0.5 s pause (computed by buat_narasi.py --atur-jeda) so the pen finishes and the canvas holds 0.35 s before the cut",
+   "canvas": "k7_cara",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_09.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_10.jpg"
+   ]
+  },
+  {
+   "speech_interval_seconds": [
+    48.72,
+    52.84
+   ],
+   "spoken_text": "Inget: kamu nggak perlu semangat dulu buat mulai. Mulai dulu, semangatnya nyusul!",
+   "explanatory_goal": "You do not need motivation before starting: start first, the motivation follows.",
+   "first_action_or_contact": "Red flame at the cut 48.51 s",
+   "native_composition_and_reading_order": "k8: top: flame → 'mulai' struck through with red ✗ (the wrong order); bottom: walking figure → arrow → red flame, red 'nyusul!' ✓ (the right order)",
+   "new_content_and_relationships": [
+    "k8: top: flame → 'mulai' struck through with red ✗ (the wrong order); bottom: walking figure → arrow → red flame, red 'nyusul!' ✓ (the right order)"
+   ],
+   "retained_content": [
+    "earlier objects of the same canvas stay on the board; nothing is erased within a canvas"
+   ],
+   "planned_pause_or_edit_reason": "none",
+   "canvas": "k8_mulai_dulu",
+   "start_middle_end_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_11.jpg",
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_12.jpg"
+   ]
+  }
+ ],
+ "declared_semantic_edits": [
+  {
+   "interval_seconds": [
+    24.206502633518035,
+    25.72650263351803
+   ],
+   "current_canvas_object_ids": [
+    "k4.tugas"
+   ],
+   "kind": "editor_drag",
+   "semantic_reason": "apa aja, asal bukan tugasnya: tugas disingkirkan ke pojok",
+   "expected_change": "task paper moves from under the figure to the lower-right corner, away from the figure",
+   "continuous_frame_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_06.jpg"
+   ]
+  },
+  {
+   "interval_seconds": [
+    33.98,
+    34.24
+   ],
+   "current_canvas_object_ids": [
+    "k6.nggak",
+    "k6.hilang"
+   ],
+   "kind": "text_insert_with_reflow",
+   "semantic_reason": "the sentence corrects the hope: the task does NOT disappear ('tugas hilang' → 'tugas nggak hilang')",
+   "expected_change": "red 'nggak ' inserted, 'hilang' pushed right, red underline under the insert",
+   "continuous_frame_evidence": [
+    "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_08.jpg"
+   ]
+  }
+ ],
+ "format_layout_review": {
+  "verdict": "pass",
+  "native_composition_method": "Authored directly in a 360×640 logical portrait canvas (×3 to 1080×1920); no landscape reflow.",
+  "reading_order_and_relationships": [
+   "Each canvas reads top to bottom, left to right inside a row; arrows point from cause to effect; k5 is a closed cycle read clockwise."
+  ],
+  "pen_shape_and_visual_width": [
+   "Drawing 7.65 px, lettering 5.25 px at 1080 px width, close to V30's 8–9 px."
+  ],
+  "caption_semantics_timing_and_safe_area": [
+   "28 cues, every spoken word covered, split by meaning, timed to word timestamps.",
+   "Caption baseline at y=1458 px, higher than V30's anchor, chosen to stay above the Shorts/TikTok/Reels bottom UI."
+  ],
+  "arrows_contacts_and_live_edit_coordinates": [
+   "Drag source [466.7, 802.9, 637.3, 1015.2] px → destination [802.7, 1048.9, 973.3, 1261.2] px; destination clear of the cookie and desk."
+  ],
+  "watermark": [
+   "static channel mark top-left, not part of the single-pen canvas, constant on every frame, clear of drawings and captions"
+  ],
+  "ending_accumulation_and_support": [
+   "k8 builds the closing idea (✗ motivation then start; ✓ start then motivation follows) and holds complete for about 1.8 s."
+  ],
+  "evidence": [
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/papan_akhir_tiap_kanvas.png",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_06.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_08.jpg"
+  ]
+ },
+ "cross_format_review": {
+  "applicable": false,
+  "delivered_format_review_paths": [],
+  "verdict": "not_checked",
+  "semantic_beat_comparisons": [],
+  "audio_preservation_evidence": [],
+  "caption_wording_and_alignment_evidence": [],
+  "unresolved_differences": []
+ },
+ "continuous_review": {
+  "method": "all-frame contact sheets of the encoded MP4 (every frame, 144 per sheet) plus an 8-canvas final-frame montage and numeric audio measurements; no normal-speed playback",
+  "covered_intervals_seconds": [
+   [
+    0.0,
+    55.08
+   ]
+  ],
+  "normal_speed_playback_observed": false,
+  "all_frame_sequences_if_playback_unavailable": [
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_01.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_02.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_03.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_04.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_05.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_06.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_07.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_08.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_09.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_10.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_11.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_12.jpg"
+  ],
+  "risk_intervals_and_contact_frames": [
+   [
+    23.71,
+    26.23
+   ],
+   [
+    33.68,
+    34.64
+   ],
+   [
+    11.7,
+    16.2
+   ]
+  ],
+  "encoded_boundary_and_end_checks": [
+   "cuts at 6.23, 11.78, 19.3, 26.09, 32.43, 38.29, 48.51 go straight from the finished canvas to the first new mark, no crossfade",
+   "0 blank content frames; last second constant"
+  ]
+ },
+ "issues": [],
+ "unresolved_limitations": [
+  "Normal-speed playback was not observed; the picture was reviewed frame by frame (all 12 all-frame sheets of this render were viewed).",
+  "The final mix and the user's voice-over were not listened to; audio was checked by measurement only (levels, loudness, SFX levels, transcript match).",
+  "Commercial-use rights of the voice-over follow the user's own ElevenLabs plan and the voice they chose; not verified here.",
+  "User acceptance not yet requested."
+ ],
+ "user_acceptance": {
+  "status": "not_requested",
+  "quote": "",
+  "scope": ""
+ },
+ "style": "B9 · 白板图解风 · Whiteboard Animation",
+ "single_pen_review": {
+  "verdict": "pass",
+  "schedule_source": "/home/user/Kamarul-zaman/output/whiteboard/nunda/strokes.json",
+  "schedule_report": "/home/user/Kamarul-zaman/output/whiteboard/nunda/stroke-schedule-review.json",
+  "peak_simultaneous_writing": 1,
+  "overlap_intervals_seconds": [],
+  "actual_encoded_tip_and_rhythm_findings": [
+   "One visible writing front in every frame of the encoded video; pen lifts and speed changes visible.",
+   "No writing during the drag or before the typed edit finishes."
+  ],
+  "early_late_continuous_evidence": [
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_01.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_08.jpg",
+   "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_11.jpg"
+  ]
+ },
+ "editor_drag_review": {
+  "production_scope": "complete new film",
+  "verdict": "pass",
+  "operations": [
+   {
+    "owner_id": "k4.tugas",
+    "semantic_reason": "apa aja, asal bukan tugasnya: tugas disingkirkan ke pojok",
+    "select_interval_seconds": [
+     24.207,
+     24.407
+    ],
+    "motion_interval_seconds": [
+     24.647,
+     25.347
+    ],
+    "land_interval_seconds": [
+     25.347,
+     25.727
+    ],
+    "release_interval_seconds": [
+     25.727,
+     26.027
+    ],
+    "source_bounds_px": [
+     466.7,
+     802.9,
+     637.3,
+     1015.2
+    ],
+    "intermediate_bounds_px": [
+     634.7,
+     925.9,
+     805.3,
+     1138.2
+    ],
+    "destination_bounds_px": [
+     802.7,
+     1048.9,
+     973.3,
+     1261.2
+    ],
+    "cursor_and_selection_follow_owner": "pass",
+    "writing_paused_through_operation": "pass",
+    "landed_result_retained": "pass",
+    "reference_version_and_interval": "Ctrl+Z v2 landscape, operation near 17 s (by function)",
+    "continuous_evidence_including_half_second_context": [
+     "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_05.jpg",
+     "/home/user/Kamarul-zaman/output/whiteboard/nunda/review/semua_frame/papan_06.jpg"
+    ],
+    "normal_speed_perceptual_timing": "not_checked",
+    "verdict": "pass"
+   }
+  ],
+  "normal_speed_perceptual_timing": "not_checked",
+  "unresolved_findings": [
+   "perceptual speed of the drag at normal playback not checked"
+  ]
+ },
+ "music_rights_review": {
+  "verdict": "pass",
+  "production_scope": "complete new film",
+  "music_provenance_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/music-provenance.json",
+  "music_credits_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/music-credits.md",
+  "tracks_actually_used": [
+   {
+    "title": "Easy Lemon",
+    "creator": "Kevin MacLeod",
+    "sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
+    "used_seconds": [
+     0.0,
+     55.08
+    ]
+   }
+  ],
+  "declared_use_and_distribution": {
+   "platforms": [
+    "YouTube Shorts",
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "commercial": "unknown, covered by CC BY 4.0",
+   "edits": "trim, fades, ducking, sync"
+  },
+  "required_attribution_delivery": [
+   "music-credits.md ready-to-paste text",
+   "written notice in the delivery message"
+  ],
+  "preserved_audio_evidence": [],
+  "unresolved_rights": [],
+  "music_delivery_mode": "automatic_default_track_with_written_notice",
+  "default_track": "Tiptoes — Myuu (Nicolas Gasparini)",
+  "explicit_user_override": "Easy Lemon (Kevin MacLeod) approved for the first B9 film (\"oke bro gas\"); the same track is reused for this second film of the series.",
+  "default_track_audible_review": {
+   "verdict": "not_checked",
+   "output_file": "/home/user/Kamarul-zaman/output/whiteboard/nunda/b9_kenapa_suka_nunda.mp4",
+   "listening_evidence": "not listened; music measured 15.5 dB under the voice and -32.8 dBFS in pauses"
+  },
+  "delivery_classification": "final_delivery_pending_user_review",
+  "publication_permission_status": "allowed under CC BY 4.0 with the credit; not published by Claude",
+  "written_notice_path": "/home/user/Kamarul-zaman/output/whiteboard/nunda/music-credits.md",
+  "delivery_notice_evidence": "notice included in the delivery message to the user"
+ }
+}

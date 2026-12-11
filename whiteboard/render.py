@@ -4,7 +4,7 @@
   python3 whiteboard/render.py --lembar 1.0    # lembar kontak (1 frame tiap 1 detik), tanpa video
   python3 whiteboard/render.py --frame 12.3    # satu frame PNG
 
-Keluaran: output/whiteboard/ (video, strokes.json, captions.srt, sfx.json, lembar kontak)
+Keluaran: folder `keluaran` di naskah, bawaan output/whiteboard/ (video, strokes.json, captions.srt, sfx.json, lembar kontak)
 """
 import argparse
 import json
@@ -20,21 +20,23 @@ REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 import cairo  # noqa: E402
 
-from adegan import bangun, buat_caption  # noqa: E402
+import proyek  # noqa: E402
 from pena import LH, LW, SKALA, Watermark  # noqa: E402
 
-OUT = REPO / "output" / "whiteboard"
-BUILD = OUT / "build"
-AUDIO = OUT / "audio" / "audio"
+AUDIO = REPO / "output" / "whiteboard" / "audio" / "audio"  # musik & SFX, dipakai bersama semua video
 SR = 44100
-NAMA = "b9_susah_berhenti_scroll"
+OUT = BUILD = None  # diisi muat() dari naskah (proyek.keluaran)
 
 
-def muat():
-    naskah = json.loads((HERE / "naskah.json").read_text())
+def muat(naskah_path=None):
+    global OUT, BUILD
+    naskah = proyek.baca(naskah_path)
+    OUT = proyek.keluaran(naskah)
+    BUILD = OUT / "build"
     tl = json.loads((BUILD / "timeline.json").read_text())
-    F = bangun(tl, naskah["fps"], naskah.get("pena"))
-    F.caption = buat_caption(tl, F.durasi)
+    A = proyek.adegan(naskah)
+    F = A.bangun(tl, naskah["fps"], naskah.get("pena"))
+    F.caption = A.buat_caption(tl, F.durasi)
     if naskah.get("watermark"):
         F.wm = Watermark(**naskah["watermark"]).siapkan()
     return naskah, tl, F
@@ -179,8 +181,10 @@ def main():
     ap.add_argument("--frame", type=float, nargs="*")
     ap.add_argument("--dari", type=float, default=0.0)
     ap.add_argument("--sampai", type=float)
-    ap.add_argument("--nama", default=NAMA)
+    ap.add_argument("--nama")
+    ap.add_argument("--naskah", help="file naskah (bawaan whiteboard/naskah.json atau $B9_NASKAH)")
     args = ap.parse_args()
+    proyek.pakai(args.naskah)
     naskah, tl, F = muat()
     OUT.mkdir(parents=True, exist_ok=True)
     rev = OUT / "review"
@@ -221,7 +225,7 @@ def main():
     tulis_wav(BUILD / "mix.wav", mix[a:a + int((t1 - t0) * SR)])
     loudnorm(BUILD / "mix.wav", BUILD / "mix_norm.wav")
     (OUT / "sfx.json").write_text(json.dumps(log, indent=1))
-    out = OUT / f"{args.nama}.mp4"
+    out = OUT / f"{args.nama or proyek.nama_video(naskah)}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video_tmp), "-i", str(BUILD / "mix_norm.wav"),
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{t1 - t0:.3f}", "-movflags", "+faststart",
                     str(out)],

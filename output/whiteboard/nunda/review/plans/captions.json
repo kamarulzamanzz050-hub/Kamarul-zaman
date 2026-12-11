@@ -1,0 +1,204 @@
+{
+ "component": "captions",
+ "style": "B9",
+ "ratio": "9:16",
+ "output_sha256": "7d4421826226330f4a796cec4fb5c465e533a738ada401756c16cc1c8aff684a",
+ "items": [
+  {
+   "id": "cue-001",
+   "start": 0.31,
+   "end": 2.33,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Niatnya ngerjain tugas dari pagi..."
+  },
+  {
+   "id": "cue-002",
+   "start": 2.33,
+   "end": 4.05,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "eh, tahu-tahu udah malem,"
+  },
+  {
+   "id": "cue-003",
+   "start": 4.05,
+   "end": 5.44,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "belum mulai juga?!"
+  },
+  {
+   "id": "cue-004",
+   "start": 6.36,
+   "end": 8.66,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Tenang, itu bukan karena kamu males!"
+  },
+  {
+   "id": "cue-005",
+   "start": 8.66,
+   "end": 9.7,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Otakmu lagi kabur"
+  },
+  {
+   "id": "cue-006",
+   "start": 9.7,
+   "end": 11.37,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "dari rasa nggak enak!"
+  },
+  {
+   "id": "cue-007",
+   "start": 12.18,
+   "end": 13.86,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Tugas berat bikin cemas,"
+  },
+  {
+   "id": "cue-008",
+   "start": 13.86,
+   "end": 15.96,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "bosen, atau takut gagal."
+  },
+  {
+   "id": "cue-009",
+   "start": 15.96,
+   "end": 17.72,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Otak pengen rasa itu hilang,"
+  },
+  {
+   "id": "cue-010",
+   "start": 17.72,
+   "end": 19.46,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "sekarang juga!"
+  },
+  {
+   "id": "cue-011",
+   "start": 19.46,
+   "end": 21.32,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Makanya kamu tiba-tiba buka HP,"
+  },
+  {
+   "id": "cue-012",
+   "start": 21.32,
+   "end": 23.28,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "beres-beres meja, ngemil!"
+  },
+  {
+   "id": "cue-013",
+   "start": 23.28,
+   "end": 25.55,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Apa aja, asal bukan tugasnya!"
+  },
+  {
+   "id": "cue-014",
+   "start": 25.97,
+   "end": 27.83,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Pas nunda, rasanya lega."
+  },
+  {
+   "id": "cue-015",
+   "start": 27.83,
+   "end": 29.65,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Nah, lega itu hadiah,"
+  },
+  {
+   "id": "cue-016",
+   "start": 29.65,
+   "end": 31.34,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "bikin otak ketagihan nunda!"
+  },
+  {
+   "id": "cue-017",
+   "start": 32.61,
+   "end": 34.83,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Masalahnya, tugasnya nggak hilang."
+  },
+  {
+   "id": "cue-018",
+   "start": 34.83,
+   "end": 37.12,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Makin mepet, makin panik!"
+  },
+  {
+   "id": "cue-019",
+   "start": 38.34,
+   "end": 39.26,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Cara lawannya:"
+  },
+  {
+   "id": "cue-020",
+   "start": 39.26,
+   "end": 40.58,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "satu, mulai dari langkah"
+  },
+  {
+   "id": "cue-021",
+   "start": 40.58,
+   "end": 42.62,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "paling kecil, dua menit aja!"
+  },
+  {
+   "id": "cue-022",
+   "start": 42.62,
+   "end": 44.04,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Dua, taruh HP jauh!"
+  },
+  {
+   "id": "cue-023",
+   "start": 44.04,
+   "end": 45.54,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Tiga, kalau kemarin nunda,"
+  },
+  {
+   "id": "cue-024",
+   "start": 45.54,
+   "end": 46.76,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "maafin diri sendiri,"
+  },
+  {
+   "id": "cue-025",
+   "start": 46.76,
+   "end": 48.11,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "terus mulai lagi!"
+  },
+  {
+   "id": "cue-026",
+   "start": 48.64,
+   "end": 49.7,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Inget: kamu nggak perlu"
+  },
+  {
+   "id": "cue-027",
+   "start": 49.7,
+   "end": 51.06,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "semangat dulu buat mulai."
+  },
+  {
+   "id": "cue-028",
+   "start": 51.06,
+   "end": 53.29,
+   "purpose": "semantic narration phrase, gray static single line",
+   "text": "Mulai dulu, semangatnya nyusul!"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "schema": "b-style-acceptance-index/1",
+ "verdict": "pass",
+ "style": "B9",
+ "ratio": "9:16",
+ "output_sha256": "7d4421826226330f4a796cec4fb5c465e533a738ada401756c16cc1c8aff684a",
+ "reports": [
+  {
+   "kind": "live-sketch",
+   "review": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/nunda/b9-review.json",
+    "sha256": "0da71d41ffec82b067c98065b55b80918a385896eb65d2ba933493032c83a76e"
+   }
+  }
+ ]
+}

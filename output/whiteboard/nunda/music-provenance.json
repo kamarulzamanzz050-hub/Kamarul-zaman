@@ -1,0 +1,76 @@
+{
+  "schema": "music-provenance/1",
+  "project": "B9 whiteboard — kenapa kita suka nunda-nunda (9:16)",
+  "output_video": "b9_kenapa_suka_nunda.mp4",
+  "intended_use": {
+    "destinations": [
+      "YouTube Shorts",
+      "TikTok",
+      "Instagram Reels"
+    ],
+    "commercial_or_monetized": "unknown — not stated by the user; the license below allows commercial use either way",
+    "edits": [
+      "trimmed to the first 55.08 s of the track",
+      "0.5 s fade-in, 2.2 s fade-out",
+      "ducked under narration (about 15 dB below the voice)",
+      "synchronized with picture",
+      "loudness-normalized as part of the final mix"
+    ],
+    "repository_distribution": "Shared with the first B9 film: original MP3 kept unchanged at ../audio/audio/music/bgm-easy-lemon.mp3 (output/whiteboard/audio/), with CREDITS.md and the CC BY 4.0 legal text, as exported from the skill's bundled audio library."
+  },
+  "selection": {
+    "default_track_replaced": "Tiptoes — Myuu (Nicolas Gasparini)",
+    "chosen_track": "Easy Lemon — Kevin MacLeod",
+    "basis": "Approved by the user for the first B9 film (\"oke bro gas\") and reused for this second film of the same series; the user gave no different music choice."
+  },
+  "tracks": [
+    {
+      "title": "Easy Lemon",
+      "creator": "Kevin MacLeod",
+      "isrc": "USUAN1200076",
+      "track_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076",
+      "authorized_download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3",
+      "local_path": "../audio/audio/music/bgm-easy-lemon.mp3",
+      "sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
+      "rights_holder": "Kevin MacLeod (incompetech.com)",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "coverage": "Recording and composition by the same author, both released under CC BY 4.0.",
+      "evidence": [
+        "../audio/licenses/CC-BY-4.0.txt",
+        "../audio/evidence/bgm-easy-lemon/official-record.json",
+        "../audio/evidence/bgm-easy-lemon/acquisition.json",
+        "../audio/audio-selection.json"
+      ],
+      "checked_at": "2026-11-14 (skill library verification, reused unchanged; file hash re-checked 2026-12-11)",
+      "used_interval_seconds": [
+        0.0,
+        55.08
+      ],
+      "required_attribution": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+      "modifications": "trimmed, faded in/out, ducked and mixed under narration, synchronized with picture",
+      "why_covered": "CC BY 4.0 allows sharing and adapting for any purpose, including commercial, if credit is given, the license is linked and changes are indicated. The credit in music-credits.md covers all three.",
+      "decision": "cleared_for_declared_use",
+      "caveat": "No license guarantees that a platform's automatic Content ID system will never flag the track. If a claim appears, dispute it with the credit and license link."
+    }
+  ],
+  "sfx": [
+    {
+      "title": "Interface Sounds (select_002, drop_002, click_002, glass_001, pluck_001, tick_001)",
+      "creator": "Kenney",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "license": "CC0 1.0",
+      "evidence": [
+        "../audio/licenses/CC0-1.0-legalcode.html.txt",
+        "../audio/evidence/kenney-interface/original-license-1.txt",
+        "../audio/evidence/kenney-interface/acquisition.json"
+      ],
+      "attribution_required": false,
+      "decision": "cleared_for_declared_use"
+    }
+  ],
+  "narration": {
+    "source": "User-supplied voice-over file (whiteboard/vo/vo_menunda_tugas.wav), made by the user in ElevenLabs and uploaded to this session; word timing from ElevenLabs speech-to-text (scribe_v1). Used at natural speed, cut only between sentences; voice EQ/compression applied in the mix.",
+    "note": "Use is governed by the user's ElevenLabs plan terms and the chosen voice's terms; not verified here."
+  }
+}

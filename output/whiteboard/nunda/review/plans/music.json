@@ -1,0 +1,24 @@
+{
+ "component": "music",
+ "style": "B9",
+ "ratio": "9:16",
+ "output_sha256": "7d4421826226330f4a796cec4fb5c465e533a738ada401756c16cc1c8aff684a",
+ "items": [
+  {
+   "id": "music-001",
+   "start": 0.0,
+   "end": 55.08,
+   "purpose": "bright calm bed under the whole explainer (same track as the first film of the series), ducked under narration",
+   "source": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/audio/music/bgm-easy-lemon.mp3",
+    "sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531"
+   },
+   "license_evidence": {
+    "file": "/home/user/Kamarul-zaman/output/whiteboard/audio/licenses/CC-BY-4.0.txt",
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+   },
+   "rights_status": "cleared_for_declared_use",
+   "declared_use": "Shorts/TikTok/Reels finished video incl. possible monetization, CC BY 4.0 with credit in music-credits.md"
+  }
+ ]
+}

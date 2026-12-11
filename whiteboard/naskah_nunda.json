@@ -1,0 +1,99 @@
+{
+  "judul": "Kenapa Kita Suka Nunda-nunda (whiteboard)",
+  "gaya": "B9 · Whiteboard Animation (directing-stickman-videos)",
+  "rasio": "9:16",
+  "ukuran": [
+    1080,
+    1920
+  ],
+  "logis": [
+    360,
+    640
+  ],
+  "fps": 30,
+  "bahasa": "id",
+  "adegan": "adegan_nunda",
+  "keluaran": "output/whiteboard/nunda",
+  "nama_video": "b9_kenapa_suka_nunda",
+  "narator": {
+    "file": "whiteboard/vo/vo_menunda_tugas.wav",
+    "waktu_kata": "whiteboard/vo/vo_menunda_tugas.kata.json",
+    "rapat": null,
+    "tempo": 1.0,
+    "olah_suara": true,
+    "catatan": "VO buatan user sendiri di ElevenLabs dari naskah bertag yang kuberikan (topik #1 dari 10). Teks bagian memakai ejaan seperti yang diucapkan (malem, males, bosen, pengen, inget) supaya caption sama dengan suara."
+  },
+  "jeda_antar_bagian": 0.2,
+  "musik": {
+    "judul": "Easy Lemon",
+    "artis": "Kevin MacLeod (incompetech.com)",
+    "lisensi": "CC BY 4.0",
+    "catatan": "Pengganti Tiptoes (Tiptoes hanya untuk non-komersial); Easy Lemon boleh komersial asal ada kredit.",
+    "mulai_detik": 0.0,
+    "vol_bawah_suara": 0.11,
+    "vol_jeda": 0.24
+  },
+  "ekor": 2.2,
+  "watermark": {
+    "teks": "srulix",
+    "aksen": "tv",
+    "x": 18.0,
+    "y": 47.0,
+    "cap": 10.0,
+    "alpha": 0.85
+  },
+  "pena": {
+    "gambar": 2.0,
+    "huruf": 1.6,
+    "angkat": 0.65
+  },
+  "tahan_papan": 0.35,
+  "bagian": [
+    {
+      "id": 1,
+      "narasi": "[curious] Niatnya ngerjain tugas dari pagi... [gasps] eh, [excited] tahu-tahu udah malem, belum mulai juga?!",
+      "gambar": "kertas tugas kosong, matahari -> panah -> bulan, 'belum mulai?!'",
+      "jeda_sesudah": 0.95
+    },
+    {
+      "id": 2,
+      "narasi": "[excited] Tenang, itu bukan karena kamu males! [mischievously] Otakmu lagi kabur dari rasa nggak enak!",
+      "gambar": "kamu + 'males?' dicoret; otak berkaki lari dari awan 'nggak enak'",
+      "jeda_sesudah": 0.3
+    },
+    {
+      "id": 3,
+      "narasi": "[curious] Tugas berat bikin cemas, bosen, atau takut gagal. [excited] Otak pengen rasa itu hilang, sekarang juga!",
+      "gambar": "tumpukan tugas -> cemas / bosen / takut gagal; otak berkata 'sekarang!'"
+    },
+    {
+      "id": 4,
+      "narasi": "[mischievously] Makanya kamu tiba-tiba buka HP, beres-beres meja, ngemil! [sarcastic] Apa aja, asal bukan tugasnya!",
+      "gambar": "kamu -> HP, meja, camilan; kertas tugas diseret menjauh (editor drag)",
+      "jeda_sesudah": 0.35
+    },
+    {
+      "id": 5,
+      "narasi": "[curious] Pas nunda, rasanya lega. [excited] Nah, lega itu hadiah, bikin otak ketagihan nunda!",
+      "gambar": "lingkaran: nunda -> lega -> hadiah -> nunda, otak di tengah, 'ketagihan'",
+      "jeda_sesudah": 1.2
+    },
+    {
+      "id": 6,
+      "narasi": "[excited] Masalahnya, tugasnya nggak hilang. [mischievously] Makin mepet, makin panik!",
+      "gambar": "'tugas hilang' disisipi 'nggak' (ketik), kalender deadline mepet, wajah panik",
+      "jeda_sesudah": 0.65
+    },
+    {
+      "id": 7,
+      "narasi": "[excited] Cara lawannya: satu, mulai dari langkah paling kecil, dua menit aja! Dua, taruh HP jauh! [excited] Tiga, kalau kemarin nunda, maafin diri sendiri, terus mulai lagi!",
+      "gambar": "3 cara: tangga kecil + '2 menit', HP jauh, hati 'maafin' + panah mulai lagi",
+      "jeda_sesudah": 0.5
+    },
+    {
+      "id": 8,
+      "narasi": "[happy] Inget: kamu nggak perlu semangat dulu buat mulai. [excited] Mulai dulu, semangatnya nyusul!",
+      "gambar": "'semangat -> mulai' dicoret; 'mulai -> semangat' dengan orang melangkah"
+    }
+  ]
+}

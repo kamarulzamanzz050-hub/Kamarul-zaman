@@ -5,3 +5,5 @@ output/video/*_cepat.mp4
 output/video/*_lembar.png
 output/whiteboard/build/*.wav
 output/whiteboard/build/*.mp4
+output/whiteboard/*/build/*.wav
+output/whiteboard/*/build/*.mp4
