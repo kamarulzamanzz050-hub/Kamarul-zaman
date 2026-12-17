@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}
+@font-face{font-family:IS;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// DarkPsychologi Ep8: THE MIRROR (100% procedural)
+const W=1080, H=1920;
+const cv=document.getElementById('c'); const ctx=cv.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eIO=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eOut=u=>1-Math.pow(1-u,3);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+const bump=u=>Math.sin(Math.PI*clamp(u));
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const P=(x,y)=>({x,y});
+const lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+
+// ---------------- rig ----------------
+const TH=48, SH=48, UA=38, FA=36, TOR=52, HR=17;
+function ik(a,b,l1,l2,sign){
+  let dx=b.x-a.x, dy=b.y-a.y; let d=Math.hypot(dx,dy)||1e-3; const ux=dx/d, uy=dy/d;
+  d=clamp(d,Math.abs(l1-l2)+0.5,l1+l2-0.5);
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  return {j:P(a.x+ux*x-uy*h*sign, a.y+uy*x+ux*h*sign), e:P(a.x+ux*d, a.y+uy*d)};
+}
+function capsule(a,b,ra,rb){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,nx=-dy/d,ny=dx/d;
+  ctx.beginPath();ctx.moveTo(a.x+nx*ra,a.y+ny*ra);ctx.lineTo(b.x+nx*rb,b.y+ny*rb);
+  ctx.lineTo(b.x-nx*rb,b.y-ny*rb);ctx.lineTo(a.x-nx*ra,a.y-ny*ra);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(a.x,a.y,ra,0,7);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,rb,0,7);ctx.fill();
+}
+function bez(p0,p1,p2,p3,t){const m=1-t;return P(m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x, m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y);}
+function skel(p){
+  const d=P(Math.sin(p.lean),Math.cos(p.lean));
+  const chest=P(p.hip.x+d.x*TOR,p.hip.y+d.y*TOR);
+  const sh=P(chest.x-d.x*6,chest.y-d.y*6);
+  return {d,chest,sh};
+}
+function drawFigure(p,near,far){
+  const {d,chest,sh}=skel(p);
+  const c1=P(p.hip.x+Math.sin(p.lean*0.4)*20-p.curv, p.hip.y+Math.cos(p.lean*0.4)*20);
+  const c2=P(chest.x-d.x*18-p.curv*0.8, chest.y-d.y*18);
+  const neck=P(chest.x+d.x*5,chest.y+d.y*5);
+  const hd=P(Math.sin(p.lean+p.headTilt),Math.cos(p.lean+p.headTilt));
+  const head=P(neck.x+hd.x*21,neck.y+hd.y*21);
+  const limbsLeg=(foot)=>{const r=ik(p.hip,foot,TH,SH,1);return r;};
+  const limbsArm=(hand)=>ik(sh,hand,UA,FA,-1);
+  const lf=limbsLeg(p.footF), ln=limbsLeg(p.footN), af=limbsArm(p.handF), an=limbsArm(p.handN);
+  const leg=(r,col)=>{ctx.fillStyle=col;capsule(p.hip,r.j,8.5,7);capsule(r.j,r.e,7,5.2);
+    capsule(P(r.e.x-2,r.e.y+1),P(r.e.x+12,r.e.y+1.5),5.2,4.2);};
+  const arm=(r,col)=>{ctx.fillStyle=col;capsule(sh,r.j,6.2,5.2);capsule(r.j,r.e,5.2,4.6);};
+  arm(af,far); leg(lf,far);
+  // torso: tapered bezier spine
+  ctx.fillStyle=near;
+  const L=[],R=[];
+  for(let i=0;i<=14;i++){const t=i/14;const a=bez(p.hip,c1,c2,chest,t),b=bez(p.hip,c1,c2,chest,Math.min(1,t+0.01)),aa=bez(p.hip,c1,c2,chest,Math.max(0,t-0.01));
+    let tx=b.x-aa.x,ty=b.y-aa.y;const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=lerp(10.5,13.5,t);
+    L.push(P(a.x-ty*w,a.y+tx*w));R.push(P(a.x+ty*w,a.y-tx*w));}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);L.forEach(q=>ctx.lineTo(q.x,q.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(p.hip.x,p.hip.y,11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(chest.x,chest.y,13,0,7);ctx.fill();
+  capsule(chest,neck,7,6);
+  // head with soft spherical shading (light from front-top)
+  const hg=ctx.createRadialGradient(head.x+5,head.y+6,2,head.x,head.y,HR*1.05);
+  hg.addColorStop(0,near);hg.addColorStop(0.7,near);hg.addColorStop(1,far);
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(head.x,head.y,HR,0,7);ctx.fill();
+  leg(ln,near); arm(an,near);
+  return {head,chest,sh};
+}
+function lerpPose(a,b,u){const o={};for(const k in a){o[k]=(typeof a[k]==='number')?lerp(a[k],b[k],u):lp(a[k],b[k],u);}return o;}
+function handAt(hip,lean,ang,len=68){const {sh}=skel({hip,lean});return P(sh.x+Math.sin(ang)*len,sh.y-Math.cos(ang)*len);}
+
+// ---------------- Ep8 scene: THE MIRROR (mirroring) ----------------
+// A stranger copies every move and every word. Too perfect. On the drop the glossy
+// floor shows the truth: its reflection is a crimson puppeteer holding the strings.
+// Timing locked to "Power Drift" (92.02 BPM); audio window starts at 79.945s so the
+// track's 94.29s re-drop lands on the twist (beat 22).
+const B=60/92.02, TT=22*B, DUR=24.0;
+const CRIM='#D92332';
+const mix3=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+function wText(str,x,y,size,col,font='IS',align='center',spacing=1.5){
+  ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,0,0);ctx.restore();
+}
+function sText(str,x,y,size,col,font='IB',align='center',spacing=4,alpha=1){
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,x,y);ctx.restore();
+}
+function fitSize(str,size,maxW,font='IB',spacing=4){
+  ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  while(ctx.measureText(str).width>maxW&&size>10){size-=1;ctx.font=`${size}px ${font}`;}
+  return size;
+}
+
+// ---------- hero poses (local frame: hip at x=0, facing +x) ----------
+function stand(t,o={}){
+  const hip=P(o.dx||0,92+Math.sin(t*2.1)*1.1);
+  const lean=o.lean??0.06;
+  return {hip,lean,curv:o.curv??-1,headTilt:o.headTilt??0.02,
+    footN:P((o.dx||0)+9,0),footF:P((o.dx||0)-9,0),
+    handN:handAt(hip,lean,0.1),handF:handAt(hip,lean,-0.06)};
+}
+function gesture(name,t){
+  const p=stand(t);const {sh}=skel(p);
+  switch(name){
+    case 'chest': p.handN=P(sh.x+10,sh.y-16);p.handF=P(sh.x+6,sh.y-20);p.headTilt=-0.15;p.lean=0.0;break;
+    case 'cross': p.handN=P(sh.x+16,sh.y-22);p.handF=P(sh.x+14,sh.y-15);p.lean=-0.06;p.headTilt=0.08;break;
+    case 'alone': p.headTilt=0.6;p.lean=0.16;p.curv=7;p.handN=handAt(p.hip,0.16,0.38);p.handF=handAt(p.hip,0.16,0.25);break;
+    case 'reach': p.lean=0.1;p.headTilt=0.0;{const s2=skel(p).sh;p.handN=P(s2.x+62,s2.y+8);p.handF=handAt(p.hip,0.1,-0.05);}break;
+    case 'look': p.lean=0.22;p.headTilt=0.95;p.curv=4;{const s2=skel(p).sh;p.handN=P(s2.x+40,s2.y-4);}break;
+    case 'guard': p.lean=-0.12;p.headTilt=0.25;p.hip=P(-22,p.hip.y-4);p.footN=P(-8,0);p.footF=P(-34,0);
+      {const s2=skel(p).sh;p.handN=P(s2.x+22,s2.y-6);p.handF=P(s2.x+14,s2.y-12);}break;
+  }
+  return p;
+}
+const SCHED=[[0,'idle'],[6,'chest'],[9.5,'idle'],[10,'cross'],[13.5,'idle'],[14,'alone'],[17.5,'idle'],[18,'reach'],[26,'look'],[27.5,'guard']];
+function heroLocal(t){
+  const b=t/B; let i=0; while(i+1<SCHED.length&&SCHED[i+1][0]<=b)i++;
+  const cur=gesture(SCHED[i][1],t);
+  if(i===0)return cur;
+  const prev=gesture(SCHED[i-1][1],t);
+  const u=seg(b,SCHED[i][0],SCHED[i][0]+0.55);
+  return lerpPose(prev,cur,u<1?eBack(u):1);
+}
+function delayAt(t){const b=t/B;return b<9?1*B:b<13?0.5*B:b<17?0.25*B:0;}
+// positions (distance from centre)
+function heroD(t){const b=t/B;return lerp(200,72,eIO(seg(b,16,18.5)))+lerp(0,0,0);}
+function strD(t){const b=t/B;let d=200;d=lerp(d,165,eIO(seg(b,7,7.8)));d=lerp(d,130,eIO(seg(b,11,11.8)));d=lerp(d,100,eIO(seg(b,15,15.8)));d=lerp(d,72,eIO(seg(b,18,19)));return d;}
+
+// ---------- drawing ----------
+const NEAR='#ECEEF2',FAR='#9DA2AC';
+function figAt(pose,x,face,near,far){ctx.save();ctx.translate(x,0);ctx.scale(face,1);const r=drawFigure(pose,near,far);ctx.restore();
+  return {head:P(x+face*r.head.x,r.head.y)};}
+function outlined(pose,x,face,s){ // black silhouette with thin white outline
+  const o=2.6/s;
+  for(const [dx,dy] of [[o,0],[-o,0],[0,o],[0,-o],[o*.7,o*.7],[-o*.7,o*.7],[o*.7,-o*.7],[-o*.7,-o*.7]]){
+    ctx.save();ctx.translate(dx,dy);figAt(pose,x,face,'#E6E9EF','#E6E9EF');ctx.restore();}
+  return figAt(pose,x,face,'#08090C','#16181e');
+}
+function worldPt(pose,key,x,face){const p=pose[key];return P(x+face*p.x,p.y);}
+function drawWall(s){
+  const g=ctx.createLinearGradient(0,0,0,1800);g.addColorStop(0,'#0c0d12');g.addColorStop(1,'#050608');
+  ctx.fillStyle=g;ctx.fillRect(-1400,0,2800,2000);
+  ctx.fillStyle='rgba(150,158,175,0.05)';
+  for(let x=-1300;x<1400;x+=260)ctx.fillRect(x,0,2/s,2000);
+  for(let y=300;y<2000;y+=300)ctx.fillRect(-1400,y,2800,1.5/s);
+  ctx.save();ctx.globalAlpha=0.27;
+  wText('DarkPsychologi',0,518.4,44,'#000','IB','center',8);
+  wText('DarkPsychologi',0,520,44,'#c9ced8','IB','center',8);
+  ctx.restore();
+}
+
+function state(t){
+  const b=t/B;
+  const hd=heroD(t), sd=strD(t);
+  // hero: after beat 30 turns away and walks off to the left
+  let hero=heroLocal(t), hx=-hd, hface=1;
+  const turn=seg(b,30,30.6);
+  if(b>=30){
+    hface=turn<0.5?lerp(1,0.15,eIO(turn*2)):-lerp(0.15,1,eIO((turn-0.5)*2));
+    const walk=seg(b,31,35);
+    hx=-hd-22-lerp(0,170,eIO(walk));
+    const ph=(Math.max(0,b-31)%2)/2, on=b>31&&b<35;
+    const g=gesture('idle',t);g.headTilt=0.05;
+    if(on){g.footN=P(g.footN.x+12*Math.sin(ph*Math.PI*2),8*Math.max(0,Math.sin(ph*Math.PI*2)));g.footF=P(g.footF.x-12*Math.sin(ph*Math.PI*2),8*Math.max(0,-Math.sin(ph*Math.PI*2)));
+      g.handN=handAt(g.hip,0.08,0.3*Math.sin(ph*Math.PI*2));g.handF=handAt(g.hip,0.08,-0.3*Math.sin(ph*Math.PI*2));g.hip=P(g.hip.x,g.hip.y+2*Math.abs(Math.sin(ph*Math.PI*2)));}
+    hero=lerpPose(heroLocal(t),g,eIO(turn));
+  }
+  // stranger: delayed perfect copy, frozen + glitch once the hero breaks the pattern
+  let str = b<30 ? heroLocal(Math.max(0,t-delayAt(t))) : heroLocal(30*B);
+  if(b>=30){str={...str};str.headTilt=str.headTilt+0.55*eBack(seg(b,31,31.4));}
+  const sAlpha=eIO(seg(b,2,4.5));
+  return {hero,hx,hface,str,sx:sd,sAlpha};
+}
+
+function drawScene(S,t,s,refl){
+  const b=t/B;
+  // stranger
+  if(!refl){
+    ctx.save();ctx.globalAlpha=S.sAlpha;outlined(S.str,S.sx,-1,s);ctx.restore();
+  } else if(refl===true){
+    const twist=seg(b,22,22.25);
+    // normal mirrored stranger, with tiny crimson flickers on each "ME TOO" (the hint)
+    ctx.save();ctx.globalAlpha=ctx.globalAlpha*S.sAlpha*(1-twist);outlined(S.str,S.sx,-1,s);ctx.restore();
+    const flick=[7,11,15].reduce((m,k)=>Math.max(m,bump(seg(b,k+0.05,k+0.3))),0);
+  }
+  if(refl==='puppet'){
+    const twist=seg(b,22,22.25);
+    const flick=[7,11,15].reduce((m,k)=>Math.max(m,bump(seg(b,k+0.05,k+0.3))),0);
+    const show=Math.max(flick*0.45,twist*(1-seg(b,30.2,32)));
+    if(show>0.01){
+      // crimson puppeteer: same spot, different pose
+      const pp=stand(t);pp.lean=-0.05;pp.headTilt=-0.25;pp.curv=-3;
+      const {sh}=skel(pp);pp.handN=P(sh.x+26,sh.y+64);pp.handF=handAt(pp.hip,-0.05,-0.15);
+      ctx.save();ctx.globalAlpha=show;ctx.shadowColor='rgba(217,35,50,0.9)';ctx.shadowBlur=22*s;
+      figAt(pp,S.sx,-1,CRIM,'#8E1620');ctx.shadowBlur=0;
+      // control bar + strings to hero's hands and head
+      const hand=worldPt(pp,'handN',S.sx,-1);
+      const barA=P(hand.x+55,hand.y+8),barB=P(hand.x-85,hand.y+8);
+      ctx.strokeStyle=CRIM;ctx.lineCap='round';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(barA.x,barA.y);ctx.lineTo(barB.x,barB.y);ctx.stroke();
+      const sk=skel(S.hero);
+      const tg=[worldPt(S.hero,'handN',S.hx,S.hface),worldPt(S.hero,'handF',S.hx,S.hface),P(S.hx+S.hface*(sk.chest.x+sk.d.x*30),sk.chest.y+sk.d.y*30)];
+      const snap=seg(b,30,30.4);
+      ctx.lineWidth=1.6;ctx.strokeStyle='rgba(255,90,100,0.9)';
+      tg.forEach((q,i)=>{const a=lp(barB,barA,i/2);const e=lp(q,a,eIn(snap));
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(e.x+(snap>0?Math.sin(i*9+t*40)*4*snap:0),e.y);ctx.stroke();});
+      ctx.restore();
+    }
+    return;
+  }
+  // hero
+  figAt(S.hero,S.hx,S.hface,NEAR,FAR);
+}
+
+function speech(t){ // [text, side(-1 hero / +1 stranger), startBeat]
+  return [["I LOVE THE NIGHT.",-1,6],["ME TOO.",1,7],["I HATE FAKE PEOPLE.",-1,10],["ME TOO.",1,11],["I FEEL SO ALONE.",-1,14],["ME TOO.",1,15]];
+}
+function camAt(t){
+  const b=t/B;
+  const a={x:0,y:94,s:1.6}, tw={x:0,y:-110,s:1.5}, en={x:-70,y:60,s:1.4};
+  const push=1+0.08*eIO(seg(b,17,21.8));
+  const u1=eIO(seg(b,21.85,22.6)), u2=eIO(seg(b,26,28));
+  const c={x:lerp(a.x,tw.x,u1),y:lerp(a.y,tw.y,u1),s:lerp(a.s*push,tw.s,u1)};
+  return {x:lerp(c.x,en.x,u2),y:lerp(c.y,en.y,u2),s:lerp(c.s,en.s,u2)};
+}
+
+function renderFrame(t){
+  const b=t/B;
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#040508';ctx.fillRect(0,0,W,H);
+  const cam=camAt(t), s=cam.s, AX=540, AY=1000, floorY=AY+cam.y*s;
+  const S=state(t);
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawWall(s);
+  // connection glow between them (warm, then gone)
+  const glow=Math.min(1,[7,11,15].reduce((m,k)=>m+0.33*seg(b,k,k+0.6),0)+0.3*seg(b,18,19))*(1-seg(b,22,22.4));
+  if(glow>0){const cx=(S.hx+S.sx)/2;const rg=ctx.createRadialGradient(cx,150,0,cx,150,330);
+    rg.addColorStop(0,`rgba(255,190,80,${0.2*glow})`);rg.addColorStop(1,'rgba(255,190,80,0)');ctx.fillStyle=rg;ctx.fillRect(-1400,0,2800,2000);}
+  ctx.restore();
+  // floor + reflection
+  if(floorY<H){
+    const fg=ctx.createLinearGradient(0,floorY,0,floorY+260);fg.addColorStop(0,'#0e1015');fg.addColorStop(1,'#040508');
+    ctx.fillStyle=fg;ctx.fillRect(0,floorY,W,H-floorY);
+    const crimFloor=seg(b,22,22.3)*(1-seg(b,30.2,32));
+    if(crimFloor>0){const rg=ctx.createRadialGradient(AX+(S.sx-cam.x)*s,floorY+120*s,0,AX+(S.sx-cam.x)*s,floorY+120*s,420*s);
+      rg.addColorStop(0,`rgba(217,35,50,${0.16*crimFloor})`);rg.addColorStop(1,'rgba(217,35,50,0)');ctx.fillStyle=rg;ctx.fillRect(0,floorY,W,H-floorY);}
+    ctx.save();ctx.beginPath();ctx.rect(0,floorY,W,H-floorY);ctx.clip();
+    ctx.globalAlpha=0.17+0.18*seg(b,22,22.4)*(1-seg(b,30,32));
+    ctx.translate(AX,AY);ctx.scale(s,s);ctx.translate(-cam.x,cam.y);
+    drawScene(S,t,s,true);ctx.restore();
+    const fadeLen=lerp(190,420,seg(b,22,22.4)*(1-seg(b,30,32)))*s;
+    const fade=ctx.createLinearGradient(0,floorY,0,floorY+fadeLen);fade.addColorStop(0,'rgba(4,5,8,0)');fade.addColorStop(1,'rgba(4,5,8,1)');
+    ctx.fillStyle=fade;ctx.fillRect(0,floorY,W,H-floorY+2);
+    ctx.save();ctx.beginPath();ctx.rect(0,floorY,W,H-floorY);ctx.clip();ctx.translate(AX,AY);ctx.scale(s,s);ctx.translate(-cam.x,cam.y);
+    drawScene(S,t,s,'puppet');ctx.restore();
+    ctx.fillStyle='rgba(200,208,222,0.24)';ctx.fillRect(0,floorY-0.5,W,1.6);
+  }
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawScene(S,t,s,false);
+  // speech lines above heads
+  for(const [str,side,k] of speech(t)){
+    const a=eOut(seg(b,k,k+0.35))*(1-seg(b,k+2.6,k+3.0));
+    if(a<=0)continue;
+    let x=side<0?S.hx:S.sx;
+    ctx.font=`${side<0?19:22}px IB`;ctx.letterSpacing='3px';const hw=ctx.measureText(str).width/2;
+    const lim=(540-60)/s-hw; x=clamp(x-cam.x,-lim,lim)+cam.x;
+    ctx.save();ctx.globalAlpha=a;wText(str,x,262+(1-a)*8,side<0?19:22,side<0?'#ECEEF2':'#c9ced8','IB','center',3);ctx.restore();
+  }
+  ctx.restore();
+  // vignette
+  const vg=ctx.createRadialGradient(540,960,300,540,960,1150);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.6)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  // drop flash (crimson, short)
+  const fl=b>22?Math.exp(-(t-TT)*4):0;
+  if(fl>0.01){ctx.fillStyle=`rgba(217,35,50,${0.16*fl})`;ctx.fillRect(0,0,W,H);}
+  // headline
+  const h1='WHY DO THEY FEEL SO FAMILIAR?';
+  sText(h1,540,150,fitSize(h1,52,W-128),'#ECEEF2','IB','center',4,seg(t,0.1,0.6)*(1-seg(b,21.6,22)));
+  // twist captions
+  const m1=eOut(seg(b,23,23.5))*(1-seg(b,27.6,28.2)), m2=eOut(seg(b,24,24.5))*(1-seg(b,27.6,28.2));
+  sText('MIRRORING',540,1560,fitSize('MIRRORING',64,W-128,'IB',12),CRIM,'IB','center',12,m1);
+  const l2='COPY YOU. THEN CONTROL YOU.';
+  sText(l2,540,1640,fitSize(l2,40,W-128,'IB',4),'#ECEEF2','IB','center',4,m2);
+  // ending
+  const e1=eOut(seg(b,32,32.5)), e2=eOut(seg(b,33,33.5));
+  const ez=fitSize('IS A PATTERN.',58,W-128,'IB',5);
+  sText('TOO PERFECT',540,140+(1-e1)*14,ez,'#ECEEF2','IB','center',5,e1);
+  sText('IS A PATTERN.',540,218+(1-e2)*14,ez,CRIM,'IB','center',5,e2);
+  const fo=Math.max(1-seg(t,0,0.25),seg(t,DUR-0.45,DUR));
+  if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderFrame=renderFrame; window.cv=cv;
+window.ready=Promise.all([document.fonts.load('54px IB'),document.fonts.load('14px IS')]);
+</script></body></html>
