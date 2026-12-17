@@ -63,3 +63,34 @@ if __name__ == '__main__':
     for i, f in enumerate(files):
         ff.stdin.write(process(Image.open(f), i / A.fps, A.rain, i + 1).tobytes())
     ff.stdin.close(); ff.wait()
+
+
+# ---------------- text overlays (reference-style captions + floating labels) ----------------
+from PIL import ImageFont
+FONT_B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
+
+
+def caption_box(img, lines, y0=150, size=58, pad=(22, 10), gap=6):
+    d = ImageDraw.Draw(img); f = ImageFont.truetype(FONT_B, size)
+    y = y0
+    for ln in lines:
+        x0, y0b, x1, y1b = d.textbbox((0, 0), ln, font=f)
+        w, h = x1 - x0, size * 1.08
+        bx = (W - w) / 2
+        d.rounded_rectangle([bx - pad[0], y - pad[1], bx + w + pad[0], y + h + pad[1]], radius=10, fill=(0, 0, 0))
+        d.text((bx - x0, y + (h - (y1b - y0b)) / 2 - y0b), ln, font=f, fill=(255, 255, 255))
+        y += h + 2 * pad[1] - 2 + gap
+    return img
+
+
+def label(img, text, xy, size=26, color=(255, 255, 255), spacing=3):
+    """small tracked caps label centred above a character (xy in 0..1 screen coords, y down)."""
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); f = ImageFont.truetype(FONT_B, size)
+    chars = list(text); ws = [d.textlength(c, font=f) for c in chars]; tw = sum(ws) + spacing * (len(chars) - 1)
+    x = xy[0] * W - tw / 2; y = xy[1] * H - size
+    for dx, dy, col in ((2, 2, (0, 0, 0, 170)), (0, 0, (*color, 255))):
+        xx = x
+        for c, w in zip(chars, ws):
+            d.text((xx + dx, y + dy), c, font=f, fill=col); xx += w + spacing
+    lay = Image.alpha_composite(Image.new('RGBA', img.size, (0, 0, 0, 0)), lay)
+    return Image.alpha_composite(img.convert('RGBA'), lay).convert('RGB')

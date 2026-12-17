@@ -114,33 +114,33 @@ def fogify_all(skip=('RainMat', 'Bulb')):
 
 
 # ---------------- procedural textures (PIL) ----------------
-def make_wall_textures(text='DarkPsychologi', w=4096, h=1280, seed=3):
+def make_wall_textures(text='DarkPsychologi', w=4096, h=1280, seed=3, font_px=120, brick=(256, 96), tag='wall', base=(62, 64, 70), ink=(30, 32, 37)):
     os.makedirs(TEX_DIR, exist_ok=True)
     rng = np.random.default_rng(seed)
     col = Image.new('RGB', (w, h), (58, 60, 66)); hgt = Image.new('L', (w, h), 200)
     dc, dh = ImageDraw.Draw(col), ImageDraw.Draw(hgt)
-    bw, bh = 256, 96
+    bw, bh = brick
     for row in range(h // bh + 1):
         for i in range(-1, w // bw + 2):
             x = i * bw + (row % 2) * bw // 2; y = row * bh
             v = int(rng.integers(-14, 14))
-            dc.rectangle([x + 5, y + 5, x + bw - 5, y + bh - 5], fill=(62 + v, 64 + v, 70 + v))
+            dc.rectangle([x + 5, y + 5, x + bw - 5, y + bh - 5], fill=(base[0] + v, base[1] + v, base[2] + v))
             dh.rectangle([x + 5, y + 5, x + bw - 5, y + bh - 5], fill=int(215 + rng.integers(-12, 12)))
     # mortar lines are the darker gaps already; add grime noise
     noise = (rng.random((h // 8, w // 8)) * 40).astype('uint8')
     ni = Image.fromarray(noise).resize((w, h), Image.BILINEAR)
     col = Image.composite(col, Image.new('RGB', (w, h), (30, 32, 36)), ni.point(lambda p: 255 - p))
     # engraved text: carved into the height map, slightly darker in colour (reads ~0.27 opacity)
-    font = ImageFont.truetype(FONT, 120)
+    font = ImageFont.truetype(FONT, font_px)
     tw = dc.textlength(text, font=font)
-    tx, ty = (w - tw) / 2, h * 0.42
+    tx, ty = (w - tw) / 2, h * 0.5 - font_px * 0.62
     mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).text((tx, ty), text, font=font, fill=255)
     hgt.paste(120, (0, 0), mask)
     hgt = hgt.filter(ImageFilter.GaussianBlur(2))
-    dark = Image.new('RGB', (w, h), (30, 32, 37))
+    dark = Image.new('RGB', (w, h), ink)
     col = Image.composite(dark, col, mask.point(lambda p: int(p * 0.55)))
-    col.save(f'{TEX_DIR}/wall_col.png'); hgt.save(f'{TEX_DIR}/wall_h.png')
-    return f'{TEX_DIR}/wall_col.png', f'{TEX_DIR}/wall_h.png'
+    col.save(f'{TEX_DIR}/{tag}_col.png'); hgt.save(f'{TEX_DIR}/{tag}_h.png')
+    return f'{TEX_DIR}/{tag}_col.png', f'{TEX_DIR}/{tag}_h.png'
 
 
 def make_window_texture(seed, w=512, h=1024):
@@ -169,25 +169,25 @@ def wet_ground(size=80):
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, 0)); g = bpy.context.object; g.name = 'Ground'
     m = bpy.data.materials.new('WetGround'); m.use_nodes = True; nt = m.node_tree
     b = nt.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.018, 0.02, 0.025, 1)
+    b.inputs['Base Color'].default_value = (0.03, 0.033, 0.04, 1)
     tc = nt.nodes.new('ShaderNodeTexCoord')
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 3
     nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[0].color = (0.04, 0.04, 0.04, 1)
-    ramp.color_ramp.elements[1].position = 0.58; ramp.color_ramp.elements[1].color = (0.5, 0.5, 0.5, 1)
+    ramp.color_ramp.elements[0].position = 0.42; ramp.color_ramp.elements[0].color = (0.16, 0.16, 0.16, 1)
+    ramp.color_ramp.elements[1].position = 0.6; ramp.color_ramp.elements[1].color = (0.42, 0.42, 0.42, 1)
     nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Roughness'])
     # paving tiles as a faint bump
     br = nt.nodes.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 1.2
     br.inputs['Mortar Size'].default_value = 0.01
     nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
-    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.15
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.3
     nt.links.new(br.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
     g.data.materials.append(m); return g
 
 
-def wm_wall(loc, width=14, height=4.4, rot_z=0.0):
-    cp, hp = make_wall_textures()
+def wm_wall(loc, width=14, height=4.4, rot_z=0.0, tex=None, cap=True):
+    cp, hp = tex or make_wall_textures()
     m = bpy.data.materials.new('WallWM'); m.use_nodes = True; nt = m.node_tree
     b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = 0.85
     ci = img_tex_node(nt, cp); hi = img_tex_node(nt, hp, True)
@@ -197,7 +197,8 @@ def wm_wall(loc, width=14, height=4.4, rot_z=0.0):
     bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=(math.pi / 2, 0, rot_z))
     o = bpy.context.object; o.name = 'WMWall'; o.scale = (width, height, 1); o.data.materials.append(m)
     # thickness/cap so it reads as a real wall
-    add_box('WallCap', (width + 0.2, 0.5, 0.18), (loc[0], loc[1] + 0.2, loc[2] + height / 2 + 0.09), mat_principled('Cap', (0.03, 0.032, 0.036), 0.7))
+    if cap:
+        add_box('WallCap', (width + 0.2, 0.5, 0.18), (loc[0], loc[1] + 0.2, loc[2] + height / 2 + 0.09), mat_principled('Cap', (0.03, 0.032, 0.036), 0.7))
     return o
 
 
@@ -300,18 +301,44 @@ def _unit_meshes():
     return _UNIT
 
 
-def stick_figure(name, P, names, mat, r=0.034, head_r=0.115, frame0=1, step=1):
+# classic stickman: one torso line, legs from one pelvis point, arms from one shoulder point, big round head
+CSEGS = [('Pelvis', 'KneeL', 1), ('KneeL', 'AnkleL', 1), ('AnkleL', 'ToeL', 0.9), ('Pelvis', 'KneeR', 1), ('KneeR', 'AnkleR', 1), ('AnkleR', 'ToeR', 0.9),
+         ('Pelvis', 'Chest', 1.05), ('Chest', 'NeckTop', 1.05), ('Shoulder', 'ElbowL', 1), ('ElbowL', 'WristL', 1),
+         ('Shoulder', 'ElbowR', 1), ('ElbowR', 'WristR', 1)]
+CJOINTS = ['Pelvis', 'KneeL', 'AnkleL', 'KneeR', 'AnkleR', 'Chest', 'NeckTop', 'Shoulder', 'ElbowL', 'ElbowR', 'WristL', 'WristR', 'ToeL', 'ToeR']
+
+
+def classic(P, names, head_r=0.14, gap=0.03):
+    ix = {n: i for i, n in enumerate(names)}
+    g = lambda n: P[:, ix[n]]
+    nk = g('Neck1'); hd = g('Head_End'); d = hd - nk; d /= np.linalg.norm(d, axis=-1, keepdims=True)
+    V = {'Pelvis': g('Hips'), 'KneeL': g('LeftLeg'), 'AnkleL': g('LeftFoot'), 'ToeL': g('LeftToeBase'),
+         'KneeR': g('RightLeg'), 'AnkleR': g('RightFoot'), 'ToeR': g('RightToeBase'),
+         'Chest': g('Spine1'), 'NeckTop': nk, 'Shoulder': 0.3 * g('Spine1') + 0.7 * g('Neck'),
+         'ElbowL': g('LeftForeArm'), 'WristL': g('LeftHand') + 0.5 * (g('LeftHandIndex1') - g('LeftHand')),
+         'ElbowR': g('RightForeArm'), 'WristR': g('RightHand') + 0.5 * (g('RightHandIndex1') - g('RightHand')),
+         'Head': nk, 'Head_End': nk + d * (gap + head_r) * 4 / 3}
+    n2 = list(V.keys())
+    return np.stack([V[k] for k in n2], 1), n2
+
+
+def flat_mat(name, color, strength):
+    """unlit, poster-flat look (like a drawn stickman placed in a 3D world)."""
+    return mat_emission(name, color, strength)
+
+
+def stick_figure(name, P, names, mat, r=0.034, head_r=0.115, frame0=1, step=1, segs=None, joints=None):
     """P: [N, J, 3] world joint positions (Blender coords). Creates keyed capsule limbs + ball head."""
     U = _unit_meshes()
     ix = {n: i for i, n in enumerate(names)}
     col = bpy.data.collections.new(name); bpy.context.scene.collection.children.link(col)
     objs = []
-    for a, b, k in SEGS:
+    for a, b, k in (segs or SEGS):
         o = bpy.data.objects.new(f'{name}_{a}_{b}', U['cyl']); col.objects.link(o)
         objs.append(('seg', o, ix[a], ix[b], r * k))
-    for j in JOINTS:
+    for j in (joints or JOINTS):
         o = bpy.data.objects.new(f'{name}_j_{j}', U['sph']); col.objects.link(o)
-        rr = r * (1.35 if j in ('Hips', 'Spine1', 'Neck1') else 1.0) * (1.0 if 'Index' not in j else 0.9)
+        rr = r * (1.35 if j in ('Hips', 'Spine1', 'Neck1') and not segs else 1.0) * (1.0 if 'Index' not in j else 0.9)
         objs.append(('jnt', o, ix[j], None, rr))
     hd = bpy.data.objects.new(f'{name}_head', U['sph']); col.objects.link(hd)
     objs.append(('head', hd, ix['Head'], ix['Head_End'], head_r))
@@ -363,3 +390,65 @@ def key_camera(cam, frames_pos, frames_look, frames_focus, frame0=1):
         cam.data.dof.focus_distance = fd
         cam.keyframe_insert('location', frame=frame0 + f); cam.keyframe_insert('rotation_quaternion', frame=frame0 + f)
         cam.data.keyframe_insert('dof.focus_distance', frame=frame0 + f)
+
+
+def _tube(verts, faces, a, b, ra, rb, sides=7):
+    a, b = Vector(a), Vector(b); d = (b - a).normalized()
+    t = d.orthogonal().normalized(); u = d.cross(t)
+    k = len(verts)
+    for i in range(sides):
+        ang = 2 * math.pi * i / sides; o = t * math.cos(ang) + u * math.sin(ang)
+        verts.append(tuple(a + o * ra)); verts.append(tuple(b + o * rb))
+    for i in range(sides):
+        j = (i + 1) % sides
+        faces.append((k + 2 * i, k + 2 * j, k + 2 * j + 1, k + 2 * i + 1))
+
+
+def bare_tree(name, base, height, mat, seed=0, depth=4):
+    rng = np.random.default_rng(seed)
+    verts, faces = [], []
+
+    def grow(p, d, L, r, lvl):
+        q = Vector(p) + d * L
+        _tube(verts, faces, p, q, r, r * 0.68)
+        if lvl == 0:
+            return
+        n = 2 if lvl < depth else 3
+        for i in range(n):
+            ax = Vector((rng.normal(), rng.normal(), 0)).normalized()
+            nd = Quaternion(ax, rng.uniform(0.35, 0.8)) @ d
+            nd = (nd + Vector((0, 0, 0.25))).normalized()
+            grow(q, nd, L * rng.uniform(0.55, 0.75), r * 0.62, lvl - 1)
+        if lvl > 1 and rng.random() < 0.7:
+            grow(q, (d + Vector((0, 0, 0.3))).normalized(), L * 0.7, r * 0.66, lvl - 1)
+
+    lean = Vector((rng.normal() * 0.08, rng.normal() * 0.08, 1)).normalized()
+    grow(base, lean, height * 0.38, height * 0.025, depth)
+    me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); o.data.materials.append(mat)
+    return o
+
+
+def rock(name, loc, size, mat, seed=0):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=loc)
+    o = bpy.context.object; o.name = name
+    rng = np.random.default_rng(seed)
+    for v in o.data.vertices:
+        v.co *= 1 + rng.uniform(-0.25, 0.25)
+    o.scale = (size[0], size[1], size[2]); o.rotation_euler = (0, 0, rng.uniform(0, 6.28))
+    o.data.materials.append(mat); return o
+
+
+def label_positions(cam, objs_by_label, frames, lift=0.32):
+    """screen-space (0..1, y down) for labels above given head objects, per frame."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; out = {}
+    for lab, ob in objs_by_label.items():
+        pts = []
+        for f in frames:
+            sc.frame_set(f)
+            p = ob.matrix_world.translation + Vector((0, 0, lift))
+            v = world_to_camera_view(sc, cam, p)
+            pts.append((v.x, 1 - v.y))
+        out[lab] = pts
+    return out
