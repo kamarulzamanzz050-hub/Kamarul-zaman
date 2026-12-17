@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}
+@font-face{font-family:IS;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// DarkPsychologi Ep9: GIFTS WITH STRINGS (100% procedural)
+const W=1080, H=1920;
+const cv=document.getElementById('c'); const ctx=cv.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eIO=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eOut=u=>1-Math.pow(1-u,3);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+const bump=u=>Math.sin(Math.PI*clamp(u));
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const P=(x,y)=>({x,y});
+const lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+
+// ---------------- rig ----------------
+const TH=48, SH=48, UA=38, FA=36, TOR=52, HR=17;
+function ik(a,b,l1,l2,sign){
+  let dx=b.x-a.x, dy=b.y-a.y; let d=Math.hypot(dx,dy)||1e-3; const ux=dx/d, uy=dy/d;
+  d=clamp(d,Math.abs(l1-l2)+0.5,l1+l2-0.5);
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  return {j:P(a.x+ux*x-uy*h*sign, a.y+uy*x+ux*h*sign), e:P(a.x+ux*d, a.y+uy*d)};
+}
+function capsule(a,b,ra,rb){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,nx=-dy/d,ny=dx/d;
+  ctx.beginPath();ctx.moveTo(a.x+nx*ra,a.y+ny*ra);ctx.lineTo(b.x+nx*rb,b.y+ny*rb);
+  ctx.lineTo(b.x-nx*rb,b.y-ny*rb);ctx.lineTo(a.x-nx*ra,a.y-ny*ra);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(a.x,a.y,ra,0,7);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,rb,0,7);ctx.fill();
+}
+function bez(p0,p1,p2,p3,t){const m=1-t;return P(m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x, m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y);}
+function skel(p){
+  const d=P(Math.sin(p.lean),Math.cos(p.lean));
+  const chest=P(p.hip.x+d.x*TOR,p.hip.y+d.y*TOR);
+  const sh=P(chest.x-d.x*6,chest.y-d.y*6);
+  return {d,chest,sh};
+}
+function drawFigure(p,near,far){
+  const {d,chest,sh}=skel(p);
+  const c1=P(p.hip.x+Math.sin(p.lean*0.4)*20-p.curv, p.hip.y+Math.cos(p.lean*0.4)*20);
+  const c2=P(chest.x-d.x*18-p.curv*0.8, chest.y-d.y*18);
+  const neck=P(chest.x+d.x*5,chest.y+d.y*5);
+  const hd=P(Math.sin(p.lean+p.headTilt),Math.cos(p.lean+p.headTilt));
+  const head=P(neck.x+hd.x*21,neck.y+hd.y*21);
+  const limbsLeg=(foot)=>{const r=ik(p.hip,foot,TH,SH,1);return r;};
+  const limbsArm=(hand)=>ik(sh,hand,UA,FA,-1);
+  const lf=limbsLeg(p.footF), ln=limbsLeg(p.footN), af=limbsArm(p.handF), an=limbsArm(p.handN);
+  const leg=(r,col)=>{ctx.fillStyle=col;capsule(p.hip,r.j,8.5,7);capsule(r.j,r.e,7,5.2);
+    capsule(P(r.e.x-2,r.e.y+1),P(r.e.x+12,r.e.y+1.5),5.2,4.2);};
+  const arm=(r,col)=>{ctx.fillStyle=col;capsule(sh,r.j,6.2,5.2);capsule(r.j,r.e,5.2,4.6);};
+  arm(af,far); leg(lf,far);
+  // torso: tapered bezier spine
+  ctx.fillStyle=near;
+  const L=[],R=[];
+  for(let i=0;i<=14;i++){const t=i/14;const a=bez(p.hip,c1,c2,chest,t),b=bez(p.hip,c1,c2,chest,Math.min(1,t+0.01)),aa=bez(p.hip,c1,c2,chest,Math.max(0,t-0.01));
+    let tx=b.x-aa.x,ty=b.y-aa.y;const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=lerp(10.5,13.5,t);
+    L.push(P(a.x-ty*w,a.y+tx*w));R.push(P(a.x+ty*w,a.y-tx*w));}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);L.forEach(q=>ctx.lineTo(q.x,q.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(p.hip.x,p.hip.y,11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(chest.x,chest.y,13,0,7);ctx.fill();
+  capsule(chest,neck,7,6);
+  // head with soft spherical shading (light from front-top)
+  const hg=ctx.createRadialGradient(head.x+5,head.y+6,2,head.x,head.y,HR*1.05);
+  hg.addColorStop(0,near);hg.addColorStop(0.7,near);hg.addColorStop(1,far);
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(head.x,head.y,HR,0,7);ctx.fill();
+  leg(ln,near); arm(an,near);
+  return {head,chest,sh};
+}
+function lerpPose(a,b,u){const o={};for(const k in a){o[k]=(typeof a[k]==='number')?lerp(a[k],b[k],u):lp(a[k],b[k],u);}return o;}
+function handAt(hip,lean,ang,len=68){const {sh}=skel({hip,lean});return P(sh.x+Math.sin(ang)*len,sh.y-Math.cos(ang)*len);}
+
+// ---------------- Ep9 scene: GIFTS WITH STRINGS (love bombing) ----------------
+// A generous stranger showers gold gifts on the beat. On the drop a cold spotlight
+// reveals every gift was a string. Timing locked to "Power Drift" (92.02 BPM);
+// audio window starts at 103.415s so the 117.76s re-drop lands on beat 22.
+const B=60/92.02, TT=22*B, DUR=24.0;
+const CRIM='#D92332';
+function wText(str,x,y,size,col,font='IS',align='center',spacing=1.5){
+  ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,0,0);ctx.restore();
+}
+function sText(str,x,y,size,col,font='IB',align='center',spacing=4,alpha=1){
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,x,y);ctx.restore();
+}
+function fitSize(str,size,maxW,font='IB',spacing=4){
+  ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  while(ctx.measureText(str).width>maxW&&size>10){size-=1;ctx.font=`${size}px ${font}`;}
+  return size;
+}
+function stand(t,o={}){
+  const hip=P(o.dx||0,92+Math.sin(t*2.1+(o.ph||0))*1.1+(o.dy||0));
+  const lean=o.lean??0.06;
+  return {hip,lean,curv:o.curv??-1,headTilt:o.headTilt??0.02,
+    footN:P((o.dx||0)+9,0),footF:P((o.dx||0)-9,0),
+    handN:handAt(hip,lean,0.1),handF:handAt(hip,lean,-0.06)};
+}
+const NEAR='#ECEEF2',FAR='#9DA2AC';
+function figAt(pose,x,face,near,far){ctx.save();ctx.translate(x,0);ctx.scale(face,1);const r=drawFigure(pose,near,far);ctx.restore();return r;}
+function outlined(pose,x,face,s){
+  const o=2.6/s;
+  for(const [dx,dy] of [[o,0],[-o,0],[0,o],[0,-o],[o*.7,o*.7],[-o*.7,o*.7],[o*.7,-o*.7],[-o*.7,-o*.7]]){
+    ctx.save();ctx.translate(dx,dy);figAt(pose,x,face,'#E6E9EF','#E6E9EF');ctx.restore();}
+  return figAt(pose,x,face,'#08090C','#16181e');
+}
+const wp=(p,x,face)=>P(x+face*p.x,p.y);
+function drawWall(s){
+  const g=ctx.createLinearGradient(0,0,0,1800);g.addColorStop(0,'#0c0d12');g.addColorStop(1,'#050608');
+  ctx.fillStyle=g;ctx.fillRect(-1400,0,2800,2000);
+  ctx.fillStyle='rgba(150,158,175,0.05)';
+  for(let x=-1300;x<1400;x+=260)ctx.fillRect(x,0,2/s,2000);
+  for(let y=300;y<2000;y+=300)ctx.fillRect(-1400,y,2800,1.5/s);
+  ctx.save();ctx.globalAlpha=0.27;
+  wText('DarkPsychologi',0,558.4,44,'#000','IB','center',8);
+  wText('DarkPsychologi',0,560,44,'#c9ced8','IB','center',8);
+  ctx.restore();
+}
+
+const GX=-150, RX=150;               // giver (faces right), receiver (faces left)
+const GIFT_BEATS=[4,6,8,10,12,14];
+const SLOTS=[P(70,0),P(112,0),P(91,40),P(52,0),P(72,80),P(130,40)]; // pile in front of receiver
+const SIZES=[42,38,40,34,36,32];
+const LINES=[["YOU'RE PERFECT.",4],["ONLY YOU.",8],["I'D DO ANYTHING.",12],["YOU OWE ME NOTHING.",16]];
+
+function giverPose(t){
+  const b=t/B;
+  let p=stand(t,{ph:1});
+  // offering motion for each gift
+  let off=0;for(const k of GIFT_BEATS)off=Math.max(off,bump(seg(b,k-0.6,k+0.5)));
+  const {sh}=skel(p);
+  p.lean=0.06+0.12*off;
+  p.handN=lp(handAt(p.hip,p.lean,0.1),P(sh.x+56,sh.y+2),off);
+  p.handF=lp(handAt(p.hip,p.lean,-0.06),P(sh.x+48,sh.y-4),off);
+  p.headTilt=0.05-0.1*off;
+  // reveal: raise the control bar, two pulls on the beat
+  const up=eOut(seg(b,22,22.5));
+  if(up>0){
+    const q=stand(t,{ph:1});q.lean=-0.08;q.headTilt=-0.2;q.curv=-4;
+    const pull=10*(bump(seg(b,26,26.5))+bump(seg(b,27,27.5)));
+    const s2=skel(q).sh;q.handN=P(s2.x+30,s2.y+78+pull);q.handF=handAt(q.hip,-0.08,-0.2);
+    p=lerpPose(p,q,up);
+  }
+  // after the strings break: the bar droops
+  const drop=eIO(seg(b,31,32.5));
+  if(drop>0){const s3=skel(p).sh;p.handN=lp(p.handN,P(s3.x+20,s3.y-50),drop);p.lean=lerp(p.lean,0.25,drop);p.headTilt=lerp(p.headTilt,0.5,drop);}
+  return p;
+}
+function receiverPose(t){
+  const b=t/B;
+  let p=stand(t,{ph:2.3});
+  const {sh}=skel(p);
+  // happy: open arms toward the gifts, a little bounce on each gift
+  const happy=seg(b,3,5);
+  let bounce=0;for(const k of GIFT_BEATS)bounce=Math.max(bounce,bump(seg(b,k,k+0.5)));
+  p.hip=P(p.hip.x,p.hip.y+5*bounce);p.footN=P(p.footN.x,0);
+  p.handN=lp(p.handN,P(sh.x+44,sh.y+(14+10*bounce)),happy);
+  p.handF=lp(p.handF,P(sh.x+34,sh.y+(8+8*bounce)),happy);
+  p.headTilt=lerp(0.05,-0.2,happy);
+  // hug the pile (lean down toward it) in the breakdown
+  const hug=eIO(seg(b,17,19))*(1-eIO(seg(b,21.6,22.2)));
+  if(hug>0){const s2=skel(p).sh;p.lean=lerp(p.lean,0.45,hug);p.headTilt=lerp(p.headTilt,0.45,hug);
+    p.handN=lp(p.handN,P(s2.x+60,s2.y-40),hug);p.handF=lp(p.handF,P(s2.x+50,s2.y-46),hug);}
+  // reveal: yanked like a puppet on the pulls
+  const rev=seg(b,22,22.3);
+  if(rev>0){
+    const q=stand(t,{ph:2.3});q.lean=-0.05;q.headTilt=-0.35;
+    const pull=bump(seg(b,26,26.5))+bump(seg(b,27,27.5));
+    const s4=skel(q).sh;
+    q.handN=P(s4.x+28,s4.y+40+30*pull);q.handF=P(s4.x+10,s4.y+46+30*pull);q.hip=P(q.hip.x,q.hip.y+10*pull);
+    p=lerpPose(p,q,eOut(rev));
+  }
+  // break free: arms yank down one by one, then stand tall
+  const br=eIO(seg(b,28.5,31));
+  if(br>0){const q=stand(t,{ph:2.3});q.lean=0.1;q.headTilt=0.0;q.handN=handAt(q.hip,0.1,-0.35);q.handF=handAt(q.hip,0.1,-0.25);
+    p=lerpPose(p,q,br);}
+  return p;
+}
+function snapAt(i){return 28.6+i*0.45;} // thread i breaks (beats)
+function drawGift(c,sz,gold,glow,s){
+  const col=gold>0.5?'#FFD15C':'#3a3d45';
+  const g=[lerp(58,255,gold),lerp(61,209,gold),lerp(69,92,gold)];
+  ctx.save();
+  if(glow>0){ctx.shadowColor=`rgba(255,170,40,${0.7*glow})`;ctx.shadowBlur=22*s;}
+  ctx.fillStyle=`rgb(${g[0]|0},${g[1]|0},${g[2]|0})`;ctx.beginPath();ctx.roundRect(c.x-sz/2,c.y,sz,sz,3);ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle=`rgba(${lerp(30,150,gold)|0},${lerp(30,80,gold)|0},${lerp(36,10,gold)|0},0.85)`;
+  ctx.fillRect(c.x-3,c.y,6,sz);ctx.fillRect(c.x-sz/2,c.y+sz*0.55,sz,5);
+  ctx.beginPath();ctx.ellipse(c.x-7,c.y+sz+4,7,4,0.5,0,7);ctx.ellipse(c.x+7,c.y+sz+4,7,4,-0.5,0,7);ctx.fill();
+  ctx.restore();
+}
+function giftState(i,t){ // position of gift i
+  const b=t/B,k=GIFT_BEATS[i];
+  if(b<k-0.5)return null;
+  const gp=giverPose(t),gh=wp(gp.handN,GX,1);
+  const dst=P(RX-SLOTS[i].x,SLOTS[i].y);
+  const u=eIO(seg(b,k-0.1,k+0.6));
+  let c=lp(P(gh.x-SIZES[i]/2+10,gh.y-SIZES[i]/2),dst,u);c.y+=bump(u)*70;
+  // after its string snaps: the gift drops flat and loses its gold
+  const sn=seg(b,snapAt(i),snapAt(i)+0.4);
+  const gold=1-sn;
+  return {c,gold,glow:(1-sn)*(b<22?0.8:0.3)};
+}
+function threadEnds(rp){ // points on the receiver tied by each gift's thread
+  const sk=skel(rp);
+  const head=P(sk.chest.x+sk.d.x*34,sk.chest.y+sk.d.y*34+16);
+  const pts=[rp.handN,rp.handF,head,sk.chest,rp.hip,P(rp.hip.x+4,rp.hip.y-30)];
+  return pts.map(q=>wp(q,RX,-1));
+}
+
+function drawScene(t,s,refl){
+  const b=t/B;
+  const gp=giverPose(t), rp=receiverPose(t);
+  const gAlpha=eIO(seg(b,0.5,2.5))*(1-eIO(seg(b,32,34)));
+  // threads
+  const vis=Math.max(0.03*(b>3?1:0),[4,6,8,10,12,14].reduce((m,k)=>Math.max(m,0.2*bump(seg(b,k+0.4,k+0.75)))),seg(b,22,22.25));
+  const bar=wp(gp.handN,GX,1), barEnd=P(bar.x+130,bar.y+6);
+  const ends=threadEnds(rp);
+  if(b>=4){
+    ctx.save();ctx.lineCap='round';
+    for(let i=0;i<GIFT_BEATS.length;i++){
+      if(b<GIFT_BEATS[i]+0.5)continue;
+      const sn=seg(b,snapAt(i),snapAt(i)+0.35);
+      if(sn>=1)continue;
+      const a=lp(bar,barEnd,i/5);
+      // before the reveal the thread runs to the gift; after it runs to the receiver's body
+      const gs=giftState(i,t);
+      const tgt=b<22?P(gs.c.x,gs.c.y+SIZES[i]):lp(P(gs.c.x,gs.c.y+SIZES[i]),ends[i],eOut(seg(b,22,22.6)));
+      const e=lp(tgt,a,eIn(sn));
+      const rev=seg(b,22,22.3);
+      ctx.strokeStyle=rev>0?`rgba(${lerp(220,235,rev)|0},${lerp(225,70,rev*0.6)|0},${lerp(235,80,rev*0.6)|0},${vis})`:`rgba(230,232,240,${vis})`;
+      ctx.lineWidth=(1.3+0.5*rev)/s*1.4;
+      const mid=P((a.x+e.x)/2,(a.y+e.y)/2-18*(1-rev));
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(mid.x,mid.y,e.x,e.y);ctx.stroke();
+      if(sn>0&&sn<1&&!refl){ctx.fillStyle=`rgba(255,209,92,${1-sn})`;for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(e.x+Math.cos(j*1.3)*20*sn,e.y+Math.sin(j*1.3)*20*sn,2.5,0,7);ctx.fill();}}
+    }
+    ctx.restore();
+  }
+  // control bar
+  const barA=seg(b,22,22.4)*(1-seg(b,32,33.5));
+  if(barA>0){ctx.save();ctx.globalAlpha*=barA;ctx.strokeStyle=CRIM;ctx.lineWidth=7;ctx.lineCap='round';
+    if(!refl){ctx.shadowColor='rgba(217,35,50,0.8)';ctx.shadowBlur=14*s;}
+    ctx.beginPath();ctx.moveTo(bar.x-6,bar.y);ctx.lineTo(barEnd.x,barEnd.y);ctx.stroke();ctx.restore();}
+  // gifts
+  for(let i=0;i<GIFT_BEATS.length;i++){const g=giftState(i,t);if(g)drawGift(g.c,SIZES[i],g.gold,refl?0:g.glow,s);}
+  // figures
+  ctx.save();ctx.globalAlpha*=gAlpha;outlined(gp,GX,1,s);ctx.restore();
+  const rr=figAt(rp,RX,-1,NEAR,FAR);
+  // 3 excitement ticks while showered with gifts
+  if(!refl){const ex=seg(b,8,9)*(1-seg(b,21.5,22));
+    if(ex>0){const h=wp(skel(rp).chest,RX,-1);const hd=P(h.x,h.y+44);ctx.save();ctx.strokeStyle=`rgba(255,209,92,${ex*(0.7+0.3*Math.sin(t*7))})`;ctx.lineWidth=4;ctx.lineCap='round';
+      for(const a of [-0.7,0,0.7]){const dx=Math.sin(a),dy=Math.cos(a);ctx.beginPath();ctx.moveTo(hd.x+dx*30,hd.y+dy*30);ctx.lineTo(hd.x+dx*46,hd.y+dy*46);ctx.stroke();}ctx.restore();}}
+}
+
+function camAt(t){
+  const b=t/B;
+  const a={x:0,y:97,s:1.55}, r={x:-10,y:140,s:1.32}, e={x:20,y:90,s:1.45};
+  const push=1+0.06*eIO(seg(b,16,21.8));
+  const u1=eIO(seg(b,21.9,22.7)), u2=eIO(seg(b,31,33.5));
+  const c={x:lerp(a.x,r.x,u1),y:lerp(a.y,r.y,u1),s:lerp(a.s*push,r.s,u1)};
+  return {x:lerp(c.x,e.x,u2),y:lerp(c.y,e.y,u2),s:lerp(c.s,e.s,u2)};
+}
+
+function renderFrame(t){
+  const b=t/B;
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#040508';ctx.fillRect(0,0,W,H);
+  const cam=camAt(t), s=cam.s, AX=540, AY=1000, floorY=AY+cam.y*s;
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawWall(s);
+  // warm generosity glow, then the cold spotlight
+  const warm=seg(b,4,10)*(1-seg(b,22,22.3));
+  if(warm>0){const rg=ctx.createRadialGradient(RX-60,120,0,RX-60,120,420);rg.addColorStop(0,`rgba(255,180,60,${0.2*warm})`);rg.addColorStop(1,'rgba(255,180,60,0)');ctx.fillStyle=rg;ctx.fillRect(-1400,0,2800,2000);}
+  const spot=seg(b,22,22.15)*(1-0.4*seg(b,31,33));
+  if(spot>0){ctx.save();const g=ctx.createLinearGradient(0,900,0,0);g.addColorStop(0,`rgba(210,220,240,${0.02*spot})`);g.addColorStop(1,`rgba(210,220,240,${0.13*spot})`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(RX-40,900);ctx.lineTo(RX+40,900);ctx.lineTo(RX+170,0);ctx.lineTo(RX-250,0);ctx.closePath();ctx.fill();ctx.restore();}
+  ctx.restore();
+  // floor + reflection
+  const fg=ctx.createLinearGradient(0,floorY,0,floorY+260);fg.addColorStop(0,'#0e1015');fg.addColorStop(1,'#040508');
+  ctx.fillStyle=fg;ctx.fillRect(0,floorY,W,H-floorY);
+  if(spot>0){const sx=AX+(RX-40-cam.x)*s;const rg=ctx.createRadialGradient(sx,floorY+8,0,sx,floorY+8,260*s);rg.addColorStop(0,`rgba(210,220,240,${0.12*spot})`);rg.addColorStop(1,'rgba(210,220,240,0)');ctx.fillStyle=rg;ctx.fillRect(0,floorY,W,H-floorY);}
+  ctx.save();ctx.beginPath();ctx.rect(0,floorY,W,H-floorY);ctx.clip();ctx.globalAlpha=0.17;
+  ctx.translate(AX,AY);ctx.scale(s,s);ctx.translate(-cam.x,cam.y);drawScene(t,s,true);ctx.restore();
+  const fade=ctx.createLinearGradient(0,floorY,0,floorY+200*s);fade.addColorStop(0,'rgba(4,5,8,0)');fade.addColorStop(1,'rgba(4,5,8,1)');
+  ctx.fillStyle=fade;ctx.fillRect(0,floorY,W,H-floorY+2);
+  ctx.fillStyle='rgba(200,208,222,0.24)';ctx.fillRect(0,floorY-0.5,W,1.6);
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawScene(t,s,false);
+  // giver's lines
+  for(const [str,k] of LINES){const a=eOut(seg(b,k,k+0.35))*(1-seg(b,k+3.2,k+3.6));if(a<=0)continue;
+    ctx.font='20px IB';ctx.letterSpacing='3px';const hw=ctx.measureText(str).width/2;const lim=(540-60)/s-hw;
+    const x=clamp(GX-cam.x,-lim,lim)+cam.x;
+    ctx.save();ctx.globalAlpha=a;wText(str,x,268+(1-a)*8,20,'#ECEEF2','IB','center',3);ctx.restore();}
+  ctx.restore();
+  const vg=ctx.createRadialGradient(540,960,300,540,960,1150);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.6)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  const fl=b>22?Math.exp(-(t-TT)*4):0;
+  if(fl>0.01){ctx.fillStyle=`rgba(220,228,245,${0.18*fl})`;ctx.fillRect(0,0,W,H);}
+  const h1='WHY ARE THEY SO GENEROUS?';
+  sText(h1,540,150,fitSize(h1,54,W-128),'#ECEEF2','IB','center',4,seg(t,0.1,0.6)*(1-seg(b,21.6,22)));
+  const m1=eOut(seg(b,23,23.5))*(1-seg(b,28.2,28.8)), m2=eOut(seg(b,24,24.5))*(1-seg(b,28.2,28.8));
+  sText('LOVE BOMBING',540,1560,fitSize('LOVE BOMBING',64,W-128,'IB',12),CRIM,'IB','center',12,m1);
+  const l2='GIFTS FIRST. CONTROL AFTER.';
+  sText(l2,540,1640,fitSize(l2,40,W-128,'IB',4),'#ECEEF2','IB','center',4,m2);
+  const e1=eOut(seg(b,32,32.5)), e2=eOut(seg(b,33,33.5));
+  const ez=fitSize('NOT EVEN LOVE.',58,W-128,'IB',5);
+  sText('NOTHING IS FREE.',540,140+(1-e1)*14,Math.min(ez,fitSize('NOTHING IS FREE.',58,W-128,'IB',5)),'#ECEEF2','IB','center',5,e1);
+  sText('NOT EVEN LOVE.',540,218+(1-e2)*14,Math.min(ez,fitSize('NOTHING IS FREE.',58,W-128,'IB',5)),CRIM,'IB','center',5,e2);
+  const fo=Math.max(1-seg(t,0,0.25),seg(t,DUR-0.45,DUR));
+  if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderFrame=renderFrame; window.cv=cv;
+window.ready=Promise.all([document.fonts.load('54px IB'),document.fonts.load('14px IS')]);
+</script></body></html>
