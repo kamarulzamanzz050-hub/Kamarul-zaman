@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}
+@font-face{font-family:IS;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// DarkPsychologi V2-03: BEHIND CLOSED WINDOWS (100% procedural)
+const W=1080, H=1920;
+const cv=document.getElementById('c'); const ctx=cv.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eIO=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eOut=u=>1-Math.pow(1-u,3);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+const bump=u=>Math.sin(Math.PI*clamp(u));
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const P=(x,y)=>({x,y});
+const lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+
+// ---------------- rig ----------------
+const TH=48, SH=48, UA=38, FA=36, TOR=52, HR=17;
+function ik(a,b,l1,l2,sign){
+  let dx=b.x-a.x, dy=b.y-a.y; let d=Math.hypot(dx,dy)||1e-3; const ux=dx/d, uy=dy/d;
+  d=clamp(d,Math.abs(l1-l2)+0.5,l1+l2-0.5);
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  return {j:P(a.x+ux*x-uy*h*sign, a.y+uy*x+ux*h*sign), e:P(a.x+ux*d, a.y+uy*d)};
+}
+function capsule(a,b,ra,rb){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,nx=-dy/d,ny=dx/d;
+  ctx.beginPath();ctx.moveTo(a.x+nx*ra,a.y+ny*ra);ctx.lineTo(b.x+nx*rb,b.y+ny*rb);
+  ctx.lineTo(b.x-nx*rb,b.y-ny*rb);ctx.lineTo(a.x-nx*ra,a.y-ny*ra);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(a.x,a.y,ra,0,7);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,rb,0,7);ctx.fill();
+}
+function bez(p0,p1,p2,p3,t){const m=1-t;return P(m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x, m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y);}
+function skel(p){
+  const d=P(Math.sin(p.lean),Math.cos(p.lean));
+  const chest=P(p.hip.x+d.x*TOR,p.hip.y+d.y*TOR);
+  const sh=P(chest.x-d.x*6,chest.y-d.y*6);
+  return {d,chest,sh};
+}
+function drawFigure(p,near,far){
+  const {d,chest,sh}=skel(p);
+  const c1=P(p.hip.x+Math.sin(p.lean*0.4)*20-p.curv, p.hip.y+Math.cos(p.lean*0.4)*20);
+  const c2=P(chest.x-d.x*18-p.curv*0.8, chest.y-d.y*18);
+  const neck=P(chest.x+d.x*5,chest.y+d.y*5);
+  const hd=P(Math.sin(p.lean+p.headTilt),Math.cos(p.lean+p.headTilt));
+  const head=P(neck.x+hd.x*21,neck.y+hd.y*21);
+  const limbsLeg=(foot)=>{const r=ik(p.hip,foot,TH,SH,1);return r;};
+  const limbsArm=(hand)=>ik(sh,hand,UA,FA,-1);
+  const lf=limbsLeg(p.footF), ln=limbsLeg(p.footN), af=limbsArm(p.handF), an=limbsArm(p.handN);
+  const leg=(r,col)=>{ctx.fillStyle=col;capsule(p.hip,r.j,8.5,7);capsule(r.j,r.e,7,5.2);
+    capsule(P(r.e.x-2,r.e.y+1),P(r.e.x+12,r.e.y+1.5),5.2,4.2);};
+  const arm=(r,col)=>{ctx.fillStyle=col;capsule(sh,r.j,6.2,5.2);capsule(r.j,r.e,5.2,4.6);};
+  arm(af,far); leg(lf,far);
+  // torso: tapered bezier spine
+  ctx.fillStyle=near;
+  const L=[],R=[];
+  for(let i=0;i<=14;i++){const t=i/14;const a=bez(p.hip,c1,c2,chest,t),b=bez(p.hip,c1,c2,chest,Math.min(1,t+0.01)),aa=bez(p.hip,c1,c2,chest,Math.max(0,t-0.01));
+    let tx=b.x-aa.x,ty=b.y-aa.y;const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=lerp(10.5,13.5,t);
+    L.push(P(a.x-ty*w,a.y+tx*w));R.push(P(a.x+ty*w,a.y-tx*w));}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);L.forEach(q=>ctx.lineTo(q.x,q.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(p.hip.x,p.hip.y,11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(chest.x,chest.y,13,0,7);ctx.fill();
+  capsule(chest,neck,7,6);
+  // head with soft spherical shading (light from front-top)
+  const hg=ctx.createRadialGradient(head.x+5,head.y+6,2,head.x,head.y,HR*1.05);
+  hg.addColorStop(0,near);hg.addColorStop(0.7,near);hg.addColorStop(1,far);
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(head.x,head.y,HR,0,7);ctx.fill();
+  leg(ln,near); arm(an,near);
+  return {head,chest,sh};
+}
+function lerpPose(a,b,u){const o={};for(const k in a){o[k]=(typeof a[k]==='number')?lerp(a[k],b[k],u):lp(a[k],b[k],u);}return o;}
+function handAt(hip,lean,ang,len=68){const {sh}=skel({hip,lean});return P(sh.x+Math.sin(ang)*len,sh.y-Math.cos(ang)*len);}
+
+// ---------------- V2-03: BEHIND CLOSED WINDOWS (gaslighting) — 35s ----------------
+// Exterior of a house in the rain. Inside, two people appear only as shadows on the lit
+// curtain. Every denial dims the lamp, blanks a memory photo, and the manipulator's shadow
+// grows as he moves closer to the lamp. On the drop the victim flips the light on, finds
+// the proof, and walks out the front door into the rain.
+// Timing: "Power Drift" from 72.29s; the 94.29s re-drop = 22.0s = beat 34.
+const B=60/92.02, TT=22.0, DUR=35.0;
+const bt=t=>(t-TT)/B+34;
+const CRIM='#D92332', GOLD='#FFD15C';
+function wText(str,x,y,size,col,font='IS',align='center',spacing=1.5){
+  ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,0,0);ctx.restore();
+}
+function sText(str,x,y,size,col,font='IB',align='center',spacing=4,alpha=1){
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,x,y);ctx.restore();
+}
+function fitSize(str,size,maxW,font='IB',spacing=4){
+  ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  while(ctx.measureText(str).width>maxW&&size>10){size-=1;ctx.font=`${size}px ${font}`;}
+  return size;
+}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+const NEAR='#ECEEF2',FAR='#9DA2AC';
+function figAt(pose,x,face,near,far,y0=0){ctx.save();ctx.translate(x,y0);ctx.scale(face,1);const r=drawFigure(pose,near,far);ctx.restore();return r;}
+function stand(t,o={}){
+  const hip=P(o.dx||0,92+Math.sin(t*2.1+(o.ph||0))*1.1+(o.dy||0));const lean=o.lean??0.06;
+  return {hip,lean,curv:o.curv??-1,headTilt:o.headTilt??0.02,footN:P((o.dx||0)+9,0),footF:P((o.dx||0)-9,0),handN:handAt(hip,lean,0.1),handF:handAt(hip,lean,-0.06)};
+}
+function walkP(t,speed){const ph=t*speed*Math.PI;const s=Math.sin(ph);const p=stand(t);
+  p.footN=P(16*s,7*Math.max(0,s));p.footF=P(-16*s,7*Math.max(0,-s));p.hip=P(0,p.hip.y+2*Math.abs(Math.cos(ph)));
+  p.handN=handAt(p.hip,0.08,-0.35*s);p.handF=handAt(p.hip,0.08,0.35*s);p.lean=0.08;return p;}
+
+// window + inside geometry (world units, y up; outside ground y=0)
+const WIN={x0:-330,x1:150,y0:240,y1:700}, FLOOR=250, LAMPI=P(-270,640);
+const EXCH=[ // [victim line, beat, manipulator line, beat]
+  ["REMEMBER OUR TRIP? YOU PROMISED.",3,"THAT NEVER HAPPENED.",5],
+  ["YOU YELLED AT ME.",9,"YOU'RE TOO SENSITIVE.",11],
+  ["I SAW THE MESSAGES.",15,"YOU'RE IMAGINING THINGS.",17],
+  ["...MAYBE I'M THE PROBLEM.",21,"FINALLY. YOU SEE IT.",23]];
+function lampL(b){
+  let L=1;for(const e of EXCH)L-=0.21*eOut(seg(b,e[3]+0.3,e[3]+0.7));
+  if(b>=27.5&&b<34)L*=0.75+0.25*Math.sin(b*7)*Math.sin(b*2.3);
+  L=Math.max(0.1,L);
+  if(b>=34)L=1.45-0.45*eOut(seg(b,34.2,36));
+  return L;
+}
+function manip(t,b){ // shadow-maker: walks closer to the lamp with every denial
+  let p=stand(t,{ph:1,lean:0.04});
+  const k=EXCH.reduce((m,e)=>m+eIO(seg(b,e[3]-0.6,e[3]+0.4)),0);
+  const x=lerp(-230,-120,k/4);
+  let point=0;for(const e of EXCH)point=Math.max(point,bump(seg(b,e[3]-0.2,e[3]+1.6)));
+  const {sh}=skel(p);p.handN=lp(p.handN,P(sh.x+64,sh.y+10),point);p.lean+=0.1*point;
+  const rec=eOut(seg(b,34,34.6));
+  if(rec>0){const q=stand(t,{ph:1,lean:-0.22,headTilt:-0.3});const s2=skel(q).sh;q.handN=P(s2.x+18,s2.y+28);q.handF=P(s2.x+8,s2.y+20);p=lerpPose(p,q,rec);}
+  return {p,x:x-lerp(0,40,rec),depth:lerp(1.0,1.9,k/4)*(1-0.45*rec)};
+}
+function victim(t,b){
+  let p=stand(t,{ph:2});const {sh}=skel(p);
+  // holds up a photo / explains
+  let talk=0;for(const e of EXCH)talk=Math.max(talk,bump(seg(b,e[1]-0.2,e[1]+1.6)));
+  p.handN=lp(p.handN,P(sh.x+40,sh.y+18),talk);
+  const sh2=EXCH.reduce((m,e)=>m+eIO(seg(b,e[3]+0.4,e[3]+1.2)),0)/4;
+  const q=stand(t,{ph:2,lean:0.4,headTilt:0.75,curv:9,dy:-8});const s3=skel(q).sh;q.handN=P(s3.x+12,s3.y-18);q.handF=P(s3.x+8,s3.y-24);
+  p=lerpPose(p,q,sh2*0.9);
+  // the phone: proof
+  const ph=eIO(seg(b,28.5,29.5));
+  if(ph>0){const r=stand(t,{ph:2,lean:0.3,headTilt:0.5});const s4=skel(r).sh;r.handN=P(s4.x+34,s4.y-4);r.handF=P(s4.x+28,s4.y-8);p=lerpPose(p,r,ph);}
+  const up=eIO(seg(b,32,33.6));
+  if(up>0){const r=stand(t,{ph:2,lean:-0.04,headTilt:-0.1});const s5=skel(r).sh;r.handN=P(s5.x-60,s5.y+30);p=lerpPose(p,r,up);}
+  return {p,x:70,depth:1.0};
+}
+// shadow of a figure on the curtain: scaled about the inside lamp by its depth
+function shadowFig(f,face){
+  ctx.save();ctx.translate(f.x,FLOOR);ctx.scale(f.depth,f.depth);ctx.translate(-f.x,-FLOOR);
+  figAt(f.p,f.x,face,'#050405','#050405',FLOOR);ctx.restore();
+}
+const shadowPt=(f,q,face)=>P(f.x+face*q.x*f.depth,FLOOR+q.y*f.depth);
+
+function facade(s,b){
+  ctx.fillStyle='#121318';ctx.fillRect(-700,0,1400,1000);
+  ctx.strokeStyle='rgba(150,158,175,0.06)';ctx.lineWidth=2/s;
+  for(let y=0;y<1000;y+=34){ctx.beginPath();ctx.moveTo(-700,y);ctx.lineTo(700,y);ctx.stroke();}
+  // roof edge
+  ctx.fillStyle='#08090b';ctx.beginPath();ctx.moveTo(-720,980);ctx.lineTo(0,1260);ctx.lineTo(720,980);ctx.closePath();ctx.fill();
+  // nameplate by the door: engraved watermark
+  ctx.fillStyle='#1e2027';ctx.fillRect(170,560,330,64);
+  ctx.save();ctx.globalAlpha=0.27;wText('DarkPsychologi',335,590.6,30,'#000','IB','center',5);wText('DarkPsychologi',335,592,30,'#c9ced8','IB','center',5);ctx.restore();
+}
+function windowView(t,b,s){
+  const L=lampL(b);const a=clamp(L,0,1.45);
+  // frame + sill
+  ctx.fillStyle='#24262d';ctx.fillRect(WIN.x0-22,WIN.y0-30,WIN.x1-WIN.x0+44,WIN.y1-WIN.y0+52);
+  ctx.save();ctx.beginPath();ctx.rect(WIN.x0,WIN.y0,WIN.x1-WIN.x0,WIN.y1-WIN.y0);ctx.clip();
+  // curtain glow
+  const g=ctx.createRadialGradient(LAMPI.x,LAMPI.y-60,10,LAMPI.x,LAMPI.y-60,520);
+  g.addColorStop(0,`rgba(255,${(200+20*Math.min(1,a))|0},${(120+30*Math.min(1,a))|0},${0.12+0.85*Math.min(1,a)})`);
+  g.addColorStop(1,`rgba(170,95,40,${0.06+0.55*Math.min(1,a)})`);
+  ctx.fillStyle='#0b0a0a';ctx.fillRect(WIN.x0,WIN.y0,WIN.x1-WIN.x0,WIN.y1-WIN.y0);ctx.fillStyle=g;ctx.fillRect(WIN.x0,WIN.y0,WIN.x1-WIN.x0,WIN.y1-WIN.y0);
+  // curtain folds
+  ctx.fillStyle='rgba(0,0,0,0.12)';for(let x=WIN.x0;x<WIN.x1;x+=40)ctx.fillRect(x,WIN.y0,14,WIN.y1-WIN.y0);
+  // memory photos hanging inside (shadows with a gold glint until each is denied)
+  for(let i=0;i<3;i++){const fx=-150+i*120, fy=560;const den=seg(b,EXCH[i][3]+0.3,EXCH[i][3]+0.7);
+    const back=b>=34?eOut(seg(b,36+i*0.5,36.4+i*0.5)):0; const tilt=0.35*den*(1-back);
+    ctx.save();ctx.translate(fx,fy);ctx.rotate(tilt);ctx.fillStyle='rgba(5,4,5,0.85)';ctx.fillRect(-26,-34,52,40);
+    const glow=(1-den)+back;if(glow>0.02){ctx.fillStyle=`rgba(255,209,92,${0.75*Math.min(1,glow)})`;ctx.fillRect(-18,-27,36,26);}
+    ctx.restore();}
+  // inside lamp (shade silhouette) + dimmer on the wall
+  ctx.fillStyle='rgba(5,4,5,0.9)';ctx.fillRect(LAMPI.x-1,LAMPI.y+20,2,100);ctx.beginPath();ctx.moveTo(LAMPI.x-26,LAMPI.y+20);ctx.lineTo(LAMPI.x+26,LAMPI.y+20);ctx.lineTo(LAMPI.x+14,LAMPI.y+40);ctx.lineTo(LAMPI.x-14,LAMPI.y+40);ctx.closePath();ctx.fill();
+  // shadows of the two people
+  const M=manip(t,b), V=victim(t,b);
+  const vA=1-seg(b,37,38.2);
+  ctx.save();ctx.globalAlpha=0.92*vA;shadowFig(V,-1);ctx.restore();
+  ctx.save();ctx.globalAlpha=0.94;shadowFig(M,1);ctx.restore();
+  // the proof: phone glow in the dark
+  const ph=seg(b,28.5,29.2)*(1-seg(b,37,38));
+  if(ph>0){const q=shadowPt(V,V.p.handN,-1);ctx.save();ctx.shadowColor='rgba(255,200,80,1)';ctx.shadowBlur=40;ctx.fillStyle=`rgba(255,215,120,${ph})`;ctx.fillRect(q.x-7,q.y-2,14,22);ctx.restore();
+    const tx=seg(b,29.5,30);if(tx>0){ctx.save();ctx.globalAlpha=tx*(1-seg(b,33.5,34));wText('PHOTO: OUR TRIP, MAY 12',q.x,q.y+52,15,GOLD,'IB','center',2);ctx.restore();}}
+  // spoken words appear as shadow-letters on the curtain
+  for(const e of EXCH){
+    for(const [str,k,who] of [[e[0],e[1],'v'],[e[2],e[3],'m']]){
+      const al=eOut(seg(b,k,k+0.3))*(1-seg(b,k+1.8,k+2.1));if(al<=0)continue;
+      const lit=lampL(k+0.2)>0.5;
+      ctx.save();ctx.globalAlpha=al;const y=who==='m'?662:630;
+      wText(str,-90,y,fitSize(str,who==='m'?30:22,400,'IB',3),lit?(who==='m'?'#0a0606':'#3a1e0c'):(who==='m'?'#ffd9a0':'#c9a070'),'IB','center',3);ctx.restore();}}
+  ctx.restore();
+  // window cross bars
+  ctx.fillStyle='#24262d';ctx.fillRect((WIN.x0+WIN.x1)/2-5,WIN.y0,10,WIN.y1-WIN.y0);ctx.fillRect(WIN.x0,(WIN.y0+WIN.y1)/2-5,WIN.x1-WIN.x0,10);
+}
+function door(t,b,s){
+  const op=eIO(seg(b,37.4,38.4))*(1-eIO(seg(b,44,45.5)));
+  ctx.fillStyle='#1b1d23';ctx.fillRect(240,0,150,330);
+  ctx.fillStyle=`rgba(255,200,120,${0.85*op})`;ctx.fillRect(250,0,130*op,320);
+  ctx.fillStyle='#2b2e36';ctx.fillRect(250+130*op,0,130*(1-op)+0.01,320);
+  ctx.fillStyle='#8a909c';ctx.beginPath();ctx.arc(250+130*op+(1-op)*110,160,5,0,7);ctx.fill();
+  // light spill onto the wet street
+  if(op>0){ctx.fillStyle=`rgba(255,200,120,${0.18*op})`;ctx.beginPath();ctx.moveTo(250,0);ctx.lineTo(380,0);ctx.lineTo(520,-260);ctx.lineTo(160,-260);ctx.closePath();ctx.fill();}
+}
+function rain(t,b,s){
+  const R=rng(11);const amt=1-0.7*seg(b,44,50);
+  ctx.strokeStyle=`rgba(180,195,225,${0.22*amt})`;ctx.lineWidth=1.4/s;ctx.beginPath();
+  for(let i=0;i<220;i++){const x0=-700+R()*1400, sp=900+R()*400, ph=R();const y=1300-(((t*sp/1300)+ph)%1)*1700;const x=x0-((y+400)*0.12);
+    ctx.moveTo(x,y);ctx.lineTo(x-4,y-26);}
+  ctx.stroke();
+}
+function camAt(b){
+  const k=[[0,{x:40,y:430,s:0.92}],[4,{x:-70,y:470,s:1.25}],[26,{x:-80,y:480,s:1.42}],[33.6,{x:-90,y:470,s:1.55}],[34.6,{x:-10,y:420,s:1.08}],[37,{x:60,y:330,s:1.1}],[42,{x:240,y:230,s:1.25}],[48,{x:280,y:220,s:1.2}],[56,{x:200,y:300,s:1.05}]];
+  let i=0;while(i+1<k.length&&k[i+1][0]<=b)i++;if(i>=k.length-1)return k[k.length-1][1];
+  const [b0,c0]=k[i],[b1,c1]=k[i+1];const u=eIO(seg(b,b0,b1));
+  return {x:lerp(c0.x,c1.x,u),y:lerp(c0.y,c1.y,u),s:lerp(c0.s,c1.s,u)};
+}
+function outsideVictim(t,b){
+  if(b<38)return null;
+  let p=walkP(t,2.3);let x=lerp(300,700,seg(b,38.4,49));
+  if(b<38.6){p=stand(t);}
+  if(b>=45){const st=seg(b,45,46);if(st>0&&b<49.5){} }
+  // pauses under the clearing sky and looks up
+  const look=eIO(seg(b,46,47))*1;
+  if(look>0){const q=stand(t,{lean:-0.06,headTilt:-0.45});x=lerp(300,700,seg(46,38.4,49));p=lerpPose(p,q,look);}
+  return {p,x:b>=46?lerp(300,700,seg(46,38.4,49)):x};
+}
+function renderFrame(t){
+  const b=bt(t);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#05070d');sky.addColorStop(1,'#040508');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  const cam=camAt(b), s=cam.s, AX=540, AY=1000, floorY=AY+cam.y*s;
+  const L=lampL(b);
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  facade(s,b);windowView(t,b,s);door(t,b,s);
+  const OV=outsideVictim(t,b);
+  if(OV)figAt(OV.p,OV.x,1,NEAR,FAR);
+  ctx.restore();
+  // wet street + reflections of the window glow
+  const fg=ctx.createLinearGradient(0,floorY,0,H);fg.addColorStop(0,'#0d0f14');fg.addColorStop(1,'#040508');ctx.fillStyle=fg;ctx.fillRect(0,floorY,W,H-floorY);
+  ctx.save();ctx.beginPath();ctx.rect(0,floorY,W,H-floorY);ctx.clip();ctx.globalAlpha=0.22;
+  ctx.translate(AX,AY);ctx.scale(s,s);ctx.translate(-cam.x,cam.y);
+  ctx.save();ctx.scale(1,1);facade(s,b);windowView(t,b,s);door(t,b,s);if(OV)figAt(OV.p,OV.x,1,NEAR,FAR);ctx.restore();ctx.restore();
+  const fade=ctx.createLinearGradient(0,floorY,0,floorY+260*s);fade.addColorStop(0,'rgba(4,5,8,0.2)');fade.addColorStop(1,'rgba(4,5,8,1)');ctx.fillStyle=fade;ctx.fillRect(0,floorY,W,H-floorY+2);
+  ctx.fillStyle='rgba(200,208,222,0.2)';ctx.fillRect(0,floorY-0.5,W,1.6);
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);rain(t,b,s);ctx.restore();
+  const vg=ctx.createRadialGradient(540,900,300,540,900,1150);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.6)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  const fl=b>34?Math.exp(-(t-TT)*3.2):0;
+  if(fl>0.01){ctx.fillStyle=`rgba(255,200,110,${0.28*fl})`;ctx.fillRect(0,0,W,H);}
+  // title
+  const ti=eOut(seg(t,0.1,0.8))*(1-seg(b,3,3.6));
+  sText('BEHIND CLOSED',540,170,fitSize('BEHIND CLOSED',64,W-128,'IB',8),'#ECEEF2','IB','center',8,ti);
+  sText('WINDOWS.',540,250,64,GOLD,'IB','center',8,ti);
+  const m1=eOut(seg(b,35,35.5))*(1-seg(b,43,43.6)), m2=eOut(seg(b,36,36.5))*(1-seg(b,43,43.6));
+  sText('GASLIGHTING',540,1580,fitSize('GASLIGHTING',66,W-128,'IB',12),CRIM,'IB','center',12,m1);
+  sText('THEY REWRITE WHAT YOU SAW.',540,1655,fitSize('THEY REWRITE WHAT YOU SAW.',38,W-128,'IB',3),'#ECEEF2','IB','center',3,m2);
+  const e1=eOut(seg(b,47,47.5)), e2=eOut(seg(b,48,48.5)), e3=eOut(seg(b,49.5,50));
+  const ez=fitSize('IF YOU MUST PROVE YOUR REALITY,',46,W-128,'IB',4);
+  sText('IF YOU MUST PROVE YOUR REALITY,',540,170+(1-e1)*12,ez,'#ECEEF2','IB','center',4,e1);
+  sText('LEAVE THE ROOM.',540,248+(1-e2)*12,62,GOLD,'IB','center',6,e2);
+  sText('YOUR MEMORY IS NOT THE PROBLEM.',540,1655,fitSize('YOUR MEMORY IS NOT THE PROBLEM.',32,W-128,'IS',4),'#9aa1ad','IS','center',4,e3);
+  const fo=Math.max(1-seg(t,0,0.25),seg(t,DUR-0.5,DUR));
+  if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderFrame=renderFrame; window.cv=cv;
+window.ready=Promise.all([document.fonts.load('54px IB'),document.fonts.load('14px IS')]);
+</script></body></html>
