@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}
+@font-face{font-family:IS;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// DarkPsychologi V2-04: SEEN 9:41 (100% procedural)
+const W=1080, H=1920;
+const cv=document.getElementById('c'); const ctx=cv.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eIO=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eOut=u=>1-Math.pow(1-u,3);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+const bump=u=>Math.sin(Math.PI*clamp(u));
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const P=(x,y)=>({x,y});
+const lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+
+// ---------------- rig ----------------
+const TH=48, SH=48, UA=38, FA=36, TOR=52, HR=17;
+function ik(a,b,l1,l2,sign){
+  let dx=b.x-a.x, dy=b.y-a.y; let d=Math.hypot(dx,dy)||1e-3; const ux=dx/d, uy=dy/d;
+  d=clamp(d,Math.abs(l1-l2)+0.5,l1+l2-0.5);
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  return {j:P(a.x+ux*x-uy*h*sign, a.y+uy*x+ux*h*sign), e:P(a.x+ux*d, a.y+uy*d)};
+}
+function capsule(a,b,ra,rb){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,nx=-dy/d,ny=dx/d;
+  ctx.beginPath();ctx.moveTo(a.x+nx*ra,a.y+ny*ra);ctx.lineTo(b.x+nx*rb,b.y+ny*rb);
+  ctx.lineTo(b.x-nx*rb,b.y-ny*rb);ctx.lineTo(a.x-nx*ra,a.y-ny*ra);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(a.x,a.y,ra,0,7);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,rb,0,7);ctx.fill();
+}
+function bez(p0,p1,p2,p3,t){const m=1-t;return P(m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x, m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y);}
+function skel(p){
+  const d=P(Math.sin(p.lean),Math.cos(p.lean));
+  const chest=P(p.hip.x+d.x*TOR,p.hip.y+d.y*TOR);
+  const sh=P(chest.x-d.x*6,chest.y-d.y*6);
+  return {d,chest,sh};
+}
+function drawFigure(p,near,far){
+  const {d,chest,sh}=skel(p);
+  const c1=P(p.hip.x+Math.sin(p.lean*0.4)*20-p.curv, p.hip.y+Math.cos(p.lean*0.4)*20);
+  const c2=P(chest.x-d.x*18-p.curv*0.8, chest.y-d.y*18);
+  const neck=P(chest.x+d.x*5,chest.y+d.y*5);
+  const hd=P(Math.sin(p.lean+p.headTilt),Math.cos(p.lean+p.headTilt));
+  const head=P(neck.x+hd.x*21,neck.y+hd.y*21);
+  const limbsLeg=(foot)=>{const r=ik(p.hip,foot,TH,SH,1);return r;};
+  const limbsArm=(hand)=>ik(sh,hand,UA,FA,-1);
+  const lf=limbsLeg(p.footF), ln=limbsLeg(p.footN), af=limbsArm(p.handF), an=limbsArm(p.handN);
+  const leg=(r,col)=>{ctx.fillStyle=col;capsule(p.hip,r.j,8.5,7);capsule(r.j,r.e,7,5.2);
+    capsule(P(r.e.x-2,r.e.y+1),P(r.e.x+12,r.e.y+1.5),5.2,4.2);};
+  const arm=(r,col)=>{ctx.fillStyle=col;capsule(sh,r.j,6.2,5.2);capsule(r.j,r.e,5.2,4.6);};
+  arm(af,far); leg(lf,far);
+  // torso: tapered bezier spine
+  ctx.fillStyle=near;
+  const L=[],R=[];
+  for(let i=0;i<=14;i++){const t=i/14;const a=bez(p.hip,c1,c2,chest,t),b=bez(p.hip,c1,c2,chest,Math.min(1,t+0.01)),aa=bez(p.hip,c1,c2,chest,Math.max(0,t-0.01));
+    let tx=b.x-aa.x,ty=b.y-aa.y;const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=lerp(10.5,13.5,t);
+    L.push(P(a.x-ty*w,a.y+tx*w));R.push(P(a.x+ty*w,a.y-tx*w));}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);L.forEach(q=>ctx.lineTo(q.x,q.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(p.hip.x,p.hip.y,11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(chest.x,chest.y,13,0,7);ctx.fill();
+  capsule(chest,neck,7,6);
+  // head with soft spherical shading (light from front-top)
+  const hg=ctx.createRadialGradient(head.x+5,head.y+6,2,head.x,head.y,HR*1.05);
+  hg.addColorStop(0,near);hg.addColorStop(0.7,near);hg.addColorStop(1,far);
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(head.x,head.y,HR,0,7);ctx.fill();
+  leg(ln,near); arm(an,near);
+  return {head,chest,sh};
+}
+function lerpPose(a,b,u){const o={};for(const k in a){o[k]=(typeof a[k]==='number')?lerp(a[k],b[k],u):lp(a[k],b[k],u);}return o;}
+function handAt(hip,lean,ang,len=68){const {sh}=skel({hip,lean});return P(sh.x+Math.sin(ang)*len,sh.y-Math.cos(ang)*len);}
+
+// ---------------- V2-04: SEEN 9:41 (hot & cold) — 35s ----------------
+// The whole frame is a chat screen. The victim lives on the chat bubbles and hops down to
+// every new message. Warm replies come at random, cold ones most of the time. On the drop
+// the camera pulls out of the phone: a giant silhouette holds it, pressing WARM / COLD on a
+// remote. The victim taps BLOCK, the screen dies, and they step out of the phone.
+// Timing: "Knockout" from 69.961s; the 91.961s drop = 22.0s = beat 34.
+const B=0.6385, TT=22.0, DUR=35.0;
+const bt=t=>(t-TT)/B+34;
+const CRIM='#D92332', GOLD='#FFD15C', SL='#7C8FB5';
+function sText(str,x,y,size,col,font='IB',align='center',spacing=4,alpha=1){
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha*=alpha;ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,x,y);ctx.restore();
+}
+function fitSize(str,size,maxW,font='IB',spacing=4){
+  ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  while(ctx.measureText(str).width>maxW&&size>10){size-=1;ctx.font=`${size}px ${font}`;}
+  return size;
+}
+const NEAR='#ECEEF2',FAR='#9DA2AC';
+function stand(t,o={}){
+  const hip=P(o.dx||0,92+Math.sin(t*2.1+(o.ph||0))*1.1+(o.dy||0));const lean=o.lean??0.06;
+  return {hip,lean,curv:o.curv??-1,headTilt:o.headTilt??0.02,footN:P((o.dx||0)+9,0),footF:P((o.dx||0)-9,0),handN:handAt(hip,lean,0.1),handF:handAt(hip,lean,-0.06)};
+}
+function walkP(t,speed){const ph=t*speed*Math.PI;const s=Math.sin(ph);const p=stand(t);
+  p.footN=P(16*s,7*Math.max(0,s));p.footF=P(-16*s,7*Math.max(0,-s));p.hip=P(0,p.hip.y+2*Math.abs(Math.cos(ph)));
+  p.handN=handAt(p.hip,0.08,-0.35*s);p.handF=handAt(p.hip,0.08,0.35*s);p.lean=0.08;return p;}
+// draw a rig pose at screen point (x,y)=feet, scale k, facing f
+function figScreen(pose,x,y,k,f,near,far){ctx.save();ctx.translate(x,y);ctx.scale(k*f,-k);const r=drawFigure(pose,near,far);ctx.restore();return r;}
+
+// conversation: [beat, who, text, kind]  who: me|them|typing|seen   kind: warm|cold
+const MSG=[[1,'me','GOOD MORNING :)'],[2.5,'them','MORNING, BEAUTIFUL.','warm'],[4.5,'me','DINNER TONIGHT?'],[5.5,'seen'],
+  [9,'me','HELLO?'],[10.5,'me','DID I DO SOMETHING?'],[14,'me',"I'M SORRY."],[15.5,'them',"YOU'RE MY EVERYTHING.",'warm'],
+  [18,'me','LOVE YOU TOO!!'],[19.5,'them','K.','cold'],[21,'me','ARE WE OK?'],[22.5,'seen'],[26,'me','PLEASE ANSWER.'],[27,'seen']];
+const TYPING=[[6.5,8],[12,13.5],[24,25.5],[28,29],[32,32.4],[32.8,33.1],[33.4,33.7]];
+const BUBS=MSG.filter(m=>m[1]==='me'||m[1]==='them');
+const BH=104, GAP=26, BASEY=1500; // newest bubble's top sits at BASEY (phone px)
+function bubbleW(m){ctx.font='34px IB';ctx.letterSpacing='2px';return Math.min(800,ctx.measureText(m[2]).width+70);}
+function chatLayout(b){
+  // scroll offset eases as each bubble arrives
+  const arrived=BUBS.filter(m=>b>=m[0]);let n=0;for(const m of BUBS)n+=eOut(seg(b,m[0],m[0]+0.35));
+  return {n,arrived};
+}
+function bubbleRect(i,b,n){ // i: index in BUBS; position relative to scroll
+  const m=BUBS[i],w=bubbleW(m);const slot=n-1-i; // 0 = newest
+  const y=BASEY+slot*-(BH+GAP)*-1; // older bubbles go up
+  const yy=BASEY-slot*(BH+GAP);
+  const x=m[1]==='me'?1010-w:70;
+  return {x,y:yy,w,h:BH};
+}
+function victimInside(t,b,n){
+  // stands on the newest bubble; hops down to each new one
+  let i=-1;BUBS.forEach((m,j)=>{if(b>=m[0])i=j;});
+  if(i<0)return {x:780,y:BASEY,p:stand(t),face:-1};
+  const cur=bubbleRect(i,b,n);
+  const k=BUBS[i][0];const hop=seg(b,k,k+0.45);
+  let x=cur.x+cur.w/2, y=cur.y;
+  if(i>0&&hop<1){const prev=bubbleRect(i-1,b,n);const px=prev.x+prev.w/2,py=prev.y;x=lerp(px,x,eIO(hop));y=lerp(py,y,hop)-160*bump(hop);}
+  let p=stand(t);
+  const m=BUBS[i];
+  // reactions: warm = jump for joy, cold = slump
+  const lastThem=[...BUBS].filter(q=>q[1]==='them'&&b>=q[0]).pop();
+  if(lastThem){const age=b-lastThem[0];
+    if(lastThem[3]==='warm'&&age<2.2){const q=stand(t,{dy:22*bump(seg(age,0.2,0.7))});q.lean=-0.06;q.headTilt=-0.35;const sh=skel(q).sh;q.handN=P(sh.x+20,sh.y+62);q.handF=P(sh.x-8,sh.y+60);p=lerpPose(p,q,bump(seg(age,0,2.2)));}
+    if(lastThem[3]==='cold'&&age<3){const q=stand(t,{lean:0.32,headTilt:0.7,curv:8});p=lerpPose(p,q,bump(seg(age,0,3)));}}
+  // waiting on "seen": slumps more and more
+  const wait=seg(b,22.5,24)*0.5+seg(b,27,30)*0.5;
+  if(wait>0&&b<34){const q=stand(t,{lean:0.42,headTilt:0.8,curv:9,dy:-6});p=lerpPose(p,q,wait);}
+  if(b>=30&&b<34){const q={hip:P(-6,26),lean:0.45,curv:10,headTilt:0.8,footN:P(36,0),footF:P(30,0),handN:P(30,52),handF:P(24,48)};p=lerpPose(p,q,eIO(seg(b,30,31)));}
+  return {x,y,p,face:m[1]==='me'?-1:1};
+}
+function phoneUI(t,b,dim){
+  // wallpaper with engraved watermark
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0c11');g.addColorStop(1,'#07080b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(150,158,175,0.05)';ctx.lineWidth=2;for(let y=260;y<H;y+=120){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.save();ctx.globalAlpha=0.27;sText('DarkPsychologi',540,860+1.6,62,'#000','IB','center',10);sText('DarkPsychologi',540,860,62,'#c9ced8','IB','center',10);ctx.restore();
+  // header bar
+  ctx.fillStyle='#121318';ctx.fillRect(0,0,W,230);ctx.fillStyle='rgba(200,206,218,0.12)';ctx.fillRect(0,229,W,2);
+  sText('9:41',90,52,30,'#c9ced8','IS','center',2);
+  ctx.fillStyle='#c9ced8';ctx.fillRect(950,40,64,26);ctx.fillStyle='#121318';ctx.fillRect(954,44,56*(1-0.8*seg(b,24,33)),18);ctx.fillStyle=seg(b,24,33)>0.6?CRIM:'#c9ced8';ctx.fillRect(954,44,56*(1-0.8*seg(b,24,33)),18);
+  // avatar: faceless silhouette
+  ctx.fillStyle='#08090C';ctx.strokeStyle='#E6E9EF';ctx.lineWidth=3;ctx.beginPath();ctx.arc(150,150,46,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#E6E9EF';ctx.beginPath();ctx.arc(150,138,14,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(150,176,24,14,0,Math.PI,0);ctx.fill();
+  sText('THEM',220,128,40,'#ECEEF2','IB','left',4);
+  const typingNow=TYPING.some(([a,c])=>b>=a&&b<c);
+  const status=typingNow?'TYPING...':(b>=29?'LAST SEEN 3H AGO':b>=2&&b<4?'ONLINE':'LAST SEEN RECENTLY');
+  sText(status,220,176,26,typingNow?GOLD:'#8a909c','IS','left',3);
+  // BLOCK button appears near the end
+  const bl=seg(b,39,39.5);
+  if(bl>0){ctx.save();ctx.globalAlpha=bl;ctx.strokeStyle=CRIM;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(820,110,200,74,16);ctx.stroke();
+    const pr=seg(b,40.6,40.9);if(pr>0){ctx.fillStyle=`rgba(217,35,50,${0.8*pr})`;ctx.fill();}
+    sText('BLOCK',920,148,34,pr>0.5?'#fff':CRIM,'IB','center',6);ctx.restore();}
+  // bubbles
+  const {n}=chatLayout(b);
+  for(let i=0;i<BUBS.length;i++){const m=BUBS[i];if(b<m[0])continue;const r=bubbleRect(i,b,n);if(r.y<230)continue;
+    const a=eOut(seg(b,m[0],m[0]+0.3));
+    ctx.save();ctx.globalAlpha=a;
+    let fill='#24324f',tc='#dfe6f4';
+    if(m[1]==='them'){fill=m[3]==='warm'?GOLD:'#23252c';tc=m[3]==='warm'?'#2b1a02':'#8a909c';
+      if(m[3]==='warm'){ctx.shadowColor='rgba(255,180,50,0.7)';ctx.shadowBlur=30*(1-seg(b,m[0]+1,m[0]+3))+8;}}
+    ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(r.x,r.y,r.w,r.h,34);ctx.fill();ctx.shadowBlur=0;
+    sText(m[2],r.x+r.w/2,r.y+r.h/2+2,fitSize(m[2],34,r.w-50,'IB',2),tc,'IB','center',2);
+    ctx.restore();}
+  // "SEEN" receipts under my latest bubble
+  const seen=MSG.filter(m=>m[1]==='seen'&&b>=m[0]).pop();
+  if(seen&&b<34){const lastMe=[...BUBS.keys()].filter(i=>BUBS[i][1]==='me'&&b>=BUBS[i][0]).pop();
+    const r=bubbleRect(lastMe,b,n);const fresh=BUBS.some(m=>m[0]>seen[0]&&b>=m[0]);
+    if(!fresh)sText('SEEN 9:41',r.x+r.w-6,r.y+r.h+26,24,'#8a909c','IS','right',3,seg(b,seen[0],seen[0]+0.3));}
+  // typing dots bubble (the tease)
+  for(const [a,c] of TYPING){if(b>=a&&b<c){const al=Math.min(seg(b,a,a+0.15),1-seg(b,c-0.15,c));
+    ctx.save();ctx.globalAlpha=al;ctx.fillStyle='#23252c';ctx.beginPath();ctx.roundRect(70,BASEY+BH+40,170,80,30);ctx.fill();
+    for(let i=0;i<3;i++){ctx.fillStyle=`rgba(200,206,218,${0.4+0.6*Math.max(0,Math.sin(t*9-i*0.8))})`;ctx.beginPath();ctx.arc(120+i*36,BASEY+BH+80,9,0,7);ctx.fill();}
+    ctx.restore();}}
+  // input bar
+  ctx.fillStyle='#121318';ctx.fillRect(0,1800,W,120);ctx.fillStyle='#1d2027';ctx.beginPath();ctx.roundRect(60,1822,840,76,38);ctx.fill();
+  sText('MESSAGE',110,1860,28,'#5d636f','IS','left',4);
+  if(dim>0){ctx.fillStyle=`rgba(0,0,0,${dim})`;ctx.fillRect(0,0,W,H);}
+}
+function shape(fn){ctx.beginPath();fn();ctx.strokeStyle='#E6E9EF';ctx.lineWidth=6;ctx.stroke();ctx.fillStyle='#08090C';ctx.fill();}
+function thick(x1,y1,x2,y2,w){ctx.lineCap='round';ctx.strokeStyle='#E6E9EF';ctx.lineWidth=w+8;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.strokeStyle='#08090C';ctx.lineWidth=w;ctx.stroke();}
+function giantHands(b,layer){
+  // the manipulator's hands: one grips the phone, the other works the remote
+  if(layer===0){
+    thick(120,2100,430,1470,230);
+    shape(()=>{ctx.ellipse(520,1445,250,78,0,0,7);});
+    thick(1200,1650,975,1450,150);
+  } else {
+    for(let i=0;i<4;i++)shape(()=>{ctx.roundRect(200,1150+i*72,70,62,30);});
+    shape(()=>{ctx.roundRect(812,1290,62,150,30);});
+    let ty=1430;for(const [q,kk] of [[35,'w'],[36,'c'],[37,'c'],[38,'w']]){const f=bump(seg(b,q-0.3,q+0.5));if(f>0)ty=lerp(ty,kk==='w'?1230:1345,f);}
+    thick(1040,1470,975,ty,44);
+  }
+}
+function phoneXform(b){ // scale + center of the phone on screen
+  const z=eIO(seg(b,34,35.6)), back=0;
+  const s=lerp(1,0.56,z)+0.1*back;
+  return {s,cx:540,cy:lerp(960,880,z)};
+}
+function renderFrame(t){
+  const b=bt(t);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#040508';ctx.fillRect(0,0,W,H);
+  const X=phoneXform(b);
+  // the room around the phone (seen only after the pull-out)
+  if(X.s<0.999){
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c0d12');g.addColorStop(1,'#050608');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.globalAlpha=0.27;sText('DarkPsychologi',720,1801.6,40,'#000','IB','center',8);sText('DarkPsychologi',720,1800,40,'#c9ced8','IB','center',8);ctx.restore();
+    const gA=seg(b,34.2,35)*(1-seg(b,44,46));
+    ctx.save();ctx.globalAlpha=seg(b,34.9,35.4)*(1-seg(b,44,46));giantHands(b,0);
+    // remote: WARM / COLD
+    ctx.fillStyle='#1b1d23';ctx.strokeStyle='rgba(200,206,218,0.4)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(880,1150,150,280,20);ctx.fill();ctx.stroke();
+    const seq=[[35,'w'],[36,'c'],[37,'c'],[38,'w']];
+    for(const [lab,y,col,key] of [['WARM',1230,GOLD,'w'],['COLD',1345,SL,'c']]){
+      let on=0;for(const [q,kk] of seq)if(kk===key)on=Math.max(on,bump(seg(b,q,q+0.5)));
+      ctx.save();if(on>0){ctx.shadowColor=col;ctx.shadowBlur=30*on;}ctx.fillStyle=on>0.2?col:'#2a2c32';ctx.beginPath();ctx.arc(955,y,42,0,7);ctx.fill();ctx.restore();
+      sText(lab,955,y+68,22,col,'IB','center',4);}
+    ctx.restore();
+    // floor line
+    ctx.fillStyle='rgba(200,208,222,0.2)';ctx.fillRect(0,1700,W,1.6);
+  }
+  // phone
+  ctx.save();ctx.translate(X.cx,X.cy);ctx.scale(X.s,X.s);ctx.translate(-540,-960);
+  if(X.s<0.999){ctx.fillStyle='#1a1b20';ctx.beginPath();ctx.roundRect(-40,-50,W+80,H+100,90);ctx.fill();ctx.strokeStyle='rgba(200,206,218,0.35)';ctx.lineWidth=4;ctx.stroke();}
+  ctx.save();ctx.beginPath();ctx.roundRect(0,0,W,H,X.s<0.999?60:0);ctx.clip();
+  const dim=0.45*seg(b,29,31)*(1-seg(b,34,34.3));
+  phoneUI(t,b,dim);
+  // remote presses flash the screen warm/cold
+  for(const [q,kk] of [[35,'w'],[36,'c'],[37,'c'],[38,'w']]){const f=bump(seg(b,q+0.05,q+0.6));if(f>0){ctx.fillStyle=kk==='w'?`rgba(255,200,80,${0.25*f})`:`rgba(124,143,181,${0.25*f})`;ctx.fillRect(0,0,W,H);}}
+  // screen dies after BLOCK
+  const off=eIO(seg(b,41,41.5));
+  if(off>0){ctx.fillStyle=`rgba(0,0,0,${off})`;ctx.fillRect(0,0,W,H);if(off<1){ctx.fillStyle=`rgba(255,255,255,${0.5*bump(off)})`;ctx.fillRect(0,960-6*(1-off),W,12*(1-off)+1);}}
+  ctx.restore();ctx.restore();
+  if(X.s<0.999){ctx.save();ctx.globalAlpha=seg(b,34.9,35.4)*(1-seg(b,44,46));giantHands(b,1);ctx.restore();}
+  // the victim (inside the phone, then stepping out of it)
+  const {n}=chatLayout(b);
+  let V=victimInside(t,b,n);
+  if(b>=34){ // puppet reactions to the remote, then walks to BLOCK
+    const r=stand(t);let p=r;
+    for(const [q,kk] of [[35,'w'],[36,'c'],[37,'c'],[38,'w']]){const f=bump(seg(b,q,q+0.7));if(f>0){const s2=kk==='w'?stand(t,{dy:22*f,lean:-0.08,headTilt:-0.35}):stand(t,{lean:0.38,headTilt:0.75,curv:8});
+      if(kk==='w'){const sh=skel(s2).sh;s2.handN=P(sh.x+20,sh.y+60);s2.handF=P(sh.x-8,sh.y+58);}p=lerpPose(p,s2,f);}}
+    if(b>=38.8&&b<40.4){p=walkP(t,2.4);V={...V,x:lerp(V.x,900,seg(b,38.8,40.3)),y:lerp(V.y,300,eIO(seg(b,38.8,40.3)))-0,face:1};}
+    if(b>=40.3){V={...V,x:900,y:300,face:1};const q=stand(t,{lean:0.1});const sh=skel(q).sh;q.handN=P(sh.x+50,sh.y+20*bump(seg(b,40.4,41)));p=lerpPose(p,q,seg(b,40.3,40.5));}
+    V.p=p;
+  }
+  let vx=X.cx+(V.x-540)*X.s, vy=X.cy+(V.y-960)*X.s, vk=0.95*Math.max(X.s,0.8);
+  if(b>=41.6){ // jumps out of the dead screen onto the real floor, walks away
+    const u=seg(b,41.6,42.6);const ox=lerp(vx,700,eIO(u)), oy=lerp(vy,1700,u)-260*bump(u);
+    vx=ox+lerp(0,520,seg(b,43,49));vy=oy;vk=lerp(vk,1.25,eIO(u));
+    V.face=1;V.p=b>43?walkP(t,2.3):stand(t,{lean:0.1});
+    if(b>=46){V.p=lerpPose(walkP(t,2.3),stand(t,{lean:-0.04,headTilt:-0.2}),eIO(seg(b,46,47)));vx=700+lerp(0,520,seg(46,43,49));}
+  }
+  if(b<41.6||b>=41.6){figScreen(V.p,vx,vy,vk,V.face,NEAR,FAR);}
+  // hook title over the first beats
+  const ti=eOut(seg(t,0.05,0.5))*(1-seg(b,4,4.6));
+  if(ti>0){ctx.fillStyle=`rgba(4,5,8,${0.7*ti})`;ctx.fillRect(0,330,W,260);
+    sText('WHY CAN\'T YOU',540,410,64,'#ECEEF2','IB','center',6,ti);sText('PUT THE PHONE DOWN?',540,500,fitSize('PUT THE PHONE DOWN?',64,W-128,'IB',6),GOLD,'IB','center',6,ti);}
+  const fl=b>34?Math.exp(-(t-TT)*3.5):0;
+  if(fl>0.01){ctx.fillStyle=`rgba(217,35,50,${0.16*fl})`;ctx.fillRect(0,0,W,H);}
+  const m1=eOut(seg(b,35,35.5))*(1-seg(b,40.5,41)), m2=eOut(seg(b,36,36.5))*(1-seg(b,40.5,41));
+  sText('HOT & COLD',540,130,66,CRIM,'IB','center',12,m1);
+  sText('THEY RANDOMIZE LOVE',540,205,fitSize('THEY RANDOMIZE LOVE',40,W-128,'IB',4),'#ECEEF2','IB','center',4,m2);
+  sText('TO KEEP YOU HOOKED.',540,255,fitSize('THEY RANDOMIZE LOVE',40,W-128,'IB',4),'#ECEEF2','IB','center',4,m2);
+  const e1=eOut(seg(b,46.5,47)), e2=eOut(seg(b,47.5,48)), e3=eOut(seg(b,49.5,50));
+  const ez=fitSize('CONFUSION IS CONTROL.',60,W-128,'IB',5);
+  sText('CONSISTENCY IS LOVE.',540,170+(1-e1)*12,ez,GOLD,'IB','center',5,e1);
+  sText('CONFUSION IS CONTROL.',540,250+(1-e2)*12,ez,'#ECEEF2','IB','center',5,e2);
+  sText('YOU CAN ALWAYS PRESS BLOCK.',540,1830,fitSize('YOU CAN ALWAYS PRESS BLOCK.',34,W-128,'IS',4),'#9aa1ad','IS','center',4,e3);
+  const fo=Math.max(1-seg(t,0,0.2),seg(t,DUR-0.5,DUR));
+  if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderFrame=renderFrame; window.cv=cv;
+window.ready=Promise.all([document.fonts.load('54px IB'),document.fonts.load('14px IS')]);
+</script></body></html>
