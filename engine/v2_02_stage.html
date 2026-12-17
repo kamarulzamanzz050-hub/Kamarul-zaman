@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}
+@font-face{font-family:IS;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// DarkPsychologi V2-02: THE STAGE (100% procedural)
+const W=1080, H=1920;
+const cv=document.getElementById('c'); const ctx=cv.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eIO=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eOut=u=>1-Math.pow(1-u,3);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+const bump=u=>Math.sin(Math.PI*clamp(u));
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const P=(x,y)=>({x,y});
+const lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+
+// ---------------- rig ----------------
+const TH=48, SH=48, UA=38, FA=36, TOR=52, HR=17;
+function ik(a,b,l1,l2,sign){
+  let dx=b.x-a.x, dy=b.y-a.y; let d=Math.hypot(dx,dy)||1e-3; const ux=dx/d, uy=dy/d;
+  d=clamp(d,Math.abs(l1-l2)+0.5,l1+l2-0.5);
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  return {j:P(a.x+ux*x-uy*h*sign, a.y+uy*x+ux*h*sign), e:P(a.x+ux*d, a.y+uy*d)};
+}
+function capsule(a,b,ra,rb){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,nx=-dy/d,ny=dx/d;
+  ctx.beginPath();ctx.moveTo(a.x+nx*ra,a.y+ny*ra);ctx.lineTo(b.x+nx*rb,b.y+ny*rb);
+  ctx.lineTo(b.x-nx*rb,b.y-ny*rb);ctx.lineTo(a.x-nx*ra,a.y-ny*ra);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(a.x,a.y,ra,0,7);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,rb,0,7);ctx.fill();
+}
+function bez(p0,p1,p2,p3,t){const m=1-t;return P(m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x, m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y);}
+function skel(p){
+  const d=P(Math.sin(p.lean),Math.cos(p.lean));
+  const chest=P(p.hip.x+d.x*TOR,p.hip.y+d.y*TOR);
+  const sh=P(chest.x-d.x*6,chest.y-d.y*6);
+  return {d,chest,sh};
+}
+function drawFigure(p,near,far){
+  const {d,chest,sh}=skel(p);
+  const c1=P(p.hip.x+Math.sin(p.lean*0.4)*20-p.curv, p.hip.y+Math.cos(p.lean*0.4)*20);
+  const c2=P(chest.x-d.x*18-p.curv*0.8, chest.y-d.y*18);
+  const neck=P(chest.x+d.x*5,chest.y+d.y*5);
+  const hd=P(Math.sin(p.lean+p.headTilt),Math.cos(p.lean+p.headTilt));
+  const head=P(neck.x+hd.x*21,neck.y+hd.y*21);
+  const limbsLeg=(foot)=>{const r=ik(p.hip,foot,TH,SH,1);return r;};
+  const limbsArm=(hand)=>ik(sh,hand,UA,FA,-1);
+  const lf=limbsLeg(p.footF), ln=limbsLeg(p.footN), af=limbsArm(p.handF), an=limbsArm(p.handN);
+  const leg=(r,col)=>{ctx.fillStyle=col;capsule(p.hip,r.j,8.5,7);capsule(r.j,r.e,7,5.2);
+    capsule(P(r.e.x-2,r.e.y+1),P(r.e.x+12,r.e.y+1.5),5.2,4.2);};
+  const arm=(r,col)=>{ctx.fillStyle=col;capsule(sh,r.j,6.2,5.2);capsule(r.j,r.e,5.2,4.6);};
+  arm(af,far); leg(lf,far);
+  // torso: tapered bezier spine
+  ctx.fillStyle=near;
+  const L=[],R=[];
+  for(let i=0;i<=14;i++){const t=i/14;const a=bez(p.hip,c1,c2,chest,t),b=bez(p.hip,c1,c2,chest,Math.min(1,t+0.01)),aa=bez(p.hip,c1,c2,chest,Math.max(0,t-0.01));
+    let tx=b.x-aa.x,ty=b.y-aa.y;const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=lerp(10.5,13.5,t);
+    L.push(P(a.x-ty*w,a.y+tx*w));R.push(P(a.x+ty*w,a.y-tx*w));}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);L.forEach(q=>ctx.lineTo(q.x,q.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(p.hip.x,p.hip.y,11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(chest.x,chest.y,13,0,7);ctx.fill();
+  capsule(chest,neck,7,6);
+  // head with soft spherical shading (light from front-top)
+  const hg=ctx.createRadialGradient(head.x+5,head.y+6,2,head.x,head.y,HR*1.05);
+  hg.addColorStop(0,near);hg.addColorStop(0.7,near);hg.addColorStop(1,far);
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(head.x,head.y,HR,0,7);ctx.fill();
+  leg(ln,near); arm(an,near);
+  return {head,chest,sh};
+}
+function lerpPose(a,b,u){const o={};for(const k in a){o[k]=(typeof a[k]==='number')?lerp(a[k],b[k],u):lp(a[k],b[k],u);}return o;}
+function handAt(hip,lean,ang,len=68){const {sh}=skel({hip,lean});return P(sh.x+Math.sin(ang)*len,sh.y-Math.cos(ang)*len);}
+
+// ---------------- V2-02: THE STAGE (love bombing) — 35s, three acts ----------------
+// A theatre. ACT I the gifts, ACT II the debt, ACT III the strings. Front-on proscenium view,
+// audience silhouettes in the foreground. Timing: "Power Drift" from 30.56s:
+// loud act I, breakdown = act II, the 52.56s re-drop = act III (beat 34 = 22.0s).
+const B=60/92.02, TT=22.0, DUR=35.0;
+const bt=t=>(t-TT)/B+34;
+const CRIM='#D92332', GOLD='#FFD15C';
+function wText(str,x,y,size,col,font='IS',align='center',spacing=1.5){
+  ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,0,0);ctx.restore();
+}
+function sText(str,x,y,size,col,font='IB',align='center',spacing=4,alpha=1){
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,x,y);ctx.restore();
+}
+function fitSize(str,size,maxW,font='IB',spacing=4){
+  ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  while(ctx.measureText(str).width>maxW&&size>10){size-=1;ctx.font=`${size}px ${font}`;}
+  return size;
+}
+const NEAR='#ECEEF2',FAR='#9DA2AC';
+function figAt(pose,x,face,near,far,y0=0){ctx.save();ctx.translate(x,y0);ctx.scale(face,1);const r=drawFigure(pose,near,far);ctx.restore();return r;}
+function outlined(pose,x,face,s){
+  const o=2.6/s;
+  for(const [dx,dy] of [[o,0],[-o,0],[0,o],[0,-o],[o*.7,o*.7],[-o*.7,o*.7],[o*.7,-o*.7],[-o*.7,-o*.7]]){
+    ctx.save();ctx.translate(dx,dy);figAt(pose,x,face,'#E6E9EF','#E6E9EF');ctx.restore();}
+  return figAt(pose,x,face,'#08090C','#16181e');
+}
+const wp=(p,x,face,y0=0)=>P(x+face*p.x,p.y+y0);
+function stand(t,o={}){
+  const hip=P(o.dx||0,92+Math.sin(t*2.1+(o.ph||0))*1.1+(o.dy||0));const lean=o.lean??0.06;
+  return {hip,lean,curv:o.curv??-1,headTilt:o.headTilt??0.02,footN:P((o.dx||0)+9,0),footF:P((o.dx||0)-9,0),handN:handAt(hip,lean,0.1),handF:handAt(hip,lean,-0.06)};
+}
+function walkP(t,speed){const ph=t*speed*Math.PI;const s=Math.sin(ph);const p=stand(t);
+  p.footN=P(16*s,7*Math.max(0,s));p.footF=P(-16*s,7*Math.max(0,-s));p.hip=P(0,p.hip.y+2*Math.abs(Math.cos(ph)));
+  p.handN=handAt(p.hip,0.08,-0.35*s);p.handF=handAt(p.hip,0.08,0.35*s);p.lean=0.08;return p;}
+
+const RX=120;                    // receiver faces left
+const GIFTS=[5,7,9,11,13];
+const SLOT=[P(60,0),P(98,0),P(78,38),P(40,0),P(62,74)], SZ=[40,36,38,34,32];
+const DEMAND=[21.5,24,24,26.5,26.5]; // when each gift turns into a weight
+function giverX(b){return lerp(-560,-150,eOut(seg(b,2,4.5)))+lerp(0,-200,eIO(seg(b,33,34.4)));}
+function giverPose(t,b){
+  let p=stand(t,{ph:1});const {sh}=skel(p);
+  let off=0;for(const k of GIFTS)off=Math.max(off,bump(seg(b,k-0.7,k+0.4)));
+  if(b<4.5&&b>2){p=walkP(t,2.4);}
+  p.handN=lp(p.handN,P(sh.x+54,sh.y+2),off);p.handF=lp(p.handF,P(sh.x+46,sh.y-4),off);p.lean+=0.1*off;
+  // act II: holds the bill out, then points
+  const bill=eOut(seg(b,18.3,19))*(1-seg(b,32.5,33.2));
+  if(bill>0){p.handN=lp(p.handN,P(sh.x+42,sh.y-20),bill);p.handF=lp(p.handF,P(sh.x+34,sh.y-24),bill);p.lean=lerp(p.lean,-0.04,bill);}
+  let pt=0;for(const k of [21.5,24,26.5])pt=Math.max(pt,bump(seg(b,k-0.2,k+1.6)));
+  if(pt>0){p.handF=lp(p.handF,P(sh.x+66,sh.y+14),pt);p.lean+=0.08*pt;p.headTilt=-0.05;}
+  // act III: at the fly rail, hauling the rope
+  const rail=eIO(seg(b,33,34.4));
+  if(rail>0){const q=stand(t,{ph:1});q.lean=-0.12;q.headTilt=-0.3;const pull=10*(bump(seg(b,35,35.5))+bump(seg(b,36,36.5)));
+    const s2=skel(q).sh;q.handN=P(s2.x+18,s2.y+70-pull);q.handF=P(s2.x+12,s2.y+40-pull);p=lerpPose(p,q,rail);}
+  const fall=eOut(seg(b,41,41.6));
+  if(fall>0){const q=stand(t,{ph:1,lean:0.3,headTilt:0.5});q.hip=P(q.hip.x-10,q.hip.y-6);p=lerpPose(p,q,fall);}
+  return p;
+}
+function receiverState(t,b){
+  let p=stand(t,{ph:2.2}), x=RX, y0=0, face=-1;
+  const {sh}=skel(p);
+  const happy=seg(b,4,6)*(1-seg(b,18,19));
+  let bounce=0;for(const k of GIFTS)bounce=Math.max(bounce,bump(seg(b,k,k+0.5)));
+  p.hip=P(p.hip.x,p.hip.y+5*bounce);
+  p.handN=lp(p.handN,P(sh.x+44,sh.y+14+10*bounce),happy);p.handF=lp(p.handF,P(sh.x+34,sh.y+8+8*bounce),happy);p.headTilt=lerp(0.05,-0.2,happy);
+  const hug=eIO(seg(b,14,15.5))*(1-eIO(seg(b,17.4,18.3)));
+  if(hug>0){const s2=skel(p).sh;p.lean=lerp(p.lean,0.42,hug);p.headTilt=lerp(p.headTilt,0.45,hug);p.handN=lp(p.handN,P(s2.x+58,s2.y-40),hug);p.handF=lp(p.handF,P(s2.x+48,s2.y-46),hug);}
+  // act II: hesitate, comply, shrink
+  const hes=eIO(seg(b,21.6,22.4))*(1-eIO(seg(b,23.6,24.2)));
+  if(hes>0){const q=stand(t,{ph:2.2,lean:0.1,headTilt:0.3});const s3=skel(q).sh;q.handN=P(s3.x-6,s3.y+30);p=lerpPose(p,q,hes);}
+  const shrink=eIO(seg(b,24,25))*0.6+eIO(seg(b,26.5,27.5))*0.4;
+  if(shrink>0&&b<34){const q=stand(t,{ph:2.2,lean:0.38,headTilt:0.7,curv:8,dy:-6});const s4=skel(q).sh;q.handN=P(s4.x+12,s4.y-16);q.handF=P(s4.x+8,s4.y-22);p=lerpPose(p,q,shrink);}
+  // act III: puppet jerks
+  if(b>=34){
+    const q=stand(t,{ph:2.2,lean:-0.04,headTilt:-0.3});const pull=bump(seg(b,35,35.5))+bump(seg(b,36,36.5));
+    const s5=skel(q).sh;q.handN=P(s5.x+26,s5.y+36+34*pull);q.handF=P(s5.x+6,s5.y+42+34*pull);q.hip=P(q.hip.x,q.hip.y+12*pull);
+    p=lerpPose(p,q,eOut(seg(b,34,34.3)));
+    // grabs the strings, yanks them down
+    const grab=eIO(seg(b,39.6,40.4)), yank=eIO(seg(b,40.8,41.2));
+    if(grab>0){const g=stand(t,{ph:2.2,lean:-0.08,headTilt:-0.6});const s6=skel(g).sh;g.handN=P(s6.x+16,s6.y+78);g.handF=P(s6.x+4,s6.y+80);p=lerpPose(p,g,grab);}
+    if(yank>0){const g=stand(t,{ph:2.2,lean:0.25,headTilt:0.1,dy:-6});const s7=skel(g).sh;g.handN=P(s7.x+20,s7.y-40);g.handF=P(s7.x+10,s7.y-46);p=lerpPose(p,g,yank);}
+    // walks off the stage, down into the audience
+    if(b>=42){const tr=seg(b,42,42.5);face=tr<0.5?lerp(-1,-0.1,tr*2):lerp(0.1,1,(tr-0.5)*2);
+      if(b>42.5){p=walkP(t,2.6);}
+      const w=seg(b,42.5,47.5);x=RX+lerp(0,520,w);
+      const edge=seg(b,44.2,44.9);y0=-110*eIO(edge);}
+  }
+  return {p,x,y0,face};
+}
+function giftAt(i,t,b){
+  const k=GIFTS[i];if(b<k-0.5)return null;
+  const gx=giverX(b),gp=giverPose(t,b),gh=wp(gp.handN,gx,1);
+  const dst=P(RX-SLOT[i].x,SLOT[i].y);const u=eIO(seg(b,k-0.1,k+0.6));
+  const c=lp(P(gh.x-SZ[i]/2+8,gh.y-SZ[i]/2),dst,u);c.y+=bump(u)*70;
+  const w=eOut(seg(b,DEMAND[i],DEMAND[i]+0.5));
+  return {c,w};
+}
+function drawGift(c,sz,w,s,glow){
+  const g=[lerp(255,74,w),lerp(209,78,w),lerp(92,88,w)];
+  ctx.save();if(glow&&w<0.5){ctx.shadowColor='rgba(255,170,40,0.7)';ctx.shadowBlur=20*s;}
+  ctx.fillStyle=`rgb(${g[0]|0},${g[1]|0},${g[2]|0})`;
+  if(w<0.5){ctx.beginPath();ctx.roundRect(c.x-sz/2,c.y,sz,sz,3);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(150,80,10,0.85)';ctx.fillRect(c.x-3,c.y,6,sz);ctx.fillRect(c.x-sz/2,c.y+sz*0.55,sz,5);}
+  else{ // iron weight
+    ctx.beginPath();ctx.moveTo(c.x-sz/2,c.y);ctx.lineTo(c.x+sz/2,c.y);ctx.lineTo(c.x+sz/2-7,c.y+sz*0.8);ctx.lineTo(c.x-sz/2+7,c.y+sz*0.8);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#4a4e58';ctx.lineWidth=4;ctx.beginPath();ctx.arc(c.x,c.y+sz*0.8+6,6,0,7);ctx.stroke();
+    ctx.fillStyle='rgba(200,206,218,0.5)';ctx.font='bold 9px IB';ctx.save();ctx.translate(c.x,c.y+sz*0.38);ctx.scale(1,-1);ctx.textAlign='center';ctx.fillText('OWED',0,0);ctx.restore();}
+  ctx.restore();
+}
+function barY(b){return lerp(980,430,eOut(seg(b,34,34.35)))-lerp(0,-430+40,eIn(seg(b,41,41.5)))*0-(b>=41?lerp(0,390,eIn(seg(b,41,41.45))):0);}
+
+function drawStage(t,b,s){
+  // back wall with engraved watermark
+  const g=ctx.createLinearGradient(0,0,0,900);g.addColorStop(0,'#141318');g.addColorStop(1,'#0a0a0e');
+  ctx.fillStyle=g;ctx.fillRect(-700,0,1400,1100);
+  ctx.fillStyle='rgba(150,158,175,0.05)';for(let x=-650;x<700;x+=130)ctx.fillRect(x,0,2/s,1100);
+  ctx.save();ctx.globalAlpha=0.27;wText('DarkPsychologi',0,598.4,40,'#000','IB','center',8);wText('DarkPsychologi',0,600,40,'#c9ced8','IB','center',8);ctx.restore();
+  // stage floor planks (2.5D)
+  ctx.fillStyle='#1c1814';ctx.fillRect(-700,-120,1400,120);
+  ctx.strokeStyle='rgba(200,170,130,0.08)';ctx.lineWidth=1.5/s;
+  for(let y=-20;y>-120;y-=22){ctx.beginPath();ctx.moveTo(-700,y);ctx.lineTo(700,y);ctx.stroke();}
+  ctx.fillStyle='rgba(230,210,180,0.18)';ctx.fillRect(-700,-1,1400,2);
+  ctx.fillStyle='#0d0b09';ctx.fillRect(-700,-200,1400,80); // stage front lip
+  // footlights
+  for(let i=0;i<13;i++){const x=-480+i*80;ctx.save();ctx.shadowColor='rgba(255,190,90,0.8)';ctx.shadowBlur=10*s;ctx.fillStyle='#ffcf7a';ctx.beginPath();ctx.arc(x,-128,4,0,7);ctx.fill();ctx.restore();}
+  // fly rail rope at stage left
+  ctx.strokeStyle='#5a4b3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-372,1100);ctx.lineTo(-372,60);ctx.stroke();
+}
+function camAt(b){
+  const k=[[0,{x:0,y:330,s:1.0}],[4,{x:-20,y:250,s:1.28}],[17,{x:-10,y:250,s:1.28}],[30,{x:60,y:250,s:1.32}],[33.8,{x:60,y:260,s:1.34}],[34.6,{x:-40,y:360,s:1.0}],[42,{x:-20,y:330,s:1.02}],[47,{x:60,y:300,s:1.0}],[56,{x:0,y:330,s:1.0}]];
+  let i=0;while(i+1<k.length&&k[i+1][0]<=b)i++;if(i>=k.length-1)return k[k.length-1][1];
+  const [b0,c0]=k[i],[b1,c1]=k[i+1];const u=eIO(seg(b,b0,b1));
+  return {x:lerp(c0.x,c1.x,u),y:lerp(c0.y,c1.y,u),s:lerp(c0.s,c1.s,u)};
+}
+function curtains(open,b){
+  // side drapes + valance, screen space
+  const drape=(x0,x1,dir)=>{
+    const g=ctx.createLinearGradient(x0,0,x1,0);
+    for(let i=0;i<=10;i++){const u=i/10;g.addColorStop(u,i%2?'#3a0d12':'#5a1219');}
+    ctx.fillStyle=g;ctx.fillRect(Math.min(x0,x1),0,Math.abs(x1-x0),H);
+  };
+  const half=540*(1-open);
+  drape(0,64+half,1);drape(W-64-half,W,-1);
+  const vg=ctx.createLinearGradient(0,0,0,130);vg.addColorStop(0,'#2a080c');vg.addColorStop(1,'#4d1016');
+  ctx.fillStyle=vg;ctx.fillRect(0,0,W,120);
+  ctx.fillStyle='rgba(255,209,92,0.35)';ctx.fillRect(0,118,W,3);
+}
+function audience(t,b){
+  const R=[0,1,2,3,4,5,6,7,8];
+  for(let row=0;row<2;row++){
+    for(let i=0;i<9;i++){
+      const x=60+i*120+(row?60:0), y=1700+row*150;
+      let dy=0,tilt=0;
+      if(b<17)dy=3*Math.sin(t*3+i);
+      for(const k of GIFTS)dy+=5*bump(seg(b,k+0.6+i*0.03,k+1.1+i*0.03));
+      if(b>21&&b<34)tilt=0.18*Math.sin(i*1.7)*seg(b,21,22);
+      if(b>41&&b<42.5)dy+=16*bump(seg(b,41,41.6));
+      ctx.save();ctx.translate(x,y-dy);ctx.rotate(tilt);ctx.fillStyle=row?'#08080a':'#111115';ctx.shadowColor='rgba(255,200,140,0.25)';ctx.shadowBlur=6;ctx.shadowOffsetY=-2;
+      ctx.beginPath();ctx.arc(0,0,44,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,110,86,70,0,0,7);ctx.fill();ctx.restore();
+    }
+  }
+}
+function renderFrame(t){
+  const b=bt(t);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#040508';ctx.fillRect(0,0,W,H);
+  const cam=camAt(b), s=cam.s;
+  ctx.save();ctx.translate(540,1000);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawStage(t,b,s);
+  const gx=giverX(b), gp=giverPose(t,b), R=receiverState(t,b);
+  // stage lighting: warm wash act I, cold narrow spot act II, hard white act III
+  const warm=seg(b,2,4)*(1-seg(b,17.4,18.4));
+  if(warm>0){const rg=ctx.createRadialGradient(0,150,0,0,150,600);rg.addColorStop(0,`rgba(255,190,90,${0.2*warm})`);rg.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=rg;ctx.fillRect(-700,-120,1400,1200);}
+  const spotW=lerp(260,120,seg(b,26,33))*(b<34?1:1.3);
+  const spot=seg(b,18,18.6)*(1-seg(b,46,48));
+  if(spot>0){ctx.save();const g=ctx.createLinearGradient(0,1000,0,0);g.addColorStop(0,`rgba(215,225,245,${0.03*spot})`);g.addColorStop(1,`rgba(215,225,245,${0.16*spot})`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(RX-30,1000);ctx.lineTo(RX+30,1000);ctx.lineTo(RX-40+spotW,-10);ctx.lineTo(RX-40-spotW,-10);ctx.closePath();ctx.fill();
+    ctx.fillStyle=`rgba(215,225,245,${0.1*spot})`;ctx.beginPath();ctx.ellipse(RX-40,-12,spotW,16,0,0,7);ctx.fill();ctx.restore();}
+  // fly bar + strings (act III)
+  if(b>=34){
+    const by=barY(b);const rp=R.p;const sk=skel(rp);
+    const ends=[rp.handN,rp.handF,P(sk.chest.x+sk.d.x*30,sk.chest.y+sk.d.y*30)].map(q=>wp(q,R.x,R.face,R.y0));
+    ctx.strokeStyle='#5a4b3a';ctx.lineWidth=2.5;for(const x of [-260,360]){ctx.beginPath();ctx.moveTo(x,1100);ctx.lineTo(x,by);ctx.stroke();}
+    ctx.save();ctx.strokeStyle=CRIM;ctx.lineWidth=10;ctx.lineCap='round';ctx.shadowColor='rgba(217,35,50,0.7)';ctx.shadowBlur=14*s;
+    ctx.beginPath();ctx.moveTo(-260,by);ctx.lineTo(360,by);ctx.stroke();ctx.restore();
+    const slack=seg(b,41,41.5);
+    ctx.strokeStyle=`rgba(240,236,230,${0.85*(1-seg(b,42,43))})`;ctx.lineWidth=1.8;
+    ends.forEach((e,i)=>{const a=P(lerp(40,180,i/2),by);const m=P((a.x+e.x)/2+30*slack,(a.y+e.y)/2-60*slack);
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(m.x,m.y,e.x,e.y);ctx.stroke();});
+    if(b>=41&&b<42.5){const d=seg(b,41.4,42.4);ctx.fillStyle=`rgba(200,190,170,${0.35*(1-d)})`;for(let i=0;i<10;i++){ctx.beginPath();ctx.arc(-200+i*60,8+30*d*Math.sin(i*2.1),12+20*d,0,7);ctx.fill();}}
+  }
+  // the bill (act II)
+  const bill=eOut(seg(b,18.5,20))*(1-seg(b,32.5,33.2));
+  if(bill>0){const h=wp(gp.handN,gx,1);const len=lerp(10,h.y-4,bill);
+    ctx.save();ctx.fillStyle='#e9e3d6';ctx.fillRect(h.x-4,h.y-len,62,len);ctx.fillStyle='rgba(60,55,50,0.5)';
+    for(let y=h.y-16;y>h.y-len+10;y-=12)ctx.fillRect(h.x+4,y,46,2);
+    const owe=seg(b,26.5,27);if(owe>0){ctx.globalAlpha=owe;wText('YOU',h.x+27,h.y-len*0.45+10,13,CRIM,'IB','center',1);wText('OWE ME',h.x+27,h.y-len*0.45-8,13,CRIM,'IB','center',1);}
+    ctx.restore();}
+  // gifts / weights + chains
+  for(let i=0;i<GIFTS.length;i++){const g=giftAt(i,t,b);if(!g)continue;
+    drawGift(g.c,SZ[i],g.w,s,true);
+    if(g.w>0.5&&b<41.2){const f=wp(R.p.footN,R.x,R.face,R.y0);ctx.strokeStyle='#6d7380';ctx.lineWidth=2.4;ctx.setLineDash([5,4]);
+      ctx.beginPath();ctx.moveTo(g.c.x,g.c.y+SZ[i]*0.8+6);ctx.lineTo(f.x,f.y+4);ctx.stroke();ctx.setLineDash([]);}}
+  ctx.save();ctx.globalAlpha=seg(b,2,2.6);outlined(gp,gx,1,s);ctx.restore();
+  figAt(R.p,R.x,R.face,NEAR,FAR,R.y0);
+  // speech above the speakers
+  const LINES=[["FOR YOU.",5,-1],["YOU DESERVE THE WORLD.",9,-1],["NO ONE LOVES YOU LIKE I DO.",13,-1],["REMEMBER WHAT I GAVE YOU?",19,-1],["CANCEL YOUR TRIP.",21.5,-1],["DON'T SEE YOUR FRIENDS.",24,-1],["YOU OWE ME.",26.5,-1],["...OKAY.",22.6,1]];
+  for(const [str,k,who] of LINES){const a=eOut(seg(b,k,k+0.3))*(1-seg(b,k+2.1,k+2.4));if(a<=0)continue;
+    const x0=who<0?gx:R.x;ctx.font='20px IB';ctx.letterSpacing='3px';const hw=ctx.measureText(str).width/2;const lim=(540-90)/s-hw;
+    const x=clamp(x0-cam.x,-lim,lim)+cam.x;ctx.save();ctx.globalAlpha=a;wText(str,x,280,20,who<0?'#ECEEF2':'#aab3c5','IB','center',3);ctx.restore();}
+  ctx.restore();
+  // darkness for act II
+  const dk=0.35*seg(b,18,19)*(1-seg(b,34,34.3))+0.15*seg(b,47,49);
+  if(dk>0){ctx.fillStyle=`rgba(0,0,0,${dk})`;ctx.fillRect(0,0,W,H);}
+  audience(t,b);
+  const open=eIO(seg(b,0.3,2.4))*(1-eIO(seg(b,46.5,49)));
+  curtains(open,b);
+  const fl=b>34?Math.exp(-(t-TT)*3.5):0;
+  if(fl>0.01){ctx.fillStyle=`rgba(255,255,255,${0.16*fl})`;ctx.fillRect(0,0,W,H);}
+  // act cards on the valance
+  for(const [n,name,k0,k1] of [['ACT I','THE GIFTS',0.3,4.5],['ACT II','THE DEBT',17.6,21],['ACT III','THE STRINGS',34,37.2]]){
+    const a=eOut(seg(b,k0,k0+0.5))*(1-seg(b,k1,k1+0.5));
+    sText(n,540,44,26,GOLD,'IS','center',12,a);sText(name,540,86,34,'#ECEEF2','IB','center',10,a);}
+  const m1=eOut(seg(b,37.5,38))*(1-seg(b,43.5,44)), m2=eOut(seg(b,38.5,39))*(1-seg(b,43.5,44));
+  sText('LOVE BOMBING',540,1530,fitSize('LOVE BOMBING',66,W-200,'IB',12),CRIM,'IB','center',12,m1);
+  sText('GIFTS FIRST. THE BILL LATER.',540,1600,fitSize('GIFTS FIRST. THE BILL LATER.',38,W-200,'IB',3),'#ECEEF2','IB','center',3,m2);
+  // ending, written on the closed curtain
+  const e1=eOut(seg(b,49,49.5)), e2=eOut(seg(b,50,50.5)), e3=eOut(seg(b,51.2,51.7));
+  const ez=fitSize('NOTHING IS FREE.',62,W-160,'IB',5);
+  sText('NOTHING IS FREE.',540,860,ez,'#ECEEF2','IB','center',5,e1);
+  sText('NOT EVEN LOVE.',540,950,ez,GOLD,'IB','center',5,e2);
+  sText('REAL LOVE SENDS NO BILL.',540,1050,fitSize('REAL LOVE SENDS NO BILL.',34,W-200,'IS',5),'#c9b9a0','IS','center',5,e3);
+  const fo=Math.max(1-seg(t,0,0.25),seg(t,DUR-0.5,DUR));
+  if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderFrame=renderFrame; window.cv=cv;
+window.ready=Promise.all([document.fonts.load('54px IB'),document.fonts.load('14px IS')]);
+</script></body></html>
