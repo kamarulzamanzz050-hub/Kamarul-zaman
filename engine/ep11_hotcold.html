@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}
+@font-face{font-family:IS;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// DarkPsychologi Ep11: HOT / COLD (100% procedural)
+const W=1080, H=1920;
+const cv=document.getElementById('c'); const ctx=cv.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eIO=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eOut=u=>1-Math.pow(1-u,3);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+const bump=u=>Math.sin(Math.PI*clamp(u));
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const P=(x,y)=>({x,y});
+const lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+
+// ---------------- rig ----------------
+const TH=48, SH=48, UA=38, FA=36, TOR=52, HR=17;
+function ik(a,b,l1,l2,sign){
+  let dx=b.x-a.x, dy=b.y-a.y; let d=Math.hypot(dx,dy)||1e-3; const ux=dx/d, uy=dy/d;
+  d=clamp(d,Math.abs(l1-l2)+0.5,l1+l2-0.5);
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  return {j:P(a.x+ux*x-uy*h*sign, a.y+uy*x+ux*h*sign), e:P(a.x+ux*d, a.y+uy*d)};
+}
+function capsule(a,b,ra,rb){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,nx=-dy/d,ny=dx/d;
+  ctx.beginPath();ctx.moveTo(a.x+nx*ra,a.y+ny*ra);ctx.lineTo(b.x+nx*rb,b.y+ny*rb);
+  ctx.lineTo(b.x-nx*rb,b.y-ny*rb);ctx.lineTo(a.x-nx*ra,a.y-ny*ra);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(a.x,a.y,ra,0,7);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,rb,0,7);ctx.fill();
+}
+function bez(p0,p1,p2,p3,t){const m=1-t;return P(m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x, m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y);}
+function skel(p){
+  const d=P(Math.sin(p.lean),Math.cos(p.lean));
+  const chest=P(p.hip.x+d.x*TOR,p.hip.y+d.y*TOR);
+  const sh=P(chest.x-d.x*6,chest.y-d.y*6);
+  return {d,chest,sh};
+}
+function drawFigure(p,near,far){
+  const {d,chest,sh}=skel(p);
+  const c1=P(p.hip.x+Math.sin(p.lean*0.4)*20-p.curv, p.hip.y+Math.cos(p.lean*0.4)*20);
+  const c2=P(chest.x-d.x*18-p.curv*0.8, chest.y-d.y*18);
+  const neck=P(chest.x+d.x*5,chest.y+d.y*5);
+  const hd=P(Math.sin(p.lean+p.headTilt),Math.cos(p.lean+p.headTilt));
+  const head=P(neck.x+hd.x*21,neck.y+hd.y*21);
+  const limbsLeg=(foot)=>{const r=ik(p.hip,foot,TH,SH,1);return r;};
+  const limbsArm=(hand)=>ik(sh,hand,UA,FA,-1);
+  const lf=limbsLeg(p.footF), ln=limbsLeg(p.footN), af=limbsArm(p.handF), an=limbsArm(p.handN);
+  const leg=(r,col)=>{ctx.fillStyle=col;capsule(p.hip,r.j,8.5,7);capsule(r.j,r.e,7,5.2);
+    capsule(P(r.e.x-2,r.e.y+1),P(r.e.x+12,r.e.y+1.5),5.2,4.2);};
+  const arm=(r,col)=>{ctx.fillStyle=col;capsule(sh,r.j,6.2,5.2);capsule(r.j,r.e,5.2,4.6);};
+  arm(af,far); leg(lf,far);
+  // torso: tapered bezier spine
+  ctx.fillStyle=near;
+  const L=[],R=[];
+  for(let i=0;i<=14;i++){const t=i/14;const a=bez(p.hip,c1,c2,chest,t),b=bez(p.hip,c1,c2,chest,Math.min(1,t+0.01)),aa=bez(p.hip,c1,c2,chest,Math.max(0,t-0.01));
+    let tx=b.x-aa.x,ty=b.y-aa.y;const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=lerp(10.5,13.5,t);
+    L.push(P(a.x-ty*w,a.y+tx*w));R.push(P(a.x+ty*w,a.y-tx*w));}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);L.forEach(q=>ctx.lineTo(q.x,q.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(p.hip.x,p.hip.y,11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(chest.x,chest.y,13,0,7);ctx.fill();
+  capsule(chest,neck,7,6);
+  // head with soft spherical shading (light from front-top)
+  const hg=ctx.createRadialGradient(head.x+5,head.y+6,2,head.x,head.y,HR*1.05);
+  hg.addColorStop(0,near);hg.addColorStop(0.7,near);hg.addColorStop(1,far);
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(head.x,head.y,HR,0,7);ctx.fill();
+  leg(ln,near); arm(an,near);
+  return {head,chest,sh};
+}
+function lerpPose(a,b,u){const o={};for(const k in a){o[k]=(typeof a[k]==='number')?lerp(a[k],b[k],u):lp(a[k],b[k],u);}return o;}
+function handAt(hip,lean,ang,len=68){const {sh}=skel({hip,lean});return P(sh.x+Math.sin(ang)*len,sh.y-Math.cos(ang)*len);}
+
+// ---------------- Ep11 scene: HOT / COLD (intermittent reward) ----------------
+// A person keeps pulling the lever of a love "slot machine": SEEN. BUSY. ... I MISS YOU.
+// Random warmth keeps them pulling. On the drop the light reveals the chains each pull
+// added. Built as a seamless loop (last frame = first frame).
+// Timing locked to "Knockout" kicks (0.6385s); audio window starts at 77.914s so the
+// 91.961s drop lands on beat 22.
+const B=0.6385, TT=22*B, DUR=24.0, BR=2*Math.PI*8/24; // breathing loops cleanly
+const CRIM='#D92332', COLD='#7C8FB5';
+function wText(str,x,y,size,col,font='IS',align='center',spacing=1.5){
+  ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,0,0);ctx.restore();
+}
+function sText(str,x,y,size,col,font='IB',align='center',spacing=4,alpha=1){
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,x,y);ctx.restore();
+}
+function fitSize(str,size,maxW,font='IB',spacing=4){
+  ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  while(ctx.measureText(str).width>maxW&&size>10){size-=1;ctx.font=`${size}px ${font}`;}
+  return size;
+}
+const NEAR='#ECEEF2',FAR='#9DA2AC';
+function figAt(pose,x,face,near,far){ctx.save();ctx.translate(x,0);ctx.scale(face,1);const r=drawFigure(pose,near,far);ctx.restore();return r;}
+const wp=(p,x,face)=>P(x+face*p.x,p.y);
+
+const VX=35;                          // victim faces left, toward the machine
+const PIV=P(-30,120), LEVER=70;
+const PULLS=[1,3,5,7,9,11,13,15,17,19,21];
+const OUT=[['SEEN',0],['I MISS YOU',1],['BUSY',0],['...',0],['LOVE YOU',1],['SEEN',0],['K.',0],['...',0],['SEEN',0],['BUSY',0],['AGAIN?',2]];
+const REEL=['SEEN','I MISS YOU','BUSY','...','LOVE YOU','K.','MAYBE','LATER'];
+
+function stand(t,o={}){
+  const hip=P(o.dx||0,92+Math.sin(t*BR)*1.1+(o.dy||0));
+  const lean=o.lean??0.06;
+  return {hip,lean,curv:o.curv??-1,headTilt:o.headTilt??0.02,
+    footN:P((o.dx||0)+9,0),footF:P((o.dx||0)-9,0),
+    handN:handAt(hip,lean,0.1),handF:handAt(hip,lean,-0.06)};
+}
+function leverAng(t){
+  const b=t/B;let a=0.25;
+  for(const k of PULLS){const d=b-k;
+    if(d>-0.05&&d<1.2){a=lerp(0.25,2.3,eIO(seg(d,0,0.3)));a=lerp(a,0.25,eBack(seg(d,0.4,0.95)));}}
+  return a;
+}
+const ball=t=>{const a=leverAng(t);return P(PIV.x+Math.sin(a)*LEVER,PIV.y+Math.cos(a)*LEVER);};
+function current(t){ // index of the last pull that has started
+  const b=t/B;let i=-1;PULLS.forEach((k,j)=>{if(b>=k-0.6)i=j;});return i;
+}
+function victimPose(t){
+  const b=t/B;
+  const base=stand(t);
+  let p=base;
+  const i=current(t);
+  if(i>=0&&b<34){
+    const k=PULLS[i], d=b-k;
+    const bl=ball(t), local=P(VX-bl.x,bl.y);
+    const holding=d<0.38;
+    if(holding){const r=eOut(seg(d,-0.6,-0.1));p={...base,lean:0.12+0.06*r,headTilt:0.1};p.handN=lp(base.handN,local,r);}
+    else{
+      const rel=eIO(seg(d,0.38,0.8));
+      const watch={...stand(t),lean:0.02,headTilt:-0.15};
+      p=lerpPose({...base,handN:P(VX-ball(k*B+0.37*B).x,ball(k*B+0.37*B).y)},watch,rel);
+      const res=OUT[i][1];
+      const r2=bump(seg(d,1,1.9));
+      if(res===1&&r2>0){const q=stand(t,{dy:16*bump(seg(d,1,1.4))});q.lean=-0.06;q.headTilt=-0.3;const s2=skel(q).sh;q.handN=P(s2.x+20,s2.y+60);q.handF=P(s2.x-6,s2.y+58);
+        q.footN=P(q.footN.x,10*bump(seg(d,1,1.4)));q.footF=P(q.footF.x,10*bump(seg(d,1,1.4)));p=lerpPose(p,q,r2);}
+      if(res===0&&r2>0){const q=stand(t,{lean:0.3,headTilt:0.65,curv:7});p=lerpPose(p,q,r2);}
+    }
+  }
+  // twist: looks down at the chain
+  const look=eIO(seg(b,25,26))*(1-eIO(seg(b,33,35)));
+  if(look>0){const q=stand(t,{lean:0.25,headTilt:0.85,curv:6});const s3=skel(q).sh;q.handN=P(s3.x+30,s3.y-30);p=lerpPose(p,q,look);}
+  return p;
+}
+function result(t){ // what the window shows + glow
+  const b=t/B;
+  if(b>=35.5||b<1)return {str:'?',col:'#6d7380',kind:-1,spin:0};
+  const i=current(t);
+  const k=PULLS[i], d=b-k;
+  if(d>=0&&d<1)return {str:REEL[Math.floor(b*14)%REEL.length],col:'#8a909c',kind:-1,spin:1,off:(b*14)%1};
+  if(d<0){if(i===0)return {str:'?',col:'#6d7380',kind:-1,spin:0};const [s,kd]=OUT[i-1];return {str:s,col:kd===1?'#FFD15C':kd===2?CRIM:COLD,kind:kd,spin:0,age:b-(PULLS[i-1]+1)};}
+  const [s,kd]=OUT[i];return {str:s,col:kd===1?'#FFD15C':kd===2?CRIM:COLD,kind:kd,spin:0,age:d-1};
+}
+
+function drawWall(s){
+  const g=ctx.createLinearGradient(0,0,0,1800);g.addColorStop(0,'#0c0d12');g.addColorStop(1,'#050608');
+  ctx.fillStyle=g;ctx.fillRect(-1400,0,2800,2000);
+  ctx.fillStyle='rgba(150,158,175,0.05)';
+  for(let x=-1300;x<1400;x+=260)ctx.fillRect(x,0,2/s,2000);
+  for(let y=300;y<2000;y+=300)ctx.fillRect(-1400,y,2800,1.5/s);
+  ctx.save();ctx.globalAlpha=0.27;
+  wText('DarkPsychologi',-40,438.4,44,'#000','IB','center',8);
+  wText('DarkPsychologi',-40,440,44,'#c9ced8','IB','center',8);
+  ctx.restore();
+}
+function drawMachine(t,s,refl){
+  const b=t/B, R=result(t);
+  // cabinet
+  const g=ctx.createLinearGradient(-230,0,-30,0);g.addColorStop(0,'#1b1d23');g.addColorStop(0.5,'#2A2C32');g.addColorStop(1,'#1b1d23');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-230,0);ctx.lineTo(-230,300);ctx.quadraticCurveTo(-130,370,-30,300);ctx.lineTo(-30,0);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(200,206,218,0.3)';ctx.lineWidth=1.6/s;ctx.stroke();
+  // marquee lights
+  for(let i=0;i<7;i++){
+    const x=-205+i*25.8, y=305+Math.sin((i/6)*Math.PI)*24;
+    let c='rgba(110,115,128,0.5)';
+    if(R.kind===1&&R.age<1.5)c=(Math.floor(b*8)+i)%2?'#FFD15C':'#7a5a18';
+    else if(R.kind===0&&R.age<1.2)c=COLD;
+    else if(R.kind===2)c=CRIM;
+    ctx.save();if(!refl&&c!=='rgba(110,115,128,0.5)'){ctx.shadowColor=c;ctx.shadowBlur=12*s;}
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();ctx.restore();
+  }
+  // window
+  ctx.fillStyle='#050608';ctx.beginPath();ctx.roundRect(-212,190,164,74,8);ctx.fill();
+  ctx.strokeStyle='rgba(200,206,218,0.35)';ctx.lineWidth=2/s;ctx.stroke();
+  ctx.save();ctx.beginPath();ctx.rect(-210,192,160,70);ctx.clip();
+  const sz=fitSize(R.str,26,140,'IB',3);
+  if(R.spin){ctx.globalAlpha=0.7;wText(R.str,-130,227+(R.off-0.5)*50,sz,R.col,'IB','center',3);}
+  else{const pop=R.age!==undefined?eBack(clamp(R.age/0.3)):1;ctx.save();ctx.translate(-130,227);ctx.scale(pop,pop);
+    if(!refl&&R.kind>=1){ctx.shadowColor=R.col;ctx.shadowBlur=14*s;}wText(R.str,0,0,sz,R.col,'IB','center',3);ctx.restore();}
+  ctx.restore();
+  // coin-slot detail + base
+  ctx.fillStyle='#14161b';ctx.fillRect(-170,110,80,10);ctx.fillRect(-240,0,220,14);
+  // lever
+  const bl=ball(t);
+  ctx.strokeStyle='#8a909c';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(PIV.x,PIV.y);ctx.lineTo(bl.x,bl.y);ctx.stroke();
+  ctx.fillStyle='#4a4e58';ctx.beginPath();ctx.arc(PIV.x,PIV.y,9,0,7);ctx.fill();
+  ctx.fillStyle=R.kind===2?CRIM:'#b8bec9';ctx.beginPath();ctx.arc(bl.x,bl.y,12,0,7);ctx.fill();
+}
+function chainVis(t){const b=t/B;return seg(b,22,22.3)*(1-seg(b,34,36));}
+function drawChain(a,c,n,col,sag){
+  for(let i=0;i<n;i++){const u=(i+0.5)/n;/*links*/const x=lerp(a.x,c.x,u), y=lerp(a.y,c.y,u)-Math.sin(u*Math.PI)*sag;
+    const ang=Math.atan2(c.y-a.y,c.x-a.x);
+    ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.strokeStyle=col;ctx.lineWidth=4;
+    ctx.beginPath();if(i%2)ctx.ellipse(0,0,10,2.6,0,0,7);else ctx.ellipse(0,0,10,7,0,0,7);ctx.stroke();ctx.restore();}
+}
+function drawScene(t,s,refl){
+  const b=t/B;
+  drawMachine(t,s,refl);
+  const vp=victimPose(t);
+  const cv_=chainVis(t);
+  // tiny steel glint at the wrist on every pull (the hint)
+  if(!refl){for(const k of PULLS){const gl=bump(seg(b,k+0.1,k+0.45))*(b<22?1:0);if(gl>0){const h=wp(vp.handN,VX,-1);ctx.save();ctx.globalAlpha=gl*0.8;ctx.strokeStyle='#d9dde5';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(h.x-8,h.y);ctx.lineTo(h.x+8,h.y);ctx.moveTo(h.x,h.y-8);ctx.lineTo(h.x,h.y+8);ctx.stroke();ctx.restore();}}}
+  if(cv_>0){
+    const n=PULLS.filter(k=>b>=k).length;
+    ctx.save();ctx.globalAlpha*=cv_;
+    if(!refl){ctx.shadowColor='rgba(217,35,50,0.6)';ctx.shadowBlur=10*s;}
+    const w=wp(vp.handN,VX,-1), f=wp(vp.footN,VX,-1);
+    const hp=wp(vp.hip,VX,-1);
+    const L=(a,c)=>Math.round(Math.hypot(c.x-a.x,c.y-a.y)/15);
+    const A1=P(-150,150),A2=P(-120,70),A3=P(-80,16),hw=P(hp.x-6,hp.y-8);
+    drawChain(A1,w,L(A1,w),'#d5d9e1',30);
+    drawChain(A2,hw,L(A2,hw),'#c3c8d2',22);
+    drawChain(A3,f,L(A3,f),'#b0b6c2',8);
+    ctx.fillStyle='#6d7380';for(const a of [A1,A2,A3]){ctx.beginPath();ctx.arc(a.x,a.y,7,0,7);ctx.fill();}
+    ctx.fillStyle=CRIM;ctx.beginPath();ctx.arc(w.x,w.y,6,0,7);ctx.fill();
+    ctx.restore();
+  }
+  figAt(vp,VX,-1,NEAR,FAR);
+  // excitement ticks on gold results
+  if(!refl){const R=result(t);if(R.kind===1&&R.age>=0&&R.age<1.5){const a=bump(R.age/1.5);const sk=skel(vp);const hd=wp(P(sk.chest.x+sk.d.x*26,sk.chest.y+sk.d.y*26),VX,-1);
+    ctx.save();ctx.strokeStyle=`rgba(255,209,92,${a})`;ctx.lineWidth=4;ctx.lineCap='round';
+    for(const an of [-0.7,0,0.7]){const dx=Math.sin(an),dy=Math.cos(an);ctx.beginPath();ctx.moveTo(hd.x+dx*30,hd.y+dy*30);ctx.lineTo(hd.x+dx*46,hd.y+dy*46);ctx.stroke();}ctx.restore();}}
+}
+function camAt(t){
+  const b=t/B;
+  const a={x:-95,y:85,s:1.8}, r={x:-90,y:120,s:1.45};
+  const u=eIO(seg(b,22,23.5))*(1-eIO(seg(b,33,37)));
+  const push=1+0.05*eIO(seg(b,15,21.8))*(1-seg(b,22,22.5));
+  return {x:lerp(a.x,r.x,u),y:lerp(a.y,r.y,u),s:lerp(a.s*push,r.s,u)};
+}
+function renderFrame(t){
+  const b=t/B;
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#040508';ctx.fillRect(0,0,W,H);
+  const cam=camAt(t), s=cam.s, AX=540, AY=1000, floorY=AY+cam.y*s;
+  const R=result(t);
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawWall(s);
+  // result light spilling from the machine
+  let lc=null,la=0;
+  if(R.kind===1&&R.age>=0){lc='255,190,70';la=0.3*Math.exp(-R.age*1.4);}
+  if(R.kind===0&&R.age>=0){lc='124,143,181';la=0.18*Math.exp(-R.age*1.6);}
+  if(R.kind===2){lc='217,35,50';la=0.18*chainVis(t)+0.05;}
+  if(lc){const rg=ctx.createRadialGradient(-130,230,0,-130,230,650);rg.addColorStop(0,`rgba(${lc},${la})`);rg.addColorStop(1,`rgba(${lc},0)`);ctx.fillStyle=rg;ctx.fillRect(-1400,0,2800,2000);}
+  ctx.restore();
+  const fg=ctx.createLinearGradient(0,floorY,0,floorY+260);fg.addColorStop(0,'#0e1015');fg.addColorStop(1,'#040508');
+  ctx.fillStyle=fg;ctx.fillRect(0,floorY,W,H-floorY);
+  ctx.save();ctx.beginPath();ctx.rect(0,floorY,W,H-floorY);ctx.clip();ctx.globalAlpha=0.17;
+  ctx.translate(AX,AY);ctx.scale(s,s);ctx.translate(-cam.x,cam.y);drawScene(t,s,true);ctx.restore();
+  const fade=ctx.createLinearGradient(0,floorY,0,floorY+200*s);fade.addColorStop(0,'rgba(4,5,8,0)');fade.addColorStop(1,'rgba(4,5,8,1)');
+  ctx.fillStyle=fade;ctx.fillRect(0,floorY,W,H-floorY+2);
+  ctx.fillStyle='rgba(200,208,222,0.24)';ctx.fillRect(0,floorY-0.5,W,1.6);
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);drawScene(t,s,false);ctx.restore();
+  const vg=ctx.createRadialGradient(540,960,300,540,960,1150);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.58)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  const fl=b>22?Math.exp(-(t-TT)*4):0;
+  if(fl>0.01){ctx.fillStyle=`rgba(217,35,50,${0.16*fl})`;ctx.fillRect(0,0,W,H);}
+  // headline visible at t=0 and again at the end: seamless loop
+  const h1='WHY DO YOU KEEP COMING BACK?';
+  sText(h1,540,150,fitSize(h1,52,W-128),'#ECEEF2','IB','center',4,(1-seg(b,21.6,22))+seg(b,36.4,37.3));
+  const m1=eOut(seg(b,23,23.5))*(1-seg(b,28.6,29.2)), m2=eOut(seg(b,24,24.5))*(1-seg(b,28.6,29.2));
+  sText('HOT & COLD',540,1560,fitSize('HOT & COLD',64,W-128,'IB',12),CRIM,'IB','center',12,m1);
+  const l2='RANDOM REWARDS BUILD CHAINS.';
+  sText(l2,540,1640,fitSize(l2,40,W-128,'IB',4),'#ECEEF2','IB','center',4,m2);
+  const e1=eOut(seg(b,29.5,30))*(1-seg(b,35.4,36.2)), e2=eOut(seg(b,30.5,31))*(1-seg(b,35.4,36.2));
+  const ez=Math.min(fitSize('IF IT FEELS LIKE GAMBLING,',50,W-128,'IB',4),58);
+  sText('IF IT FEELS LIKE GAMBLING,',540,140+(1-e1)*14,ez,'#ECEEF2','IB','center',4,e1);
+  sText("IT'S NOT LOVE.",540,216+(1-e2)*14,ez*1.15,CRIM,'IB','center',5,e2);
+}
+window.renderFrame=renderFrame; window.cv=cv;
+window.ready=Promise.all([document.fonts.load('54px IB'),document.fonts.load('14px IS')]);
+</script></body></html>
