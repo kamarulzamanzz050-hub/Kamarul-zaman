@@ -317,9 +317,86 @@ def classic(P, names, head_r=0.14, gap=0.03):
          'Chest': g('Spine1'), 'NeckTop': nk, 'Shoulder': 0.3 * g('Spine1') + 0.7 * g('Neck'),
          'ElbowL': g('LeftForeArm'), 'WristL': g('LeftHand') + 0.5 * (g('LeftHandIndex1') - g('LeftHand')),
          'ElbowR': g('RightForeArm'), 'WristR': g('RightHand') + 0.5 * (g('RightHandIndex1') - g('RightHand')),
-         'Head': nk, 'Head_End': nk + d * (gap + head_r) * 4 / 3}
+         'Head': nk, 'Head_End': nk + d * (gap + head_r) * 4 / 3, 'SideL': g('LeftArm'), 'SideR': g('RightArm')}
     n2 = list(V.keys())
     return np.stack([V[k] for k in n2], 1), n2
+
+
+FACE_SKIN = {'hero': (255, 255, 255), 'crowd': (128, 135, 148)}
+
+
+def make_face(expr, skin=(255, 255, 255), ink=(8, 8, 10), tag='f'):
+    """comic face painted on an equirect texture; UV-sphere front (-Y) is u=0.25, v=0.5."""
+    os.makedirs(TEX_DIR, exist_ok=True)
+    S = 2; Wt, Ht = 1024 * S, 512 * S
+    im = Image.new('RGB', (Wt, Ht), skin); d = ImageDraw.Draw(im)
+    k = Wt / (2 * math.pi)
+    FS = 1.4  # feature scale (bigger = more readable at small sizes)
+    X = lambda th: Wt * 0.25 + th * k * FS
+    Y = lambda ph: Ht * 0.5 - ph * k * FS
+    lw = int(0.05 * k * FS)
+
+    def dot(th, ph, r, ry=None):
+        ry = ry or r
+        d.ellipse([X(th) - r * k * FS, Y(ph) - ry * k * FS, X(th) + r * k * FS, Y(ph) + ry * k * FS], fill=ink)
+
+    def line(pts, w=lw, col=ink):
+        P = [(X(a), Y(b)) for a, b in pts]
+        d.line(P, fill=col, width=w, joint='curve')
+        for p in (P[0], P[-1]):
+            d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=col)
+
+    def arc(cx, cy, wdt, bend, n=16):  # bend>0 smile, <0 frown
+        return [(cx + wdt * (i / n * 2 - 1), cy + bend * (1 - (i / n * 2 - 1) ** 2)) for i in range(n + 1)]
+
+    E = 0.29
+    if expr == 'worried':
+        for s_ in (-1, 1):
+            dot(s_ * E, 0.10, 0.085, 0.1)
+            line([(s_ * 0.14, 0.40), (s_ * 0.44, 0.30)])
+        line([(-0.18 + 0.36 * i / 12, -0.33 + 0.035 * math.sin(i * 1.6)) for i in range(13)])
+        dp = [(0.66, 0.5), (0.6, 0.3), (0.64, 0.22), (0.72, 0.3)]
+        d.polygon([(X(a), Y(b)) for a, b in dp], fill=(150, 205, 255))
+        d.ellipse([X(0.60), Y(0.31), X(0.725), Y(0.19)], fill=(150, 205, 255))
+    elif expr == 'sad':
+        for s_ in (-1, 1):
+            dot(s_ * E, 0.02, 0.07, 0.08)
+            line([(s_ * 0.13, 0.30), (s_ * 0.42, 0.22)])
+        line(arc(0, -0.36, 0.17, 0.06))
+    elif expr == 'judge':
+        for s_ in (-1, 1):
+            line([(s_ * 0.17, 0.08), (s_ * 0.41, 0.10)], w=int(lw * 1.4))
+            line([(s_ * 0.12, 0.22), (s_ * 0.45, 0.36)], w=int(lw * 1.2))
+        line([(-0.16, -0.32), (0.10, -0.32), (0.19, -0.27)])
+    elif expr == 'phone':
+        for s_ in (-1, 1):
+            dot(s_ * E, -0.04, 0.06, 0.07)
+            line([(s_ * 0.15, 0.24), (s_ * 0.42, 0.24)])
+        line([(-0.08, -0.38), (0.08, -0.38)])
+    elif expr == 'shock':
+        for s_ in (-1, 1):
+            dot(s_ * E, 0.12, 0.095, 0.11)
+            line([(s_ * 0.14, 0.42), (s_ * 0.44, 0.40)])
+        d.ellipse([X(-0.07), Y(-0.22), X(0.07), Y(-0.42)], fill=ink)
+    elif expr == 'smile':
+        for s_ in (-1, 1):
+            line(arc(s_ * E, 0.08, 0.08, 0.05))
+        line(arc(0, -0.36, 0.2, -0.1)[::-1])
+    else:
+        for s_ in (-1, 1):
+            dot(s_ * E, 0.08, 0.07, 0.08)
+        line([(-0.12, -0.32), (0.12, -0.32)])
+    im = im.resize((Wt // S, Ht // S), Image.LANCZOS)
+    p = f'{TEX_DIR}/face_{tag}_{expr}.png'; im.save(p); return p
+
+
+def face_mat(name, expr, skin, strength):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); em.inputs[1].default_value = strength
+    ti = img_tex_node(nt, make_face(expr, skin, tag=name)); ti.interpolation = 'Cubic'
+    nt.links.new(ti.outputs['Color'], em.inputs[0]); nt.links.new(em.outputs[0], out.inputs[0])
+    return m
 
 
 def flat_mat(name, color, strength):
@@ -327,7 +404,7 @@ def flat_mat(name, color, strength):
     return mat_emission(name, color, strength)
 
 
-def stick_figure(name, P, names, mat, r=0.034, head_r=0.115, frame0=1, step=1, segs=None, joints=None):
+def stick_figure(name, P, names, mat, r=0.034, head_r=0.115, frame0=1, step=1, segs=None, joints=None, head_mat=None):
     """P: [N, J, 3] world joint positions (Blender coords). Creates keyed capsule limbs + ball head."""
     U = _unit_meshes()
     ix = {n: i for i, n in enumerate(names)}
@@ -343,10 +420,10 @@ def stick_figure(name, P, names, mat, r=0.034, head_r=0.115, frame0=1, step=1, s
     hd = bpy.data.objects.new(f'{name}_head', U['sph']); col.objects.link(hd)
     objs.append(('head', hd, ix['Head'], ix['Head_End'], head_r))
     # per-object material via object-linked slot so figures can differ
-    for _, o, *_ in objs:
+    for kind, o, *_ in objs:
         if len(o.material_slots) == 0:
             o.data.materials.append(None)
-        o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = mat
+        o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = head_mat if (kind == 'head' and head_mat) else mat
     z = Vector((0, 0, 1))
     N = P.shape[0]
     for f in range(0, N, step):
@@ -365,6 +442,13 @@ def stick_figure(name, P, names, mat, r=0.034, head_r=0.115, frame0=1, step=1, s
             else:
                 pe = Vector(P[f, ib]); c = pa + (pe - pa) * 0.75
                 o.location = c; o.scale = (rr, rr, rr * 1.08); o.keyframe_insert('location', frame=fr)
+                if 'SideL' in ix:
+                    up = (pe - pa).normalized(); side = Vector(P[f, ix['SideL']]) - Vector(P[f, ix['SideR']])
+                    fwd = side.cross(up).normalized(); Yl = -fwd; Xl = Yl.cross(up).normalized(); Zl = Xl.cross(Yl)
+                    from mathutils import Matrix
+                    o.rotation_mode = 'QUATERNION'
+                    o.rotation_quaternion = Matrix((Xl, Yl, Zl)).transposed().to_quaternion()
+                    o.keyframe_insert('rotation_quaternion', frame=fr)
                 if f == 0:
                     o.keyframe_insert('scale', frame=fr)
     for _, o, *_ in objs:

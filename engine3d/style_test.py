@@ -27,11 +27,68 @@ def face(P, names, target):
     """rotate a single-frame pose about its hips so it faces target (x,y)."""
     i = names.index('Hips'); c = P[0, i, :2].copy()
     ls, rs = P[0, names.index('LeftArm'), :2], P[0, names.index('RightArm'), :2]
-    side = ls - rs; fwd = np.array([-side[1], side[0]])  # perpendicular
+    side = ls - rs; fwd = np.array([side[1], -side[0]])  # facing direction (left x up)
     cur = math.atan2(fwd[1], fwd[0]); want = math.atan2(target[1] - c[1], target[0] - c[0])
     d = want - cur; R = np.array([[math.cos(d), -math.sin(d)], [math.sin(d), math.cos(d)]])
     P[0, :, :2] = (P[0, :, :2] - c) @ R.T + c
     return P
+
+
+def frame_of(P, n):
+    ix = {k: i for i, k in enumerate(n)}; g = lambda k: P[0, ix[k]]
+    up = g('NeckTop') - g('Pelvis'); up /= np.linalg.norm(up)
+    side = g('SideL') - g('SideR'); side /= np.linalg.norm(side)
+    fwd = np.cross(side, up); fwd /= np.linalg.norm(fwd)
+    return ix, g, up, side, fwd
+
+
+def set_pt(P, ix, k, v):
+    P[0, ix[k]] = v
+
+
+def phone_pose(P, n):
+    """both hands hold a phone at chest height, head bowed to it. returns phone position + facing."""
+    ix, g, up, side, fwd = frame_of(P, n)
+    sh = g('Shoulder')
+    eR = sh - side * 0.12 - up * 0.27 + fwd * 0.05; wR = eR + fwd * 0.21 + up * 0.13 + side * 0.06
+    eL = sh + side * 0.12 - up * 0.27 + fwd * 0.05; wL = eL + fwd * 0.21 + up * 0.13 - side * 0.06
+    for k, v in (('ElbowR', eR), ('WristR', wR), ('ElbowL', eL), ('WristL', wL)):
+        set_pt(P, ix, k, v)
+    L = np.linalg.norm(g('Head_End') - g('NeckTop')); dd = up * 0.72 + fwd * 0.6; dd /= np.linalg.norm(dd)
+    set_pt(P, ix, 'Head_End', g('NeckTop') + dd * L); set_pt(P, ix, 'Head', g('NeckTop'))
+    return (wR + wL) / 2 + up * 0.03, fwd, up
+
+
+def arms_crossed(P, n):
+    ix, g, up, side, fwd = frame_of(P, n); sh = g('Shoulder')
+    set_pt(P, ix, 'ElbowL', sh + side * 0.15 - up * 0.24 + fwd * 0.1); set_pt(P, ix, 'WristL', sh - side * 0.13 - up * 0.17 + fwd * 0.15)
+    set_pt(P, ix, 'ElbowR', sh - side * 0.15 - up * 0.26 + fwd * 0.1); set_pt(P, ix, 'WristR', sh + side * 0.13 - up * 0.2 + fwd * 0.16)
+
+
+def point_at(P, n, target):
+    ix, g, up, side, fwd = frame_of(P, n); sh = g('Shoulder')
+    d = np.array(target) - sh; d /= np.linalg.norm(d)
+    set_pt(P, ix, 'ElbowR', sh + d * 0.27 - up * 0.03 - side * 0.04); set_pt(P, ix, 'WristR', sh + d * 0.55 - side * 0.04)
+
+
+def sheepish(P, n):
+    """hand rubbing the back of the head, head slightly down, shoulders in."""
+    ix, g, up, side, fwd = frame_of(P, n); sh = g('Shoulder')
+    L = np.linalg.norm(g('Head_End') - g('NeckTop')); dd = up * 0.85 + fwd * 0.42; dd /= np.linalg.norm(dd)
+    set_pt(P, ix, 'Head_End', g('NeckTop') + dd * L)
+    hc = g('NeckTop') + dd * L * 0.75
+    set_pt(P, ix, 'ElbowR', sh - side * 0.3 + up * 0.05 + fwd * 0.12); set_pt(P, ix, 'WristR', hc - side * 0.13 - fwd * 0.05 + up * 0.02)
+    set_pt(P, ix, 'ElbowL', sh + side * 0.1 - up * 0.27 + fwd * 0.06); set_pt(P, ix, 'WristL', sh + side * 0.02 - up * 0.5 + fwd * 0.12)
+
+
+def add_phone(sw, bpy, name, pos, fwd, up):
+    from mathutils import Vector, Matrix
+    scr = sw.mat_emission('PhoneScreen', (0.75, 0.88, 1.0), 6)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=tuple(pos)); o = bpy.context.object; o.name = name
+    f = Vector(fwd); u = Vector(up); n = (u * 0.8 - f * 0.6).normalized()  # screen faces the face
+    y = f.cross(n).normalized() if False else (u - n * u.dot(n)).normalized(); x = y.cross(n)
+    o.matrix_world = Matrix.Translation(Vector(pos)) @ Matrix((x, y, n)).transposed().to_4x4() @ Matrix.Diagonal((0.075, 0.14, 0.012, 1))
+    o.data.materials.append(scr)
 
 
 def build(shot):
@@ -70,48 +127,61 @@ def build(shot):
     # ---- people ----
     hero_m = sw.flat_mat('HeroFlat', (1, 1, 1), 2.2)
     crowd_m = sw.flat_mat('CrowdFlat', (0.5, 0.53, 0.58), 0.55)
-    labels = {}
     walks = ['35_03', '16_15', '39_01', '02_01', '07_01', '08_02']
     hero_xy = (0.4, -0.6)
+    crowd, cexpr, phones = [], [], []
     if shot == 'A':
-        P, n = pose('82_10', 1.6, -90, *hero_xy)
-        crowd = []
+        P, n = pose('82_10', 1.6, -90, *hero_xy); hexpr = 'sad'
+        P, n = sw.classic(P, n)
         for i in range(9):
             x = -6 + i * 1.5 + rng.uniform(-0.4, 0.4); y = CLIFF_Y + 1.2 + rng.uniform(0, 3.5)
-            crowd.append(pose(walks[i % 6], rng.uniform(0.4, 2.5), 90 if i % 2 else -90, x, y, CLIFF_H))
+            Q, m = sw.classic(*pose(walks[i % 6], rng.uniform(0.4, 2.5), 90 if i % 2 else -90, x, y, CLIFF_H))
+            phones.append(phone_pose(Q, m)); crowd.append((Q, m)); cexpr.append('phone')
     elif shot == 'B':
         P, n = pose('91_14', 3.0, 0, *hero_xy)
-        P = face(P, n, (0.4, 6))
-        crowd = []
+        P = face(P, n, (3.0, -6.0)); P, n = sw.classic(P, n); sheepish(P, n); hexpr = 'worried'
+        hero_head = P[0, n.index('Head_End')]
         for i in range(9):
             x = -4.2 + i * 1.05; y = CLIFF_Y + 0.55 + abs(i - 4) * 0.12
-            Q, m = pose('13_05', 0.2, 180, x, y, CLIFF_H)
-            Q2, m2 = pose(walks[i % 6], 0.1 + i * 0.13, 180, x, y, CLIFF_H)
-            crowd.append((face(Q2, m2, hero_xy), m2))
-    else:  # C: everyone in their own small light, busy with their own thing
-        P, n = pose('69_75', 4.2, -90, *hero_xy)
-        crowd = []
+            Q, m = pose(walks[i % 6], 0.1 + i * 0.13, 180, x, y, CLIFF_H)
+            Q, m = sw.classic(face(Q, m, hero_xy), m)
+            if i == 3:
+                point_at(Q, m, hero_head)
+            elif i % 2 == 0:
+                arms_crossed(Q, m)
+            crowd.append((Q, m)); cexpr.append('judge')
+    else:
+        P, n = pose('69_75', 4.2, -90, *hero_xy); P, n = sw.classic(P, n); hexpr = 'shock'
+        glow = sw.mat_emission('Cone', (0.75, 0.85, 1.0), 0.35, alpha=0.12)
         for i in range(9):
             x = -6 + i * 1.5 + rng.uniform(-0.4, 0.4); y = CLIFF_Y + 1.2 + rng.uniform(0, 3.5)
-            crowd.append(pose(walks[i % 6], rng.uniform(0.4, 2.5), 90 if i % 2 else -90, x, y, CLIFF_H))
+            Q, m = sw.classic(*pose(walks[i % 6], rng.uniform(0.4, 2.5), 90 if i % 2 else -90, x, y, CLIFF_H))
+            phones.append(phone_pose(Q, m)); crowd.append((Q, m)); cexpr.append('phone')
             bpy.ops.object.light_add(type='SPOT', location=(x, y, CLIFF_H + 4.5))
-            L = bpy.context.object.data; L.energy = 120; L.spot_size = 0.45; L.spot_blend = 0.4; L.color = (0.8, 0.88, 1.0)
-    P2, n2 = sw.classic(P, n)
-    sw.stick_figure('hero', P2, n2, hero_m, r=0.024, head_r=0.14, segs=sw.CSEGS, joints=sw.CJOINTS)
+            L = bpy.context.object.data; L.energy = 160; L.spot_size = 0.42; L.spot_blend = 0.35; L.color = (0.8, 0.88, 1.0)
+            bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.75, radius2=0.04, depth=4.4, end_fill_type='NOTHING', location=(x, y, CLIFF_H + 2.2))
+            c = bpy.context.object; c.data.materials.append(glow); c.visible_shadow = False
+    hm = sw.face_mat('HeroFlatFace', hexpr, sw.FACE_SKIN['hero'], 2.2)
+    sw.stick_figure('hero', P, n, hero_m, r=0.024, head_r=0.14, segs=sw.CSEGS, joints=sw.CJOINTS, head_mat=hm)
+    fmats = {}
     for i, (Q, m) in enumerate(crowd):
-        Q2, m2 = sw.classic(Q, m)
-        sw.stick_figure(f'crowd{i}', Q2, m2, crowd_m, r=0.022, head_r=0.13, segs=sw.CSEGS, joints=sw.CJOINTS)
+        e = cexpr[i]
+        if e not in fmats:
+            fmats[e] = sw.face_mat(f'CrowdFace_{e}', e, sw.FACE_SKIN['crowd'], 0.55 / 0.5)
+        sw.stick_figure(f'crowd{i}', Q, m, crowd_m, r=0.022, head_r=0.13, segs=sw.CSEGS, joints=sw.CJOINTS, head_mat=fmats[e])
+    for i, (pp, ff, uu) in enumerate(phones):
+        add_phone(sw, bpy, f'Phone{i}', pp, ff, uu)
     # ---- camera ----
     cam = sw.camera(lens=32 if shot != 'B' else 26, fstop=9)
     if shot == 'A':
         p, l = (-2.0, -12.5, 8.2), (0.3, 2.6, 1.3)
     elif shot == 'B':
-        p, l = (1.6, -5.2, 0.9), (0.2, 4.0, 3.2)
+        p, l = (1.5, -5.4, 1.15), (0.3, 4.0, 2.7)
     else:
         p, l = (3.5, -6.0, 13.0), (0.0, 5.0, 1.2)
     foc = (Vector(hero_xy + (0.8,)) - Vector(p)).length
     sw.key_camera(cam, [p], [l], [foc])
-    sw.fogify_all(skip=('RainMat', 'Bulb', 'Moon', 'HeroFlat'))
+    sw.fogify_all(skip=('RainMat', 'Bulb', 'Moon', 'HeroFlat', 'PhoneScreen', 'Cone'))
     sc.frame_set(1)
     head = bpy.data.objects['hero_head']
     labs = {'YOU': head}
