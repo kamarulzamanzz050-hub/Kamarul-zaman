@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}
+@font-face{font-family:IS;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// DarkPsychologi Ep10: THE DIMMER (100% procedural)
+const W=1080, H=1920;
+const cv=document.getElementById('c'); const ctx=cv.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eIO=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eOut=u=>1-Math.pow(1-u,3);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+const bump=u=>Math.sin(Math.PI*clamp(u));
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const P=(x,y)=>({x,y});
+const lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+
+// ---------------- rig ----------------
+const TH=48, SH=48, UA=38, FA=36, TOR=52, HR=17;
+function ik(a,b,l1,l2,sign){
+  let dx=b.x-a.x, dy=b.y-a.y; let d=Math.hypot(dx,dy)||1e-3; const ux=dx/d, uy=dy/d;
+  d=clamp(d,Math.abs(l1-l2)+0.5,l1+l2-0.5);
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  return {j:P(a.x+ux*x-uy*h*sign, a.y+uy*x+ux*h*sign), e:P(a.x+ux*d, a.y+uy*d)};
+}
+function capsule(a,b,ra,rb){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,nx=-dy/d,ny=dx/d;
+  ctx.beginPath();ctx.moveTo(a.x+nx*ra,a.y+ny*ra);ctx.lineTo(b.x+nx*rb,b.y+ny*rb);
+  ctx.lineTo(b.x-nx*rb,b.y-ny*rb);ctx.lineTo(a.x-nx*ra,a.y-ny*ra);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(a.x,a.y,ra,0,7);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,rb,0,7);ctx.fill();
+}
+function bez(p0,p1,p2,p3,t){const m=1-t;return P(m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x, m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y);}
+function skel(p){
+  const d=P(Math.sin(p.lean),Math.cos(p.lean));
+  const chest=P(p.hip.x+d.x*TOR,p.hip.y+d.y*TOR);
+  const sh=P(chest.x-d.x*6,chest.y-d.y*6);
+  return {d,chest,sh};
+}
+function drawFigure(p,near,far){
+  const {d,chest,sh}=skel(p);
+  const c1=P(p.hip.x+Math.sin(p.lean*0.4)*20-p.curv, p.hip.y+Math.cos(p.lean*0.4)*20);
+  const c2=P(chest.x-d.x*18-p.curv*0.8, chest.y-d.y*18);
+  const neck=P(chest.x+d.x*5,chest.y+d.y*5);
+  const hd=P(Math.sin(p.lean+p.headTilt),Math.cos(p.lean+p.headTilt));
+  const head=P(neck.x+hd.x*21,neck.y+hd.y*21);
+  const limbsLeg=(foot)=>{const r=ik(p.hip,foot,TH,SH,1);return r;};
+  const limbsArm=(hand)=>ik(sh,hand,UA,FA,-1);
+  const lf=limbsLeg(p.footF), ln=limbsLeg(p.footN), af=limbsArm(p.handF), an=limbsArm(p.handN);
+  const leg=(r,col)=>{ctx.fillStyle=col;capsule(p.hip,r.j,8.5,7);capsule(r.j,r.e,7,5.2);
+    capsule(P(r.e.x-2,r.e.y+1),P(r.e.x+12,r.e.y+1.5),5.2,4.2);};
+  const arm=(r,col)=>{ctx.fillStyle=col;capsule(sh,r.j,6.2,5.2);capsule(r.j,r.e,5.2,4.6);};
+  arm(af,far); leg(lf,far);
+  // torso: tapered bezier spine
+  ctx.fillStyle=near;
+  const L=[],R=[];
+  for(let i=0;i<=14;i++){const t=i/14;const a=bez(p.hip,c1,c2,chest,t),b=bez(p.hip,c1,c2,chest,Math.min(1,t+0.01)),aa=bez(p.hip,c1,c2,chest,Math.max(0,t-0.01));
+    let tx=b.x-aa.x,ty=b.y-aa.y;const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=lerp(10.5,13.5,t);
+    L.push(P(a.x-ty*w,a.y+tx*w));R.push(P(a.x+ty*w,a.y-tx*w));}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);L.forEach(q=>ctx.lineTo(q.x,q.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(p.hip.x,p.hip.y,11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(chest.x,chest.y,13,0,7);ctx.fill();
+  capsule(chest,neck,7,6);
+  // head with soft spherical shading (light from front-top)
+  const hg=ctx.createRadialGradient(head.x+5,head.y+6,2,head.x,head.y,HR*1.05);
+  hg.addColorStop(0,near);hg.addColorStop(0.7,near);hg.addColorStop(1,far);
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(head.x,head.y,HR,0,7);ctx.fill();
+  leg(ln,near); arm(an,near);
+  return {head,chest,sh};
+}
+function lerpPose(a,b,u){const o={};for(const k in a){o[k]=(typeof a[k]==='number')?lerp(a[k],b[k],u):lp(a[k],b[k],u);}return o;}
+function handAt(hip,lean,ang,len=68){const {sh}=skel({hip,lean});return P(sh.x+Math.sin(ang)*len,sh.y-Math.cos(ang)*len);}
+
+// ---------------- Ep10 scene: THE DIMMER (gaslighting) ----------------
+// Every line the manipulator says turns a dimmer one notch darker and greys out one of
+// the victim's memory orbs. On the drop the victim pulls the lamp chain: light floods back.
+// Timing locked to "Knockout": kicks every 0.6385s; audio window starts at 16.637s so the
+// 30.684s drop (after the breakdown) lands on beat 22.
+const B=0.6385, TT=22*B, DUR=24.0;
+const CRIM='#D92332';
+function wText(str,x,y,size,col,font='IS',align='center',spacing=1.5){
+  ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,0,0);ctx.restore();
+}
+function sText(str,x,y,size,col,font='IB',align='center',spacing=4,alpha=1){
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(str,x,y);ctx.restore();
+}
+function fitSize(str,size,maxW,font='IB',spacing=4){
+  ctx.font=`${size}px ${font}`;ctx.letterSpacing=spacing+'px';
+  while(ctx.measureText(str).width>maxW&&size>10){size-=1;ctx.font=`${size}px ${font}`;}
+  return size;
+}
+function stand(t,o={}){
+  const hip=P(o.dx||0,92+Math.sin(t*2.1+(o.ph||0))*1.1+(o.dy||0));
+  const lean=o.lean??0.06;
+  return {hip,lean,curv:o.curv??-1,headTilt:o.headTilt??0.02,
+    footN:P((o.dx||0)+9,0),footF:P((o.dx||0)-9,0),
+    handN:handAt(hip,lean,0.1),handF:handAt(hip,lean,-0.06)};
+}
+const NEAR='#ECEEF2',FAR='#9DA2AC';
+function figAt(pose,x,face,near,far){ctx.save();ctx.translate(x,0);ctx.scale(face,1);const r=drawFigure(pose,near,far);ctx.restore();return r;}
+function outlined(pose,x,face,s){
+  const o=2.6/s;
+  for(const [dx,dy] of [[o,0],[-o,0],[0,o],[0,-o],[o*.7,o*.7],[-o*.7,o*.7],[o*.7,-o*.7],[-o*.7,-o*.7]]){
+    ctx.save();ctx.translate(dx,dy);figAt(pose,x,face,'#E6E9EF','#E6E9EF');ctx.restore();}
+  return figAt(pose,x,face,'#08090C','#16181e');
+}
+const wp=(p,x,face)=>P(x+face*p.x,p.y);
+
+const MX=-175, VX=150;            // manipulator faces right, victim faces left
+const SW=P(-100,150);             // dimmer switch on the wall
+const LAMP=P(110,440), CHAIN=P(122,206);
+const LINES=[["THAT NEVER HAPPENED.",4],["YOU'RE OVERREACTING.",8],["YOU REMEMBER IT WRONG.",12],["IT WAS ALWAYS THIS DARK.",16]];
+
+function light(t){ // lamp level
+  const b=t/B;
+  let L=1;
+  for(const [,k] of LINES)L-=0.19*eOut(seg(b,k+1,k+1.25));
+  if(b>17&&b<22)L*=0.85+0.15*Math.sin(b*9)*Math.sin(b*3.1);
+  const up=seg(b,22,22.12);
+  L=lerp(L,1.35,up)-0.35*eOut(seg(b,22.12,24));
+  return Math.max(0.12,L);
+}
+function orbHealth(i,t){const b=t/B;const k=LINES[i][1];let h=1-0.85*eOut(seg(b,k+1,k+1.5));
+  if(i===3)h=1-0.6*eOut(seg(b,17,18))+0.0; // the last orb survives, flickering
+  h=lerp(h,1,eBack(seg(b,24+i*0.5-1,24+i*0.5-0.6)));return h;}
+
+function manipPose(t){
+  const b=t/B;
+  let p=stand(t,{ph:1});
+  const {sh}=skel(p);
+  // reaching for the dimmer around each line
+  let r=0;for(const [,k] of LINES)r=Math.max(r,bump(seg(b,k-0.2,k+1.8)));
+  const knob=wp(P(0,0),0,1);
+  const local=P(SW.x-MX,SW.y);
+  p.handN=lp(p.handN,local,eIO(Math.min(1,r*1.6)));p.lean=0.06+0.08*r;p.headTilt=0.05-0.1*r;
+  // recoil from the light, then fade back into the dark
+  const rec=eOut(seg(b,22,22.4));
+  if(rec>0){const q=stand(t,{ph:1});q.lean=-0.22;q.headTilt=-0.3;q.curv=-5;const s2=skel(q).sh;q.handN=P(s2.x+18,s2.y+26);q.handF=P(s2.x+8,s2.y+18);q.hip=P(q.hip.x-10,q.hip.y);
+    p=lerpPose(p,q,rec);}
+  return p;
+}
+function victimPose(t){
+  const b=t/B;
+  const P0=stand(t,{ph:2,lean:-0.03,headTilt:-0.1});
+  const s0=skel(P0).sh;
+  const P1={...P0,handN:P(s0.x+8,s0.y-16),headTilt:0.05};
+  const P2={...stand(t,{ph:2,lean:0.1,headTilt:0.3}),};{const s2=skel(P2).sh;P2.handN=P(s2.x+14,s2.y+36);P2.handF=handAt(P2.hip,0.1,0.1);}
+  const P3={...stand(t,{ph:2,lean:0.3,headTilt:0.55,curv:7})};{const s3=skel(P3).sh;P3.handN=P(s3.x+14,s3.y-10);P3.handF=P(s3.x+10,s3.y-18);}
+  const P4={...stand(t,{ph:2,lean:0.42,headTilt:0.75,curv:10,dy:-8})};{const s4=skel(P4).sh;P4.handN=P(s4.x+16,s4.y-14);P4.handF=P(s4.x+12,s4.y-20);}
+  let p=P0;
+  const st=[[P1,5],[P2,9],[P3,13],[P4,17]];
+  for(const [q,k] of st)p=lerpPose(p,q,eIO(seg(b,k,k+0.8)));
+  // looks up at the chain as the last orb flickers, reaches, pulls on the drop
+  const look=eIO(seg(b,20,21));
+  if(look>0){const q={...P4,lean:0.1,headTilt:-0.6,curv:2,hip:P(P4.hip.x,92)};p=lerpPose(p,q,look);}
+  const reach=eOut(seg(b,21,21.8));
+  const chainL=P(VX-CHAIN.x,CHAIN.y); // victim faces left: local x = VX - world x
+  if(reach>0){p={...p,handN:lp(p.handN,chainL,reach)};}
+  const pull=eIO(seg(b,21.85,22.1));
+  if(pull>0){const q=stand(t,{ph:2,lean:-0.05,headTilt:-0.2,curv:-3});q.handN=P(chainL.x,chainL.y-26);q.handF=handAt(q.hip,-0.05,-0.1);p=lerpPose(p,q,pull);}
+  const tall=eIO(seg(b,23,24));
+  if(tall>0){const q=stand(t,{ph:2,lean:-0.04,headTilt:-0.08,curv:-3});p=lerpPose(p,q,tall);}
+  return p;
+}
+function chainPull(t){const b=t/B;return 26*bump(seg(b,21.85,22.4));}
+
+function drawWall(s){
+  const g=ctx.createLinearGradient(0,0,0,1800);g.addColorStop(0,'#0e0f14');g.addColorStop(1,'#06070a');
+  ctx.fillStyle=g;ctx.fillRect(-1400,0,2800,2000);
+  ctx.fillStyle='rgba(150,158,175,0.05)';
+  for(let x=-1300;x<1400;x+=260)ctx.fillRect(x,0,2/s,2000);
+  for(let y=300;y<2000;y+=300)ctx.fillRect(-1400,y,2800,1.5/s);
+  ctx.save();ctx.globalAlpha=0.27;
+  wText('DarkPsychologi',-30,358.4,44,'#000','IB','center',8);
+  wText('DarkPsychologi',-30,360,44,'#c9ced8','IB','center',8);
+  ctx.restore();
+}
+function drawSwitch(t){
+  const b=t/B;let notch=0;for(const [,k] of LINES)notch+=eOut(seg(b,k+1,k+1.25));
+  const ang=Math.PI*0.75-notch*0.55+eOut(seg(b,22,22.12))*notch*0.55;
+  ctx.fillStyle='#4a4e58';ctx.beginPath();ctx.roundRect(SW.x-20,SW.y-34,40,68,6);ctx.fill();
+  ctx.fillStyle='#7d838f';ctx.beginPath();ctx.arc(SW.x,SW.y,12,0,7);ctx.fill();
+  ctx.strokeStyle='#1b1d22';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(SW.x,SW.y);ctx.lineTo(SW.x+Math.cos(ang)*10,SW.y+Math.sin(ang)*10);ctx.stroke();
+}
+function drawLamp(t,L){
+  const pull=chainPull(t);
+  ctx.strokeStyle='#3c3f48';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(LAMP.x,2000);ctx.lineTo(LAMP.x,LAMP.y+30);ctx.stroke();
+  // chain
+  ctx.strokeStyle='#8a909c';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(CHAIN.x,LAMP.y-6);ctx.lineTo(CHAIN.x,CHAIN.y-pull);ctx.stroke();
+  ctx.fillStyle='#a3a9b5';ctx.beginPath();ctx.arc(CHAIN.x,CHAIN.y-pull-4,5,0,7);ctx.fill();
+  // bulb + shade
+  const a=clamp((L-0.1)/1.0);
+  ctx.save();ctx.shadowColor=`rgba(255,190,80,${0.9*a})`;ctx.shadowBlur=60*a;
+  ctx.fillStyle=`rgba(255,${(200+20*a)|0},${(120*a)|0},${0.25+0.75*a})`;ctx.beginPath();ctx.arc(LAMP.x,LAMP.y-4,14,0,7);ctx.fill();ctx.restore();
+  ctx.fillStyle='#2b2e36';ctx.beginPath();ctx.moveTo(LAMP.x-16,LAMP.y+32);ctx.lineTo(LAMP.x+16,LAMP.y+32);ctx.lineTo(LAMP.x+46,LAMP.y-2);ctx.lineTo(LAMP.x-46,LAMP.y-2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(200,206,218,0.25)';ctx.fillRect(LAMP.x-46,LAMP.y-2,92,2);
+}
+function drawScene(t,s,refl){
+  const b=t/B, L=light(t);
+  const mp=manipPose(t), vp=victimPose(t);
+  const mA=eIO(seg(b,0.5,2.2))*(1-eIO(seg(b,28,31)));
+  ctx.save();ctx.globalAlpha*=mA;outlined(mp,MX,1,s);ctx.restore();
+  figAt(vp,VX,-1,NEAR,FAR);
+}
+
+function camAt(t){
+  const b=t/B;
+  const a={x:-10,y:97,s:1.5}, d={x:30,y:80,s:1.62}, e={x:0,y:97,s:1.45};
+  const u1=eIO(seg(b,14,21.8)), u2=eIO(seg(b,22,24));
+  const c={x:lerp(a.x,d.x,u1),y:lerp(a.y,d.y,u1),s:lerp(a.s,d.s,u1)};
+  return {x:lerp(c.x,e.x,u2),y:lerp(c.y,e.y,u2),s:lerp(c.s,e.s,u2)};
+}
+function toScreen(cam,p){return P(540+(p.x-cam.x)*cam.s,1000-(p.y-cam.y)*cam.s);}
+
+function renderFrame(t){
+  const b=t/B, L=light(t);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#040508';ctx.fillRect(0,0,W,H);
+  const cam=camAt(t), s=cam.s, AX=540, AY=1000, floorY=AY+cam.y*s;
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawWall(s);drawSwitch(t);
+  // warm light cone
+  const a=clamp(L);ctx.save();const g=ctx.createLinearGradient(0,LAMP.y,0,0);g.addColorStop(0,`rgba(255,200,110,${0.16*a})`);g.addColorStop(1,`rgba(255,200,110,${0.03*a})`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(LAMP.x-44,LAMP.y);ctx.lineTo(LAMP.x+44,LAMP.y);ctx.lineTo(LAMP.x+300*L,0);ctx.lineTo(LAMP.x-300*L,0);ctx.closePath();ctx.fill();ctx.restore();
+  ctx.restore();
+  // floor + reflection
+  const fg=ctx.createLinearGradient(0,floorY,0,floorY+260);fg.addColorStop(0,'#0e1015');fg.addColorStop(1,'#040508');
+  ctx.fillStyle=fg;ctx.fillRect(0,floorY,W,H-floorY);
+  ctx.save();ctx.beginPath();ctx.rect(0,floorY,W,H-floorY);ctx.clip();ctx.globalAlpha=0.17;
+  ctx.translate(AX,AY);ctx.scale(s,s);ctx.translate(-cam.x,cam.y);drawScene(t,s,true);ctx.restore();
+  const fade=ctx.createLinearGradient(0,floorY,0,floorY+200*s);fade.addColorStop(0,'rgba(4,5,8,0)');fade.addColorStop(1,'rgba(4,5,8,1)');
+  ctx.fillStyle=fade;ctx.fillRect(0,floorY,W,H-floorY+2);
+  ctx.fillStyle='rgba(200,208,222,0.24)';ctx.fillRect(0,floorY-0.5,W,1.6);
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);
+  drawScene(t,s,false);
+  ctx.restore();
+  // darkness: radial falloff around the lamp, deeper as it dims
+  const lp0=toScreen(cam,P(LAMP.x,LAMP.y-10));
+  const R=lerp(260,1500,clamp(L,0,1.35)/1.35);
+  const dk=ctx.createRadialGradient(lp0.x,lp0.y,0,lp0.x,lp0.y,R);
+  dk.addColorStop(0,`rgba(0,0,0,${0.25*(1-clamp(L))})`);dk.addColorStop(1,`rgba(0,0,0,${lerp(0.94,0.35,clamp(L))})`);
+  ctx.fillStyle=dk;ctx.fillRect(0,0,W,H);
+  // lamp drawn over the darkness (the light source)
+  ctx.save();ctx.translate(AX,AY);ctx.scale(s,-s);ctx.translate(-cam.x,-cam.y);drawLamp(t,L);
+  // memory orbs around the victim's head (inner light, visible in the dark)
+  const vp=victimPose(t);const sk=skel(vp);const head=wp(P(sk.chest.x+sk.d.x*26,sk.chest.y+sk.d.y*26),VX,-1);
+  for(let i=0;i<4;i++){
+    const h=orbHealth(i,t), ang=t*0.9+i*Math.PI/2, rr=58+6*Math.sin(t*1.3+i);
+    const o=P(head.x+Math.cos(ang)*rr,head.y+12+Math.sin(ang)*rr*0.45);
+    const fl=i===3&&b>17&&b<22?0.6+0.4*Math.sin(b*11):1;
+    const r=lerp(3.5,8,h);
+    ctx.save();ctx.shadowColor=`rgba(255,190,70,${h*fl})`;ctx.shadowBlur=24*h*fl;
+    ctx.fillStyle=h>0.5?`rgba(255,${(195+20*h)|0},92,${0.9*fl})`:`rgba(110,115,128,0.8)`;
+    ctx.beginPath();ctx.arc(o.x,o.y,r,0,7);ctx.fill();ctx.restore();
+  }
+  // manipulator's lines
+  for(const [str,k] of LINES){const al=eOut(seg(b,k,k+0.35))*(1-seg(b,k+3.2,k+3.6));if(al<=0)continue;
+    ctx.font='20px IB';ctx.letterSpacing='3px';const hw=ctx.measureText(str).width/2;const lim=(540-60)/s-hw;
+    const x=clamp(MX-cam.x,-lim,lim)+cam.x;
+    ctx.save();ctx.globalAlpha=al;wText(str,x,268+(1-al)*8,20,'#ECEEF2','IB','center',3);ctx.restore();}
+  ctx.restore();
+  const vg=ctx.createRadialGradient(540,960,300,540,960,1150);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  const fl=b>22?Math.exp(-(t-TT)*3.5):0;
+  if(fl>0.01){ctx.fillStyle=`rgba(255,200,110,${0.3*fl})`;ctx.fillRect(0,0,W,H);}
+  const h1='WHY DOES IT FEEL SO DARK?';
+  sText(h1,540,150,fitSize(h1,54,W-128),'#ECEEF2','IB','center',4,seg(t,0.1,0.6)*(1-seg(b,21.6,22)));
+  const m1=eOut(seg(b,23,23.5))*(1-seg(b,29,29.6)), m2=eOut(seg(b,24,24.5))*(1-seg(b,29,29.6));
+  sText('GASLIGHTING',540,1560,fitSize('GASLIGHTING',64,W-128,'IB',12),CRIM,'IB','center',12,m1);
+  const l2='MAKING YOU DOUBT WHAT YOU SAW.';
+  sText(l2,540,1640,fitSize(l2,40,W-128,'IB',4),'#ECEEF2','IB','center',4,m2);
+  const e1=eOut(seg(b,30,30.5)), e2=eOut(seg(b,31,31.5));
+  const ez=Math.min(fitSize('TRUST WHAT YOU SAW.',56,W-128,'IB',5),fitSize('NOT WHAT THEY SAY.',56,W-128,'IB',5));
+  sText('TRUST WHAT YOU SAW.',540,140+(1-e1)*14,ez,'#ECEEF2','IB','center',5,e1);
+  sText('NOT WHAT THEY SAY.',540,218+(1-e2)*14,ez,'#FFD15C','IB','center',5,e2);
+  const fo=Math.max(1-seg(t,0,0.25),seg(t,DUR-0.45,DUR));
+  if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderFrame=renderFrame; window.cv=cv;
+window.ready=Promise.all([document.fonts.load('54px IB'),document.fonts.load('14px IS')]);
+</script></body></html>
