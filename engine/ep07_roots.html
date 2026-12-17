@@ -389,18 +389,18 @@ function renderFrame(t){
   const tv=ctx.createLinearGradient(0,0,0,330);tv.addColorStop(0,'rgba(4,5,8,0.92)');tv.addColorStop(1,'rgba(4,5,8,0)');ctx.fillStyle=tv;ctx.fillRect(0,0,W,330);
 
   // headline + day counter
-  const h=seg(t,0.1,0.6)*(1-seg(t,TD+2.4,TD+2.9));
+  const h=seg(t,0.1,0.6)*(1-seg(t,TD+1.5,TD+1.9));
   const hs1='WHAT GROWS IN 365 DAYS?';
   sText(hs1,540,140,fitSize(hs1,54,W-128),'#ECEEF2','IB','center',4,h);
   const day=dayAt(t), gold=t>=TD;
   const ds=gold?lerp(44,34,eOut(seg(t,TD,TD+0.5))):28;
-  sText('DAY '+day+(gold?'.':''),540,215,ds,gold?'#FFD15C':'#9aa1ad',gold?'IB':'IS','center',6,seg(t,0.1,0.6)*(1-seg(t,TD+2.4,TD+2.9)));
+  sText('DAY '+day+(gold?'.':''),540,215,ds,gold?'#FFD15C':'#9aa1ad',gold?'IB':'IS','center',6,seg(t,0.1,0.6)*(1-seg(t,TD+1.5,TD+1.9)));
   // breakdown captions
   const n1=eOut(seg(t,TB+0.9,TB+1.5))*(1-seg(t,16.2,16.7)), n2=eOut(seg(t,TB+2.6,TB+3.2))*(1-seg(t,16.2,16.7));
   sText('NOTHING ABOVE.',64,330,fitSize('NOTHING ABOVE.',44,560,'IB',4),'#c9ced8','IB','left',4,n1);
   sText('EVERYTHING BELOW.',64,1720,fitSize('EVERYTHING BELOW.',44,600,'IB',4),'#FFD15C','IB','left',4,n2);
   // final lines (on downbeats after the drop)
-  const f1=eOut(seg(t,TD+2.6,TD+3.1)), f2=eOut(seg(t,TD+2.6+2*B,TD+3.1+2*B));
+  const f1=eOut(seg(t,TD+3*B,TD+3*B+0.5)), f2=eOut(seg(t,TD+5*B,TD+5*B+0.5));
   const fz=fitSize('THEN YOU RISE.',56,W-128,'IB',5);
   sText('ROOTS FIRST.',540,130+(1-f1)*14,fz,'#ECEEF2','IB','center',5,f1);
   sText('THEN YOU RISE.',540,206+(1-f2)*14,fz,'#FFD15C','IB','center',5,f2);
