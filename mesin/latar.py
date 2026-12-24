@@ -3,7 +3,7 @@ Lantai mulai y=1380; telapak kaki karakter biasanya di y=1450.
 Palet sengaja agak redup (krem, biru debu, terakota), bukan warna pelangi, supaya terasa humor dewasa."""
 import math
 import skia
-from .rig import GARIS, bentuk, garis, gelap, isi, oval, rrect, warna
+from .rig import GARIS, bentuk, garis, gelap, isi, jalur, oval, rrect
 from .teks import tulis
 
 L, R, T, B = -700, 1780, -700, 2700
@@ -50,15 +50,40 @@ def kamar(c, t, brand, malam=False):
 
 def teras(c, t, brand):
     _dasar(c, "#B9C2AE", "#9C8D7C")
-    bentuk(c, rrect(620, 760, 930, LANTAI, 6), "#7F5A44")                # pintu kamar kos
+    bentuk(c, rrect(620, 760, 930, LANTAI, 6), "#7F5A44")                # pintu rumah
     c.drawPath(oval(895, 1090, 13, 13), isi("#E8C45A"))
-    tulis(c, "KAMAR 7", 775, 850, 44, "#F1E3C6")
+    tulis(c, "NO. 7", 775, 850, 44, "#F1E3C6")
     papan_brand(c, 290, 800, brand)
     for x in (120, 205):                                                 # sandal
         bentuk(c, oval(x, 1420, 34, 13), "#3F6C8F", 7)
     bentuk(c, rrect(950, 1240, 1050, LANTAI + 14, 12), "#B5573F", 8)      # pot
     for a in (-34, 0, 34):
         p = skia.Path(); p.moveTo(1000, 1240); p.quadTo(1000 + a, 1150, 1000 + a * 2.0, 1100); c.drawPath(p, garis(26)); c.drawPath(p, garis(12, "#5F7F45"))
+
+
+def pos_ronda(c, t, brand):
+    """Ciri channel: pos ronda RT, tempat semua warga berkumpul."""
+    c.drawRect(skia.Rect.MakeLTRB(L, T, R, LANTAI), isi("#A9C4CB")); c.drawRect(skia.Rect.MakeLTRB(L, LANTAI, R, B), isi("#A89A84"))
+    for x, r in ((-120, 210), (1190, 230), (980, 150)):
+        c.drawPath(oval(x, LANTAI - 60, r, r * .8), isi("#8FA08B"))
+    c.drawLine(L, LANTAI, R, LANTAI, garis(8))
+    for x in (110, 960):
+        c.drawLine(x, 740, x, LANTAI, garis(40)); c.drawLine(x, 740, x, LANTAI, garis(22, "#7A4B3A"))
+    c.drawRect(skia.Rect.MakeLTRB(130, 760, 940, LANTAI - 90), isi("#D8C7A6"))
+    bentuk(c, rrect(90, LANTAI - 100, 980, LANTAI, 6), "#A0714F")
+    q = skia.Path(); q.moveTo(10, 770); q.lineTo(180, 590); q.lineTo(890, 590); q.lineTo(1070, 770); q.close(); bentuk(c, q, "#B5573F")
+    for i in range(1, 8):
+        c.drawLine(180 + i * 89, 594, 10 + i * 132, 766, garis(5, "#8E4030"))
+    papan_brand(c, 540, 684, brand, 1.0, w1="#5E3A2E")   # di atap: tidak pernah tertutup kepala
+    c.drawLine(840, 770, 840, 850, garis(5)); bentuk(c, rrect(812, 850, 868, 1030, 24), "#C79A5B", 7); c.drawRect(skia.Rect.MakeLTRB(834, 890, 846, 995), isi(GARIS))
+
+
+def ruang_wfh(c, t, brand):
+    _dasar(c, "#C3BBAF", "#8B6B57")
+    _jendela(c, 850, 800, "#C5D5D8", False)
+    papan_brand(c, 290, 760, brand, w1="#3F5560")
+    for x0, y0, w in ((90, 900, "#E0B34F"), (190, 930, "#D98F7B"), (120, 1010, "#9DB3A0"), (300, 890, "#9DB3A0")):
+        bentuk(c, rrect(x0, y0, x0 + 82, y0 + 82, 3), w, 5)
 
 
 def warung(c, t, brand):
@@ -116,7 +141,7 @@ def sorot(c, t, brand):
     c.drawPath(q, isi(skia.Color(255, 236, 190, 60))); c.drawPath(oval(540, 1470, 430, 80), isi(skia.Color(255, 236, 190, 120)))
 
 
-LATAR = {"kamar": kamar, "kamar_malam": lambda c, t, b, **k: kamar(c, t, b, malam=True, **k), "teras": teras, "warung": warung,
+LATAR = {"kamar": kamar, "kamar_malam": lambda c, t, b, **k: kamar(c, t, b, malam=True, **k), "teras": teras, "pos_ronda": pos_ronda, "ruang_wfh": ruang_wfh, "warung": warung,
          "kantor": kantor, "jalan": jalan, "polos": polos, "sorot": sorot}
 
 
@@ -169,6 +194,16 @@ def p_meja(c, t, **k):
     bentuk(c, rrect(-300, -205, 300, -165, 10), "#A0714F")
 
 
+def p_laptop(c, t, **k):
+    bentuk(c, rrect(-130, -170, 130, -8, 12), "#8B9196", 8); bentuk(c, rrect(-160, -14, 160, 8, 8), "#6E7378", 8); c.drawPath(oval(0, -90, 16, 16), isi("#DCE3E0"))
+
+
+def p_kopi(c, t, **k):
+    bentuk(c, oval(44, -44, 22, 22), "#F6EFE0", 8); bentuk(c, rrect(-40, -88, 40, 0, 12), "#F6EFE0", 8)
+    for i in (-14, 14):
+        c.drawPath(jalur(("moveTo", i, -104), ("quadTo", i + 14 * math.sin(t * 3 + i), -128, i, -150)), garis(6, skia.Color(255, 255, 255, 170)))
+
+
 def p_gorengan(c, t, **k):
     bentuk(c, oval(0, -14, 150, 26), "#F1E3C6")
     for x, y, r in ((-70, -44, 44), (0, -54, 52), (72, -44, 42), (-32, -98, 40), (38, -100, 42)):
@@ -185,6 +220,6 @@ def p_awan_pikir(c, t, teks="", **k):
     bentuk(c, rrect(-230, -150, 230, 10, 76), "#FFFDF6"); tulis(c, teks, 0, -52, 52, "#2A2224", lebar=400)
 
 
-PROP = {"kasur": p_kasur, "selimut": p_selimut, "kipas": p_kipas, "hp": p_hp, "layar": p_layar, "meja": p_meja, "gorengan": p_gorengan,
+PROP = {"kasur": p_kasur, "selimut": p_selimut, "kipas": p_kipas, "hp": p_hp, "layar": p_layar, "meja": p_meja, "gorengan": p_gorengan, "laptop": p_laptop, "kopi": p_kopi,
         "pintu": p_pintu, "awan_pikir": p_awan_pikir}
-PEGANG = {"hp": p_hp, "gorengan": lambda c, t: bentuk(c, oval(4, -26, 40, 32), "#D08E3C", 8)}
+PEGANG = {"hp": p_hp, "kopi": p_kopi, "gorengan": lambda c, t: bentuk(c, oval(4, -26, 40, 32), "#D08E3C", 8)}

@@ -1,10 +1,12 @@
-"""Karakter 2D: garis tebal, warna datar, tangan-kaki mi. Semua angka bisa diinterpolasi.
+"""Pemeran Karikatur Warga: garis tebal, warna datar, tangan-kaki mi, hidung besar.
 
-Titik (0,0) karakter = di antara kedua telapak kaki; y ke atas negatif.
+Ciri khas gaya ini: mata cuma TITIK saat biasa, lalu MELOTOT saat lebay; rahang jatuh saat teriak.
+Titik (0,0) karakter = di antara telapak kaki; y ke atas negatif. Semua angka pose/ekspresi bisa diinterpolasi.
 """
-import json, math
-from functools import lru_cache
+import json
+import math
 from pathlib import Path
+
 import skia
 
 GARIS = skia.Color(0x2A, 0x22, 0x24)
@@ -49,81 +51,116 @@ def rrect(l, t, r, b, rad):
     return p
 
 
+def jalur(*cmds):
+    """jalur(('moveTo',x,y),('quadTo',...),...) -> Path"""
+    p = skia.Path()
+    for nama, *a in cmds:
+        getattr(p, nama)(*a)
+    return p
+
+
 # ---------- POSE ----------
-# lh/rh = tangan kiri/kanan (kiri layar) relatif ke bahu; b = tekuk siku; lf/rf = kaki; rot = putar seluruh badan
-DASAR = dict(rot=0, px=0, py=0, lean=0, hrot=0, hx=0, hy=0, lhx=-52, lhy=118, rhx=52, rhy=118, lb=-22, rb=22,
-             lfx=-38, lfy=0, rfx=38, rfy=0)
+# Tangan (lh = kiri layar, rh = kanan layar) boleh ditulis relatif ke: "b" bahu (piksel), "k" kepala (1 = setengah
+# lebar/tinggi kepala), "w" titik tolak pinggang, "p" pinggang (1 = setengah lebar pinggang, y piksel). pose() mengubah semuanya jadi angka
+# relatif bahu sesuai tubuh tiap pemeran. ls/rs = arah siku (1 keluar, -1 ke dalam).
+DASAR = dict(rot=0, px=0, py=0, lean=0, hrot=0, hx=0, hy=0, lh=("b", -34, 124), rh=("b", 34, 124), ls=1, rs=1,
+             lfx=0, lfy=0, rfx=0, rfy=0, hpr=0)
 POSE = {
     "diam": {},
-    "tunjuk": dict(rhx=172, rhy=-18, rb=10, lean=5, hrot=4),
-    "tunjuk_diri": dict(rhx=-34, rhy=46, rb=70, hrot=-4),
-    "angkat_tangan": dict(lhx=-120, lhy=-190, rhx=120, rhy=-190, lb=-34, rb=34, hy=-6),
-    "pegang_kepala": dict(lhx=-74, lhy=-128, rhx=74, rhy=-128, lb=-92, rb=92, hy=8),
-    "lipat_tangan": dict(lhx=74, lhy=62, rhx=-74, rhy=70, lb=-60, rb=60, lean=-3),
-    "tutup_muka": dict(lhx=30, lhy=-86, rhx=-30, rhy=-86, lb=-70, rb=70, hrot=6, hy=14),
-    "mikir": dict(rhx=-12, rhy=-34, rb=84, lhx=50, lhy=70, lb=-50, hrot=-7),
-    "telepon": dict(rhx=66, rhy=-104, rb=88, hrot=5),
-    "lihat_hp": dict(rhx=6, rhy=22, rb=84, hrot=6, hy=8),
-    "mohon": dict(lhx=46, lhy=26, rhx=-46, rhy=26, lb=-74, rb=74, lean=7, hrot=5, hy=8),
-    "pasrah": dict(lhx=-118, lhy=34, rhx=118, rhy=34, lb=-46, rb=46, hrot=-6, hy=4),
-    "tolak_pinggang": dict(lhx=24, lhy=92, rhx=-24, rhy=92, lb=-100, rb=100, lean=-2),
-    "lemas": dict(lean=12, hrot=16, hy=26, hx=12, lhx=-22, lhy=140, rhx=40, rhy=140, lb=-8, rb=8),
-    "condong": dict(lean=14, hrot=-5, hx=16, lhx=-70, lhy=90, rhx=86, rhy=80),
-    "mundur": dict(lean=-13, hrot=5, hx=-10, lhx=-120, lhy=-10, rhx=104, rhy=-24, lb=-30, rb=30),
-    "duduk": dict(py=62, lfx=-84, lfy=-4, rfx=84, rfy=-4, lhx=-70, lhy=100, rhx=70, rhy=100),
-    "rebahan": dict(rot=-90, hrot=34, lhx=-20, lhy=110, rhx=60, rhy=-8, rb=60, hx=6),
-    "rebahan_telepon": dict(rot=-90, hrot=34, lhx=-20, lhy=110, rhx=92, rhy=-108, rb=64, hx=6),
-    "jatuh": dict(rot=84, hrot=-10, lhx=-120, lhy=-60, rhx=120, rhy=-40, lfx=-60, rfx=70, rfy=-30),
-    # pose bergerak: angka dasar di sini, geraknya di gerak_pose()
-    "jalan": {}, "lari": dict(lean=14, hrot=-6), "joget": {}, "gemetar": dict(lhx=-20, lhy=10, rhx=20, rhy=10, lb=-70, rb=70),
+    "tunjuk": dict(rh=("b", 160, -14), lean=5, hrot=4),
+    "tunjuk_diri": dict(rh=("p", .15, -96), hrot=-4),
+    "tunjuk_atas": dict(rh=("b", 70, -150), hrot=-4, hy=-4),
+    "angkat_tangan": dict(lh=("b", -86, -138), rh=("b", 86, -138), hy=-8),
+    "pegang_kepala": dict(lh=("k", -1.02, -.25), rh=("k", 1.02, -.25), hy=6),
+    "lipat_tangan": dict(lh=("p", .45, -92), rh=("p", -.45, -80), lean=-3),
+    "tutup_muka": dict(lh=("k", -.36, .0), rh=("k", .42, .0), hrot=6, hy=12),
+    "mikir": dict(rh=("k", .35, .98), lh=("p", .4, -70), hrot=-7),
+    "telepon": dict(rh=("k", 1.04, .1), hrot=5),
+    "teriak_telepon": dict(rh=("k", 1.04, .1), lh=("b", -110, -60), hrot=-5, lean=5),
+    "lihat_hp": dict(rh=("p", .5, -112), hrot=7, hy=8),
+    "mohon": dict(lh=("p", -.12, -104), rh=("p", .12, -104), lean=6, hrot=5, hy=8),
+    "pasrah": dict(lh=("b", -112, 20), rh=("b", 112, 20), hrot=-6, hy=5),
+    "tolak_pinggang": dict(lh=("w", -1, 0), rh=("w", 1, 0), lean=-2),
+    "bisik": dict(rh=("k", .8, .55), lean=12, hrot=8, hx=10),
+    "lemas": dict(lean=11, hrot=17, hy=22, hx=12, lh=("b", 6, 146), rh=("b", 34, 146)),
+    "condong": dict(lean=13, hrot=-5, hx=14, lh=("b", -70, 100), rh=("b", 80, 90)),
+    "mundur": dict(lean=-12, hrot=5, hx=-10, lh=("b", -120, -10), rh=("b", 110, -24)),
+    "duduk": dict(py="duduk", lfx=-46, rfx=46, lh=("b", -44, 110), rh=("b", 44, 110)),
+    "duduk_hp": dict(py="duduk", lfx=-46, rfx=46, lh=("b", -44, 110), rh=("p", .5, -112), hrot=7, hy=8),
+    "rebahan": dict(rot=-90, hrot=58, hx=-6, lh=("b", 20, 120), rh=("b", 40, 118)),
+    "rebahan_telepon": dict(rot=-90, hrot=58, hx=-6, lh=("b", 20, 120), rh=("k", 1.62, .95), hpr=62),
+    "jatuh": dict(rot=84, hrot=-10, lh=("b", -110, -70), rh=("b", 110, -50), lfx=-40, rfx=50, rfy=-30),
+    # pose hidup: gerak berulangnya di gerak_pose()
+    "jalan": {}, "lari": dict(lean=13, hrot=-6), "joget": {},
+    "gemetar": dict(lh=("p", -.2, -110), rh=("p", .2, -110)),
 }
 
 
-def pose(nama):
+def _tangan(kode, spek, sisi):
+    s = PEMERAN[kode]
+    j, u, v = spek
+    a, b = s["kepala"]
+    bx, by = s["lebar_bahu"] * sisi, s["bahu"]
+    if j == "k":
+        return u * a - bx, s["leher"] - b * .9 + v * b - by
+    if j == "w":                                  # titik tolak pinggang
+        return u * s["tolak"][0] - bx, s["tolak"][1] - by
+    if j == "p":
+        return u * s["pinggang"] - bx, s["pinggul"] + v - by
+    return u, v
+
+
+def pose(nama, kode):
     if nama not in POSE:
         raise KeyError(f"pose '{nama}' tidak ada. Pilihan: {', '.join(POSE)}")
-    return {**DASAR, **POSE[nama]}
+    p = {**DASAR, **POSE[nama]}
+    p["lhx"], p["lhy"] = _tangan(kode, p.pop("lh"), -1)
+    p["rhx"], p["rhy"] = _tangan(kode, p.pop("rh"), 1)
+    if p["py"] == "duduk":
+        p["py"] = -PEMERAN[kode]["pinggul"] * .55
+    return p
 
 
 def gerak_pose(nama, p, t):
-    """Tambahan gerak berulang untuk pose hidup."""
     if nama in ("jalan", "lari"):
-        v, a, tg = (9, 42, 60) if nama == "jalan" else (17, 78, 100)
-        s = math.sin(t * v)
-        p["lfx"] = -10 + a * s; p["rfx"] = 10 - a * s
-        p["lfy"] = -abs(min(0, math.cos(t * v))) * a * .55
-        p["rfy"] = -abs(max(0, math.cos(t * v))) * a * .55
-        p["lhx"] = -20 - tg * s; p["rhx"] = 20 + tg * s
-        p["py"] -= abs(math.sin(t * v)) * 12
+        v, a, tg = (9, 44, 58) if nama == "jalan" else (17, 82, 96)
+        s, k = math.sin(t * v), math.cos(t * v)
+        p["lfx"] += a * s; p["rfx"] -= a * s
+        p["lfy"] -= max(0, k) * a * .55; p["rfy"] -= max(0, -k) * a * .55
+        p["lhx"] -= tg * s; p["rhx"] += tg * s
+        p["py"] -= abs(s) * 12
     elif nama == "joget":
         s = math.sin(t * 10)
-        p["lhy"] = -60 - 90 * s; p["rhy"] = -60 + 90 * s; p["lhx"] = -120; p["rhx"] = 120
-        p["lean"] = 9 * s; p["hrot"] = -12 * s; p["py"] -= abs(s) * 16; p["px"] = 14 * s
+        p["lhy"] = -30 - 95 * s; p["rhy"] = -30 + 95 * s; p["lhx"] = -108; p["rhx"] = 108
+        p["lean"] += 9 * s; p["hrot"] -= 12 * s; p["py"] -= abs(s) * 16; p["px"] += 14 * s
     elif nama == "gemetar":
         p["px"] += 5 * math.sin(t * 70); p["hx"] += 4 * math.sin(t * 83)
     return p
 
 
 # ---------- EKSPRESI ----------
-# lid: kelopak 0 buka..1 tutup; ew/eh ukuran mata; pup ukuran pupil; ba sudut alis (+ marah); by tinggi alis
-# mw lebar mulut; mo buka dasar; mc lengkung (+ senyum)
-E0 = dict(lid=0.08, ew=1, eh=1, pup=1, ba=0, by=0, mw=1, mo=0, mc=.25, lx=0, ly=0,
+# pop: 0 mata titik .. 1 melotot; lid kelopak; pup pupil; ba sudut alis (+ marah); by tinggi alis;
+# lx/ly arah lirik; mw lebar mulut; mo buka mulut; mc lengkung (+ senyum)
+E0 = dict(pop=0, lid=0, pup=1, ba=0, by=0, lx=0, ly=0, mw=.7, mo=0, mc=.15,
           keringat=0, tangis=0, urat=0, pipi=0, biru=0)
 EKSP = {
     "netral": {},
-    "senyum": dict(mc=.9, mw=1.15, by=-6, pipi=.5),
-    "kaget": dict(lid=0, ew=1.22, eh=1.38, pup=.5, by=-34, mw=.7, mo=.75, mc=0),
-    "panik": dict(lid=0, ew=1.2, eh=1.3, pup=.45, by=-26, ba=-.35, mw=1.25, mo=.45, mc=-.6, keringat=1),
-    "sedih": dict(lid=.28, ba=-.5, by=-6, mc=-.8, mw=.85, ly=.4),
-    "nangis": dict(lid=.5, ba=-.6, by=-4, mc=-.9, mw=1.3, mo=.55, tangis=1),
-    "marah": dict(lid=.22, ba=.62, by=10, mc=-.7, mw=1.2, mo=.25, urat=1),
-    "licik": dict(lid=.48, ba=.3, by=2, mc=.95, mw=1.25, lx=.7),
-    "malas": dict(lid=.58, ba=-.08, by=4, mc=-.1, mw=.75),
-    "datar": dict(lid=.45, ba=0, by=8, mc=0, mw=.8, pup=.8),
-    "bangga": dict(lid=.35, by=-14, mc=1, mw=1.2, ly=-.4, pipi=.4),
-    "bingung": dict(lid=.05, ew=1.05, ba=-.25, by=-16, mc=-.3, mw=.6, lx=.4, ly=-.6),
-    "ngakak": dict(lid=1, by=-16, mc=1, mw=1.45, mo=.9, pipi=.6),
-    "syok_berat": dict(lid=0, ew=1.35, eh=1.55, pup=.28, by=-44, ba=-.2, mw=.95, mo=1.15, mc=-.2, biru=1),
+    "datar": dict(mc=-.05, mw=.6, by=8),
+    "senyum": dict(mc=.95, mw=1, by=-6, pipi=.5),
+    "kaget": dict(pop=.85, pup=.55, by=-20, mw=.7, mo=.7, mc=0),
+    "syok_berat": dict(pop=1.15, pup=.3, by=-34, ba=-.2, mw=1.05, mo=1.25, mc=-.1, biru=1),
+    "panik": dict(pop=1, pup=.4, by=-20, ba=-.4, mw=1.2, mo=.4, mc=-.6, keringat=1),
+    "sedih": dict(pop=.4, lid=.2, ba=-.55, mc=-.85, mw=.75, ly=.4),
+    "nangis": dict(pop=.6, lid=.45, ba=-.65, mc=-.9, mw=1.25, mo=.6, tangis=1),
+    "marah": dict(pop=.6, lid=.2, pup=.8, ba=.65, by=8, mc=-.75, mw=1.05, mo=.2, urat=1),
+    "ngamuk": dict(pop=1, pup=.4, ba=.8, by=2, mc=-.5, mw=1.35, mo=1.1, urat=1),
+    "licik": dict(pop=.5, lid=.45, ba=.3, mc=.95, mw=1.05, lx=.7),
+    "malas": dict(pop=.5, lid=.62, by=4, mc=-.1, mw=.6),
+    "curiga": dict(pop=.5, lid=.5, ba=.25, by=4, mc=-.35, mw=.55, lx=.6),
+    "bangga": dict(lid=1, by=-14, mc=1, mw=1.05, pipi=.4),
+    "bingung": dict(pop=.45, ba=-.25, by=-12, mc=-.3, mw=.5, lx=.4, ly=-.6),
+    "ngakak": dict(lid=1, by=-16, mc=1, mw=1.35, mo=1, pipi=.6),
+    "lirik": dict(pop=.55, lid=.2, lx=1, mc=-.05, mw=.5, by=-6),
 }
 
 
@@ -133,216 +170,222 @@ def eksp(nama):
     return {**E0, **EKSP[nama]}
 
 
-@lru_cache(None)
-def _kepala(jenis, w, h):
-    """Path kepala, pusat (0,0)."""
-    p = skia.Path()
-    a, b = w / 2, h / 2
-    if jenis == "kotak":
-        p = rrect(-a, -b, a, b, 62)
-    elif jenis == "lonjong":                      # telur miring: pipi lebar, dahi sempit
-        p.moveTo(0, -b); p.cubicTo(a * .95, -b, a * .95, -b * .1, a, b * .3)
-        p.cubicTo(a * 1.02, b * .95, a * .5, b, 0, b)
-        p.cubicTo(-a * .5, b, -a * 1.02, b * .95, -a, b * .3); p.cubicTo(-a * .95, -b * .1, -a * .95, -b, 0, -b); p.close()
-    elif jenis == "tahu":
-        p.moveTo(-a * .92, -b * .86); p.quadTo(0, -b * 1.02, a * .95, -b * .82); p.quadTo(a * 1.04, 0, a * .9, b * .9)
-        p.quadTo(0, b * 1.03, -a * .95, b * .86); p.quadTo(-a * 1.05, 0, -a * .92, -b * .86); p.close()
-    elif jenis == "cabe":
-        p.moveTo(-a * .9, -b * .55); p.cubicTo(-a * .8, -b * 1.05, a * .8, -b * 1.05, a * .9, -b * .55)
-        p.cubicTo(a * 1.1, b * .4, a * .5, b * .9, a * .15, b * 1.05); p.cubicTo(-a * .5, b * .8, -a * 1.1, b * .3, -a * .9, -b * .55); p.close()
-    elif jenis == "cicak":
-        p.moveTo(-a * .55, -b * .9); p.quadTo(0, -b * .6, a * .55, -b * .9); p.cubicTo(a * 1.05, -b * .9, a * 1.15, b * .5, a * .6, b * .85)
-        p.quadTo(0, b * 1.15, -a * .6, b * .85); p.cubicTo(-a * 1.15, b * .5, -a * 1.05, -b * .9, -a * .55, -b * .9); p.close()
-    else:
-        p = oval(0, 0, a, b)
-    return p
-
-
-def _anggota(c, x0, y0, x1, y1, tekuk, w, warna_isi):
-    """Lengan/kaki mi: satu lengkung, garis luar lalu isi."""
-    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+# ---------- GAMBAR ----------
+def _mi(c, x0, y0, x1, y1, pj, arah, w, w_isi, lengan_baju=None):
+    """Lengan/kaki mi dengan panjang tetap: makin dekat ujungnya, makin menekuk."""
     dx, dy = x1 - x0, y1 - y0
-    n = math.hypot(dx, dy) or 1
-    p = skia.Path(); p.moveTo(x0, y0); p.quadTo(mx + abs(dy) / n * tekuk, my + abs(dx) / n * abs(tekuk) * .6, x1, y1)
-    c.drawPath(p, garis(w + TEBAL * 2)); c.drawPath(p, garis(w, warna_isi))
+    d = math.hypot(dx, dy) or 1
+    e = math.sqrt(max(0, pj * pj - d * d)) * .8
+    nx, ny = -dy / d, dx / d
+    if nx * arah + ny * .35 < 0:
+        nx, ny = -nx, -ny
+    kx, ky = (x0 + x1) / 2 + nx * e, (y0 + y1) / 2 + ny * e
+    p = jalur(("moveTo", x0, y0), ("quadTo", kx, ky, x1, y1))
+    c.drawPath(p, garis(w + TEBAL * 2)); c.drawPath(p, garis(w, w_isi))
+    if lengan_baju:
+        s = .34
+        ax, ay = x0 + (kx - x0) * s, y0 + (ky - y0) * s
+        bx, by = kx + (x1 - kx) * s, ky + (y1 - ky) * s
+        q = jalur(("moveTo", x0, y0), ("quadTo", ax, ay, ax + (bx - ax) * s, ay + (by - ay) * s))
+        c.drawPath(q, garis(w + 12 + TEBAL * 2)); c.drawPath(q, garis(w + 12, lengan_baju))
 
 
-def _mata(c, e, kedip, x, y, r, kulit):
-    rx, ry = r * .82 * e["ew"], r * e["eh"]
+def _mata(c, e, kedip, x, y, kulit):
+    pop = max(0, e["pop"])
     lid = max(e["lid"], kedip)
-    if lid > .93:                                  # mata merem: lengkung
-        p = skia.Path(); s = 1 if e["mc"] > .5 else -1
-        p.moveTo(x - rx, y + 6 * s); p.quadTo(x, y - 26 * s, x + rx, y + 6 * s); c.drawPath(p, garis(TEBAL)); return
-    o = oval(x, y, rx, ry)
+    if lid > .93 and (pop > .15 or e["lid"] > .93):
+        s = 1 if e["mc"] > .5 else -1
+        c.drawPath(jalur(("moveTo", x - 20, y + 5 * s), ("quadTo", x, y - 20 * s, x + 20, y + 5 * s)), garis(TEBAL)); return
+    if pop < .15:
+        c.drawPath(oval(x + e["lx"] * 6, y + e["ly"] * 5, 10, max(2.5, 11 * (1 - lid))), isi(GARIS)); return
+    rx, ry = 14 + 23 * pop, 15 + 31 * pop
+    o = oval(x, y - 8 * pop, rx, ry); y = y - 8 * pop
     c.drawPath(o, isi("#FFFDF6"))
     c.save(); c.clipPath(o, True)
-    pr = r * .4 * e["pup"]
-    c.drawPath(oval(x + e["lx"] * rx * .45, y + e["ly"] * ry * .4 + ry * lid * .35, pr, pr * 1.1), isi(GARIS))
-    ly = y - ry + 2 * ry * lid
-    c.drawRect(skia.Rect.MakeLTRB(x - rx - 5, y - ry - 5, x + rx + 5, ly), isi(gelap(kulit, .9)))
-    c.drawLine(x - rx, ly, x + rx, ly, garis(7))
+    pr = max(4.5, 13 * e["pup"])
+    c.drawPath(oval(x + e["lx"] * (rx - pr) * .75, y + e["ly"] * (ry - pr) * .6 + ry * lid * .4, pr, pr * 1.1), isi(GARIS))
+    if lid > .02:
+        ly = y - ry + 2 * ry * lid
+        c.drawRect(skia.Rect.MakeLTRB(x - rx - 5, y - ry - 5, x + rx + 5, ly), isi(gelap(kulit, .9)))
+        c.drawLine(x - rx, ly, x + rx, ly, garis(7))
     c.restore()
-    c.drawPath(o, garis(7))
+    c.drawPath(o, garis(8))
 
 
-def _mulut(c, e, x, y, buka, lebar):
-    w = 44 * e["mw"] * lebar
-    o = max(e["mo"] * .85, buka)
+def _mulut(c, e, x, y, buka, lebar, w_bibir=GARIS):
+    w = 46 * e["mw"] * lebar
+    o = max(e["mo"], buka)
     k = e["mc"]
-    if o < .07:
-        p = skia.Path(); p.moveTo(x - w, y - k * 8); p.quadTo(x, y + k * 26, x + w, y - k * 8); c.drawPath(p, garis(TEBAL)); return
-    h = 74 * o
-    atas = -k * 10
-    p = skia.Path(); p.moveTo(x - w, y + atas)
-    p.quadTo(x, y + atas + k * 16 - (12 if k <= 0 else 0), x + w, y + atas)
-    p.cubicTo(x + w * 1.02, y + h * (.75 + .25 * k), x + w * .5, y + h, x, y + h)
-    p.cubicTo(x - w * .5, y + h, x - w * 1.02, y + h * (.75 + .25 * k), x - w, y + atas); p.close()
+    if o < .08:
+        c.drawPath(jalur(("moveTo", x - w, y - k * 8), ("quadTo", x, y + k * 24, x + w, y - k * 8)), garis(TEBAL, w_bibir)); return
+    h = 78 * o
+    a = -k * 9
+    p = jalur(("moveTo", x - w, y + a), ("quadTo", x, y + a + k * 16 - (12 if k <= 0 else 0), x + w, y + a),
+              ("cubicTo", x + w * 1.04, y + h * (.75 + .25 * k), x + w * .5, y + h, x, y + h),
+              ("cubicTo", x - w * .5, y + h, x - w * 1.04, y + h * (.75 + .25 * k), x - w, y + a), ("close",))
     c.drawPath(p, isi("#5B1F27"))
     c.save(); c.clipPath(p, True)
     c.drawPath(oval(x, y + h * 1.02, w * .72, h * .42), isi("#D9727A"))
-    if o > .25:
-        c.drawPath(rrect(x - w * .8, y - 30, x + w * .8, y + min(16, h * .22), 8), isi("#FFFDF6"))
-    c.restore(); c.drawPath(p, garis(TEBAL))
+    if o > .22:
+        c.drawRect(skia.Rect.MakeLTRB(x - w * 1.1, y - 40, x + w * 1.1, y + min(14, h * .2)), isi("#FFFDF6"))
+    c.restore()
+    c.drawPath(p, garis(TEBAL, w_bibir))
+
+
+def _tetes(c, x, y, a=255):
+    q = jalur(("moveTo", x, y - 26), ("quadTo", x + 20, y + 6, x, y + 10), ("quadTo", x - 20, y + 6, x, y - 26), ("close",))
+    c.drawPath(q, isi(warna("#8CC3DA", a)))
+    if a > 90:
+        c.drawPath(q, garis(5))
+
+
+def _badan(c, kode, s, gy):
+    w = s["warna"]
+    if kode == "pakde":
+        g = gy * 90
+        q = jalur(("moveTo", -60, -330), ("cubicTo", -205 + g, -215, -172 + g, -70, 0, -70),
+                  ("cubicTo", 172 + g, -70, 205 + g, -215, 60, -330), ("close",))
+        bentuk(c, q, w["baju"])
+        c.save(); c.clipPath(q, True)
+        c.drawPath(oval(0, -318, 46, 34), isi(w["kulit"])); c.drawPath(oval(0, -318, 46, 34), garis(6))
+        c.restore(); c.drawPath(q, garis())
+        sr = jalur(("moveTo", -164 + g * .6, -160), ("quadTo", g * .4, -96, 164 + g * .6, -160), ("cubicTo", 158, -62, 120, -44, 104, -40),
+                   ("quadTo", 0, -22, -104, -40), ("cubicTo", -120, -44, -158, -62, -164 + g * .6, -160), ("close",))
+        c.drawPath(sr, isi(w["bawah"]))
+        c.save(); c.clipPath(sr, True)
+        for x in range(-150, 180, 50):
+            c.drawLine(x + g * .4, -170, x * .8, -20, garis(6, "#86A08F"))
+        for y in (-104, -66):
+            c.drawPath(jalur(("moveTo", -180, y - 24), ("quadTo", 0, y + 30, 180, y - 24)), garis(6, "#86A08F"))
+        c.restore(); c.drawPath(sr, garis())
+        c.drawPath(oval(g * .5, -178, 7, 9), isi(GARIS))
+    elif kode == "jangkung":
+        bentuk(c, rrect(-54, -430, 54, -226, 34), w["baju"])
+    else:
+        g = gy * 60
+        bentuk(c, jalur(("moveTo", -50, -300), ("quadTo", -88, -130, -150 + g, -58), ("quadTo", g * .5, -26, 150 + g, -58),
+                        ("quadTo", 88, -130, 50, -300), ("close",)), w["baju"])
+        c.drawPath(jalur(("moveTo", -84 + g * .3, -168), ("quadTo", 0, -146, 84 + g * .3, -168)), garis(7))
 
 
 def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=1.0, sq=0.0, pegang=None, seed=0,
            bayangan=True):
-    """Gambar satu karakter. p=pose numerik, e=ekspresi numerik, buka=bukaan mulut saat bicara (0..1)."""
-    s = PEMERAN[kode]; w = s["warna"]; kos = s["kelompok"] == "kos"
-    kulit = w["kulit"]; g = s["tinggi"]
+    """Gambar satu pemeran. p = pose(), e = eksp(), buka = bukaan mulut saat bicara, sq = pegas 'pop' (squash)."""
+    s = PEMERAN[kode]; w = s["warna"]; kulit = w["kulit"]
+    a, b = s["kepala"]
     c.save(); c.translate(x, y); c.scale(skala, skala)
     if bayangan and abs(p["rot"]) < 30:
-        c.drawPath(oval(p["px"], 6, 120, 17), isi(skia.Color(30, 20, 25, 46)))
+        c.drawPath(oval(p["px"], 5, 122 if kode != "jangkung" else 88, 16), isi(skia.Color(30, 20, 25, 46)))
     napas = math.sin(t * 2.6 + seed) * 3
     c.scale(hadap, 1); c.rotate(p["rot"]); c.scale(1 + sq * .8, 1 - sq)
-    pinggul = -104 * g; badan_h = 158 * g; bahu = pinggul - badan_h + 30
     c.translate(p["px"], p["py"])
-    if "ekor" in s["aksesori"]:
-        q = skia.Path(); q.moveTo(-20, pinggul); q.cubicTo(-150, pinggul + 40, -190, pinggul - 120 + 20 * math.sin(t * 4), -120, pinggul - 150)
-        c.drawPath(q, garis(34 + TEBAL * 2)); c.drawPath(q, garis(34, kulit))
+    pg = s["pinggul"]
     # kaki
-    kaki = kulit if s["baju"] in ("daster", "polos") else w["bawah"]
-    for sx, fx, fy in ((-28, p["lfx"], p["lfy"]), (28, p["rfx"], p["rfy"])):
-        _anggota(c, sx, pinggul, fx, fy - p["py"] - 14, 8 if sx > 0 else -8, 30, kaki)
-        c.drawPath(oval(fx + 10, fy - p["py"] - 10, 34, 17), isi(kulit)); c.drawPath(oval(fx + 10, fy - p["py"] - 10, 34, 17), garis(8))
-    c.save(); c.translate(0, pinggul); c.rotate(p["lean"]); c.translate(0, -pinggul)
-    lengan = kulit if s["baju"] in ("singlet", "polos") else w["baju"]
+    jk, lk = {"pakde": (44, 26), "jangkung": (24, 21), "tante": (40, 24)}[kode]
+    for sg, fx, fy in ((-1, p["lfx"], p["lfy"]), (1, p["rfx"], p["rfy"])):
+        X, Y = sg * jk * 1.1 + fx, fy - p["py"] - 14
+        _mi(c, sg * jk, pg, X, Y, -pg - 14, sg, lk, w["bawah"] if kode == "jangkung" else kulit)
+        bentuk(c, oval(X + sg * 8, Y + 4, lk * 1.15, lk * .55), w["sepatu"], 8)
+    c.save(); c.translate(0, pg); c.rotate(p["lean"]); c.translate(0, -pg)
 
     def tangan(sisi):
-        bx = 58 * sisi
-        hx, hy, b = (p["rhx"], p["rhy"], p["rb"]) if sisi > 0 else (p["lhx"], p["lhy"], p["lb"])
-        X, Y = bx + hx, bahu + hy
-        _anggota(c, bx, bahu + 8, X, Y, b, 26, kulit)
-        if lengan != kulit:                       # lengan pendek kaos
-            _anggota(c, bx, bahu + 8, bx + hx * .3 + b * .25, bahu + 8 + hy * .3, b * .2, 36, lengan)
+        bx, by = s["lebar_bahu"] * sisi, s["bahu"]
+        hx, hy, ar = (p["rhx"], p["rhy"], p["rs"]) if sisi > 0 else (p["lhx"], p["lhy"], p["ls"])
+        X, Y = bx + hx, by + hy
+        _mi(c, bx, by, X, Y, s["lengan"], ar * sisi, 20, kulit, w["baju"] if kode != "pakde" else None)
         if sisi > 0 and pegang:
-            c.save(); c.translate(X, Y); pegang(c); c.restore()
-        c.drawPath(oval(X, Y, 23, 23), isi(kulit)); c.drawPath(oval(X, Y, 23, 23), garis(8))
+            c.save(); c.translate(X, Y); c.rotate(p["hpr"]); pegang(c); c.restore()
+        bentuk(c, oval(X, Y, 18, 18), kulit, 8)
 
-    belakang = p["lhy"] > -40
-    if belakang:
-        tangan(-1)
-    # badan
-    top = pinggul - badan_h
-    if s["baju"] == "daster":
-        q = skia.Path(); q.moveTo(-58, top + 6); q.lineTo(58, top + 6); q.quadTo(84, pinggul - 40, 122, pinggul + 44)
-        q.quadTo(0, pinggul + 66, -122, pinggul + 44); q.quadTo(-84, pinggul - 40, -58, top + 6); q.close()
-        bentuk(c, q, w["baju"])
-        for bx, by in ((-46, -8), (30, 14), (-6, -60), (62, -26), (-78, 26)):
-            c.drawPath(oval(bx, pinggul + by, 9, 9), isi(w["aksen"]))
-    else:
-        bw = 72 if s["baju"] != "singlet" else 80
-        q = rrect(-bw, top, bw, pinggul + 24, 40)
-        bentuk(c, q, w["baju"])
-        c.save(); c.clipPath(q, True)
-        if kos:
-            c.drawRect(skia.Rect.MakeLTRB(-120, pinggul - 14, 120, pinggul + 60), isi(w["bawah"]))
-            c.drawLine(-120, pinggul - 14, 120, pinggul - 14, garis(7))
-        c.restore(); c.drawPath(q, garis())
-        if s["baju"] == "singlet":
-            c.drawPath(oval(0, top + 18, 34, 24), isi(kulit))
-    if "handuk" in s["aksesori"]:
-        q = skia.Path(); q.moveTo(-60, top + 14); q.quadTo(0, top + 54, 60, top + 14); c.drawPath(q, garis(30 + 14)); c.drawPath(q, garis(28, w["aksen"]))
-        bentuk(c, rrect(36, top + 16, 70, top + 92, 8), w["aksen"], 7)
-    # kepala
-    a, b = s["kw"] / 2, s["kh"] / 2
-    c.save(); c.translate(p["hx"], top + 14 + p["hy"] + napas); c.rotate(p["hrot"] + buka * 2.2 * math.sin(t * 13)); c.translate(0, -b - buka * 5)
-    if s["rambut"] == "rol":
-        for i in range(5):
-            an = math.pi * (1.12 + .19 * i); bentuk(c, oval(math.cos(an) * a * .92, math.sin(an) * b * .96, 40, 34), w["aksen"], 8)
-    if s["rambut"] != "" and kos:                 # telinga
-        for sx in (-1, 1):
-            bentuk(c, oval(sx * a * .98, b * .16, 22, 27), kulit)
-    kep = _kepala(s["kepala"], s["kw"], s["kh"])
+    def di_muka(hx, hy):                          # tangan setinggi kepala digambar paling depan
+        return s["bahu"] + hy < s["leher"] + 6
+    depan = [sg for sg in (-1, 1) if di_muka(*((p["rhx"], p["rhy"]) if sg > 0 else (p["lhx"], p["lhy"])))]
+    _badan(c, kode, s, sq)
+    if kode == "jangkung":
+        from .teks import tulis
+        c.save(); c.scale(hadap, 1); tulis(c, "WFH", 0, -318, 40, "#F1E3C6"); c.restore()
+    for sg in (-1, 1):
+        if sg not in depan:
+            tangan(sg)
+
+    # ---- kepala ----
+    o = max(e["mo"], buka)
+    rahang = 44 * max(0, o - .35)
+    c.save(); c.translate(p["hx"], s["leher"] + p["hy"] + napas); c.rotate(p["hrot"] + buka * 2.4 * math.sin(t * 13)); c.translate(0, -b * .9 - buka * 5 - rahang * .5)
+    pop = max(0, e["pop"])
+    if kode == "tante":
+        for dx, dy, r, l in ((-82, -70, 54, .8), (82, -70, 54, .8), (0, -118, 68, 1.4)):
+            bentuk(c, oval(dx - sq * 60 * l, dy - sq * 40 * l + napas * .6, r, r), w["rambut"])
+        c.drawPath(jalur(("moveTo", -34, -136), ("quadTo", -6, -160, 30, -146)), garis(7, "#6B5054"))
+    for sg in (-1, 1):
+        bentuk(c, oval(sg * a, 4, 20, 26), kulit)
+    kep = rrect(-a, -b, a, b + rahang, min(a, b) * .82)
     bentuk(c, kep, kulit)
     c.save(); c.clipPath(kep, True)
     if e["biru"] > .02:
-        c.drawRect(skia.Rect.MakeLTRB(-a, -b, a, -b * .1), isi(warna("#5B6FA8", int(110 * e["biru"]))))
-    if s["kepala"] == "tahu":
-        for bx, by, r in ((-88, 70, 9), (84, -70, 11), (70, 84, 7), (-94, -58, 7)):
-            c.drawPath(oval(bx, by, r, r), isi(gelap(kulit, .86)))
-    if s["rambut"] == "rol":
-        q = skia.Path(); q.moveTo(-a, -b * .30); q.quadTo(0, -b * 1.18, a, -b * .30); q.lineTo(a, -b * 1.2); q.lineTo(-a, -b * 1.2); q.close()
-        c.drawPath(q, isi(w["rambut"])); c.drawPath(q, garis(7))
-    if s["rambut"] == "jambul":
-        q = skia.Path(); q.moveTo(-a, -b * .42); q.quadTo(-a * .2, -b * .98, a, -b * .56); q.lineTo(a, -b * 1.2); q.lineTo(-a, -b * 1.2); q.close()
-        c.drawPath(q, isi(w["rambut"]))
-    c.restore(); c.drawPath(kep, garis())
-    if s["rambut"] == "jambul":
-        ay = math.sin(t * 3 + seed) * 5
-        q = skia.Path(); q.moveTo(-46, -b * .86); q.cubicTo(-50, -b - 60, 10 + ay, -b - 92, 74 + ay, -b - 66)
-        q.cubicTo(38, -b - 56, 52, -b - 20, 40, -b * .88); q.close(); bentuk(c, q, w["rambut"])
-    elif s["rambut"] == "botak":
-        for i in (-1, 0, 1):
-            q = skia.Path(); q.moveTo(i * 12, -b); q.quadTo(i * 18, -b - 26, i * 30 + 10, -b - 34); c.drawPath(q, garis(7))
-    elif s["rambut"] == "tangkai":
-        q = skia.Path(); q.moveTo(0, -b * .9); q.quadTo(4, -b - 50, 46, -b - 62); c.drawPath(q, garis(34)); c.drawPath(q, garis(18, w["aksen"]))
-        bentuk(c, oval(0, -b * .9, 62, 22), w["aksen"], 8)
+        c.drawRect(skia.Rect.MakeLTRB(-a, -b, a, -b * .05), isi(warna("#5B6FA8", int(105 * e["biru"]))))
+    if e["pipi"] > .02:
+        for sg in (-1, 1):
+            c.drawPath(oval(sg * a * .68, 34, 22, 14), isi(warna("#D9604F", int(110 * e["pipi"]))))
+    c.restore()
+    if kode == "pakde":
+        for sg in (-1, 1):
+            c.drawPath(jalur(("moveTo", sg * (a - 4), -8), ("cubicTo", sg * (a + 18), -66, sg * (a - 32), -92, sg * (a - 34), -70)), garis(30))
+            c.drawPath(jalur(("moveTo", sg * (a - 4), -8), ("cubicTo", sg * (a + 18), -66, sg * (a - 32), -92, sg * (a - 34), -70)), garis(14, w["rambut"]))
+        ber = min(1.2, pop) ** 2                  # rambut sisir sampingnya berdiri kalau kaget
+        for i, d in enumerate((-14, 4, 22)):
+            ex, ey = (a - 24) * (1 - ber) + (-20 + i * 40) * ber, (-b + 24 + d * .3) * (1 - ber) + (-b - 66 + abs(i - 1) * 16) * ber
+            c.drawPath(jalur(("moveTo", -a + 24 + ber * (26 + i * 26), -b + 26 + d * .3 - ber * 14),
+                             ("quadTo", ber * (-30 + i * 30), -b - 18 + d - ber * 14, ex, ey)), garis(6))
+    if kode == "jangkung":
+        v = 6 * math.sin(t * 2.3) - sq * 50
+        n = 46 * min(1.2, pop)                    # kaget = poni terangkat, jidat (dan alis) kelihatan
+        bentuk(c, jalur(("moveTo", -a - 10, -26), ("cubicTo", -a - 30, -b - 46 - n * .7, a + 30 + v, -b - 58 - n * .7, a + 10, -26),
+                        ("quadTo", a - 8, -46 - n * .5, a - 20, -62 - n), ("quadTo", 34, -50 - n, 18, -66 - n), ("quadTo", -8, -52 - n, -26, -66 - n),
+                        ("quadTo", -50, -50 - n, -a + 14, -60 - n), ("quadTo", -a + 6, -44 - n * .5, -a - 10, -26), ("close",)), w["rambut"])
     # muka
     siklus = (t + seed * 1.7) % 3.1
-    kedip = max(0, 1 - abs(siklus - 2.9) / .09)
-    my, r = b * .02, 41
-    jarak = 49 if s["kepala"] != "cabe" else 42
-    if s["kepala"] == "cicak":
-        my, jarak, r = -b * .55, 86, 46
-    if e["pipi"] > .02:
-        for sx in (-1, 1):
-            c.drawPath(oval(sx * a * .7, b * .48, 25, 15), isi(warna("#D9604F", int(110 * e["pipi"]))))
-    for sx in (-1, 1):
-        _mata(c, e, kedip if e["mo"] < .7 else 0, sx * jarak + 6, my, r, kulit)
-    if "kacamata" in s["aksesori"]:
-        for sx in (-1, 1):
-            c.drawPath(oval(sx * jarak + 6, my + 2, 52, 54), garis(8, "#6B3550"))
-        c.drawLine(-4, my, 16, my, garis(8, "#6B3550"))
-    for sx in (-1, 1):                            # alis
-        bx, by = sx * jarak + 6, my - r * e["eh"] - 20 + e["by"] * .6; d = e["ba"] * 26
-        if kos:                                   # tepi warna kulit supaya alis tetap terbaca di atas rambut
-            c.drawLine(bx - 30, by + (d if sx > 0 else -d), bx + 30, by + (-d if sx > 0 else d), garis(25, kulit))
-        c.drawLine(bx - 30, by + (d if sx > 0 else -d), bx + 30, by + (-d if sx > 0 else d), garis(13, w["rambut"] if kos else GARIS))
-    mly = b * .52 if s["kepala"] != "cicak" else b * .22
-    if "kumis" in s["aksesori"]:
-        _mulut(c, e, 6, mly + 14, buka, lebar)
-        q = skia.Path(); q.moveTo(6, mly - 14); q.cubicTo(40, mly - 26, 66, mly - 6, 78, mly + 14); q.cubicTo(46, mly + 8, 24, mly + 12, 6, mly + 4)
-        q.cubicTo(-12, mly + 12, -34, mly + 8, -66, mly + 14); q.cubicTo(-54, mly - 6, -28, mly - 26, 6, mly - 14); q.close(); c.drawPath(q, isi(w["rambut"]))
-    else:
-        _mulut(c, e, 6, mly, buka, lebar)
+    kedip = max(0, 1 - abs(siklus - 2.9) / .09) if pop < .9 else 0
+    my = {"pakde": -14, "jangkung": -12, "tante": -12}[kode]
+    jr = 27 + 9 * min(1, pop)
+    if pop < .5 and e["lid"] < .9:                # kantung mata
+        for sg in (-1, 1):
+            c.drawPath(jalur(("moveTo", sg * jr - 14, my + 20 + 12 * pop), ("quadTo", sg * jr, my + 29 + 14 * pop, sg * jr + 14, my + 20 + 12 * pop)), garis(4))
+    for sg in (-1, 1):
+        _mata(c, e, kedip, sg * jr, my, kulit)
+    for sg in (-1, 1):                            # alis
+        by = my - 27 - 34 * pop * (1 - .5 * e["lid"]) + e["by"] * .55; by = max(by, -b + 12) if kode == "tante" else by; d = e["ba"] * 24
+        x0, x1 = sg * jr - 22, sg * jr + 22
+        y0, y1 = by + d * sg, by - d * sg
+        c.drawLine(x0, y0, x1, y1, garis(11, w["alis"]))
+    nx, ny = s["hidung"]
+    hy = {"pakde": 26, "jangkung": 30, "tante": 24}[kode]
+    ml = hy + ny + (14 if kode != "pakde" else 20) - (12 if kode == "jangkung" else 0)
+    _mulut(c, e, 4, ml, buka, lebar, "#8F2D3A" if kode == "tante" else GARIS)
+    if kode == "pakde":
+        q = jalur(("moveTo", 4, ml - 18), ("cubicTo", 40, ml - 26, 62, ml - 8, 70, ml + 10), ("cubicTo", 44, ml + 4, 24, ml + 6, 4, ml - 2),
+                  ("cubicTo", -16, ml + 6, -36, ml + 4, -62, ml + 10), ("cubicTo", -54, ml - 8, -32, ml - 26, 4, ml - 18), ("close",))
+        bentuk(c, q, w["rambut"], 5)
+    bentuk(c, oval(6 + e["lx"] * 3, hy, nx, ny), gelap(kulit, .93), 8)
+    c.drawPath(oval(6 - nx * .3, hy - ny * .35, nx * .2, ny * .16), isi(skia.Color(255, 255, 255, 90)))
+    if kode == "tante":
+        for sg in (-1, 1):
+            bentuk(c, oval(sg * a + math.sin(t * 5) * 2 + sq * 40, 42, 11, 11), "#E8C45A", 6)
     if e["keringat"] > .05:
-        for i, (kx, k0) in enumerate(((a * .86, 0), (-a * .9, .5))):
-            u = (t * 1.3 + k0) % 1; ky = -b * .5 + u * 90
-            q = skia.Path(); q.moveTo(kx, ky - 26); q.quadTo(kx + 20, ky + 6, kx, ky + 10); q.quadTo(kx - 20, ky + 6, kx, ky - 26); q.close()
-            pp = isi(warna("#8CC3DA", int(255 * e["keringat"] * (1 - u ** 3)))); c.drawPath(q, pp)
-            if u < .85: c.drawPath(q, garis(5))
+        for kx, k0 in ((a + 16, 0), (-a - 18, .5)):
+            u = (t * 1.3 + k0) % 1
+            _tetes(c, kx, -b * .55 + u * 90, int(255 * e["keringat"] * (1 - u ** 3)))
     if e["tangis"] > .05:
-        for sx in (-1, 1):
-            q = skia.Path(); x0 = sx * jarak + 6; q.moveTo(x0, my + 28)
-            q.quadTo(x0 + sx * 26, my + 60 + 6 * math.sin(t * 22), x0 + sx * 34, my + 130); c.drawPath(q, garis(26)); c.drawPath(q, garis(15, "#8CC3DA"))
+        for sg in (-1, 1):
+            q = jalur(("moveTo", sg * jr, my + 26), ("quadTo", sg * (jr + 24), my + 60 + 6 * math.sin(t * 22), sg * (jr + 30), my + 128))
+            c.drawPath(q, garis(24)); c.drawPath(q, garis(13, "#8CC3DA"))
     if e["urat"] > .3:
-        z = 1 + .15 * math.sin(t * 18); c.save(); c.translate(a * .62, -b * .72); c.scale(z, z)
+        z = 1 + .15 * math.sin(t * 18)
+        c.save(); c.translate(a * .92, -b * .95); c.scale(z, z)
         for an in (0, 90, 180, 270):
-            c.save(); c.rotate(an); q = skia.Path(); q.moveTo(6, 24); q.quadTo(8, 8, 24, 6); c.drawPath(q, garis(8, "#B3261E")); c.restore()
+            c.save(); c.rotate(an); c.drawPath(jalur(("moveTo", 6, 24), ("quadTo", 8, 8, 24, 6)), garis(8, "#B3261E")); c.restore()
         c.restore()
     c.restore()
-    if not belakang:
-        tangan(-1)
-    tangan(1)
+    for sg in depan:
+        tangan(sg)
     c.restore(); c.restore()

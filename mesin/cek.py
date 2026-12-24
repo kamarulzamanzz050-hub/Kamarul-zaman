@@ -1,0 +1,77 @@
+"""Pemeriksaan sebelum render (naskah) dan sesudah render (video jadi)."""
+import json
+import re
+import subprocess
+
+import numpy as np
+
+from .adegan import AKAR, Episode
+from .efek_suara import SFX
+from .jalur import periksa
+
+
+def cek_naskah(eid):
+    """-> (salah[], saran[]). 'salah' harus dibereskan; 'saran' boleh diabaikan dengan alasan."""
+    ep = Episode(eid); n = ep.n; salah = periksa(n["audio"]); saran = []
+    if not 10 <= ep.durasi <= 20:
+        (salah if not 7 <= ep.durasi <= 25 else saran).append(f"durasi {ep.durasi:.1f} dtk (target 10-20)")
+    d = [ep.w["dialog"][x["id"]] for x in n["dialog"] if x["id"] in ep.w["dialog"]]
+    if len(d) != len(n["dialog"]):
+        salah.append("dialog di naskah.json tidak sama dengan waktu.json: jalankan ulang suara/transkrip")
+        return salah, saran
+    for x, w in zip(n["dialog"], d):
+        if x["teks"].replace("|", " ").split() != " ".join(f["teks"] for f in w["frasa"]).split():
+            salah.append(f"teks {x['id']} berubah setelah suara dibuat: jalankan ulang 'suara' (atau 'selaras' kalau dari transkrip)")
+    if d[0]["mulai"] > .4: salah.append(f"dialog pertama baru mulai di {d[0]['mulai']:.2f} dtk; hook harus langsung (< 0.4)")
+    if d[0]["akhir"] > 3.4: saran.append(f"hook selesai di {d[0]['akhir']:.1f} dtk; idealnya 2-3 dtk")
+    tahan = ep.durasi - ep.akhir_suara
+    if not .7 <= tahan <= 2.2: saran.append(f"jeda setelah punchline {tahan:.1f} dtk; enaknya 0.8-1.8 (waktu untuk ketawa + loop)")
+    for w in d:
+        for f in w["frasa"]:
+            if len(f["teks"].split()) > 6 or len(f["teks"]) > 32: saran.append(f"frasa terlalu panjang untuk subtitle: \"{f['teks']}\" (pecah dengan |)")
+    for i, s in enumerate(ep.shot):
+        tt = sorted([max(0, s["_t"]), s["_akhir"], *[a["_t"] for a in s["aksi"] + s["kamera_aksi"] + s.get("efek", []) if s["_t"] < a["_t"] < s["_akhir"]]])
+        g = max(b - a for a, b in zip(tt, tt[1:])) if len(tt) > 1 else 0
+        if g > 2.8: saran.append(f"shot {i + 1} diam {g:.1f} dtk tanpa aksi baru")
+    if len(n.get("hashtag", [])) != 2: salah.append("hashtag harus tepat 2")
+    if not 1 <= len(n.get("caption", "")) <= 60: salah.append("caption wajib ada dan maksimal 60 huruf")
+    for e in n.get("efek_suara", []):
+        ep.waktu(e["t"])
+        if e["nama"] not in SFX: salah.append(f"efek suara '{e['nama']}' tidak ada. Pilihan: {', '.join(SFX)}")
+    if ep.brand["nama"] == "NAMA CHANNEL": saran.append("nama channel masih placeholder (mesin/brand.json)")
+    return salah, saran
+
+
+def _frame(f, ss):
+    a = ["-sseof", "-0.05"] if ss == "akhir" else ["-ss", str(ss)]
+    r = subprocess.run(["ffmpeg", "-v", "error", *a, "-i", str(f), "-frames:v", "1", "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.uint8).reshape(480, 270, 3).astype(float)
+
+
+def cek_video(eid):
+    ep = Episode(eid); salah, info = [], []
+    vs = sorted((AKAR / "keluaran" / eid).glob(f"{eid}_UPLOAD*.mp4"))
+    if not vs:
+        return ["belum ada video UPLOAD"], []
+    f = vs[0]; j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(f)], capture_output=True, text=True, check=True).stdout)
+    v = next(s for s in j["streams"] if s["codec_type"] == "video"); a = [s for s in j["streams"] if s["codec_type"] == "audio"]
+    dv, da = float(v["duration"]), float(a[0]["duration"]) if a else 0
+    info.append(f"{f.name}: {v['width']}x{v['height']} {v['r_frame_rate']} {v['codec_name']}/{v['pix_fmt']} {dv:.2f} dtk, {int(j['format']['size']) / 1e6:.1f} MB")
+    if (v["width"], v["height"]) != (1080, 1920): salah.append("ukuran bukan 1080x1920")
+    if v["pix_fmt"] != "yuv420p" or v["codec_name"] != "h264": salah.append("codec bukan h264/yuv420p")
+    if int(v["nb_frames"]) != ep.jml: salah.append(f"jumlah frame {v['nb_frames']} != {ep.jml}")
+    if abs(dv - da) > .06: salah.append(f"panjang suara {da:.2f} != video {dv:.2f}")
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    I = float(re.findall(r"I:\s+(-?[\d.]+|-inf) LUFS", r)[-1]); P = re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", r)[-1]
+    if ep.n["audio"]["jalur"] == "pakai_audio":
+        if I > -60: salah.append("jalur pakai_audio tapi video berisi suara! Jangan upload.")
+        info.append("suara: bisu (benar untuk jalur pakai_audio)")
+    else:
+        info.append(f"suara: {I} LUFS, puncak {P} dBTP")
+        if abs(I + 14) > 1.5: salah.append(f"keras suara {I} LUFS (target -14)")
+        if float(P) > -.5: salah.append(f"puncak {P} dBTP terlalu tinggi")
+    b = np.abs(_frame(f, 0) - _frame(f, "akhir")).mean(); info.append(f"loop: beda frame awal/akhir {b:.1f} dari 255")
+    if ep.loop.get("mode") == "geser" and b > 9: salah.append("loop tidak mulus")
+    l = np.mean([(_frame(f, dv * u) @ [.2126, .7152, .0722]).mean() for u in (.1, .3, .5, .7, .9)]); info.append(f"terang rata-rata {l:.0f}/255")
+    if l < 70: salah.append("gambar terlalu gelap untuk HP")
+    return salah, info

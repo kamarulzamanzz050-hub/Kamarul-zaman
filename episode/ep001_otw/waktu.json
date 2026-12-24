@@ -1,0 +1,172 @@
+{
+ "sumber": "tts",
+ "dialog": {
+  "d1": {
+   "mulai": 0.118,
+   "akhir": 2.325,
+   "frasa": [
+    {
+     "teks": "Kamu di mana?!",
+     "mulai": 0.118,
+     "akhir": 0.891
+    },
+    {
+     "teks": "Kerja bakti udah mulai!",
+     "mulai": 0.929,
+     "akhir": 2.325
+    }
+   ],
+   "kata": [
+    {
+     "teks": "Kamu",
+     "mulai": 0.118,
+     "akhir": 0.212
+    },
+    {
+     "teks": "di",
+     "mulai": 0.238,
+     "akhir": 0.288
+    },
+    {
+     "teks": "mana?!",
+     "mulai": 0.378,
+     "akhir": 0.891
+    },
+    {
+     "teks": "Kerja",
+     "mulai": 0.929,
+     "akhir": 1.118
+    },
+    {
+     "teks": "bakti",
+     "mulai": 1.155,
+     "akhir": 1.42
+    },
+    {
+     "teks": "udah",
+     "mulai": 1.445,
+     "akhir": 1.571
+    },
+    {
+     "teks": "mulai!",
+     "mulai": 1.627,
+     "akhir": 2.325
+    }
+   ]
+  },
+  "d2": {
+   "mulai": 2.509,
+   "akhir": 4.999,
+   "frasa": [
+    {
+     "teks": "Udah di jalan, Pakde!",
+     "mulai": 2.509,
+     "akhir": 3.641
+    },
+    {
+     "teks": "Bentar lagi nyampe!",
+     "mulai": 3.686,
+     "akhir": 4.999
+    }
+   ],
+   "kata": [
+    {
+     "teks": "Udah",
+     "mulai": 2.509,
+     "akhir": 2.735
+    },
+    {
+     "teks": "di",
+     "mulai": 2.761,
+     "akhir": 2.811
+    },
+    {
+     "teks": "jalan,",
+     "mulai": 2.848,
+     "akhir": 3.188
+    },
+    {
+     "teks": "Pakde!",
+     "mulai": 3.245,
+     "akhir": 3.641
+    },
+    {
+     "teks": "Bentar",
+     "mulai": 3.686,
+     "akhir": 3.943
+    },
+    {
+     "teks": "lagi",
+     "mulai": 3.988,
+     "akhir": 4.169
+    },
+    {
+     "teks": "nyampe!",
+     "mulai": 4.219,
+     "akhir": 4.999
+    }
+   ]
+  },
+  "d3": {
+   "mulai": 5.34,
+   "akhir": 6.939,
+   "frasa": [
+    {
+     "teks": "Oh ya?",
+     "mulai": 5.34,
+     "akhir": 5.883
+    },
+    {
+     "teks": "Coba klakson.",
+     "mulai": 5.996,
+     "akhir": 6.939
+    }
+   ],
+   "kata": [
+    {
+     "teks": "Oh",
+     "mulai": 5.34,
+     "akhir": 5.355
+    },
+    {
+     "teks": "ya?",
+     "mulai": 5.456,
+     "akhir": 5.883
+    },
+    {
+     "teks": "Coba",
+     "mulai": 5.996,
+     "akhir": 6.26
+    },
+    {
+     "teks": "klakson.",
+     "mulai": 6.336,
+     "akhir": 6.939
+    }
+   ]
+  },
+  "d4": {
+   "mulai": 8.483,
+   "akhir": 9.423,
+   "frasa": [
+    {
+     "teks": "...Tin tin.",
+     "mulai": 8.483,
+     "akhir": 9.423
+    }
+   ],
+   "kata": [
+    {
+     "teks": "...Tin",
+     "mulai": 8.483,
+     "akhir": 8.782
+    },
+    {
+     "teks": "tin.",
+     "mulai": 8.848,
+     "akhir": 9.423
+    }
+   ]
+  }
+ }
+}

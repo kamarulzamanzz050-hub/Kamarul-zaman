@@ -1,0 +1,50 @@
+{
+  "judul": "Udah di Jalan",
+  "joke": "Hook: Jangkung ngaku sudah di jalan menuju kerja bakti. Balik: dia masih di kasur, 'angin'-nya kipas. Punchline: disuruh klakson, dia bikin suara klakson pakai mulut.",
+  "audio": {"jalur": "rekam_ulang", "asal_naskah": "orisinal", "model": "eleven_v3"},
+  "dialog": [
+    {"id": "d1", "siapa": "pakde", "teks": "Kamu di mana?! | Kerja bakti udah mulai!", "arah": "[shouting angrily]", "sorot": ["di mana?!"]},
+    {"id": "d2", "siapa": "jangkung", "teks": "Udah di jalan, Pakde! | Bentar lagi nyampe!", "arah": "[shouting over the wind, cheerful]", "sorot": ["di jalan"], "jeda": 0.15},
+    {"id": "d3", "siapa": "pakde", "teks": "Oh ya? | Coba klakson.", "arah": "[suspicious, slow]", "sorot": ["klakson"], "jeda": 0.3},
+    {"id": "d4", "siapa": "jangkung", "teks": "...Tin tin.", "ucap": "Tin, tin!", "arah": "[nervous]", "sorot": ["Tin tin"], "jeda": 1.5}
+  ],
+  "durasi": "@suara+1.7",
+  "shot": [
+    {"mulai": 0, "catatan": "Pakde nelepon, murka", "latar": {"nama": "pos_ronda"},
+     "kamera": {"x": 540, "y": 960, "zoom": 1.25},
+     "aktor": {"pakde": {"x": 540, "y": 1470, "skala": 1.3, "pose": "teriak_telepon", "eksp": "ngamuk", "pegang": "hp"}},
+     "aksi": [{"t": "@d1.2", "siapa": "pakde", "pose": "telepon", "eksp": "marah"}],
+     "efek": [{"t": 0, "nama": "getar", "kuat": 14, "durasi": 0.4}, {"t": "@d1.2", "nama": "zoom", "kuat": 0.1}]},
+    {"mulai": "@d2-0.08", "catatan": "Kelihatannya lagi ngebut", "latar": {"nama": "polos", "warna_dasar": "#8FB3BE", "garis_laju": true},
+     "kamera": {"x": 540, "y": 960, "zoom": 1.0},
+     "aktor": {"jangkung": {"x": 520, "y": 2560, "skala": 2.9, "pose": "telepon", "eksp": "senyum", "pegang": "hp"}},
+     "aksi": []},
+    {"mulai": "@d2.2-0.05", "catatan": "Ternyata masih di kasur", "latar": {"nama": "kamar"},
+     "kamera": {"x": 300, "y": 1230, "zoom": 1.7}, "kamera_aksi": [{"t": "@d2.2+0.2", "x": 560, "y": 1090, "zoom": 1.0, "durasi": 0.45}],
+     "aktor": {"jangkung": {"x": 800, "y": 1330, "skala": 1.05, "pose": "rebahan_telepon", "eksp": "senyum", "pegang": "hp"}},
+     "properti": [{"nama": "kasur", "x": 540, "y": 1480}, {"nama": "selimut", "x": 560, "y": 1420, "depan": true}, {"nama": "kipas", "x": 985, "y": 1620, "angin": true, "skala": 1.15, "depan": true}],
+     "aksi": [{"t": "@d2.akhir+0.05", "siapa": "jangkung", "eksp": "bangga"}]},
+    {"mulai": "@d3-0.12", "catatan": "Pakde curiga", "latar": {"nama": "pos_ronda"},
+     "kamera": {"x": 540, "y": 960, "zoom": 1.25},
+     "aktor": {"pakde": {"x": 540, "y": 1470, "skala": 1.3, "pose": "telepon", "eksp": "curiga", "pegang": "hp"}},
+     "aksi": [{"t": "@d3.2", "siapa": "pakde", "eksp": "licik"}],
+     "kamera_aksi": [{"t": "@d3.2-0.05", "y": 925, "zoom": 1.55, "durasi": 0.3}]},
+    {"mulai": "@d3.akhir+0.12", "catatan": "Mampus.", "latar": {"nama": "kamar"},
+     "kamera": {"x": 420, "y": 1015, "zoom": 1.4},
+     "aktor": {"jangkung": {"x": 800, "y": 1330, "skala": 1.05, "pose": "rebahan_telepon", "eksp": "syok_berat", "pegang": "hp"}},
+     "properti": [{"nama": "kasur", "x": 540, "y": 1480}, {"nama": "selimut", "x": 560, "y": 1420, "depan": true}, {"nama": "kipas", "x": 985, "y": 1620, "angin": true, "skala": 1.15, "depan": true}],
+     "aksi": [{"t": "@d4-0.5", "siapa": "jangkung", "eksp": "lirik"}],
+     "efek": [{"t": "@d3.akhir+0.12", "nama": "zoom", "kuat": 0.2}, {"t": "@d3.akhir+0.12", "nama": "garis_kejut", "x": 300, "y": 1200, "durasi": 0.6}]},
+    {"mulai": "@d4.akhir+0.15", "catatan": "Tatapan kosong Pakde", "latar": {"nama": "pos_ronda"},
+     "kamera": {"x": 540, "y": 925, "zoom": 1.45, "rayap": 0.05},
+     "aktor": {"pakde": {"x": 540, "y": 1470, "skala": 1.3, "pose": "telepon", "eksp": "datar", "pegang": "hp"}},
+     "aksi": [{"t": "@d4.akhir+0.75", "siapa": "pakde", "pose": "lemas", "eksp": "malas"}]}
+  ],
+  "efek_suara": [
+    {"t": "@d2-0.1", "nama": "angin"}, {"t": "@d2.2+0.15", "nama": "boing"}, {"t": "@d2.2+0.1", "nama": "kipas"},
+    {"t": "@d3.akhir+0.12", "nama": "dum"}, {"t": "@d3.akhir+0.3", "nama": "jangkrik", "db": -24}, {"t": "@d4.akhir+0.2", "nama": "dum", "db": -11}
+  ],
+  "sampul": 0.5,
+  "caption": "Tag temen yang OTW-nya begini 😭",
+  "hashtag": ["animasilucu", "otw"]
+}

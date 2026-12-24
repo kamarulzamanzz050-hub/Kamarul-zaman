@@ -1,0 +1,22 @@
+{
+  "judul": "",
+  "joke": "Hook ambigu: ... | Balik: ... | Punchline: ...",
+  "audio": {"jalur": "rekam_ulang", "tautan": "", "judul_sound": "", "pemilik": "", "asal_naskah": "", "file": "", "sumber": "", "lisensi": "", "mulai_detik": 0},
+  "dialog": [
+    {"id": "d1", "siapa": "jangkung", "teks": "Kalimat hook ambigu | dua sampai tiga detik.", "arah": "[sad]", "sorot": ["ambigu"]},
+    {"id": "d2", "siapa": "pakde", "teks": "Punchline yang relatable.", "arah": "[deadpan]", "sorot": ["relatable"], "jeda": 0.6}
+  ],
+  "durasi": "@suara+1.5",
+  "shot": [
+    {"mulai": 0, "catatan": "Hook: drama", "latar": {"nama": "sorot"}, "kamera": {"x": 540, "y": 1000, "zoom": 1.25},
+     "aktor": {"jangkung": {"x": 540, "y": 1470, "skala": 1.2, "pose": "lemas", "eksp": "sedih"}},
+     "aksi": [{"t": "@d1.2", "siapa": "jangkung", "pose": "pasrah", "eksp": "nangis"}], "efek": []},
+    {"mulai": "@d2-0.4", "catatan": "Balik: ternyata...", "latar": {"nama": "teras"}, "kamera": {"x": 540, "y": 960, "zoom": 1.1},
+     "aktor": {"pakde": {"x": 330, "y": 1470, "skala": 1.2, "pose": "lipat_tangan", "eksp": "datar"}, "jangkung": {"x": 780, "y": 1470, "skala": 1.15, "pose": "diam", "eksp": "kaget", "hadap": -1}},
+     "aksi": [{"t": "@d2.akhir+0.1", "siapa": "jangkung", "pose": "pegang_kepala", "eksp": "syok_berat"}], "efek": [{"t": "@d2.akhir+0.1", "nama": "zoom", "kuat": 0.15}]}
+  ],
+  "efek_suara": [{"t": "@d2.akhir+0.1", "nama": "dum"}],
+  "sampul": 0.5,
+  "caption": "Tag orangnya 😭",
+  "hashtag": ["animasilucu", "relate"]
+}
