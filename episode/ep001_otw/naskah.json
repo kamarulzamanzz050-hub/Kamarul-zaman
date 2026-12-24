@@ -1,50 +1,169 @@
 {
-  "judul": "Udah di Jalan",
-  "joke": "Hook: Jangkung ngaku sudah di jalan menuju kerja bakti. Balik: dia masih di kasur, 'angin'-nya kipas. Punchline: disuruh klakson, dia bikin suara klakson pakai mulut.",
-  "audio": {"jalur": "rekam_ulang", "asal_naskah": "orisinal", "model": "eleven_v3"},
-  "dialog": [
-    {"id": "d1", "siapa": "pakde", "teks": "Kamu di mana?! | Kerja bakti udah mulai!", "arah": "[shouting angrily]", "sorot": ["di mana?!"]},
-    {"id": "d2", "siapa": "jangkung", "teks": "Udah di jalan, Pakde! | Bentar lagi nyampe!", "arah": "[shouting over the wind, cheerful]", "sorot": ["di jalan"], "jeda": 0.15},
-    {"id": "d3", "siapa": "pakde", "teks": "Oh ya? | Coba klakson.", "arah": "[suspicious, slow]", "sorot": ["klakson"], "jeda": 0.3},
-    {"id": "d4", "siapa": "jangkung", "teks": "...Tin tin.", "ucap": "Tin, tin!", "arah": "[nervous]", "sorot": ["Tin tin"], "jeda": 1.5}
-  ],
-  "durasi": "@suara+1.7",
-  "shot": [
-    {"mulai": 0, "catatan": "Pakde nelepon, murka", "latar": {"nama": "pos_ronda"},
-     "kamera": {"x": 540, "y": 960, "zoom": 1.25},
-     "aktor": {"pakde": {"x": 540, "y": 1470, "skala": 1.3, "pose": "teriak_telepon", "eksp": "ngamuk", "pegang": "hp"}},
-     "aksi": [{"t": "@d1.2", "siapa": "pakde", "pose": "telepon", "eksp": "marah"}],
-     "efek": [{"t": 0, "nama": "getar", "kuat": 14, "durasi": 0.4}, {"t": "@d1.2", "nama": "zoom", "kuat": 0.1}]},
-    {"mulai": "@d2-0.08", "catatan": "Kelihatannya lagi ngebut", "latar": {"nama": "polos", "warna_dasar": "#8FB3BE", "garis_laju": true},
-     "kamera": {"x": 540, "y": 960, "zoom": 1.0},
-     "aktor": {"jangkung": {"x": 520, "y": 2560, "skala": 2.9, "pose": "telepon", "eksp": "senyum", "pegang": "hp"}},
-     "aksi": []},
-    {"mulai": "@d2.2-0.05", "catatan": "Ternyata masih di kasur", "latar": {"nama": "kamar"},
-     "kamera": {"x": 300, "y": 1230, "zoom": 1.7}, "kamera_aksi": [{"t": "@d2.2+0.2", "x": 560, "y": 1090, "zoom": 1.0, "durasi": 0.45}],
-     "aktor": {"jangkung": {"x": 800, "y": 1330, "skala": 1.05, "pose": "rebahan_telepon", "eksp": "senyum", "pegang": "hp"}},
-     "properti": [{"nama": "kasur", "x": 540, "y": 1480}, {"nama": "selimut", "x": 560, "y": 1420, "depan": true}, {"nama": "kipas", "x": 985, "y": 1620, "angin": true, "skala": 1.15, "depan": true}],
-     "aksi": [{"t": "@d2.akhir+0.05", "siapa": "jangkung", "eksp": "bangga"}]},
-    {"mulai": "@d3-0.12", "catatan": "Pakde curiga", "latar": {"nama": "pos_ronda"},
-     "kamera": {"x": 540, "y": 960, "zoom": 1.25},
-     "aktor": {"pakde": {"x": 540, "y": 1470, "skala": 1.3, "pose": "telepon", "eksp": "curiga", "pegang": "hp"}},
-     "aksi": [{"t": "@d3.2", "siapa": "pakde", "eksp": "licik"}],
-     "kamera_aksi": [{"t": "@d3.2-0.05", "y": 925, "zoom": 1.55, "durasi": 0.3}]},
-    {"mulai": "@d3.akhir+0.12", "catatan": "Mampus.", "latar": {"nama": "kamar"},
-     "kamera": {"x": 420, "y": 1015, "zoom": 1.4},
-     "aktor": {"jangkung": {"x": 800, "y": 1330, "skala": 1.05, "pose": "rebahan_telepon", "eksp": "syok_berat", "pegang": "hp"}},
-     "properti": [{"nama": "kasur", "x": 540, "y": 1480}, {"nama": "selimut", "x": 560, "y": 1420, "depan": true}, {"nama": "kipas", "x": 985, "y": 1620, "angin": true, "skala": 1.15, "depan": true}],
-     "aksi": [{"t": "@d4-0.5", "siapa": "jangkung", "eksp": "lirik"}],
-     "efek": [{"t": "@d3.akhir+0.12", "nama": "zoom", "kuat": 0.2}, {"t": "@d3.akhir+0.12", "nama": "garis_kejut", "x": 300, "y": 1200, "durasi": 0.6}]},
-    {"mulai": "@d4.akhir+0.15", "catatan": "Tatapan kosong Pakde", "latar": {"nama": "pos_ronda"},
-     "kamera": {"x": 540, "y": 925, "zoom": 1.45, "rayap": 0.05},
-     "aktor": {"pakde": {"x": 540, "y": 1470, "skala": 1.3, "pose": "telepon", "eksp": "datar", "pegang": "hp"}},
-     "aksi": [{"t": "@d4.akhir+0.75", "siapa": "pakde", "pose": "lemas", "eksp": "malas"}]}
-  ],
-  "efek_suara": [
-    {"t": "@d2-0.1", "nama": "angin"}, {"t": "@d2.2+0.15", "nama": "boing"}, {"t": "@d2.2+0.1", "nama": "kipas"},
-    {"t": "@d3.akhir+0.12", "nama": "dum"}, {"t": "@d3.akhir+0.3", "nama": "jangkrik", "db": -24}, {"t": "@d4.akhir+0.2", "nama": "dum", "db": -11}
-  ],
-  "sampul": 0.5,
-  "caption": "Tag temen yang OTW-nya begini 😭",
-  "hashtag": ["animasilucu", "otw"]
+ "judul": "Udah di Jalan",
+ "drama": {
+  "konflik": "Jangkung tidak muncul di kerja bakti dan bohong soal posisinya.",
+  "hook": "Pak RT mengumumkan pakai toa: ada warga HILANG.",
+  "balik": "Yang hilang cuma Jangkung, bolos kerja bakti. Ngakunya di jalan, gambarnya di kasur.",
+  "punchline": "Kerja bakti dipindah ke kamar Jangkung."
+ },
+ "audio": {"jalur": "rekam_ulang", "asal_naskah": "orisinal", "model": "eleven_v3"},
+ "dialog": [
+  {"id": "d1", "siapa": "pakrt", "teks": "Perhatian, warga! | Satu orang HILANG!", "arah": "[booming public announcement, dramatic]", "sorot": ["HILANG"], "efek": "toa", "kecepatan": 1.2},
+  {"id": "d2", "siapa": "tante", "teks": "Ya ampun! | Siapa, Pak RT?!", "arah": "[gasps, panicked]", "sorot": ["Siapa"], "jeda": 0.12},
+  {"id": "d3", "siapa": "pakrt", "teks": "Jangkung. | Dari kerja bakti.", "arah": "[deadpan, very serious]", "sorot": ["kerja bakti"], "jeda": 0.3, "kecepatan": 1.2},
+  {"id": "d4", "siapa": "pakde", "teks": "Jangkung! | Kamu di mana?!", "arah": "[shouting angrily into the phone]", "sorot": ["di mana"], "jeda": 0.55},
+  {"id": "d5", "siapa": "jangkung", "teks": "Udah di jalan, Pakde! | Bentar lagi nyampe!", "arah": "[shouting over the wind, cheerful]", "sorot": ["di jalan"], "jeda": 0.15},
+  {"id": "d6", "siapa": "pakrt", "teks": "Oh, ya? | Coba klakson.", "arah": "[suspicious, slow]", "sorot": ["klakson"], "jeda": 0.35, "kecepatan": 1.2},
+  {"id": "d7", "siapa": "jangkung", "teks": "...Tin tin.", "ucap": "Tin, tin!", "arah": "[nervous]", "sorot": ["Tin tin"], "jeda": 1.3},
+  {"id": "d8", "siapa": "pakrt", "teks": "Perhatian, warga! | Kerja bakti pindah... | ke kamar Jangkung!", "arah": "[booming public announcement, smug]", "sorot": ["kamar Jangkung"], "efek": "toa", "jeda": 0.75, "kecepatan": 1.2}
+ ],
+ "durasi": "@suara+1.5",
+ "shot": [
+  {
+   "mulai": 0,
+   "catatan": "Pak RT umumkan warga hilang",
+   "latar": {"nama": "pos_ronda"},
+   "kamera": {"x": 540, "y": 985, "zoom": 1.2},
+   "kamera_aksi": [
+    {"t": "@d1:hilang-0.1", "y": 960, "zoom": 0.96, "durasi": 0.35},
+    {"t": "@d2-0.05", "x": 740, "y": 1010, "zoom": 1.28, "durasi": 0.4},
+    {"t": "@d3-0.15", "x": 540, "y": 985, "zoom": 1.3, "durasi": 0.4},
+    {"t": "@d3.akhir-0.1", "x": 500, "y": 985, "zoom": 1.16, "durasi": 0.5}
+   ],
+   "aktor": {
+    "pakde": {"x": 180, "y": 1445, "skala": 1.1, "pose": "diam", "eksp": "netral"},
+    "tante": {"x": 915, "y": 1445, "skala": 1.1, "pose": "tolak_pinggang", "eksp": "netral", "hadap": -1},
+    "pakrt": {"x": 470, "y": 1490, "skala": 1.16, "pose": "toa", "eksp": "serius", "pegang": "toa", "z": 12}
+   },
+   "aksi": [
+    {"t": "@d1.2-0.05", "siapa": "pakrt", "pose": "toa_pinggang"},
+    {"t": "@d1:hilang+0.12", "siapa": "tante", "pose": "kaget_mundur", "eksp": "syok_berat", "loncat": 70},
+    {"t": "@d1:hilang+0.2", "siapa": "pakde", "pose": "kaget_mundur", "eksp": "syok_berat", "loncat": 55},
+    {"t": "@d2+0.05", "siapa": "tante", "pose": "pegang_kepala", "eksp": "panik"},
+    {"t": "@d2-0.05", "siapa": "pakrt", "pose": "diam", "eksp": "datar"},
+    {"t": "@d2.2-0.05", "siapa": "tante", "pose": "condong", "eksp": "panik", "pegang": null},
+    {"t": "@d3-0.1", "siapa": "pakrt", "pose": "diam", "eksp": "serius"},
+    {"t": "@d3.2-0.05", "siapa": "pakrt", "eksp": "datar"},
+    {"t": "@d3:kerja+0.3", "siapa": "tante", "pose": "tolak_pinggang", "eksp": "malas"},
+    {"t": "@d3:kerja+0.15", "siapa": "pakde", "pose": "diam", "eksp": "marah", "pegang": "hp"},
+    {"t": "@d3.akhir-0.2", "siapa": "pakde", "pose": "jalan", "x": 395, "y": 1500, "eksp": "ngamuk", "pegang": "hp", "lalu": "teriak_telepon", "hadap": 1},
+    {"t": "@d3.akhir-0.1", "siapa": "pakrt", "pose": "jalan", "x": 735, "y": 1470, "lalu": "diam"},
+    {"t": "@d4+0.35", "siapa": "pakrt", "pose": "diam", "eksp": "curiga"}
+   ],
+   "efek": [{"t": "@d1:hilang", "nama": "getar", "kuat": 13, "durasi": 0.4}, {"t": "@d4", "nama": "getar", "kuat": 9, "durasi": 0.35}],
+   "properti": [{"nama": "sapu", "x": 62, "y": 1420, "putar": 5}, {"nama": "sapu", "x": 1030, "y": 1420, "putar": -5}]
+  },
+  {
+   "mulai": "@d5-0.02",
+   "catatan": "Kelihatannya lagi ngebut",
+   "latar": {"nama": "polos", "warna_dasar": "#8FB3BE", "garis_laju": true},
+   "kamera": {"x": 540, "y": 960, "zoom": 1.0},
+   "aktor": {"jangkung": {"x": 520, "y": 2560, "skala": 2.9, "pose": "telepon", "eksp": "senyum", "pegang": "hp"}},
+   "aksi": []
+  },
+  {
+   "mulai": "@d5.2-0.05",
+   "catatan": "Ternyata masih di kasur",
+   "latar": {"nama": "kamar"},
+   "masuk": "potong",
+   "kamera": {"x": 330, "y": 1060, "zoom": 1.35},
+   "kamera_aksi": [{"t": "@d5.2+0.15", "x": 560, "y": 1060, "zoom": 1.0, "durasi": 0.45}],
+   "aktor": {"jangkung": {"x": 800, "y": 1330, "skala": 1.05, "pose": "rebahan_telepon", "pegang": "hp", "eksp": "senyum"}},
+   "properti": [
+    {"nama": "kasur", "x": 540, "y": 1480},
+    {"nama": "selimut", "x": 560, "y": 1420, "depan": true},
+    {"nama": "kipas", "x": 985, "y": 1620, "angin": true, "skala": 1.15, "depan": true}
+   ],
+   "aksi": [{"t": "@d5.akhir-0.1", "siapa": "jangkung", "eksp": "bangga"}]
+  },
+  {
+   "mulai": "@d6-0.12",
+   "catatan": "Pak RT ikut nguping",
+   "latar": {"nama": "pos_ronda"},
+   "kamera": {"x": 540, "y": 985, "zoom": 1.16},
+   "kamera_aksi": [{"t": "@d6.2-0.05", "x": 660, "y": 985, "zoom": 1.34, "durasi": 0.4}],
+   "aktor": {
+    "pakde": {"x": 345, "y": 1500, "skala": 1.12, "pose": "telepon", "eksp": "marah", "pegang": "hp"},
+    "tante": {"x": 985, "y": 1440, "skala": 1.05, "pose": "tolak_pinggang", "eksp": "malas"},
+    "pakrt": {"x": 720, "y": 1480, "skala": 1.16, "pose": "diam", "eksp": "curiga", "pegang": "toa", "z": 12}
+   },
+   "aksi": [{"t": "@d6-0.05", "siapa": "pakrt", "pose": "intip", "hadap": -1}, {"t": "@d6.2-0.05", "siapa": "pakrt", "eksp": "licik"}]
+  },
+  {
+   "mulai": "@d6.akhir+0.14",
+   "catatan": "Mampus.",
+   "latar": {"nama": "kamar"},
+   "masuk": "potong",
+   "kamera": {"x": 420, "y": 1005, "zoom": 1.38},
+   "aktor": {"jangkung": {"x": 800, "y": 1330, "skala": 1.05, "pose": "rebahan_telepon", "pegang": "hp", "eksp": "datar"}},
+   "properti": [
+    {"nama": "kasur", "x": 540, "y": 1480},
+    {"nama": "selimut", "x": 560, "y": 1420, "depan": true},
+    {"nama": "kipas", "x": 985, "y": 1620, "angin": true, "skala": 1.15, "depan": true}
+   ],
+   "aksi": [{"t": "@d6.akhir+0.26", "siapa": "jangkung", "eksp": "syok_berat"}, {"t": "@d7-0.5", "siapa": "jangkung", "eksp": "lirik"}],
+   "efek": [{"t": "@d6.akhir+0.26", "nama": "zoom", "kuat": 0.18}, {"t": "@d6.akhir+0.26", "nama": "garis_kejut", "x": 300, "y": 1200, "durasi": 0.6}]
+  },
+  {
+   "mulai": "@d7.akhir+0.12",
+   "catatan": "Hening. Toa naik lagi",
+   "latar": {"nama": "pos_ronda"},
+   "kamera": {"x": 540, "y": 975, "zoom": 1.08},
+   "kamera_aksi": [{"t": "@d8-0.1", "y": 985, "zoom": 1.2, "durasi": 0.5}, {"t": "@d8.2-0.1", "y": 960, "zoom": 1.0, "durasi": 0.45}],
+   "aktor": {
+    "pakde": {"x": 185, "y": 1445, "skala": 1.1, "pose": "diam", "eksp": "datar", "pegang": "hp", "hadap": -1},
+    "tante": {"x": 915, "y": 1445, "skala": 1.1, "pose": "tolak_pinggang", "eksp": "datar"},
+    "pakrt": {"x": 470, "y": 1490, "skala": 1.16, "pose": "diam", "eksp": "datar", "pegang": "toa", "z": 12}
+   },
+   "aksi": [
+    {"t": "@d8-0.35", "siapa": "pakrt", "pose": "toa", "eksp": "serius"},
+    {"t": "@d8.2-0.05", "siapa": "pakrt", "pose": "toa_pinggang"},
+    {"t": "@d8:pindah-0.1", "siapa": "pakde", "pose": "angkat_sapu", "eksp": "licik", "pegang": "sapu", "loncat": 40},
+    {"t": "@d8:pindah+0.05", "siapa": "tante", "pose": "angkat_sapu", "eksp": "licik", "pegang": "sapu", "loncat": 45}
+   ],
+   "properti": [{"nama": "sapu", "x": 1030, "y": 1420, "putar": -5, "sampai": "@d8:pindah+0.03"}]
+  },
+  {
+   "mulai": "@d8.3-0.12",
+   "catatan": "Kerja bakti pindah lokasi",
+   "latar": {"nama": "kamar", "tanpa": ["gantungan", "stiker"]},
+   "masuk": "potong",
+   "kamera": {"x": 500, "y": 1060, "zoom": 1.25},
+   "kamera_aksi": [{"t": "@d8.3+0.12", "x": 540, "y": 985, "zoom": 1.0, "durasi": 0.45}],
+   "aktor": {
+    "tante": {"x": 140, "y": 1400, "skala": 1.1, "pose": "angkat_sapu", "eksp": "licik", "pegang": "sapu", "z": -5, "hadap": -1},
+    "pakde": {"x": 985, "y": 1400, "skala": 1.12, "pose": "angkat_sapu", "eksp": "licik", "pegang": "sapu", "z": -5},
+    "pakrt": {"x": 600, "y": 1400, "skala": 1.12, "pose": "toa", "eksp": "serius", "pegang": "toa", "z": -4},
+    "jangkung": {"x": 800, "y": 1330, "skala": 1.05, "pose": "rebahan_telepon", "pegang": "hp", "eksp": "lirik"}
+   },
+   "properti": [{"nama": "kasur", "x": 540, "y": 1480}, {"nama": "selimut", "x": 560, "y": 1420, "depan": true}],
+   "aksi": [
+    {"t": "@d8.3+0.35", "siapa": "jangkung", "eksp": "syok_berat"},
+    {"t": "@suara+0.1", "siapa": "pakrt", "pose": "diam", "eksp": "bangga"},
+    {"t": "@suara+0.15", "siapa": "tante", "eksp": "ngakak", "loncat": 40},
+    {"t": "@suara+0.25", "siapa": "pakde", "eksp": "ngakak", "loncat": 36},
+    {"t": "@suara+0.55", "siapa": "jangkung", "eksp": "nangis"}
+   ],
+   "efek": [{"t": "@d8.3+0.35", "nama": "zoom", "kuat": 0.1}]
+  }
+ ],
+ "efek_suara": [
+  {"t": "@d1:hilang", "nama": "dum"},
+  {"t": "@d1:hilang+0.55", "nama": "boing", "db": -20},
+  {"t": "@d3.akhir-0.15", "nama": "tapak"},
+  {"t": "@d3.akhir+0.1", "nama": "tapak"},
+  {"t": "@d3.akhir+0.33", "nama": "tapak"},
+  {"t": "@d5-0.12", "nama": "angin"},
+  {"t": "@d5.2+0.12", "nama": "boing"},
+  {"t": "@d5.2+0.1", "nama": "kipas"},
+  {"t": "@d6.akhir+0.26", "nama": "dum"},
+  {"t": "@d6.akhir+0.45", "nama": "jangkrik", "db": -24},
+  {"t": "@d7.akhir+0.2", "nama": "dum", "db": -13},
+  {"t": "@d8-0.42", "nama": "denging"},
+  {"t": "@d8.3-0.12", "nama": "bletak"},
+  {"t": "@d8.3+0.35", "nama": "dum"}
+ ],
+ "sampul": "@d1:hilang+0.5",
+ "caption": "OTW versi Jangkung: 0 km 😭",
+ "hashtag": ["animasilucu", "wargakompor"]
 }

@@ -1,21 +1,107 @@
 {
-  "_catatan": "PEMERAN TETAP channel (gaya C, Karikatur Warga, dipilih pemilik channel 24 Des 2026). Jangan ubah siluet/warna: itu identitasnya.",
+  "_catatan": "PEMERAN TETAP Warga Kompor (gaya Karikatur Warga). Jangan ubah siluet/warna setelah tayang: itu identitasnya. 'langkah' = panjang satu langkah.",
   "pakde": {
-    "nama": "Pakde", "sifat": "perut buncit, sok tahu, suka nyuruh, selalu punya nasihat yang tidak dia lakukan sendiri",
-    "warna": {"kulit": "#D59A6C", "baju": "#F1E9DA", "bawah": "#5E7C6B", "sepatu": "#7A4B3A", "rambut": "#8E8883", "alis": "#4A4340"},
-    "kepala": [84, 96], "hidung": [34, 30], "pinggul": -90, "bahu": -290, "lebar_bahu": 86, "leher": -312, "pinggang": 130, "tolak": [132, -168], "lengan": 158,
-    "suara": {"id": "RWiGLY9uXI70QL540WNd", "nama": "Putra"}
+    "nama": "Pakde",
+    "sifat": "perut buncit, sok tahu, suka nyuruh, selalu punya nasihat yang tidak dia lakukan sendiri",
+    "warna": {
+      "kulit": "#D59A6C",
+      "baju": "#F1E9DA",
+      "bawah": "#5E7C6B",
+      "sepatu": "#7A4B3A",
+      "rambut": "#8E8883",
+      "alis": "#4A4340"
+    },
+    "kepala": [84, 96],
+    "hidung": [34, 30],
+    "pinggul": -90,
+    "bahu": -290,
+    "lebar_bahu": 86,
+    "leher": -312,
+    "pinggang": 130,
+    "tolak": [132, -168],
+    "lengan": 158,
+    "suara": {
+      "id": "RWiGLY9uXI70QL540WNd",
+      "nama": "Putra"
+    },
+    "langkah": 74
   },
   "jangkung": {
-    "nama": "Jangkung", "sifat": "anak WFH, kurang tidur, seribu alasan, dompet tipis, optimis tanpa dasar",
-    "warna": {"kulit": "#E3AE82", "baju": "#33343F", "bawah": "#5B7791", "sepatu": "#C8583F", "rambut": "#33292B", "alis": "#2A2224"},
-    "kepala": [76, 108], "hidung": [20, 38], "pinggul": -250, "bahu": -398, "lebar_bahu": 50, "leher": -414, "pinggang": 56, "tolak": [60, -262], "lengan": 176,
-    "suara": {"id": "XotCjwyXKZut9iYp5lQ8", "nama": "Alqis"}
+    "nama": "Jangkung",
+    "sifat": "anak WFH, kurang tidur, seribu alasan, dompet tipis, optimis tanpa dasar",
+    "warna": {
+      "kulit": "#E3AE82",
+      "baju": "#33343F",
+      "bawah": "#5B7791",
+      "sepatu": "#C8583F",
+      "rambut": "#33292B",
+      "alis": "#2A2224"
+    },
+    "kepala": [76, 108],
+    "hidung": [20, 38],
+    "pinggul": -250,
+    "bahu": -398,
+    "lebar_bahu": 50,
+    "leher": -414,
+    "pinggang": 56,
+    "tolak": [60, -262],
+    "lengan": 176,
+    "suara": {
+      "id": "XotCjwyXKZut9iYp5lQ8",
+      "nama": "Alqis"
+    },
+    "langkah": 132
   },
   "tante": {
-    "nama": "Tante Sanggul", "sifat": "tahu semua gosip satu RT, dramatis, tatapannya bisa bikin orang bayar utang",
-    "warna": {"kulit": "#DBA177", "baju": "#B5573F", "bawah": "#DBA177", "sepatu": "#D9A033", "rambut": "#3A2A2C", "alis": "#3A2A2C"},
-    "kepala": [98, 94], "hidung": [28, 22], "pinggul": -72, "bahu": -268, "lebar_bahu": 52, "leher": -282, "pinggang": 78, "tolak": [80, -158], "lengan": 150,
-    "suara": {"id": "lsMf8Rbm5E1e9RAKnV15", "nama": "Sari"}
+    "nama": "Tante Sanggul",
+    "sifat": "tahu semua gosip satu RT, dramatis, tatapannya bisa bikin orang bayar utang",
+    "warna": {
+      "kulit": "#DBA177",
+      "baju": "#B5573F",
+      "bawah": "#DBA177",
+      "sepatu": "#D9A033",
+      "rambut": "#3A2A2C",
+      "alis": "#3A2A2C"
+    },
+    "kepala": [98, 94],
+    "hidung": [28, 22],
+    "pinggul": -72,
+    "bahu": -268,
+    "lebar_bahu": 52,
+    "leher": -282,
+    "pinggang": 78,
+    "tolak": [80, -158],
+    "lengan": 150,
+    "suara": {
+      "id": "lsMf8Rbm5E1e9RAKnV15",
+      "nama": "Sari"
+    },
+    "langkah": 62
+  },
+  "pakrt": {
+    "nama": "Pak RT",
+    "sifat": "berwibawa, bicara seperti pidato resmi, bawa toa ke mana-mana, sebenarnya paling kepo",
+    "warna": {
+      "kulit": "#BE8457",
+      "baju": "#3E7A80",
+      "bawah": "#3B3840",
+      "sepatu": "#2A2730",
+      "rambut": "#2B2A33",
+      "alis": "#241F22"
+    },
+    "kepala": [82, 100],
+    "hidung": [27, 27],
+    "pinggul": -150,
+    "bahu": -338,
+    "lebar_bahu": 88,
+    "leher": -356,
+    "pinggang": 74,
+    "tolak": [80, -196],
+    "lengan": 160,
+    "langkah": 92,
+    "suara": {
+      "id": "X8n8hOy3e8VLQnHTUcc5",
+      "nama": "Bram"
+    }
   }
 }

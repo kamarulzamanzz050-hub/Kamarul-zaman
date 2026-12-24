@@ -61,6 +61,11 @@ def kelompokkan(kata, maks=5, jeda_frasa=.28, jeda_dialog=.6):
     return dialog
 
 
+def _rapi(w):
+    """waktu.json yang masih enak dibaca: satu baris per dialog bagian."""
+    return re.sub(r"\[\s+([\d.,\s]+?)\s+\]", lambda m: "[" + " ".join(m[1].split()) + "]", json.dumps(w, ensure_ascii=False, indent=1))
+
+
 def _bungkus(frasa, kata=None):
     bersih = lambda k: {z: (round(k[z], 3) if z != "teks" else k[z]) for z in ("teks", "mulai", "akhir")}
     fr = [{"teks": " ".join(k["teks"] for k in f), "mulai": round(f[0]["mulai"], 3), "akhir": round(f[-1]["akhir"], 3)} for f in frasa]
@@ -75,17 +80,17 @@ def transkrip(eid, berkas, a=0.0, b=None, pemetaan=None):
     kata = stt(ref, True)
     if not kata:
         raise SystemExit("Tidak ada ucapan yang terdengar. Kalau sound-nya hanya musik, tulis dialog sendiri dan pakai jalur musik_platform.")
-    dg = kelompokkan(kata); suara = []
+    dg = kelompokkan(kata); suara = []; gel = baca_audio(ref)
     for x in dg:
         if x["suara"] not in suara:
             suara.append(x["suara"])
     peran = pemetaan or list(PEMERAN)
     waktu = {"sumber": "transkrip", "dialog": {}}; naskah["dialog"] = []
     for i, x in enumerate(dg, 1):
-        waktu["dialog"][f"d{i}"] = _bungkus(x["frasa"])
+        w = waktu["dialog"][f"d{i}"] = _bungkus(x["frasa"]); w["keras"] = keras(gel[int(w["mulai"] * SR):int(w["akhir"] * SR) + 1])
         naskah["dialog"].append({"id": f"d{i}", "siapa": peran[suara.index(x["suara"]) % len(peran)], "teks": " | ".join(" ".join(k["teks"] for k in f) for f in x["frasa"]), "sorot": []})
     naskah["audio"]["mulai_detik"] = a
-    (d / "waktu.json").write_text(json.dumps(waktu, ensure_ascii=False, indent=1))
+    (d / "waktu.json").write_text(_rapi(waktu))
     (d / "naskah.json").write_text(json.dumps(naskah, ensure_ascii=False, indent=2))
     return naskah["dialog"], waktu
 
@@ -114,6 +119,10 @@ def tts(d, folder, model):
     set_ = {"stability": d.get("stabil", .5 if "v3" in model else .32), "similarity_boost": .8, "style": .45, "use_speaker_boost": True}
     kunci = hashlib.sha1(json.dumps([teks, sv["id"], model, set_]).encode()).hexdigest()[:12]
     mp3, js = folder / f"{d['id']}.mp3", folder / f"{d['id']}.json"
+    if not (js.exists() and json.loads(js.read_text()).get("kunci") == kunci):       # dialog cuma pindah nomor? pakai suara yang sudah ada
+        lama = next((q for q in sorted(folder.glob("*.json")) if json.loads(q.read_text()).get("kunci") == kunci and q.with_suffix(".mp3").exists()), None)
+        if lama:
+            a, b = lama.with_suffix(".mp3").read_bytes(), lama.read_text(); mp3.write_bytes(a); js.write_text(b)
     if js.exists() and mp3.exists() and json.loads(js.read_text()).get("kunci") == kunci:
         return mp3, json.loads(js.read_text())["kata"]
     r = _minta("POST", f"/text-to-speech/{sv['id']}/with-timestamps?output_format=mp3_44100_128", json={"text": teks, "model_id": model, "voice_settings": set_})
@@ -121,6 +130,23 @@ def tts(d, folder, model):
     kata = _kata_dari_huruf(r["alignment"]); js.write_text(json.dumps({"kunci": kunci, "suara": sv["nama"], "model": model, "kata": kata}, ensure_ascii=False))
     print(f"  {d['id']} {sv['nama']}: {len(teks)} huruf")
     return mp3, kata
+
+
+EFEK = {"toa": "highpass=f=520,lowpass=f=3400,acrusher=level_in=1.6:level_out=.8:bits=9:mode=log:mix=.35,aecho=.8:.6:38:.22",
+        "telepon": "highpass=f=380,lowpass=f=3300,acompressor=threshold=-18dB:ratio=4"}
+
+
+def _beri_efek(x, nama):
+    if nama not in EFEK:
+        raise SystemExit(f"efek dialog '{nama}' tidak ada. Pilihan: {', '.join(EFEK)}")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", EFEK[nama], "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, "<f4").astype(float)[:len(x)]
+
+
+def keras(x, fps=30):
+    """Keras suara per 1/30 detik (0..1.2): dipakai untuk besar bukaan mulut."""
+    n = SR // fps; q = x[:max(1, len(x) // n) * n]
+    r = np.sqrt(np.mean(np.resize(q, (max(1, len(q) // n), n)) ** 2, 1)); return [round(float(v), 2) for v in np.clip(r / max(1e-6, np.percentile(r, 85)), 0, 1.2)]
 
 
 def _pasangkan(teks, kata):
@@ -144,7 +170,7 @@ def _tiruan(d):
         for k in f.split():
             suku = max(1, len(re.findall(r"[aiueo]+", k.lower()))); kata.append({"teks": k, "mulai": t, "akhir": t + suku * .15}); t += suku * .15 + .03
         t += .12
-    n = np.arange(int((kata[-1]["akhir"] + .05) * SR)) / SR; f0 = {"pakde": 110, "jangkung": 170, "tante": 240}[d["siapa"]]
+    n = np.arange(int((kata[-1]["akhir"] + .05) * SR)) / SR; f0 = {"pakde": 130, "jangkung": 170, "tante": 240, "pakrt": 95}[d["siapa"]]
     x = np.zeros_like(n)
     for k in kata:
         m = (n >= k["mulai"]) & (n < k["akhir"]); u = n[m] - k["mulai"]; x[m] = np.sin(2 * np.pi * f0 * u) * np.sin(np.pi * u / (k["akhir"] - k["mulai"]))
@@ -175,8 +201,8 @@ def selaras(eid):
     if [x["id"] for x in n["dialog"]] != list(w["dialog"]):
         raise SystemExit("Jumlah/urutan dialog berubah. Selaras hanya untuk edit teks; jalankan ulang transkrip/suara.")
     for x in n["dialog"]:
-        w["dialog"][x["id"]] = _bungkus(_pasangkan(x["teks"], w["dialog"][x["id"]]["kata"]))
-    (d / "waktu.json").write_text(json.dumps(w, ensure_ascii=False, indent=1)); return w
+        lama = w["dialog"][x["id"]]; w["dialog"][x["id"]] = {**_bungkus(_pasangkan(x["teks"], lama["kata"])), **({"keras": lama["keras"]} if "keras" in lama else {})}
+    (d / "waktu.json").write_text(_rapi(w)); return w
 
 
 def buat(eid, cara="tts", rekaman=None):
@@ -184,6 +210,10 @@ def buat(eid, cara="tts", rekaman=None):
     if n["audio"]["jalur"] == "pakai_audio":
         raise SystemExit("Jalur 'pakai_audio' memakai sound platform; waktunya dari: python3 -m mesin transkrip " + eid + " FILE")
     waktu = {"sumber": cara, "dialog": {}}; t = 0.0; klip = []
+    if cara == "tts":                              # ambil dua suara sekaligus; yang sudah tersimpan tidak diminta ulang
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(2) as p:
+            list(p.map(lambda d: tts(d, d_ep / "suara", n["audio"].get("model", "eleven_v3")), n["dialog"]))
     for i, d in enumerate(n["dialog"]):
         if cara == "tts":
             f, kata = tts(d, d_ep / "suara", n["audio"].get("model", "eleven_v3")); x = baca_audio(f)
@@ -200,15 +230,17 @@ def buat(eid, cara="tts", rekaman=None):
         x = x[int(a * SR):int(b * SR)]
         if abs(v - 1) > .01:
             x = _tempo(x, v)
+        if d.get("efek"):
+            x = _beri_efek(x, d["efek"])
         x = _rata(x); m = min(len(x), int(.01 * SR)); x[:m] *= np.linspace(0, 1, m); m = min(len(x), int(.06 * SR)); x[-m:] *= np.linspace(1, 0, m)
         t += d.get("jeda", .08 if i == 0 else .2)
         geser = [{**k, "mulai": t + (k["mulai"] - a) / v, "akhir": t + (k["akhir"] - a) / v} for k in kata]
-        waktu["dialog"][d["id"]] = _bungkus(_pasangkan(d["teks"], geser)); klip.append((t, x)); t += len(x) / SR
+        w = waktu["dialog"][d["id"]] = _bungkus(_pasangkan(d["teks"], geser)); w["keras"] = keras(x[int(max(0, w["mulai"] - t) * SR):int((w["akhir"] - t) * SR) + 1]); klip.append((t, x)); t += len(x) / SR
     y = np.zeros(int((t + .5) * SR))
     for a, x in klip:
         i = int(a * SR); y[i:i + len(x)] += x
     tulis_wav(AKAR / "keluaran" / eid / "suara.wav", y)
-    (d_ep / "waktu.json").write_text(json.dumps(waktu, ensure_ascii=False, indent=1))
+    (d_ep / "waktu.json").write_text(_rapi(waktu))
     return waktu
 
 

@@ -2,7 +2,7 @@
 
 Semua waktu di naskah ditulis sebagai angka detik ATAU jangkar ke dialog, sehingga kalau suara diganti,
 animasinya ikut bergeser sendiri:
-  "@d1" awal dialog d1   "@d1.akhir" akhirnya   "@d2.2" frasa ke-2 dialog d2   "@d2.2.akhir"   "@suara" akhir suara terakhir
+  "@d1:hilang" saat kata itu diucapkan   "@d1" awal dialog d1   "@d1.akhir" akhirnya   "@d2.2" frasa ke-2 dialog d2   "@d2.2.akhir"   "@suara" akhir suara terakhir
   boleh ditambah/dikurangi detik: "@d3-0.15", "@d1.akhir+0.4"
 """
 import json
@@ -13,11 +13,14 @@ from pathlib import Path
 import skia
 
 from . import FPS, H, W
-from .latar import LATAR, PEGANG, PROP
-from .rig import PEMERAN, eksp, gambar, garis, gerak_pose, isi, jalur, pose
+from .gerak import DUDUK, REBAH, Jejak, lama_jalan
+from .latar import DEPAN, LATAR
+from .properti import PEGANG, PROP
+from .rig import PEMERAN, eksp, gambar, garis, isi, jalur, pose
 from .teks import font, subtitle
 
 AKAR = Path(__file__).resolve().parent.parent
+TRANSISI = {"potong": 0, "geser": .3, "lingkar": .5, "tembus": .28}      # nama: lamanya (detik)
 VOKAL = {"a": (.85, 1.0), "i": (.32, 1.25), "e": (.5, 1.15), "u": (.38, .55), "o": (.72, .7)}
 
 
@@ -27,6 +30,11 @@ def muat_brand():
 
 def pelan(u):
     u = min(1, max(0, u)); return 1 - (1 - u) ** 3
+
+
+def halus(u):
+    """Pelan di awal dan akhir: untuk kamera dan transisi."""
+    u = min(1, max(0, u)); return u * u * u * (u * (6 * u - 15) + 10)
 
 
 def pegas_keluar(u):
@@ -54,19 +62,23 @@ class Episode:
     def waktu(self, x):
         if isinstance(x, (int, float)):
             return float(x)
-        m = re.fullmatch(r"\s*@?([a-zA-Z]\w*)?(?:\.(\d+))?(\.akhir)?\s*([+-]\s*[\d.]+)?\s*", str(x))
+        m = re.fullmatch(r"\s*@?([a-zA-Z]\w*)?(?::(\w+))?(?:\.(\d+))?(\.akhir)?\s*([+-]\s*[\d.]+)?\s*", str(x))
         if not m:
             try:
                 return float(x)
             except ValueError:
                 raise ValueError(f"waktu '{x}' tidak dimengerti (contoh benar: 1.5, '@d1', '@d2.2.akhir+0.3')")
-        nama, fr, ak, geser = m.groups(); g = float(geser.replace(" ", "")) if geser else 0
+        nama, kt, fr, ak, geser = m.groups(); g = float(geser.replace(" ", "")) if geser else 0
         if nama == "suara":
             return self.akhir_suara + g
         if nama not in self.w["dialog"]:
             raise ValueError(f"waktu '{x}': dialog '{nama}' tidak ada di waktu.json")
         d = self.w["dialog"][nama]
-        if fr:
+        if kt:
+            d = next((k for k in d["kata"] if re.sub(r"\W", "", k["teks"]).lower() == kt.lower()), None)
+            if d is None:
+                raise ValueError(f"waktu '{x}': kata '{kt}' tidak ada di dialog {nama}")
+        elif fr:
             if int(fr) > len(d["frasa"]):
                 raise ValueError(f"waktu '{x}': dialog {nama} hanya punya {len(d['frasa'])} frasa")
             d = d["frasa"][int(fr) - 1]
@@ -78,9 +90,11 @@ class Episode:
             s = json.loads(json.dumps(s)); s["_t"] = self.waktu(s["mulai"])
             if s["latar"]["nama"] not in LATAR:
                 raise KeyError(f"latar '{s['latar']['nama']}' tidak ada. Pilihan: {', '.join(LATAR)}")
-            for k, a in s.get("aktor", {}).items():
+            for k in [*s.get("aktor", {}), *[a["siapa"] for a in s.get("aksi", [])]]:
                 if k not in PEMERAN:
                     raise KeyError(f"pemeran '{k}' tidak ada. Pilihan: {', '.join(PEMERAN)}")
+                if k not in s.get("aktor", {}):
+                    raise KeyError(f"shot {s['mulai']}: ada aksi untuk '{k}', tapi dia tidak ada di 'aktor' shot itu")
             for a in s.get("aksi", []) + s.get("efek", []) + s.get("kamera_aksi", []):
                 a["_t"] = self.waktu(a["t"])
             for k in ("aksi", "kamera_aksi"):
@@ -95,7 +109,14 @@ class Episode:
         self.shot[0]["_t"] = min(0, self.shot[0]["_t"])
         for i, s in enumerate(self.shot):
             s["_akhir"] = self.shot[i + 1]["_t"] if i + 1 < len(self.shot) else self.durasi
-            s["_rantai"] = {k: self._rantai(s, k) for k in s.get("aktor", {})}
+            s["_rantai"] = {k: self._rantai(s, k) for k in s.get("aktor", {})}; s["_jejak"] = {}; s["_no"] = i
+            # transisi masuk: pindah lokasi = "geser" (arah berbalik kalau kembali ke lokasi sebelumnya), lokasi sama = "potong"
+            tr = s.get("masuk") or ("potong" if i == 0 or s["latar"]["nama"] == self.shot[i - 1]["latar"]["nama"] else "geser")
+            tr = {"nama": tr} if isinstance(tr, str) else dict(tr)
+            if tr["nama"] not in TRANSISI:
+                raise KeyError(f"transisi '{tr['nama']}' tidak ada. Pilihan: {', '.join(TRANSISI)}")
+            kembali = i > 1 and s["latar"]["nama"] == self.shot[i - 2]["latar"]["nama"] and self.shot[i - 1]["_masuk"].get("arah", 1) == 1
+            tr.setdefault("arah", -1 if kembali else 1); tr.setdefault("durasi", TRANSISI[tr["nama"]] if i else 0); s["_masuk"] = tr
         # subtitle: satu frasa tampil sampai frasa berikutnya, paling lama 0.45 dtk sesudah selesai diucapkan
         fr = [(f["mulai"], f["akhir"], f["teks"], did) for did, d in self.w["dialog"].items() for f in d["frasa"]]
         fr.sort()
@@ -105,13 +126,23 @@ class Episode:
 
     def _rantai(self, s, k):
         a = s["aktor"][k]
-        st = {"t": -1e9, "pose": a.get("pose", "diam"), "eksp": a.get("eksp", "netral"), "x": a["x"], "y": a["y"],
-              "hadap": a.get("hadap", 1), "pegang": a.get("pegang"), "skala": a.get("skala", 1.25), "durasi": .24}
-        r = [st]
+        st = {"t": -1e9, "pose": a.get("pose", "diam"), "eksp": a.get("eksp", "netral"), "x": a["x"], "y": a["y"], "toleh": a.get("toleh", 0),
+              "hadap": a.get("hadap", 1), "pegang": a.get("pegang"), "skala": a.get("skala", 1.25), "gestur": a.get("gestur", 1)}
+        r = [st]; bebas = 0.0
         for ak in s["aksi"]:
-            if ak["siapa"] == k:
-                st = {**st, "durasi": .24, "gerak": None, **{q: ak[q] for q in ("pose", "eksp", "x", "y", "hadap", "pegang", "skala", "durasi") if q in ak}, "t": ak["_t"]}
-                r.append(st)
+            if ak["siapa"] != k:
+                continue
+            lalu = st; st = {**{q: v for q, v in st.items() if q not in ("durasi", "loncat", "_jalan")}, **{q: v for q, v in ak.items() if q not in ("siapa", "t", "_t", "geser")}, "t": ak["_t"]}
+            if abs(st["x"] - lalu["x"]) > 30 and not ak.get("geser") and st["pose"] not in REBAH + DUDUK:   # pindah tempat selalu melangkah
+                m, d = lama_jalan(k, st["x"] - lalu["x"], st["skala"], st["pose"] == "lari")
+                st["_jalan"] = (m, float(ak.get("durasi", d)), st["pose"] == "lari"); st["durasi"] = st["_jalan"][1]
+                if st["t"] < bebas - .1:
+                    raise ValueError(f"{k}: disuruh pindah lagi di {st['t']:.2f} dtk padahal langkah sebelumnya baru selesai {bebas:.2f} dtk")
+                bebas = st["t"] + st["_jalan"][1]
+            r.append(st)
+            if st.get("_jalan") and st["pose"] in ("jalan", "lari"):                                        # sampai tujuan: berdiri biasa
+                r.append({**{q: v for q, v in st.items() if q not in ("_jalan", "durasi", "loncat")}, "pose": ak.get("lalu", "diam"), "t": bebas - .1})
+        r.sort(key=lambda q: q["t"])
         for st in r:                                       # salah ketik ketahuan sekarang, bukan di tengah render
             pose(st["pose"], k); eksp(st["eksp"])
             if st["pegang"] and st["pegang"] not in PEGANG:
@@ -120,53 +151,40 @@ class Episode:
 
     # ---- mulut ----
     def bicara(self, siapa, t):
-        """(bukaan, lebar) mulut dari huruf yang sedang diucapkan; jalan juga tanpa file suara."""
+        """(bukaan, lebar) mulut: bentuk dari huruf yang diucapkan, besarnya dari keras suara aslinya. Mendahului suara 30 md."""
         b = l = 0.0
-        for dt in (-.035, 0, .035):
-            x, y = self._huruf(siapa, t + dt); b += x / 3; l += y / 3
+        for dt, w in ((-.005, .25), (.03, .5), (.065, .25)):
+            x, y = self._huruf(siapa, t + dt); b += x * w; l += y * w
         return b, l
 
     def _huruf(self, siapa, t):
         for did, d in self.w["dialog"].items():
             if self.dialog[did]["siapa"] != siapa or not d["mulai"] <= t <= d["akhir"]:
                 continue
-            for kt in d["kata"]:
+            kr = d.get("keras"); kuat = .3 + .8 * kr[min(len(kr) - 1, int((t - d["mulai"]) * 30))] if kr else 1.0
+            for i, kt in enumerate(d["kata"]):
                 if kt["mulai"] <= t < kt["akhir"]:
                     h = re.sub(r"[^a-z]", "", kt["teks"].lower()) or "a"
-                    i = min(len(h) - 1, int((t - kt["mulai"]) / max(.01, kt["akhir"] - kt["mulai"]) * len(h)))
-                    if h[i] in VOKAL:
-                        return VOKAL[h[i]]
-                    return (0.0, .9) if h[i] in "mbp" else (.22, 1.0)
+                    j = min(len(h) - 1, int((t - kt["mulai"]) / max(.01, kt["akhir"] - kt["mulai"]) * len(h)))
+                    if h[j] in VOKAL:
+                        return VOKAL[h[j]][0] * kuat, VOKAL[h[j]][1]
+                    return (0.0, .9) if h[j] in "mbp" else (.22 * kuat, 1.0)
+                if kt["akhir"] <= t < (d["kata"][i + 1]["mulai"] if i + 1 < len(d["kata"]) else 0) < kt["akhir"] + .12:
+                    return .14, 1.0                        # sela pendek antar kata: tidak menutup penuh
         return 0.0, 1.0
 
     # ---- keadaan pemeran ----
     def _keadaan(self, s, k, t):
-        r = s["_rantai"][k]
-        i = max(j for j, st in enumerate(r) if st["t"] <= t) if t > -1e8 else 0
-        st = r[i]
-
-        def campur(j, tt):
-            q = r[j]
-            tujuan = (gerak_pose(q["pose"], pose(q["pose"], k), tt), eksp(q["eksp"]), {z: q[z] for z in ("x", "y", "skala")})
-            if j == 0 or tt - q["t"] > max(q["durasi"], .3):
-                return tujuan
-            a = campur(j - 1, tt); u = (tt - q["t"]) / q["durasi"]
-            f = (pegas_keluar(u), pelan((tt - q["t"]) / .12), pelan(u))
-            return tuple({z: a[n][z] + (tujuan[n][z] - a[n][z]) * f[n] for z in tujuan[n]} for n in range(3))
-        p, e, xy = campur(i, t)
-        sq = 0.0
-        for q in r[1:i + 1]:
-            u = t - q["t"]
-            if u < .8:
-                sq += .13 * math.exp(-7 * u) * math.sin(26 * u + .6)
-        return st, p, e, xy, sq
+        if k not in s["_jejak"]:                           # dihitung sekali per shot, saat pertama dibutuhkan
+            s["_jejak"][k] = Jejak(self, s, k, s["_no"])
+        return next(st for st in reversed(s["_rantai"][k]) if st["t"] <= t or st["t"] < -1e8), s["_jejak"][k].pada(t)
 
     def _kamera(self, s, t):
         km = s.get("kamera", {})
         x, y, z = km.get("x", W / 2), km.get("y", H / 2), km.get("zoom", 1.0)
         for a in s["kamera_aksi"]:
-            if t >= a["_t"]:
-                f = pelan((t - a["_t"]) / a.get("durasi", .35))
+            if t >= a["_t"] - .06:
+                f = halus((t - a["_t"] + .06) / (a.get("durasi", .35) * 1.35))
                 x += (a.get("x", x) - x) * f; y += (a.get("y", y) - y) * f; z += (a.get("zoom", z) - z) * f
         z *= 1 + km.get("rayap", .012) * (t - s["_t"])
         dx = dy = 0
@@ -182,30 +200,51 @@ class Episode:
 
     # ---- frame ----
     def _isi(self, c, t):
-        s = next((q for q in reversed(self.shot) if q["_t"] <= t), self.shot[0])
+        """Gambar adegan pada waktu t, termasuk transisi halus antar shot."""
+        for s in self.shot[1:]:
+            tr = s["_masuk"]; d = tr["durasi"]
+            if d and abs(t - s["_t"]) < d / 2:
+                return self._transisi(c, self.shot[s["_no"] - 1], s, t, (t - s["_t"]) / d + .5, tr)
+        self._isi_shot(c, next((q for q in reversed(self.shot) if q["_t"] <= t), self.shot[0]), t)
+
+    def _transisi(self, c, a, b, t, u, tr):
+        f = halus(u)
+        if tr["nama"] == "geser":                          # seperti pindah kotak komik
+            w = W + 18; ar = tr["arah"]
+            for s, x in ((a, -w * f * ar), (b, w * (1 - f) * ar)):
+                c.save(); c.translate(x, 0); c.clipRect(skia.Rect.MakeWH(W, H)); self._isi_shot(c, s, t); c.restore()
+            x = -w * f + W + 9 if ar > 0 else w * f - 9
+            c.drawRect(skia.Rect.MakeLTRB(x - 9, 0, x + 9, H), isi(skia.Color(42, 34, 36)))
+        elif tr["nama"] == "lingkar":                      # lingkaran membuka: ganti waktu/tempat
+            self._isi_shot(c, a, t); r = 1200 * f; q = skia.Path(); q.addCircle(tr.get("x", 540), tr.get("y", 1000), max(1, r))
+            c.save(); c.clipPath(q, True); self._isi_shot(c, b, t); c.restore(); c.drawPath(q, garis(18))
+        else:                                              # "tembus": mendekat lalu berganti di tengah
+            s, z = (a, 1 + .9 * (2 * u) ** 3) if u < .5 else (b, 1 + .5 * (2 - 2 * u) ** 3)
+            c.save(); c.translate(W / 2, H * .55); c.scale(z, z); c.translate(-W / 2, -H * .55); self._isi_shot(c, s, t); c.restore()
+
+    def _isi_shot(self, c, s, t):
         c.save()
         x, y, z = self._kamera(s, t)
         c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-x, -y)
-        lt = {k: v for k, v in s["latar"].items() if k != "nama"}
-        LATAR[s["latar"]["nama"]](c, t, self.brand, **lt)
+        lt = {k: v for k, v in s["latar"].items() if k not in ("nama", "malam", "depan")}; nl = s["latar"]["nama"]; kam = x - W / 2
+        LATAR[nl](c, t, self.brand, kam=kam, **lt)
+        # selapis kabut tipis: latar mundur, pemeran bergaris tebal tetap paling menonjol
+        c.drawRect(skia.Rect.MakeLTRB(-900, -900, 2000, 2900), isi(skia.Color(26, 30, 66, 120) if s["latar"].get("malam") else skia.Color(246, 238, 222, 34)))
         for e in s.get("efek", []):
             u = t - e["_t"]
             if e["nama"] == "garis_kejut" and 0 <= u < e.get("durasi", .7):
                 self._garis_kejut(c, e, u)
-
-        def prop(depan):
-            for p in s.get("properti", []):
-                if bool(p.get("depan")) == depan and p["_a"] <= t < p["_b"]:
-                    k = pegas_keluar((t - p["_a"]) / .22) if p["_a"] > -1e8 else 1
-                    c.save(); c.translate(p["x"], p["y"]); q = p.get("skala", 1) * max(.01, k); c.scale(q, q); c.rotate(p.get("putar", 0))
-                    PROP[p["nama"]](c, t, **{a: b for a, b in p.items() if a not in ("nama", "x", "y", "skala", "putar", "depan", "mulai", "sampai", "_a", "_b")}); c.restore()
-        prop(False)
-        for n, k in enumerate(s.get("aktor", {})):
-            st, p, e, xy, sq = self._keadaan(s, k, t)
-            buka, lebar = self.bicara(k, t)
-            g = PEGANG[st["pegang"]] if st["pegang"] else None
-            gambar(c, k, p, e, t, xy["x"], xy["y"], xy["skala"], st["hadap"], buka, lebar, sq, (lambda cc, g=g: g(cc, t)) if g else None, seed=n * 1.3)
-        prop(True)
+        # urutan tumpukan: properti belakang 0, pemeran 10, properti "depan" 20; "z" di naskah mengalahkan semuanya
+        L = [(p.get("z", 20 if p.get("depan") else 0), i, None, p) for i, p in enumerate(s.get("properti", []))]
+        L += [(a.get("z", 10), 100 + i, k, a) for i, (k, a) in enumerate(s.get("aktor", {}).items())]
+        for _, n, k, p in sorted(L, key=lambda q: q[:2]):
+            if k is None:
+                self._properti(c, p, t)
+            else:
+                st, q = self._keadaan(s, k, t); buka, lebar = self.bicara(k, t); g = PEGANG[st["pegang"]] if st["pegang"] else None
+                gambar(c, k, q["p"], q["e"], t, q["x"], q["y"], q["skala"], q["hadap"], buka, lebar, q["sq"], (lambda cc, g=g, b=buka: g(cc, t, buka=b)) if g else None, seed=n * 1.3, ik=q["ik"], kedip=q["kedip"])
+        if nl in DEPAN and s["latar"].get("depan", True):  # lapisan paling dekat kamera, bergeser lebih cepat
+            c.save(); c.translate(-kam * .35, 0); DEPAN[nl](c, t); c.restore()
         for e in s.get("efek", []):
             u = t - e["_t"]
             if u < 0 or u > e.get("durasi", 1.0):
@@ -214,9 +253,15 @@ class Episode:
                 subtitle(c, e["isi"], u, e.get("y", 900), e.get("uk", 90), warna_sorot=e.get("warna", "#FFD25A"), sorot=[e["isi"]], cx=e.get("x", 540), lebar=e.get("lebar", 700))
             elif e["nama"] in ("tanya", "seru"):
                 k = pegas_keluar(u / .2); c.save(); c.translate(e.get("x", 760), e.get("y", 640)); c.rotate(10 + 6 * math.sin(t * 9)); c.scale(k, k)
-                subtitle(c, "?" if e["nama"] == "tanya" else "!", 1, 0, 170, sorot=["?", "!"], warna_sorot="#FFD25A"[:7], cx=0); c.restore()
+                subtitle(c, "?" if e["nama"] == "tanya" else "!", 1, 0, 170, sorot=["?", "!"], warna_sorot="#FFD25A", cx=0); c.restore()
         c.restore()
-        return s
+
+    def _properti(self, c, p, t):
+        if not p["_a"] <= t < p["_b"]:
+            return
+        k = pegas_keluar((t - p["_a"]) / .22) if p["_a"] > -1e8 else 1
+        c.save(); c.translate(p["x"], p["y"]); q = p.get("skala", 1) * max(.01, k); c.scale(q * (-1 if p.get("balik") else 1), q); c.rotate(p.get("putar", 0))
+        PROP[p["nama"]](c, t, **{a: b for a, b in p.items() if a not in ("nama", "x", "y", "z", "skala", "putar", "balik", "depan", "mulai", "sampai", "_a", "_b")}); c.restore()
 
     def _garis_kejut(self, c, e, u):
         cx, cy = e.get("x", 540), e.get("y", 900)

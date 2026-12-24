@@ -49,7 +49,7 @@ def cetak(salah, lain, judul):
 
 
 def main():
-    p = argparse.ArgumentParser(prog="python3 -m mesin", description="Mesin Animasi Lucu - Karikatur Warga"); s = p.add_subparsers(dest="p", required=True)
+    p = argparse.ArgumentParser(prog="python3 -m mesin", description="Mesin drama pendek Warga Kompor"); s = p.add_subparsers(dest="p", required=True)
     q = s.add_parser("baru", help="buat episode kosong"); q.add_argument("id"); q.add_argument("--judul"); q.add_argument("--tautan"); q.add_argument("--jalur", default="rekam_ulang", choices=JALUR)
     q = s.add_parser("transkrip", help="file audio/video -> dialog + waktu per frasa"); q.add_argument("id"); q.add_argument("file"); q.add_argument("--dari", type=float, default=0.0); q.add_argument("--sampai", type=float); q.add_argument("--peran", help="urutan pemeran per suara, mis. pakde,jangkung")
     q = s.add_parser("suara", help="buat suara dialog (TTS / rekaman / tiruan)"); q.add_argument("id"); q.add_argument("--rekaman", help="folder berisi d1.m4a, d2.m4a, ... (rekaman suara sendiri)"); q.add_argument("--tiruan", action="store_true", help="tanpa kredit, untuk cek timing")
@@ -90,9 +90,12 @@ def main():
         for k, j in JALUR.items(): print(f"\n[{k}] {j['judul']}\n  Video : {j['video']}\n  Risiko: {j['risiko']}")
     else:
         from .efek_suara import SFX
-        from .latar import LATAR, PEGANG, PROP
+        from .adegan import TRANSISI
+        from .latar import LATAR
+        from .properti import PEGANG, PROP
+        from .suara import EFEK
         from .rig import EKSP, PEMERAN, POSE
-        for n, x in (("pemeran", PEMERAN), ("pose", POSE), ("ekspresi", EKSP), ("latar", LATAR), ("properti", PROP), ("pegang", PEGANG), ("efek_suara", SFX), ("efek gambar", ["zoom", "getar", "garis_kejut", "teks", "tanya", "seru"])): print(f"{n:12}: {', '.join(x)}")
+        for n, x in (("pemeran", PEMERAN), ("pose", POSE), ("ekspresi", EKSP), ("latar", LATAR), ("properti", PROP), ("pegang", PEGANG), ("efek_suara", SFX), ("efek gambar", ["zoom", "getar", "garis_kejut", "teks", "tanya", "seru"]), ("transisi", TRANSISI), ("efek dialog", EFEK)): print(f"{n:12}: {', '.join(x)}")
 
 
 if __name__ == "__main__":

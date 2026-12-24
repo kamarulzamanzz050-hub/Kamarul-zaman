@@ -1,43 +1,113 @@
-# Nama channel dan rencana tes
+# Warga Kompor — brand, bio, dan 5 episode pertama
 
-## Opsi nama
+**Nama:** Warga Kompor (dipilih pemilik channel, 24 Desember 2026). "Kompor" = tukang manas-manasin.
+**Format:** drama pendek lucu 15–30 detik, satu konflik warga per episode, naskah orisinal.
 
-| Nama | Kenapa cocok | Kelemahan |
-|---|---|---|
-| **RT Sebelah** (saran utama) | Semua kejadian "di RT sebelah": bebas menyindir tanpa menunjuk siapa pun. Pendek, enak disebut, bisa dipakai di papan pos ronda | "RT" juga berarti retweet |
-| **Warga Kompor** | "Kompor" = tukang manas-manasin; langsung terasa lucu, kuat untuk Tante | Bisa dikira channel masak |
-| **Pos Ronda Ngakak** | Paling jelas ini konten lucu, latarnya sudah ada di mesin | Paling panjang, agak umum |
+## Bio
 
-Pencarian web tidak menemukan channel animasi bernama "RT Sebelah" atau "Warga Kompor". Itu **belum** memastikan namanya kosong: cek username di Facebook, YouTube, TikTok, dan Instagram, serta merek di situs pencarian DJKI. Setelah dipilih, ganti dua baris di `mesin/brand.json`.
+**Facebook (pendek, ≤101 huruf):**
+> Drama pendek warga satu RT. Masalahnya sepele, ributnya serius. 🔥 Episode baru tiap hari.
 
-## Batch tes: 5 video
-Tiap video menguji satu jenis joke. Waktu tayang, panjang (10–15 detik), dan gaya gambar dibuat sama supaya hasilnya bisa dibandingkan.
+**YouTube (deskripsi):**
+> Selamat datang di RT paling ribut se-Indonesia.
+>
+> Warga Kompor adalah drama pendek animasi tentang Pak RT dan toanya, Pakde yang selalu mengompori, Tante Sanggul yang tahu semuanya, dan Jangkung yang selalu punya alasan. Masalahnya sepele, ributnya serius.
+>
+> Semua karakter dan cerita fiktif. Kalau mirip tetangga kamu, itu kebetulan. Mungkin.
 
-| # | Judul | Yang diuji | Naskah |
-|---|---|---|---|
-| 1 | **Udah di Jalan** (contoh sudah dirender) | Dialog 2 orang + bocor lewat gambar | Pakde: "Kamu di mana?! Kerja bakti udah mulai!" → Jangkung: "Udah di jalan, Pakde!" *(di kasur, kena kipas)* → "Coba klakson." → "...Tin tin." |
-| 2 | **Kita Udahan Aja** | Hook ambigu + drama | Jangkung, lampu sorot: "Kita udahan aja ya... Aku udah nggak kuat." *(ternyata bicara ke gorengan)* → Tante: "Udahan sih udahan. Bayar dulu." |
-| 3 | **Akhirnya Datang** | Momen gajian | Jangkung, mata berbinar: "Akhirnya kamu datang. Sebulan aku nungguin..." *(saldo Rp3.200.000 → Rp12.400)* → "Lho, mau ke mana?" → Pakde: "Gaji mah gitu. Numpang lewat." |
-| 4 | **Bukan Gosip** | Sifat tokoh, tag teman | Tante, berbisik: "Saya nggak mau gosip, ya..." *(jeda)* → Pakde dan Jangkung sudah duduk bawa kopi → Tante: "...tapi ini panjang." |
-| 5 | **Sound platform** | Pakai sound viral vs suara sendiri | Dipilih dari `CARI_SOUND.md` setelah tombol "Gunakan audio" dipastikan ada |
+Kalimat "tiap hari" hanya dipakai kalau jadwalnya memang harian.
 
-Jadwal: 1 video per hari, jam sama, 5 hari berturut-turut. Nomor 3 paling pas di sekitar tanggal gajian; nomor 2 cocok untuk resolusi diet awal Januari.
+## Handle
+
+| Urutan | Handle | YouTube | TikTok | Facebook | Instagram |
+|---|---|---|---|---|---|
+| 1 | `wargakompor` | tidak ada channel di alamat itu | tidak ada profil terdeteksi | **belum pasti** | **belum pasti** |
+| 2 | `wargakompor.id` | tidak ada channel | tidak ada profil terdeteksi | **belum pasti** | **belum pasti** |
+| 3 | `dramawargakompor` | tidak ada channel | tidak ada profil terdeteksi | belum dicek | belum dicek |
+
+- Dicek 24 Desember 2026 tanpa login, dibandingkan dengan akun yang pasti ada dan nama acak yang pasti tidak ada.
+- "Tidak ada channel" belum tentu bisa diambil: handle bisa sudah dipesan atau pernah dipakai. Kepastiannya baru ada saat diketik di formulir pendaftaran.
+- Facebook dan Instagram menampilkan halaman login untuk semua nama, jadi tidak bisa dipastikan dari sini.
+- Di YouTube sudah ada channel dengan nama terbalik, **"Kompor Warga" (`@KomporWarga`)**. Bukan nama yang sama, tapi bisa tertukar di pencarian.
+- Merek di pangkalan data DJKI **belum dicek**.
+
+Video saat ini memakai `@wargakompor`. Kalau yang didapat berbeda, ubah `handle` di `mesin/brand.json` lalu render ulang.
+
+## 5 episode pertama
+
+Tiap episode menguji satu jenis lelucon. Panjang, gaya, dan jam tayang dibuat sama supaya hasilnya bisa dibandingkan.
+
+### 1. Udah di Jalan — *bohong ketahuan* (sudah dirender, 24,8 detik)
+Lokasi: pos ronda → kamar Jangkung. Konflik: Jangkung bolos kerja bakti.
+- **Pak RT** (toa): Perhatian, warga! Satu orang HILANG!
+- **Tante**: Ya ampun! Siapa, Pak RT?!
+- **Pak RT**: Jangkung. Dari kerja bakti.
+- **Pakde** (telepon): Jangkung! Kamu di mana?!
+- **Jangkung**: Udah di jalan, Pakde! Bentar lagi nyampe! *(di kasur, kena kipas)*
+- **Pak RT**: Oh, ya? Coba klakson.
+- **Jangkung**: ...Tin tin.
+- **Pak RT** (toa): Perhatian, warga! Kerja bakti pindah... ke kamar Jangkung!
+
+### 2. Motor Siapa Ini — *yang galak ternyata pelakunya*
+Lokasi: gang. Properti kunci: motor. Konflik: ada motor menutup jalan.
+- **Pak RT** (toa): Motor siapa ini?! Nutup jalan warga!
+- **Pakde**: Nggak tahu diri, Pak! Derek aja!
+- **Tante**: Kempesin bannya! *(psssst)*
+- **Jangkung**: Pak RT... itu kan motor Bapak.
+- *(hening, jangkrik)*
+- **Pak RT** (toa, pelan): Perhatian, warga. Rapat dibubarkan.
+
+### 3. Kita Udahan Aja — *hook pura-pura putus cinta*
+Lokasi: lampu sorot → warung Tante. Properti kunci: piring gorengan. Konflik: utang di warung.
+- **Jangkung**: Kita udahan aja, ya. Aku udah nggak kuat.
+- *(ternyata bicara ke gorengan)*
+- **Tante**: Udahan sih udahan. Bayar dulu!
+- **Pak RT**: Tenang. Barang buktinya saya sita.
+- **Tante**: Lho, Pak RT... kok dimakan?!
+- **Pak RT** (mulut penuh): Ini... pemeriksaan.
+
+### 4. Bukan Gosip — *senjata makan tuan*
+Lokasi: warung. Properti kunci: kursi plastik, kopi. Konflik: iuran RT belum dibayar.
+- **Tante** (bisik): Saya nggak mau gosip, ya. Tapi duduk dulu.
+- *(Pakde dan Pak RT sudah duduk, bawa kopi)*
+- **Tante**: Ada yang belum bayar iuran. Tiga bulan!
+- **Pak RT**: Keterlaluan! Siapa orangnya?!
+- *(Tante dan Pakde menatap Pak RT)*
+- **Pak RT**: ...Kita jangan gosip, ya.
+
+### 5. Saya Mau Ngaku — *pengakuan berantai*
+Lokasi: pos ronda malam (`"malam": true`). Properti kunci: HP. Konflik: WiFi numpang.
+- **Jangkung**: Pak RT, saya mau ngaku. Selama ini saya numpang.
+- **Pak RT**: Numpang apa?!
+- **Jangkung**: WiFi, Pak.
+- **Tante**: ...Saya juga.
+- **Pakde**: ...Saya juga.
+- **Pak RT**: Kalian ini nggak malu?! *(HP-nya sendiri bunyi: "WiFi terhubung")*
+- **Pak RT**: ...Itu WiFi Pak Lurah.
+
+**Jadwal:** satu episode per hari di jam yang sama, lima hari berturut-turut. Sound viral tidak dipakai di batch ini; kalau ada yang cocok, jadikan pemicu ide untuk batch kedua.
 
 ## Ukuran keberhasilan
-Pembanding: Reel "So Bagitu" ±1,05 share dan ±34 reaksi per 1.000 tayangan (4,3 rb share, 139 rb reaksi, 4,1 jt tayangan). Itu video viral dari akun besar, jadi angkanya patokan tinggi. Target di bawah adalah perkiraan kerja saya, bukan standar platform; sesuaikan setelah batch pertama.
+Target di bawah adalah perkiraan kerja, bukan standar platform. Sesuaikan setelah batch pertama.
+Pembanding: Reel "So Bagitu" ±1,05 share dan ±34 reaksi per 1.000 tayangan (4,3 rb share, 139 rb reaksi, 4,1 jt tayangan).
 
 | Metrik | Rumus | Lemah | Layak lanjut | Kuat |
 |---|---|---|---|---|
 | Bertahan 3 detik | dari Insight | < 55% | 55–70% | > 70% |
-| Rata-rata tonton | detik tonton ÷ durasi | < 60% | 60–90% | > 90% (loop bekerja) |
+| Rata-rata tonton | detik tonton ÷ durasi | < 50% | 50–75% | > 75% |
 | Share per 1.000 | share ÷ tayangan × 1.000 | < 0,5 | 0,5–1 | > 1 |
-| Komentar per 1.000 | komentar ÷ tayangan × 1.000 | < 0,3 | 0,3–1 | > 1, apalagi kalau isinya nge-tag teman |
+| Komentar per 1.000 | komentar ÷ tayangan × 1.000 | < 0,3 | 0,3–1 | > 1 |
+
+Target tontonan lebih rendah daripada rencana awal karena durasinya sekarang dua kali lebih panjang.
 
 **Cara memutuskan (setelah 72 jam, minimal 1.000 tayangan):**
-- Bertahan 3 detik rendah → perbaiki hook, bukan animasinya.
-- Bertahan bagus tapi tontonan jatuh di tengah → jeda terlalu lama atau punchline sudah tertebak.
-- Tontonan bagus tapi share rendah → joke-nya lucu tapi tidak "gue banget"; cari situasi yang lebih umum.
-- Share di atas 1 → buat 3 video berikutnya dengan jenis joke itu, situasi berbeda.
+- Bertahan 3 detik rendah → ganti kalimat pertama Pak RT, bukan animasinya.
+- Penonton pergi di tengah → bagian reaksi kepanjangan; potong satu dialog.
+- Tontonan bagus tapi share rendah → lucu tapi tidak "tetangga gue banget"; cari konflik yang lebih umum.
+- Share di atas 1 → buat 3 episode berikutnya dengan jenis lelucon itu, konflik dan lokasi berbeda.
+- Perhatikan nama siapa yang paling sering disebut di komentar: dia pemeran utama batch kedua.
 - Di bawah 1.000 tayangan → jangan ambil kesimpulan dulu.
+
+Caption tidak menyuruh orang nge-tag, like, atau share: [Facebook menurunkan jangkauan kiriman pemancing interaksi](https://about.fb.com/news/2017/12/news-feed-fyi-fighting-engagement-bait-on-facebook/).
 
 Catat di [`hasil_batch.csv`](hasil_batch.csv).

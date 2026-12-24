@@ -45,10 +45,13 @@ def angin(): t = _t(2.4); return _bising(2.4, 200, 1500)[:len(t)] * (.7 + .3 * n
 def kipas(): t = _t(2.4); return (.5 * _bising(2.4, 120, 700)[:len(t)] + .2 * np.sin(2 * np.pi * 96 * t)) * (.75 + .25 * np.sin(2 * np.pi * 11 * t)) * np.minimum(1, t / .1) * np.minimum(1, (2.4 - t) / .3)
 def dering(): t = _t(.8); return .4 * (_nada(t, 850) + _nada(t, 1100)) * (np.sin(2 * np.pi * 14 * t) > 0) * np.minimum(1, (.8 - t) / .05)
 
+def tapak(): t = _t(.1); return (_nada(t, 130 * np.exp(-14 * t) + 60) + .35 * _bising(.1, 300, 1800)[:len(t)]) * _env(t, .002, 42)
+def denging(): t = _t(.42); return (_nada(t, 2350 + 260 * t) + .3 * _nada(t, 4700)) * np.minimum(1, t / .16) * np.minimum(1, (.42 - t) / .06)      # toa mendenging
 
-SFX = {f.__name__: f for f in (pop, boing, wus, dum, ting, bletak, jangkrik, gagal, klakson, angin, kipas, dering)}
+
+SFX = {f.__name__: f for f in (pop, boing, wus, dum, ting, bletak, jangkrik, gagal, klakson, angin, kipas, dering, tapak, denging)}
 # tingkat keras bawaan (dB) supaya tidak menutupi dialog
-DB = dict(pop=-15, boing=-13, wus=-15, dum=-8, ting=-15, bletak=-10, jangkrik=-20, gagal=-14, klakson=-13, angin=-22, kipas=-24, dering=-18)
+DB = dict(pop=-15, boing=-13, wus=-15, dum=-8, ting=-15, bletak=-10, jangkrik=-20, gagal=-14, klakson=-13, angin=-22, kipas=-24, dering=-18, tapak=-20, denging=-25)
 
 
 def ambil(nama, db=None):

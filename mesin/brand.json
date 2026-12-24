@@ -1,7 +1,7 @@
 {
-  "nama": "NAMA CHANNEL",
-  "handle": "@namachannel",
-  "_catatan": "PLACEHOLDER. Ganti dua baris di atas setelah nama channel diputuskan; semua video ikut berubah.",
+  "nama": "WARGA KOMPOR",
+  "handle": "@wargakompor",
+  "_catatan": "Nama dipilih pemilik channel 24 Des 2026. Kalau handle yang didapat berbeda, ganti di sini lalu render ulang; semua video ikut berubah.",
   "warna_sorot": "#FFD25A",
   "tampilkan_handle": true
 }

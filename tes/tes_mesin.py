@@ -7,10 +7,12 @@ import numpy as np
 import skia
 
 from mesin.adegan import AKAR, Episode
-from mesin.cek import cek_naskah
+from mesin.cek import cek_naskah, luwes
 from mesin.efek_suara import SFX, ambil
 from mesin.jalur import JALUR, periksa
-from mesin.latar import LATAR, PROP
+from mesin.gerak import berjalan, pegas
+from mesin.latar import DEPAN, LATAR
+from mesin.properti import PEGANG, PROP
 from mesin.rig import EKSP, PEMERAN, POSE, eksp, gambar, gerak_pose, pose
 from mesin.suara import _pasangkan, buat, campur, kelompokkan, selaras
 from mesin.teks import font, susun
@@ -29,6 +31,29 @@ class Tes(unittest.TestCase):
             f(skia.Surface(10, 10).getCanvas(), 1.0, {"nama": "X"})
         for f in PROP.values():
             f(skia.Surface(10, 10).getCanvas(), 1.0)
+        for f in [*DEPAN.values(), *PEGANG.values()]:
+            f(skia.Surface(10, 10).getCanvas(), 1.0)
+
+    def test_kaki_menapak_tidak_meluncur(self):
+        T = np.arange(0, 3, 1 / 60)
+        for x0, x1, m in ((100, 700, 6), (900, 500, 3), (0, 90, 2)):
+            x, a, b, _, _ = berjalan(T, .3, 1.8, x0, x1, m, 30); A, B = a[:, 0] + x, b[:, 0] + x
+            self.assertAlmostEqual(x[-1], x1, places=3); self.assertAlmostEqual(A[-1], x1, places=3); self.assertAlmostEqual(B[-1], x1, places=3)
+            for dunia, tinggi in ((A, a[:, 1]), (B, b[:, 1])):                     # kaki di tanah = posisinya di dunia tetap
+                g = np.abs(np.diff(dunia)); napak = (tinggi[1:] == 0) & (tinggi[:-1] == 0); self.assertLess(g[napak].max(), 1e-6)
+            self.assertLess(np.abs(np.diff(x)).max(), abs(x1 - x0) / 60)           # tidak ada lompatan
+
+    def test_pegas_punya_antisipasi_dan_lewat(self):
+        X = np.zeros((180, 1)); X[30:] = 100.0; y = pegas(X, np.array([3.0]), np.array([.5]), np.array([-1.3]))[:, 0]
+        self.assertLess(y.min(), -2); self.assertGreater(y.max(), 104); self.assertAlmostEqual(y[-1], 100, delta=1)
+
+    def test_drama_wajib_punya_konflik(self):
+        d = AKAR / "episode/_tes2"
+        try:
+            d.mkdir(); n = json.loads((AKAR / "mesin/data/template_naskah.json").read_text()); n["audio"]["asal_naskah"] = "orisinal"; n["drama"]["punchline"] = ""
+            (d / "naskah.json").write_text(json.dumps(n)); buat("_tes2", "tiruan"); self.assertTrue(any("drama.punchline" in x for x in cek_naskah("_tes2")[0]))
+        finally:
+            shutil.rmtree(d, ignore_errors=True); shutil.rmtree(AKAR / "keluaran/_tes2", ignore_errors=True)
 
     def test_jalur_hak_cipta(self):
         self.assertTrue(periksa({"jalur": "unduh_saja"}))
@@ -61,11 +86,13 @@ class Tes(unittest.TestCase):
     def test_episode_contoh(self):
         ep = Episode("ep001_otw"); self.assertEqual(cek_naskah("ep001_otw")[0], [])
         self.assertAlmostEqual(ep.waktu("@d1.2.akhir+0.5"), ep.w["dialog"]["d1"]["frasa"][1]["akhir"] + .5)
-        for x in ("@d9", "@d1.7", "besok"):
+        self.assertEqual(ep.waktu("@d1:hilang"), ep.w["dialog"]["d1"]["kata"][-1]["mulai"])
+        q = luwes(ep); self.assertLess(q["diam"], 10); self.assertEqual(q["loncat"], [])
+        for x in ("@d9", "@d1.7", "@d1:motor", "besok"):
             self.assertRaises(ValueError, ep.waktu, x)
         a, b = (ep.gambar_frame(t, .25).makeImageSnapshot().toarray().astype(float) for t in (0, ep.durasi - 1 / 30))
         self.assertLess(np.abs(a - b).mean(), 4)
-        t = ep.w["dialog"]["d1"]["kata"][0]; self.assertGreater(max(ep.bicara("pakde", t["mulai"] + i * .02)[0] for i in range(9)), .3)
+        t = ep.w["dialog"]["d1"]["kata"][0]; self.assertGreater(max(ep.bicara("pakrt", t["mulai"] + i * .02)[0] for i in range(9)), .3)
         self.assertEqual(ep.bicara("jangkung", t["mulai"])[0], 0)
 
     def test_episode_baru_dan_jalur_bisu(self):
@@ -74,7 +101,7 @@ class Tes(unittest.TestCase):
             d.mkdir(); n = json.loads((AKAR / "mesin/data/template_naskah.json").read_text()); n["audio"]["asal_naskah"] = "orisinal"
             (d / "naskah.json").write_text(json.dumps(n)); w = buat("_tes", "tiruan"); Episode("_tes").gambar_frame(1, .2)
             self.assertGreater(w["dialog"]["d2"]["mulai"], w["dialog"]["d1"]["akhir"])
-            n["dialog"][0]["teks"] = "Kalimat hook | yang sudah diedit."; (d / "naskah.json").write_text(json.dumps(n))
+            n["dialog"][0]["teks"] = "Ada yang | hilang lagi."; (d / "naskah.json").write_text(json.dumps(n))
             self.assertTrue(any("berubah" in x for x in cek_naskah("_tes")[0])); selaras("_tes")
             self.assertFalse(any("berubah" in x for x in cek_naskah("_tes")[0]))
             n["audio"].update(jalur="pakai_audio", judul_sound="x"); (d / "naskah.json").write_text(json.dumps(n))

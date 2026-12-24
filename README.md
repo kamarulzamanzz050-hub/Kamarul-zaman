@@ -1,9 +1,20 @@
-# Mesin Animasi Lucu — Karikatur Warga
+# Mesin Warga Kompor
 
-Mesin untuk membuat Reels/Shorts animasi lucu bahasa Indonesia: 1080×1920, 10–20 detik, satu joke per video.
-Pemeran tetap: **Pakde** (buncit), **Jangkung** (anak WFH), **Tante Sanggul**. Channel ini terpisah dari DarkPsychology.
+Mesin drama pendek animasi lucu bahasa Indonesia untuk Reels/Shorts: 1080×1920, 15–30 detik, **satu konflik warga per episode**, naskah orisinal.
+Channel ini terpisah dari DarkPsychology.
 
 ![Pemeran](docs/pemeran.png)
+
+| Pemeran | Peran di drama | Suara |
+|---|---|---|
+| **Pak RT** | Memimpin, bicara seperti pidato, bawa toa, sebenarnya paling kepo | Bram: berat dan pelan (nada ±107 Hz) |
+| **Pakde** | Sok tahu, gampang marah, suka nyuruh | Putra: lebih tinggi dan meledak-ledak (±154 Hz) |
+| **Tante Sanggul** | Panik, dramatis, pemilik warung dan gosip | Sari |
+| **Jangkung** | Sumber masalah, seribu alasan | Alqis |
+
+Lokasi tetap: **pos ronda, warung, gang**, ditambah kamar Jangkung.
+
+![Lokasi](docs/lokasi.png)
 
 ## Mulai
 
@@ -15,36 +26,36 @@ bash mesin/siapkan.sh
 
 | Langkah | Perintah | Hasil |
 |---|---|---|
-| 1. Buat episode dari tautan sound | `python3 -m mesin baru ep002 --tautan URL --jalur rekam_ulang` | `episode/ep002/naskah.json` |
-| 2a. Sound asli platform: analisis file yang kamu punya | `python3 -m mesin transkrip ep002 FILE --peran pakde,jangkung` | dialog + waktu per frasa |
-| 2b. Dialog sendiri: TTS | `python3 -m mesin suara ep002` | suara + waktu per frasa |
-| 2c. Dialog sendiri: rekaman HP | `python3 -m mesin suara ep002 --rekaman FOLDER` | sama; isi folder `d1.m4a`, `d2.m4a`, … |
-| 3. Tulis adegan | edit `naskah.json` | satu joke: hook → balik → punchline |
-| 4. Storyboard | `python3 -m mesin storyboard ep002` | `keluaran/ep002/storyboard.png` |
-| 5. Render + pemeriksaan | `python3 -m mesin render ep002` | MP4, `caption.txt`, `sampul.png`, `PANDUAN_UPLOAD.txt` |
+| 1. Buat episode | `python3 -m mesin baru ep002` | `episode/ep002/naskah.json` (kerangka drama 3 dialog untuk ditimpa) |
+| 2. Isi `drama` dan `dialog` | edit `naskah.json` | konflik → hook → balik → punchline |
+| 3. Cek tempo tanpa kredit | `python3 -m mesin suara ep002 --tiruan` | waktu per frasa |
+| 4. Suara asli | `python3 -m mesin suara ep002` (TTS) atau `--rekaman FOLDER` | suara, waktu per kata, data lip-sync |
+| 5. Adegan + storyboard | `python3 -m mesin storyboard ep002` | `keluaran/ep002/storyboard.png` |
+| 6. Render + pemeriksaan | `python3 -m mesin render ep002` | MP4, `caption.txt`, `sampul.png`, `PANDUAN_UPLOAD.txt` |
 
-Perintah lain: `cek`, `selaras` (setelah mengedit teks hasil transkrip), `jalur` (risiko audio), `daftar` (semua pose, ekspresi, latar, efek).
-Tes timing tanpa memakai kredit suara: `suara ep002 --tiruan`. Pratinjau setengah ukuran: `render ep002 --cepat`.
+Perintah lain: `cek`, `selaras` (setelah mengedit teks hasil transkrip), `jalur` (risiko audio), `daftar` (semua pose, ekspresi, latar, properti, efek), `render --cepat` (pratinjau setengah ukuran).
 
-**Tautan saja tidak cukup untuk transkrip.** Mesin sengaja tidak mengunduh audio dari Facebook/TikTok/YouTube. Tautan dipakai untuk mencatat
-judul dan pemilik sound (otomatis untuk YouTube/TikTok). Untuk transkrip, berikan file, misalnya rekaman layar HP. File itu hanya dianalisis.
+**Sound viral** sekarang hanya pemicu ide. Kalau tetap mau memakai sound aslinya: `baru ID --tautan URL --jalur pakai_audio`, lalu `transkrip ID FILE` dengan rekaman layar yang kamu berikan.
+Mesin tidak mengunduh audio dari tautan; file hanya dianalisis dan tidak ikut ke video upload.
 
 ## Isi repo
 
 ```
 mesin/                 kode mesin
-  brand.json           NAMA CHANNEL + handle (placeholder, ganti di sini saja)
-  data/pemeran.json    warna, ukuran, suara tiap pemeran
-  rig.py latar.py      pemeran, pose, ekspresi, latar, properti
-  adegan.py teks.py    garis waktu, kamera, gerak mulut, subtitle, loop
-  suara.py efek_suara.py jalur.py   transkrip, TTS, rekaman, efek suara, aturan hak cipta
-  render.py cek.py     render paralel, paket upload, pemeriksaan
+  brand.json           nama channel + handle (ganti di sini saja, lalu render ulang)
+  data/pemeran.json    warna, ukuran, suara, panjang langkah tiap pemeran
+  gerak.py             keluwesan: pegas per bagian tubuh, langkah kaki, gestur, kedip, rambut menyusul
+  rig.py               gambar pemeran, pose, ekspresi
+  latar.py properti.py lokasi tetap dan benda-bendanya
+  adegan.py teks.py    garis waktu, kamera, transisi, lip-sync, subtitle, loop
+  suara.py efek_suara.py jalur.py   TTS, rekaman, transkrip, filter toa/telepon, efek suara, aturan hak cipta
+  render.py cek.py     render paralel, paket upload, pemeriksaan (termasuk ukuran keluwesan)
 episode/<id>/          naskah.json, waktu.json, suara/ (disimpan di repo)
 keluaran/ referensi/   hasil render dan file analisis (TIDAK masuk repo)
-docs/                  hak cipta audio, cara cari sound, brand + rencana tes, catatan hasil
+docs/                  brand + bio + rencana 5 episode, hak cipta audio, cari sound, catatan hasil
 .claude/skills/animasi-lucu/SKILL.md   panduan untuk Claude di sesi berikutnya
 ```
 
 Contoh storyboard: [`docs/contoh_storyboard.png`](docs/contoh_storyboard.png)
 
-Dokumen: [Hak cipta audio](docs/HAK_CIPTA_AUDIO.md) · [Cara cari sound](docs/CARI_SOUND.md) · [Brand & rencana 5 video](docs/BRAND_DAN_TES.md)
+Dokumen: [Brand, bio & 5 episode](docs/BRAND_DAN_TES.md) · [Hak cipta audio](docs/HAK_CIPTA_AUDIO.md) · [Cari sound](docs/CARI_SOUND.md)

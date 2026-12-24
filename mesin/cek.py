@@ -5,6 +5,7 @@ import subprocess
 
 import numpy as np
 
+from . import FPS
 from .adegan import AKAR, Episode
 from .efek_suara import SFX
 from .jalur import periksa
@@ -13,8 +14,11 @@ from .jalur import periksa
 def cek_naskah(eid):
     """-> (salah[], saran[]). 'salah' harus dibereskan; 'saran' boleh diabaikan dengan alasan."""
     ep = Episode(eid); n = ep.n; salah = periksa(n["audio"]); saran = []
-    if not 10 <= ep.durasi <= 20:
-        (salah if not 7 <= ep.durasi <= 25 else saran).append(f"durasi {ep.durasi:.1f} dtk (target 10-20)")
+    if not 15 <= ep.durasi <= 30:
+        (salah if not 7 <= ep.durasi <= 35 else saran).append(f"durasi {ep.durasi:.1f} dtk (drama pendek: 15-30)")
+    kosong = [k for k in ("konflik", "hook", "balik", "punchline") if not str(n.get("drama", {}).get(k, "")).strip()]
+    if kosong: (salah if n["audio"]["jalur"] == "rekam_ulang" else saran).append("isi dulu drama." + ", drama.".join(kosong) + " di naskah.json (satu konflik per episode)")
+    if len({x["siapa"] for x in n["dialog"]}) < 2: saran.append("cuma satu warga yang bicara; drama butuh minimal dua")
     d = [ep.w["dialog"][x["id"]] for x in n["dialog"] if x["id"] in ep.w["dialog"]]
     if len(d) != len(n["dialog"]):
         salah.append("dialog di naskah.json tidak sama dengan waktu.json: jalankan ulang suara/transkrip")
@@ -33,6 +37,9 @@ def cek_naskah(eid):
         tt = sorted([max(0, s["_t"]), s["_akhir"], *[a["_t"] for a in s["aksi"] + s["kamera_aksi"] + s.get("efek", []) if s["_t"] < a["_t"] < s["_akhir"]]])
         g = max(b - a for a, b in zip(tt, tt[1:])) if len(tt) > 1 else 0
         if g > 2.8: saran.append(f"shot {i + 1} diam {g:.1f} dtk tanpa aksi baru")
+    b = luwes(ep)
+    if b["diam"] > 8: saran.append(f"{b['diam']:.0f}% waktu ada pemeran yang tampak beku")
+    if b["loncat"]: salah.append("gerak patah (berpindah terlalu jauh dalam 1 frame): " + "; ".join(b["loncat"][:3]))
     if len(n.get("hashtag", [])) != 2: salah.append("hashtag harus tepat 2")
     if not 1 <= len(n.get("caption", "")) <= 60: salah.append("caption wajib ada dan maksimal 60 huruf")
     for e in n.get("efek_suara", []):
@@ -40,6 +47,22 @@ def cek_naskah(eid):
         if e["nama"] not in SFX: salah.append(f"efek suara '{e['nama']}' tidak ada. Pilihan: {', '.join(SFX)}")
     if ep.brand["nama"] == "NAMA CHANNEL": saran.append("nama channel masih placeholder (mesin/brand.json)")
     return salah, saran
+
+
+def luwes(ep):
+    """Ukur keluwesan dari lintasan sebenarnya: berapa % frame kepala+tangan beku, dan adakah bagian tubuh yang 'teleport'."""
+    beku = total = 0; patah = []
+    for s in ep.shot:
+        for k in s.get("aktor", {}):
+            t = np.arange(max(0, s["_t"]), s["_akhir"], 1 / FPS)
+            if len(t) < 3:
+                continue
+            q = [ep._keadaan(s, k, x)[1] for x in t]
+            P = np.array([[[d["x"] + d["skala"] * (d["p"]["px"] + d["p"][h + "x"]), d["y"] + d["skala"] * (d["p"]["py"] + d["p"][h + "y"])] for h in ("h", "lh", "rh")] for d in q])
+            g = np.hypot(*np.moveaxis(np.diff(P, axis=0), 2, 0)); beku += int((g.max(1) < .25).sum()); total += len(g)
+            i = np.unravel_index(g.argmax(), g.shape)
+            if g[i] > 130 * q[0]["skala"]: patah.append(f"{k} di {t[i[0]]:.2f} dtk ({g[i]:.0f} px)")
+    return {"diam": 100 * beku / max(1, total), "loncat": patah}
 
 
 def _frame(f, ss):
