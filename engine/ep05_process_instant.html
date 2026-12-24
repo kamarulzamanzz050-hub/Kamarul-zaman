@@ -269,7 +269,7 @@ const power=(k,b)=>{if(k<0)k=0;if(b<OFF(k))return flick(b)*(k===2&&b<34?(Math.si
 const liftPower=b=>b<34?flick(b):b<46.6?0:sm(seg(b,46.6,47.2));
 const ORB=[[13.0,'+ SKILL'],[17.3,'+ RESILIENCE'],[20.6,'+ STRENGTH'],[24.5,'+ PATIENCE']];
 // PROCESS: [from,to,track,expr(b)]
-const PROC=[[0,8,'proc0',b=>b<2?'calm':'focus'],[11,14.35,'skill',b=>b<12.7?'calm':'smile'],[14.5,18.35,'fail',b=>b<15?'calm':b<17?'worried':'focus'],[18.5,21.85,'strong',b=>b<21?'focus':'smile'],[22,25.85,'patient',b=>b<24.6?'sleepy':'smile'],[26,30,'climb',()=>'focus'],[34,46.4,'dark',b=>b<41.4?'focus':'happy']];
+const PROC=[[0,8,'proc0',b=>b<2?'calm':'focus'],[11,14.35,'skill',b=>b<12.7?'calm':'smile'],[14.5,18.35,'fail',b=>b<15?'calm':b<17?'worried':'focus'],[18.5,21.85,'strong',b=>b<21?'focus':'smile'],[22,25.85,'patient',b=>b<24.6?'sleepy':'smile'],[26,29.4,'climb',()=>'focus'],[34,46.4,'dark',b=>b<41.4?'focus':'happy']];
 const INST=[[0,7.6,'inst0',b=>b<1.4?'calm':'smile'],[7.6,11,'inst1',()=>'happy'],[29.4,34,'inst2',b=>b<31.2?'smile':b<32.6?'bored':'worried'],[34,39.6,'inst3',()=>'shock'],[39.6,54,'inst4',b=>b<43?'worried':b<48?'calm':'focus']];
 const STREAK=[[14.3,14.65,'skill','fail'],[18.3,18.65,'fail','strong'],[21.8,22.15,'strong','patient'],[25.8,26.15,'patient','climb']];
 function pose(list,b,out){for(let i=0;i<list.length;i++){const [a,z,n,ex]=list[i];if(b>=a&&b<z){sample(n,b*B,out);const p=list[i-1];
