@@ -1,0 +1,39 @@
+{
+  "_catatan": "Karakter ORISINAL channel ini. Jangan ubah siluet/warna setelah channel jalan: itu identitasnya.",
+  "ucup": {
+    "nama": "Ucup", "kelompok": "kos", "sifat": "anak kos, banyak alasan, optimis tanpa dasar",
+    "kepala": "lonjong", "kw": 250, "kh": 232, "rambut": "jambul", "baju": "kaos", "aksesori": ["handuk"],
+    "warna": {"kulit": "#E8B486", "baju": "#D9A033", "bawah": "#4F6D7A", "rambut": "#3A2A24", "aksen": "#F1E3C6"},
+    "tinggi": 1.0, "suara": {"id": "XotCjwyXKZut9iYp5lQ8", "nama": "Alqis"}
+  },
+  "jali": {
+    "nama": "Bang Jali", "kelompok": "kos", "sifat": "senior kos, muka datar, selalu benar, capek dengan Ucup",
+    "kepala": "kotak", "kw": 236, "kh": 262, "rambut": "botak", "baju": "singlet", "aksesori": ["kumis"],
+    "warna": {"kulit": "#C98A5E", "baju": "#F1E9DA", "bawah": "#7A4B3A", "rambut": "#2B2320", "aksen": "#7A4B3A"},
+    "tinggi": 1.12, "suara": {"id": "q8qwd1jY2jS3AWOBeq25", "nama": "Pratama"}
+  },
+  "mak": {
+    "nama": "Mak Kos", "kelompok": "kos", "sifat": "ibu kos, kecil tapi ditakuti, tahu semuanya",
+    "kepala": "bulat", "kw": 270, "kh": 236, "rambut": "rol", "baju": "daster", "aksesori": ["kacamata"],
+    "warna": {"kulit": "#DDA377", "baju": "#8E5572", "bawah": "#8E5572", "rambut": "#4A3B47", "aksen": "#E6B8A2"},
+    "tinggi": 0.86, "suara": {"id": "lsMf8Rbm5E1e9RAKnV15", "nama": "Sari (Jawa, energik)"}
+  },
+  "tahu": {
+    "nama": "Tahu", "kelompok": "gorengan", "sifat": "polos, gampang dibohongi",
+    "kepala": "tahu", "kw": 262, "kh": 236, "rambut": "", "baju": "polos", "aksesori": [],
+    "warna": {"kulit": "#E5B25D", "baju": "#E5B25D", "bawah": "#B97A34", "rambut": "#B97A34", "aksen": "#F6E7C1"},
+    "tinggi": 0.95, "suara": {"id": "XotCjwyXKZut9iYp5lQ8", "nama": "Alqis"}
+  },
+  "cabe": {
+    "nama": "Cabe Rawit", "kelompok": "gorengan", "sifat": "kecil, emosian, mulut pedas",
+    "kepala": "cabe", "kw": 190, "kh": 300, "rambut": "tangkai", "baju": "polos", "aksesori": [],
+    "warna": {"kulit": "#C8462F", "baju": "#C8462F", "bawah": "#8F2D20", "rambut": "#5F7F45", "aksen": "#5F7F45"},
+    "tinggi": 0.8, "suara": {"id": "q8qwd1jY2jS3AWOBeq25", "nama": "Pratama"}
+  },
+  "cicak": {
+    "nama": "Cicak Julid", "kelompok": "cicak", "sifat": "nempel di dinding, mengomentari hidup manusia",
+    "kepala": "cicak", "kw": 300, "kh": 200, "rambut": "", "baju": "polos", "aksesori": ["ekor"],
+    "warna": {"kulit": "#9DAE7C", "baju": "#9DAE7C", "bawah": "#7C8D5E", "rambut": "#5F6E46", "aksen": "#DDE0B8"},
+    "tinggi": 0.9, "suara": {"id": "q8qwd1jY2jS3AWOBeq25", "nama": "Pratama"}
+  }
+}
