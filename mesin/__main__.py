@@ -95,7 +95,7 @@ def main():
         from .properti import PEGANG, PROP
         from .suara import EFEK
         from .rig import EKSP, PEMERAN, POSE
-        for n, x in (("pemeran", PEMERAN), ("pose", POSE), ("ekspresi", EKSP), ("latar", LATAR), ("properti", PROP), ("pegang", PEGANG), ("efek_suara", SFX), ("efek gambar", ["zoom", "getar", "garis_kejut", "teks", "tanya", "seru"]), ("transisi", TRANSISI), ("efek dialog", EFEK)): print(f"{n:12}: {', '.join(x)}")
+        for n, x in (("pemeran", PEMERAN), ("pose", POSE), ("ekspresi", EKSP), ("latar", LATAR), ("properti", PROP), ("pegang", PEGANG), ("efek_suara", SFX), ("efek gambar", ["zoom", "getar", "beku", "garis_kejut", "teks", "tanya", "seru"]), ("transisi", TRANSISI), ("efek dialog", EFEK)): print(f"{n:12}: {', '.join(x)}")
 
 
 if __name__ == "__main__":

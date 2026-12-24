@@ -49,6 +49,26 @@ def tapak(): t = _t(.1); return (_nada(t, 130 * np.exp(-14 * t) + 60) + .35 * _b
 def denging(): t = _t(.42); return (_nada(t, 2350 + 260 * t) + .3 * _nada(t, 4700)) * np.minimum(1, t / .16) * np.minimum(1, (.42 - t) / .06)      # toa mendenging
 
 
+def _burung(d, r):
+    x = np.zeros(int(SR * d)); t = .25
+    while t < d - .3:                              # cuitan pendek acak, jauh
+        f = r.uniform(3000, 4300)
+        for j in range(r.integers(2, 5)):
+            u = _t(.055); q = np.sin(2 * np.pi * np.cumsum(f + 900 * np.sin(np.pi * u / .055)) / SR) * np.sin(np.pi * u / .055) ** 2 * r.uniform(.3, 1); i = int((t + j * .085) * SR); q = q[:max(0, len(x) - i)]; x[i:i + len(q)] += q
+        t += r.uniform(.7, 1.5)
+    return x
+
+
+def suasana(nama, d):
+    """Suasana tempat sepanjang d detik (buatan rumus): 'pagi' = kampung pagi, 'kipas' = kamar dengan kipas."""
+    r = np.random.default_rng(11); t = np.arange(int(SR * d)) / SR; n = r.standard_normal(len(t)); X = np.fft.rfft(n); f = np.fft.rfftfreq(len(t), 1 / SR)
+    pita = lambda lo, hi: (lambda q: q / (np.abs(q).max() + 1e-9))(np.fft.irfft(X * np.exp(-((np.log(f + 1) - np.log((lo * hi) ** .5)) / (np.log(hi / lo) / 2)) ** 2), len(t)))
+    if nama == "pagi": x = .035 * pita(250, 2200) + .028 * _burung(d, r)[:len(t)]
+    elif nama == "kipas": x = .05 * pita(160, 1100) * (.8 + .2 * np.sin(2 * np.pi * 11 * t)) + .006 * np.sin(2 * np.pi * 98 * t)
+    else: raise KeyError(f"suasana '{nama}' tidak ada. Pilihan: pagi, kipas")
+    m = min(len(x) // 2, int(.06 * SR)); x[:m] *= np.linspace(0, 1, m); x[-m:] *= np.linspace(1, 0, m); return x
+
+
 SFX = {f.__name__: f for f in (pop, boing, wus, dum, ting, bletak, jangkrik, gagal, klakson, angin, kipas, dering, tapak, denging)}
 # tingkat keras bawaan (dB) supaya tidak menutupi dialog
 DB = dict(pop=-15, boing=-13, wus=-15, dum=-8, ting=-15, bletak=-10, jangkrik=-20, gagal=-14, klakson=-13, angin=-22, kipas=-24, dering=-18, tapak=-20, denging=-25)

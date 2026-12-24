@@ -193,7 +193,8 @@ class Jejak:
         tt = T[0] + .3 + rng.random() * 1.6
         while tt < T[-1]:
             waktu_kedip.append(tt); waktu_kedip += [tt + .24] if rng.random() < .2 else []; tt += 1.5 + rng.random() * 2.2
-        for tb in waktu_kedip:
+        diam = [-.2] if s["_no"] == 0 else []; diam += [e["_t"] for e in s.get("efek", []) if e["nama"] == "beku"]      # frame pertama dan pose beku: mata harus terbuka
+        for tb in (q for q in waktu_kedip if all(abs(q - z) > .45 for z in diam)):
             u = T - tb; kedip = np.maximum(kedip, np.clip(np.where(u < 0, 1 + u / .06, 1.25 - u / .1), 0, 1))
         self.kedip = np.where(Y[:, IX["pop"]] > .85, 0, kedip)
         for a, lo, hi in (("lid", 0, 1), ("pop", 0, 1.35), ("mo", 0, 1.5), ("pup", .2, 1.2), ("mw", .3, 1.6), ("keringat", 0, 1), ("tangis", 0, 1), ("urat", 0, 1), ("pipi", 0, 1), ("biru", 0, 1), ("lx", -1, 1)):

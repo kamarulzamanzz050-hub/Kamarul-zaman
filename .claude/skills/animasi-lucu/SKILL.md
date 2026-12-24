@@ -22,7 +22,7 @@ Contoh jadi yang bisa ditiru strukturnya: `episode/ep001_otw/naskah.json`.
 | Hook | 0–3 dtk | Pengumuman, pengakuan, atau tuduhan yang bikin salah paham. Mulai < 0,4 detik |
 | Reaksi | 3–6 dtk | Warga lain panik berlebihan |
 | Balik | 6–15 dtk | Ternyata sepele. Idealnya bocor lewat **gambar**, bukan penjelasan |
-| Punchline | detik terakhir | Kalimat atau gambar yang memutar balik hook, lalu jeda 1–1,7 detik |
+| Punchline | detik terakhir | Kalimat atau gambar yang memutar balik hook, lalu tahan 1,5–2 detik dengan `beku` + zoom ringan ke muka |
 
 - Tiap pemeran punya fungsi: Pak RT memberi wibawa pada hal sepele, Pakde mengompori, Tante panik/menuduh, Jangkung ketahuan.
 - Lelucon terkuat: orang yang paling galak ternyata pelakunya sendiri.
@@ -47,10 +47,16 @@ Yang perlu kamu tulis di `aksi`:
 - Selingi wajah tenang (mata titik) dan melotot. Kontrasnya yang lucu.
 
 ## Tata letak yang aman
-- Kanvas 1080×1920, lantai y≈1445–1500, skala 1.1–1.2. Tiga orang: x≈180 / 470 / 915, Pak RT paling depan (`z: 12`), kamera zoom ±0,96 saat reaksi besar.
-- Subtitle di y=385: papan nama dan kepala harus di bawah y≈470 pada layar. Papan nama tidak boleh tertutup tangan, sapu, atau peci.
+- Kanvas 1080×1920, lantai y≈1455–1500. Tiga orang: x≈214 / 480 / 862, skala ±1.02 (Pak RT 1.1–1.14, `z: 12`), zoom maks. 1.0. Dua orang: zoom maks. ±1.2.
+- **Tidak ada pemeran yang terpotong** di kiri, kanan, atau atas. `cek` menolaknya; perbaiki dengan zoom lebih kecil atau geser `x`. Setengah badan (terpotong di bawah) boleh.
+- Papan WARGA KOMPOR hanya di pos ronda dan gang. Di kamar, kantor, dan lokasi dalam ruangan lain cukup watermark.
+- Kamar: Jangkung setengah badan (`tanpa_kaki: true`, skala ±1.7, y 1845) di antara `ranjang` belakang dan `ranjang` `bagian: "depan"` (`z: 15`). Jangan pakai latar kosong bergaris kecepatan untuk muka; tetap di lokasinya.
+- **Frame pertama sudah konflik**: warga sudah kaget, tidak ada "Perhatian, warga!" atau salam pembuka.
+- Subtitle di y=392: papan nama dan kepala harus di bawah y≈470 pada layar. Papan nama tidak boleh tertutup tangan, sapu, atau peci.
 - Toa Pak RT mengarah ke kanan layar: beri jarak ±430 dari pemeran di kanannya.
 - `kaget_mundur` condong ke kiri layar; pemeran di kanan perlu `"hadap": -1` supaya mundur menjauh, bukan menabrak toa.
+- Hening: antar-dialog `jeda` ±0.05–0.2 detik (jeda komedi maks. ±1 detik); hening di dalam rekaman TTS dirapatkan otomatis (`sela`, bawaan 0.16). Isi `suasana` per lokasi (`pagi`, `kipas`) supaya jeda komedi tidak senyap mati. `cek` menolak hening > 0,35 detik dan dialog yang kerasnya beda > 2 LU.
+- `loop: {"mode": "lingkar", "x", "y"}` membuka hook dari satu titik (mis. corong toa); `geser` dan `potong` juga ada.
 - Selalu buka `sampul.png` ukuran penuh: pastikan tidak ada tangan atau properti menutupi mata.
 - Latar sudah berisi benda secukupnya. Tambah **maksimal 1–2 properti** yang dipakai cerita, dan buang yang mengganggu lewat `tanpa`.
 

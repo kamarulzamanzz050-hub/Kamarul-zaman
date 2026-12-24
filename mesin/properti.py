@@ -28,6 +28,24 @@ def p_selimut(c, t, **k):
     c.restore(); c.drawPath(q, garis())
 
 
+def p_ranjang(c, t, bagian="belakang", **k):
+    """Ranjang tampak samping, lebar 980. bagian 'belakang' (sandaran + bantal) digambar di belakang pemeran, 'depan' (kasur + selimut) menutupi kakinya."""
+    if bagian == "belakang":
+        bentuk(c, rrect(-492, -520, -436, 0, 18), "#7A4B3A", 8)
+        c.save(); c.translate(-352, -372); c.rotate(-14); bentuk(c, rrect(-92, -150, 92, 150, 64), "#F6EFE0", 8); c.drawPath(jalur(("moveTo", 30, -96), ("quadTo", 52, -20, 34, 60)), garis(5, "#D8CDB8")); c.restore(); return
+    for x in (-452, 440):
+        bentuk(c, rrect(x - 18, -70, x + 18, 6, 6), "#7A4B3A", 7)
+    bentuk(c, rrect(-484, -236, 484, -96, 30), "#E9DFC6", 8); bentuk(c, rrect(-492, -110, 492, -42, 14), "#8C5B45", 8)
+    n, m = math.sin(t * 2.2) * 5, math.sin(t * 2.2 - .9) * 4
+    q = jalur(("moveTo", -330, -262 - n * .5), ("cubicTo", -250, -318 - n, -120, -300 - n, -40, -318 - n), ("cubicTo", 60, -346 - n, 130, -318 - m, 220, -286 - m), ("cubicTo", 330, -262 - m, 398, -330, 446, -284),
+              ("cubicTo", 486, -240, 484, -150, 470, -92), ("quadTo", 380, -70, 270, -90), ("quadTo", 140, -66, 10, -90), ("quadTo", -120, -66, -220, -90), ("quadTo", -300, -78, -344, -98), ("cubicTo", -362, -160, -356, -226, -330, -262 - n * .5), ("close",))
+    bentuk(c, q, "#8E5572"); c.save(); c.clipPath(q, True)
+    for x in range(-240, 520, 120):
+        c.drawPath(jalur(("moveTo", x + 30, -380), ("quadTo", x + 6 + n, -200, x - 24, -40)), garis(15, "#A56C89"))
+    c.restore(); c.drawPath(q, garis())
+    bentuk(c, jalur(("moveTo", -340, -238), ("cubicTo", -330, -300 - n, -262, -330 - n, -214, -314 - n), ("quadTo", -226, -200, -232, -84), ("quadTo", -290, -70, -350, -92), ("quadTo", -360, -170, -340, -238), ("close",)), "#EBD9E0", 8)
+
+
 def p_kipas(c, t, **k):
     c.drawLine(0, 0, 0, -330, garis(34)); c.drawLine(0, 0, 0, -330, garis(16, "#8B9196"))
     bentuk(c, rrect(-90, -26, 90, 6, 14), "#4F6D7A")
@@ -208,8 +226,8 @@ def g_toa(c, t, buka=0):
     bentuk(c, oval(142, -39, 22, 76), "#B5573F", 8); c.drawPath(oval(142, -39, 9, 40), isi("#5B1F27")); c.drawLine(34, -62, 34, -18, garis(6))
     if buka > .12:
         for i in range(3):
-            u = (t * 2.6 + i / 3) % 1; r = 60 + u * 130; q = skia.Path(); q.addArc(skia.Rect.MakeLTRB(150 - r, -39 - r, 150 + r, -39 + r), -38, 76)
-            c.drawPath(q, garis(10, skia.Color(255, 253, 246, int(220 * (1 - u)))))
+            u = (t * 2.6 + i / 3) % 1; r = 42 + u * 62; q = skia.Path(); q.addArc(skia.Rect.MakeLTRB(150 - r, -39 - r, 150 + r, -39 + r), -38, 76)
+            c.drawPath(q, garis(9, skia.Color(255, 253, 246, int(230 * (1 - u)))))
     c.restore()
 
 

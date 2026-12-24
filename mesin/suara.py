@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from .adegan import AKAR
-from .efek_suara import SR, ambil
+from .efek_suara import SR, ambil, suasana
 from .rig import PEMERAN
 
 API = "https://api.elevenlabs.io/v1"
@@ -132,7 +132,7 @@ def tts(d, folder, model):
     return mp3, kata
 
 
-EFEK = {"toa": "highpass=f=520,lowpass=f=3400,acrusher=level_in=1.6:level_out=.8:bits=9:mode=log:mix=.35,aecho=.8:.6:38:.22",
+EFEK = {"toa": "highpass=f=560:p=2,lowpass=f=3100:p=2,equalizer=f=1700:t=q:w=1.1:g=7,acompressor=threshold=-24dB:ratio=6:attack=2:release=60,volume=2.2,asoftclip=type=tanh,aecho=.85:.7:46|92:.26|.12",
         "telepon": "highpass=f=380,lowpass=f=3300,acompressor=threshold=-18dB:ratio=4"}
 
 
@@ -141,6 +141,34 @@ def _beri_efek(x, nama):
         raise SystemExit(f"efek dialog '{nama}' tidak ada. Pilihan: {', '.join(EFEK)}")
     r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", EFEK[nama], "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True)
     return np.frombuffer(r.stdout, "<f4").astype(float)[:len(x)]
+
+
+def rapatkan(x, kata, maks=.16):
+    """Pendekkan hening DI DALAM satu dialog (TTS suka berhenti 0,4-0,7 detik di titik/koma). Kembalikan suara + waktu kata yang ikut digeser."""
+    n = SR // 100; r = np.sqrt(np.mean(x[:len(x) // n * n].reshape(-1, n) ** 2, 1)); sepi = np.append(r < r.max() * .035, False)
+    buang, a = [], None
+    for i, q in enumerate(sepi):
+        if q and a is None: a = i
+        elif not q and a is not None:
+            if a > 0 and (i - a) / 100 > maks: buang.append(((a / 100 + maks / 2), (i / 100 - maks / 2)))
+            a = None
+    y, lalu, m = [], 0, int(.004 * SR)
+    for a, b in buang:
+        p = x[int(lalu * SR):int(a * SR)].copy(); p[-m:] *= np.linspace(1, 0, m); y.append(p); lalu = b
+    y.append(x[int(lalu * SR):])
+    geser = lambda t: t - sum(min(max(t, a), b) - a for a, b in buang)
+    return np.concatenate(y), [{**k, "mulai": geser(k["mulai"]), "akhir": max(geser(k["akhir"]), geser(k["mulai"]) + .04)} for k in kata]
+
+
+def lufs(x):
+    """Keras suara menurut telinga (EBU R128)."""
+    x = np.pad(x, (0, max(0, SR - len(x)))) if len(x) < SR // 2 else x
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=x.astype("<f4").tobytes(), capture_output=True).stderr.decode()
+    v = re.findall(r"I:\s+(-?[\d.]+) LUFS", r); return float(v[-1]) if v else -70.0
+
+
+def samakan(x, target=-20.0):
+    return x * 10 ** ((target - lufs(x)) / 20)
 
 
 def keras(x, fps=30):
@@ -227,12 +255,12 @@ def buat(eid, cara="tts", rekaman=None):
             x, kata = _tiruan(d)
         v = d.get("kecepatan", n["audio"].get("kecepatan", 1.0 if cara != "tts" else 1.06))
         a, b = max(0, kata[0]["mulai"] - .04), min(len(x) / SR, kata[-1]["akhir"] + .12)
-        x = x[int(a * SR):int(b * SR)]
+        x, kata = rapatkan(x[int(a * SR):int(b * SR)], [{**k, "mulai": k["mulai"] - a, "akhir": k["akhir"] - a} for k in kata], d.get("sela", .16)); a = 0
         if abs(v - 1) > .01:
             x = _tempo(x, v)
         if d.get("efek"):
             x = _beri_efek(x, d["efek"])
-        x = _rata(x); m = min(len(x), int(.01 * SR)); x[:m] *= np.linspace(0, 1, m); m = min(len(x), int(.06 * SR)); x[-m:] *= np.linspace(1, 0, m)
+        x = samakan(x); m = min(len(x), int(.01 * SR)); x[:m] *= np.linspace(0, 1, m); m = min(len(x), int(.06 * SR)); x[-m:] *= np.linspace(1, 0, m)
         t += d.get("jeda", .08 if i == 0 else .2)
         geser = [{**k, "mulai": t + (k["mulai"] - a) / v, "akhir": t + (k["akhir"] - a) / v} for k in kata]
         w = waktu["dialog"][d["id"]] = _bungkus(_pasangkan(d["teks"], geser)); w["keras"] = keras(x[int(max(0, w["mulai"] - t) * SR):int((w["akhir"] - t) * SR) + 1]); klip.append((t, x)); t += len(x) / SR
@@ -278,13 +306,18 @@ def campur(ep, keluar):
         taruh(baca_audio(f), 0)
         if j == "bebas_lisensi":
             taruh(_rata(baca_audio(AKAR / au["file"], au.get("mulai_detik", 0)), -34), 0)
+    if ep.n.get("suasana"):                        # suasana tempat, sangat pelan: jeda komedi tetap hidup, tidak senyap mati
+        for i, s in enumerate(ep.shot):
+            nm = ep.n["suasana"].get(s["latar"]["nama"])
+            if nm:
+                a, b = max(0, s["_t"]), s["_akhir"]; taruh(suasana(nm, b - a + .1), a)
     for e in ep.n.get("efek_suara", []):
         taruh(ambil(e["nama"], e.get("db")), ep.waktu(e["t"]))
-    if ep.loop.get("mode") == "geser":
+    if ep.loop.get("mode") in ("geser", "lingkar"):
         taruh(ambil("wus"), ep.durasi - ep.loop.get("durasi", .3))
     y = y[:N]; m = int(.03 * SR); y[-m:] *= np.linspace(1, 0, m)
     mentah = keluar.with_suffix(".mentah.wav"); tulis_wav(mentah, np.clip(y, -1, 1))
-    f = "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1.5:LRA=9"
+    f = "acompressor=threshold=-20dB:ratio=2:attack=5:release=80,loudnorm=I=-14:TP=-1.5:LRA=9"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mentah), "-af", f + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     u = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     f += f":measured_I={u['input_i']}:measured_TP={u['input_tp']}:measured_LRA={u['input_lra']}:measured_thresh={u['input_thresh']}:offset={u['target_offset']}"

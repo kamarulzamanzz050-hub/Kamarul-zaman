@@ -7,14 +7,14 @@ import numpy as np
 import skia
 
 from mesin.adegan import AKAR, Episode
-from mesin.cek import cek_naskah, luwes
+from mesin.cek import bingkai, cek_naskah, luwes
 from mesin.efek_suara import SFX, ambil
 from mesin.jalur import JALUR, periksa
 from mesin.gerak import berjalan, pegas
 from mesin.latar import DEPAN, LATAR
 from mesin.properti import PEGANG, PROP
 from mesin.rig import EKSP, PEMERAN, POSE, eksp, gambar, gerak_pose, pose
-from mesin.suara import _pasangkan, buat, campur, kelompokkan, selaras
+from mesin.suara import SR, _pasangkan, buat, campur, kelompokkan, lufs, rapatkan, samakan, selaras
 from mesin.teks import font, susun
 
 K = lambda t, a, b, s="A": {"teks": t, "mulai": a, "akhir": b, "suara": s}
@@ -83,9 +83,21 @@ class Tes(unittest.TestCase):
         for n in SFX:
             x = ambil(n); self.assertTrue(np.isfinite(x).all() and 0 < np.abs(x).max() < 1, n)
 
+    def test_hening_dirapatkan_dan_keras_disamakan(self):
+        nada = lambda d, a: a * np.sin(2 * np.pi * 300 * np.arange(int(d * SR)) / SR)
+        x = np.concatenate([nada(.5, .3), np.zeros(int(.7 * SR)), nada(.5, .3)])
+        y, k = rapatkan(x, [K("satu", 0, .5), K("dua", 1.2, 1.7)])
+        self.assertAlmostEqual(len(y) / SR, 1.16, delta=.03); self.assertAlmostEqual(k[1]["mulai"], .66, delta=.03); self.assertAlmostEqual(k[1]["akhir"], 1.16, delta=.03)
+        self.assertAlmostEqual(lufs(samakan(nada(1, .02))), lufs(samakan(nada(1, .6))), delta=.3)
+
+    def test_bingkai_menangkap_pemeran_terpotong(self):
+        ep = Episode("ep001_otw"); s = ep.shot[0]; ep.shot = [s]; self.assertEqual(bingkai(ep), [])
+        s["kamera_aksi"] = []; s["kamera"] = {"x": 540, "y": 985, "zoom": 1.4}
+        self.assertTrue(any("pakde terpotong di kiri" in x for x in bingkai(ep)))
+
     def test_episode_contoh(self):
         ep = Episode("ep001_otw"); self.assertEqual(cek_naskah("ep001_otw")[0], [])
-        self.assertAlmostEqual(ep.waktu("@d1.2.akhir+0.5"), ep.w["dialog"]["d1"]["frasa"][1]["akhir"] + .5)
+        self.assertAlmostEqual(ep.waktu("@d2.2.akhir+0.5"), ep.w["dialog"]["d2"]["frasa"][1]["akhir"] + .5)
         self.assertEqual(ep.waktu("@d1:hilang"), ep.w["dialog"]["d1"]["kata"][-1]["mulai"])
         q = luwes(ep); self.assertLess(q["diam"], 10); self.assertEqual(q["loncat"], [])
         for x in ("@d9", "@d1.7", "@d1:motor", "besok"):

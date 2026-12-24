@@ -1,4 +1,4 @@
-"""Lokasi tetap Warga Kompor. Tiga lokasi utama: pos_ronda, warung, gang; ditambah kamar Jangkung.
+"""Lokasi tetap Warga Kompor. Papan nama channel HANYA di pos ronda dan gang; di dalam ruangan cukup watermark. Tiga lokasi utama: pos_ronda, warung, gang; ditambah kamar Jangkung.
 Koordinat dunia = kanvas 1080x1920, dilebihkan ke luar supaya kamera bebas bergerak. Lantai mulai y=1380; telapak kaki sekitar y=1450-1500.
 
 Kedalaman: jauh (tanpa garis, bergeser lambat) -> tengah (garis 5-8) -> pemeran (garis 9) -> depan (gelap, di pojok bawah).
@@ -68,6 +68,11 @@ def _jendela(c, x, y, langit, malam, t=0):
     c.drawLine(x - 184, y - 192, x + 184, y - 192, garis(12))
 
 
+def _jam(c, t, x, y, r):
+    """Jam dinding: di pos ronda dan di kamar Jangkung menunjuk jam yang sama."""
+    c.save(); c.translate(x, y); c.scale(r / 46, r / 46); bentuk(c, oval(0, 0, 46, 46), "#EFE6D2", 6); c.drawLine(0, 0, 0, -30, garis(6)); c.drawLine(0, 0, -22, 12, garis(6)); c.rotate(math.floor(t) * 6); c.drawLine(0, 8, 0, -34, garis(3, "#B5573F")); c.restore()
+
+
 def pos_ronda(c, t, brand, kam=0, tanpa=(), papan="KERJA BAKTI / MINGGU 07.00"):
     """Ciri utama channel: pos ronda RT, tempat semua warga berkumpul."""
     _kampung_jauh(c, t, kam); _kabel(c, t)
@@ -84,7 +89,7 @@ def pos_ronda(c, t, brand, kam=0, tanpa=(), papan="KERJA BAKTI / MINGGU 07.00"):
         bentuk(c, rrect(186, 812, 396, 962, 6), "#7A4B3A", 6); c.drawPath(rrect(198, 824, 384, 950, 3), isi("#EFE6D2")); c.drawRect(skia.Rect.MakeLTRB(198, 824, 384, 854), isi("#4F7A66")); tulis(c, "PAPAN RT", 291, 847, 22, "#F6EFE0")
         for i, q in enumerate(a[:2]): tulis(c, q, 291, 893 + i * 36, 29, "#4A3B38", lebar=172)
     if "jam" not in tanpa:
-        bentuk(c, oval(690, 862, 46, 46), "#EFE6D2", 6); c.drawLine(690, 862, 690, 832, garis(6)); c.drawLine(690, 862, 668, 874, garis(6)); c.save(); c.translate(690, 862); c.rotate(math.floor(t) * 6); c.drawLine(0, 8, 0, -34, garis(3, "#B5573F")); c.restore()
+        _jam(c, t, 690, 862, 46)
     bentuk(c, rrect(90, LANTAI - 100, 980, LANTAI, 6), "#A0714F"); c.drawLine(100, LANTAI - 52, 970, LANTAI - 52, garis(4, "#7F5A44"))
     if "termos" not in tanpa:
         _di(c, p_termos, t, 872, LANTAI - 98, .72); _di(c, p_kopi, t, 806, LANTAI - 98, .5)
@@ -129,7 +134,7 @@ def warung(c, t, brand, kam=0, tanpa=()):
         for j, x in enumerate((30, 90, 452, 508)):                                                  # renceng saset bergoyang
             for i in range(6):
                 g = 2.4 * i * math.sin(t * 1.5 + j * .8 - i * .25); bentuk(c, rrect(x - 22 + g, 676 + i * 46, x + 22 + g, 716 + i * 46, 4), ("#B5674C", "#7D8E6E", "#D9B05A", "#5F7B86")[j], 4)
-    papan_brand(c, 270, 770, brand, .86, w1="#4F6D7A")
+    papan_brand(c, 270, 770, {"nama": "WARUNG TANTE"}, .86, w1="#4F6D7A")
     bentuk(c, rrect(-160, 640, 1300, 668, 4), "#7A4B3A", 7)
     for i in range(17):                                                                              # terpal, ujungnya bergelombang
         x = -160 + i * 90; g = 5 * math.sin(t * 1.6 + i * .6); q = jalur(("moveTo", x, 520), ("lineTo", x + 90, 520), ("lineTo", x + 90, 606 + g), ("quadTo", x + 45, 660 + g, x, 606 + g), ("close",)); bentuk(c, q, "#B5674C" if i % 2 else "#EFE6D2", 6)
@@ -147,7 +152,8 @@ def kamar(c, t, brand, kam=0, malam=False, tanpa=()):
     d, l = ("#59627F", "#454862") if malam else ("#C9B79A", "#A0714F")
     _dasar(c, d, l)
     c.drawRect(skia.Rect.MakeLTRB(L, LANTAI - 22, R, LANTAI - 4), isi(gelap(d, .86)))
-    _jendela(c, 800, 790, "#2F3658" if malam else LANGIT, malam, t); papan_brand(c, 290, 730, brand)
+    _jendela(c, 800, 770, "#2F3658" if malam else LANGIT, malam, t)
+    if "jam" not in tanpa: _jam(c, t, 130, 620, 50)
     if "gantungan" not in tanpa:
         c.drawLine(110, 930, 440, 930, garis(12, gelap(d, .6)))
         for i, (x, w) in enumerate(((170, "#B5674C"), (268, "#5F7B86"), (366, "#D9B05A"))):
@@ -160,19 +166,18 @@ def kamar(c, t, brand, kam=0, malam=False, tanpa=()):
 
 def teras(c, t, brand, kam=0, tanpa=()):
     _dasar(c, "#B9C2AE", "#9C8D7C"); bentuk(c, rrect(620, 760, 930, LANTAI, 6), "#7F5A44", 8); c.drawPath(oval(895, 1090, 13, 13), isi("#E8C45A")); tulis(c, "NO. 7", 775, 850, 44, "#F1E3C6")
-    papan_brand(c, 290, 800, brand)
     for x in (120, 205): bentuk(c, oval(x, 1420, 34, 13), "#3F6C8F", 7)                              # sandal
     if "pot" not in tanpa: _di(c, p_pot, t, 1010, LANTAI + 20)
     if "kursi" not in tanpa: _di(c, p_kursi_plastik, t, 470, LANTAI + 10, .85, warna_kursi="#5F8F86")
 
 
 def ruang_wfh(c, t, brand, kam=0, tanpa=()):
-    _dasar(c, "#C3BBAF", "#8B6B57"); _jendela(c, 850, 800, "#C5D5D8", False, t); papan_brand(c, 290, 760, brand, w1="#3F5560")
+    _dasar(c, "#C3BBAF", "#8B6B57"); _jendela(c, 850, 800, "#C5D5D8", False, t)
     for x0, y0, w in ((90, 900, "#E0B34F"), (190, 930, "#D98F7B"), (120, 1010, "#9DB3A0"), (300, 890, "#9DB3A0")): bentuk(c, rrect(x0, y0, x0 + 82, y0 + 82, 3), w, 5)
 
 
 def kantor(c, t, brand, kam=0, tanpa=()):
-    _dasar(c, "#AEB9BC", "#6E7378"); _jendela(c, 820, 790, "#C5D5D8", False, t); papan_brand(c, 290, 780, brand, w1="#3F5560")
+    _dasar(c, "#AEB9BC", "#6E7378"); _jendela(c, 820, 790, "#C5D5D8", False, t)
     for x0, w in ((80, "#D9A033"), (190, "#B5573F"), (300, "#4F6D7A")): bentuk(c, rrect(x0, 920, x0 + 84, 1010, 4), w, 6)
 
 

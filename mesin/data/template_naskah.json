@@ -8,26 +8,27 @@
  },
  "audio": {"jalur": "rekam_ulang", "tautan": "", "judul_sound": "", "pemilik": "", "asal_naskah": "", "file": "", "sumber": "", "lisensi": "", "mulai_detik": 0},
  "dialog": [
-  {"id": "d1", "siapa": "pakrt", "teks": "Perhatian, warga! | Ada yang HILANG!", "arah": "[booming public announcement]", "sorot": ["HILANG"], "efek": "toa", "kecepatan": 1.2},
+  {"id": "d1", "siapa": "pakrt", "teks": "Ada yang HILANG!", "arah": "[shouting urgent alarm]", "sorot": ["HILANG"], "efek": "toa", "kecepatan": 1.1},
   {"id": "d2", "siapa": "tante", "teks": "Hah? | Apa yang hilang?!", "arah": "[gasps, panicked]", "sorot": ["hilang"]},
   {"id": "d3", "siapa": "pakrt", "teks": "Kesabaran saya.", "arah": "[deadpan]", "sorot": ["Kesabaran"], "jeda": 0.6, "kecepatan": 1.2}
  ],
- "durasi": "@suara+1.4",
+ "durasi": "@suara+1.6",
+ "suasana": {"pos_ronda": "pagi", "warung": "pagi", "gang": "pagi", "kamar": "kipas"},
  "shot": [
   {
    "mulai": 0,
    "catatan": "Hook: pengumuman",
    "latar": {"nama": "pos_ronda"},
-   "kamera": {"x": 540, "y": 985, "zoom": 1.2},
-   "kamera_aksi": [{"t": "@d1:hilang-0.1", "y": 960, "zoom": 0.96, "durasi": 0.35}, {"t": "@d3-0.3", "y": 985, "zoom": 1.3, "durasi": 0.5}],
+   "kamera": {"x": 540, "y": 985, "zoom": 0.94, "rayap": 0},
+   "kamera_aksi": [{"t": "@d1:hilang-0.1", "zoom": 0.98, "durasi": 0.25}, {"t": "@d3-0.3", "zoom": 1.0, "durasi": 0.5}],
    "aktor": {
-    "pakde": {"x": 180, "y": 1445, "skala": 1.1, "pose": "diam"},
-    "tante": {"x": 915, "y": 1445, "skala": 1.1, "pose": "tolak_pinggang", "hadap": -1},
-    "pakrt": {"x": 470, "y": 1490, "skala": 1.16, "pose": "toa", "eksp": "serius", "pegang": "toa", "z": 12}
+    "pakde": {"x": 214, "y": 1455, "skala": 1.02, "pose": "kaget", "eksp": "kaget"},
+    "tante": {"x": 862, "y": 1455, "skala": 1.02, "pose": "kaget", "eksp": "kaget", "hadap": -1},
+    "pakrt": {"x": 480, "y": 1500, "skala": 1.1, "pose": "toa_pinggang", "eksp": "serius", "pegang": "toa", "z": 12}
    },
    "aksi": [
-    {"t": "@d1:hilang+0.12", "siapa": "tante", "pose": "kaget_mundur", "eksp": "syok_berat", "loncat": 60},
-    {"t": "@d1:hilang+0.2", "siapa": "pakde", "pose": "kaget_mundur", "eksp": "syok_berat", "loncat": 50},
+    {"t": "@d1:hilang+0.12", "siapa": "tante", "eksp": "syok_berat", "loncat": 60},
+    {"t": "@d1:hilang+0.2", "siapa": "pakde", "eksp": "syok_berat", "loncat": 50},
     {"t": "@d2+0.05", "siapa": "tante", "pose": "condong", "eksp": "panik"},
     {"t": "@d2", "siapa": "pakrt", "pose": "diam", "eksp": "datar"},
     {"t": "@d3.akhir+0.1", "siapa": "tante", "pose": "tolak_pinggang", "eksp": "malas"},

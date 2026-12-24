@@ -37,16 +37,16 @@ Video saat ini memakai `@wargakompor`. Kalau yang didapat berbeda, ubah `handle`
 
 Tiap episode menguji satu jenis lelucon. Panjang, gaya, dan jam tayang dibuat sama supaya hasilnya bisa dibandingkan.
 
-### 1. Udah di Jalan — *bohong ketahuan* (sudah dirender, 24,8 detik)
+### 1. Udah di Jalan — *bohong ketahuan* (sudah dirender, 19,3 detik)
 Lokasi: pos ronda → kamar Jangkung. Konflik: Jangkung bolos kerja bakti.
-- **Pak RT** (toa): Perhatian, warga! Satu orang HILANG!
+- **Pak RT** (toa): Satu orang HILANG! *(warga sudah panik di frame pertama)*
 - **Tante**: Ya ampun! Siapa, Pak RT?!
 - **Pak RT**: Jangkung. Dari kerja bakti.
 - **Pakde** (telepon): Jangkung! Kamu di mana?!
-- **Jangkung**: Udah di jalan, Pakde! Bentar lagi nyampe! *(di kasur, kena kipas)*
+- **Jangkung**: Udah di jalan, Pakde! Bentar lagi nyampe! *(di ranjang, selimutan)*
 - **Pak RT**: Oh, ya? Coba klakson.
 - **Jangkung**: ...Tin tin.
-- **Pak RT** (toa): Perhatian, warga! Kerja bakti pindah... ke kamar Jangkung!
+- **Pak RT** (toa): Kerja bakti pindah... ke kamar Jangkung! *(Pak RT sudah di samping ranjang; gambar membeku, lalu kembali ke hook)*
 
 ### 2. Motor Siapa Ini — *yang galak ternyata pelakunya*
 Lokasi: gang. Properti kunci: motor. Konflik: ada motor menutup jalan.

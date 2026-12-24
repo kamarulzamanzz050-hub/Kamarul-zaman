@@ -98,6 +98,11 @@ POSE = {
     "angkat_sapu": dict(rh=("b", 76, -96), lh=("b", -84, -70), hy=-6, lean=4),
     "intip": dict(lean=17, hrot=-9, hx=16, lh=("b", -30, 116), rh=("b", 50, 104)),
     "kaget_mundur": dict(lean=-11, hrot=7, hx=-12, lh=("b", -112, -64), rh=("b", 104, -84), hy=-6),
+    "kaget": dict(lh=("b", -58, -118), rh=("b", 62, -124), hy=-6, lean=-3),
+    "siap_sapu": dict(rh=("b", 16, 34), lh=("w", -1, 0), lean=2),
+    "santai": dict(lh=("k", -.98, -.42), rh=("k", 1.04, .1), lean=-13, hrot=9),
+    "tegak_telepon": dict(rh=("k", 1.04, .1), lh=("b", -74, -84), lean=1, hy=-10),
+    "disembur": dict(lean=-7, hrot=-3, hx=-8, lh=("b", -60, -96), rh=("p", .7, -40)),
     # pose hidup: gerak berulangnya di gerak_pose()
     "jalan": {}, "lari": dict(lean=13, hrot=-6), "joget": {},
     "gemetar": dict(lh=("p", -.2, -110), rh=("p", .2, -110)),
@@ -302,13 +307,13 @@ def _badan(c, kode, s, sq, ik, cermin=1):
 
 
 def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=1.0, sq=0.0, pegang=None, seed=0,
-           bayangan=True, ik=DIAM, kedip=None):
+           bayangan=True, ik=DIAM, kedip=None, kaki=True):
     """Gambar satu pemeran. p = pose, e = ekspresi, buka = bukaan mulut saat bicara, sq = squash (+) / stretch (-),
     ik = gerak susulan rambut & badan (lihat gerak.Jejak), hadap boleh pecahan saat sedang berbalik."""
     s = PEMERAN[kode]; w = s["warna"]; kulit = w["kulit"]
-    a, b = s["kepala"]; cermin = 1 if hadap >= 0 else -1; hadap = cermin * max(.2, abs(hadap))
+    a, b = s["kepala"]; cermin = 1 if hadap >= 0 else -1; hadap = cermin * max(.62, abs(hadap))
     c.save(); c.translate(x, y); c.scale(skala, skala)
-    if bayangan and abs(p["rot"]) < 30:
+    if bayangan and kaki and abs(p["rot"]) < 30:
         k = max(.45, 1 + min(0, max(p["lfy"], p["rfy"])) / 260)        # bayangan mengecil saat melompat
         c.drawPath(oval(0, 5, (122 if kode not in CELANA else 94) * k * (1 + sq * .6), 16 * k), isi(skia.Color(30, 20, 25, 46)))
     napas = math.sin(t * 2.6 + seed)
@@ -317,7 +322,7 @@ def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=
     pg = s["pinggul"]
     # kaki: telapak tidak ikut pinggul, jadi badan bisa bergoyang sementara kaki menapak
     jk, lk = KAKI[kode]
-    for sg, fx, fy in ((-1, p["lfx"], p["lfy"]), (1, p["rfx"], p["rfy"])):
+    for sg, fx, fy in ((-1, p["lfx"], p["lfy"]), (1, p["rfx"], p["rfy"])) if kaki else ():
         X, Y = sg * jk * 1.1 + fx - p["px"], fy - p["py"] - 14
         _mi(c, sg * jk, pg, X, Y, -pg - 14, sg, lk, w["bawah"] if kode in CELANA else kulit)
         c.save(); c.translate(X, Y); c.rotate(max(-26, min(26, -fy * .3 * (1 if fx >= 0 else -1)))); bentuk(c, oval(sg * 8, 4, lk * 1.15, lk * .55), w["sepatu"], 8); c.restore()
@@ -379,7 +384,7 @@ def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=
     if kode == "jangkung":
         v = kx * .8; n = 46 * min(1.2, pop)       # kaget = poni terangkat, jidat (dan alis) kelihatan
         for i, dx in enumerate((-6, 16)):         # jambul
-            c.drawPath(jalur(("moveTo", dx, -b - 34 - n * .6), ("quadTo", dx + 2 + kx * .4, -b - 52 - n * .6 + ky * .3, dx + 20 - i * 5 + kx * .8, -b - 56 - n * .75 + ky * .7)), garis(11, w["rambut"]))
+            c.drawPath(jalur(("moveTo", dx, -b + 2 - n * .5), ("quadTo", dx + 2 + kx * .3, -b - 46 - n * .6 + ky * .3, dx + 20 - i * 5 + kx * .8, -b - 56 - n * .75 + ky * .7)), garis(11, w["rambut"]))
         z = tl * 8
         bentuk(c, jalur(("moveTo", -a - 10, -26), ("cubicTo", -a - 30 + v * .4, -b - 46 - n * .7 + ky * .3, a + 30 + v, -b - 58 - n * .7 + ky * .5, a + 10, -26),
                         ("quadTo", a - 8 + z, -46 - n * .5, a - 20 + z, -62 - n), ("quadTo", 34 + z + v * .4, -50 - n + ky * .3, 18 + z, -66 - n), ("quadTo", -8 + z + v * .4, -52 - n + ky * .3, -26 + z, -66 - n),

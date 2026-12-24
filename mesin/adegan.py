@@ -20,6 +20,7 @@ from .rig import PEMERAN, eksp, gambar, garis, isi, jalur, pose
 from .teks import font, subtitle
 
 AKAR = Path(__file__).resolve().parent.parent
+Y_HANDLE, Y_SUB = 262, 392          # garis dasar watermark, tengah baris pertama subtitle
 TRANSISI = {"potong": 0, "geser": .3, "lingkar": .5, "tembus": .28}      # nama: lamanya (detik)
 VOKAL = {"a": (.85, 1.0), "i": (.32, 1.25), "e": (.5, 1.15), "u": (.38, .55), "o": (.72, .7)}
 
@@ -117,10 +118,11 @@ class Episode:
                 raise KeyError(f"transisi '{tr['nama']}' tidak ada. Pilihan: {', '.join(TRANSISI)}")
             kembali = i > 1 and s["latar"]["nama"] == self.shot[i - 2]["latar"]["nama"] and self.shot[i - 1]["_masuk"].get("arah", 1) == 1
             tr.setdefault("arah", -1 if kembali else 1); tr.setdefault("durasi", TRANSISI[tr["nama"]] if i else 0); s["_masuk"] = tr
-        # subtitle: satu frasa tampil sampai frasa berikutnya, paling lama 0.45 dtk sesudah selesai diucapkan
+        # subtitle: satu frasa tampil sampai frasa berikutnya, paling lama 0.45 dtk sesudah selesai diucapkan, dan tidak terbawa ke shot orang lain
         fr = [(f["mulai"], f["akhir"], f["teks"], did) for did, d in self.w["dialog"].items() for f in d["frasa"]]
         fr.sort()
         self.frasa = [(a, min(b + .45, fr[i + 1][0] if i + 1 < len(fr) else b + .45), tx, d) for i, (a, b, tx, d) in enumerate(fr)]
+        self.frasa = [(a, min([b] + [s["_t"] for s in self.shot if q[1] - .1 < s["_t"] < b]), tx, d) for (a, b, tx, d), q in zip(self.frasa, fr)]
         if self.frasa and self.frasa[0][0] < .35:          # teks hook sudah terbaca dari frame pertama
             self.frasa[0] = (-1.0, *self.frasa[0][1:])
 
@@ -224,7 +226,8 @@ class Episode:
 
     def _isi_shot(self, c, s, t):
         c.save()
-        x, y, z = self._kamera(s, t)
+        x, y, z = self._kamera(s, t); beku = next((e for e in s.get("efek", []) if e["nama"] == "beku" and t >= e["_t"]), None)
+        if beku: t = beku["_t"]                            # semua berhenti di pose puncak; hanya kamera yang terus mendekat
         c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-x, -y)
         lt = {k: v for k, v in s["latar"].items() if k not in ("nama", "malam", "depan")}; nl = s["latar"]["nama"]; kam = x - W / 2
         LATAR[nl](c, t, self.brand, kam=kam, **lt)
@@ -241,8 +244,7 @@ class Episode:
             if k is None:
                 self._properti(c, p, t)
             else:
-                st, q = self._keadaan(s, k, t); buka, lebar = self.bicara(k, t); g = PEGANG[st["pegang"]] if st["pegang"] else None
-                gambar(c, k, q["p"], q["e"], t, q["x"], q["y"], q["skala"], q["hadap"], buka, lebar, q["sq"], (lambda cc, g=g, b=buka: g(cc, t, buka=b)) if g else None, seed=n * 1.3, ik=q["ik"], kedip=q["kedip"])
+                self.gambar_pemeran(c, s, k, t, n)
         if nl in DEPAN and s["latar"].get("depan", True):  # lapisan paling dekat kamera, bergeser lebih cepat
             c.save(); c.translate(-kam * .35, 0); DEPAN[nl](c, t); c.restore()
         for e in s.get("efek", []):
@@ -255,6 +257,12 @@ class Episode:
                 k = pegas_keluar(u / .2); c.save(); c.translate(e.get("x", 760), e.get("y", 640)); c.rotate(10 + 6 * math.sin(t * 9)); c.scale(k, k)
                 subtitle(c, "?" if e["nama"] == "tanya" else "!", 1, 0, 170, sorot=["?", "!"], warna_sorot="#FFD25A", cx=0); c.restore()
         c.restore()
+
+    def gambar_pemeran(self, c, s, k, t, n=0):
+        st, q = self._keadaan(s, k, t); buka, lebar = self.bicara(k, t); g = PEGANG[st["pegang"]] if st["pegang"] else None; ik = q["ik"]
+        if st.get("embus"):                                # rambut tertiup (disembur toa, angin): -1 ke kiri, 1 ke kanan
+            ik = {**ik, "kx": ik["kx"] + st["embus"] * (46 + 9 * math.sin(t * 47)) * (1 if q["hadap"] > 0 else -1), "ky": ik["ky"] - 14 + 6 * math.sin(t * 39)}
+        gambar(c, k, q["p"], q["e"], t, q["x"], q["y"], q["skala"], q["hadap"], buka, lebar, q["sq"], (lambda cc, b=buka if st["pose"].startswith("toa") else 0: g(cc, t, buka=b)) if g else None, seed=n * 1.3, ik=ik, kedip=q["kedip"], kaki=not s["aktor"][k].get("tanpa_kaki"))
 
     def _properti(self, c, p, t):
         if not p["_a"] <= t < p["_b"]:
@@ -277,17 +285,21 @@ class Episode:
         s = next((q for q in reversed(self.shot) if q["_t"] <= t), self.shot[0])
         for a, b, tx, did in self.frasa:
             if a <= t < b:
-                subtitle(c, tx, t - a, s.get("sub_y", 385), self.n.get("sub_uk", 92), self.dialog[did].get("sorot", []), self.brand["warna_sorot"])
+                subtitle(c, tx, t - a, s.get("sub_y", Y_SUB), self.n.get("sub_uk", 92), self.dialog[did].get("sorot", []), self.brand["warna_sorot"])
         if self.brand.get("tampilkan_handle"):
-            f = font(32); h = self.brand["handle"]; x = W / 2 - f.measureText(h) / 2
-            c.drawString(h, x, 262, f, garis(6, skia.Color(32, 24, 28, 150))); c.drawString(h, x, 262, f, isi(skia.Color(255, 255, 255, 235)))
+            f = font(self.brand.get("ukuran_handle", 46)); h = self.brand["handle"]; x = W / 2 - f.measureText(h) / 2
+            c.drawString(h, x, Y_HANDLE, f, garis(9, skia.Color(32, 24, 28, 170))); c.drawString(h, x, Y_HANDLE, f, isi(skia.Color(255, 255, 255, 240)))
 
     def lukis(self, c, t):
         """Frame lengkap. Di ujung video, frame pertama 'menyelip masuk' supaya loop-nya mulus."""
-        d = self.loop.get("durasi", .3) if self.loop.get("mode") == "geser" else 0
+        d = self.loop.get("durasi", .3) if self.loop.get("mode") in ("geser", "lingkar") else 0
         u = (t - (self.durasi - d)) / d if d else 0
         if u <= 0:
             self._isi(c, t); self._tumpuk(c, t); return
+        if self.loop["mode"] == "lingkar":                 # adegan pertama membuka dari satu titik (mis. corong toa)
+            x, y = self.loop.get("x", W / 2), self.loop.get("y", H / 2); r = 1.05 * math.hypot(max(x, W - x), max(y, H - y)) * halus(min(1, u * 1.08)); q = skia.Path(); q.addCircle(x, y, max(1, r))
+            self._isi(c, t); self._tumpuk(c, t); c.save(); c.clipPath(q, True); self._isi(c, t - self.durasi); self._tumpuk(c, t - self.durasi); c.restore()
+            c.drawPath(q, garis(20 * min(1, 4 * (1 - u)))); return
         # f(1 - 1/frame) hampir 1 sehingga frame terakhir ~ frame 0
         f = pelan(u * 1.06); x = W * (1 - f)
         c.save(); c.translate(-W * f, 0); c.clipRect(skia.Rect.MakeWH(W, H)); self._isi(c, t); self._tumpuk(c, t); c.restore()

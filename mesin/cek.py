@@ -4,11 +4,13 @@ import re
 import subprocess
 
 import numpy as np
+import skia
 
-from . import FPS
+from . import FPS, H, W
 from .adegan import AKAR, Episode
-from .efek_suara import SFX
+from .efek_suara import SFX, SR
 from .jalur import periksa
+from .suara import baca_audio, lufs
 
 
 def cek_naskah(eid):
@@ -29,7 +31,7 @@ def cek_naskah(eid):
     if d[0]["mulai"] > .4: salah.append(f"dialog pertama baru mulai di {d[0]['mulai']:.2f} dtk; hook harus langsung (< 0.4)")
     if d[0]["akhir"] > 3.4: saran.append(f"hook selesai di {d[0]['akhir']:.1f} dtk; idealnya 2-3 dtk")
     tahan = ep.durasi - ep.akhir_suara
-    if not .7 <= tahan <= 2.2: saran.append(f"jeda setelah punchline {tahan:.1f} dtk; enaknya 0.8-1.8 (waktu untuk ketawa + loop)")
+    if not .7 <= tahan <= 2.5: saran.append(f"jeda setelah punchline {tahan:.1f} dtk; enaknya 0.8-2.3 (waktu untuk ketawa + loop)")
     for w in d:
         for f in w["frasa"]:
             if len(f["teks"].split()) > 6 or len(f["teks"]) > 32: saran.append(f"frasa terlalu panjang untuk subtitle: \"{f['teks']}\" (pecah dengan |)")
@@ -37,6 +39,7 @@ def cek_naskah(eid):
         tt = sorted([max(0, s["_t"]), s["_akhir"], *[a["_t"] for a in s["aksi"] + s["kamera_aksi"] + s.get("efek", []) if s["_t"] < a["_t"] < s["_akhir"]]])
         g = max(b - a for a, b in zip(tt, tt[1:])) if len(tt) > 1 else 0
         if g > 2.8: saran.append(f"shot {i + 1} diam {g:.1f} dtk tanpa aksi baru")
+    salah += bingkai(ep)
     b = luwes(ep)
     if b["diam"] > 8: saran.append(f"{b['diam']:.0f}% waktu ada pemeran yang tampak beku")
     if b["loncat"]: salah.append("gerak patah (berpindah terlalu jauh dalam 1 frame): " + "; ".join(b["loncat"][:3]))
@@ -65,6 +68,21 @@ def luwes(ep):
     return {"diam": 100 * beku / max(1, total), "loncat": patah}
 
 
+def bingkai(ep, tiap=.12):
+    """Adakah pemeran yang terpotong tepi layar? Tiap pemeran digambar sendiri di kanvas yang lebih lebar, lalu dihitung bagian yang jatuh di luar.
+    Kaki yang keluar di bawah boleh (setengah badan); kiri, kanan, atas tidak."""
+    k0 = .1; hasil = {}
+    for s in ep.shot:
+        for t in np.arange(max(0, s["_t"]) + (.16 if s["_no"] else 0), s["_akhir"] - .16, tiap):
+            x, y, z = ep._kamera(s, t); beku = next((e["_t"] for e in s.get("efek", []) if e["nama"] == "beku" and t >= e["_t"]), t)
+            for k in s.get("aktor", {}):
+                sf = skia.Surface(int(W * 3 * k0), int(H * 2 * k0)); c = sf.getCanvas(); c.clear(0); c.scale(k0, k0); c.translate(W * 1.5, H); c.scale(z, z); c.translate(-x, -y); ep.gambar_pemeran(c, s, k, beku)
+                a = sf.makeImageSnapshot().toarray()[..., 3] > 128; tot = max(1, a.sum()); l, r, at, bw = int(W * k0), int(2 * W * k0), int(H * .5 * k0), int(H * 1.5 * k0)
+                for sisi, v, batas in (("kiri", a[:, :l].sum(), .003), ("kanan", a[:, r:].sum(), .003), ("atas", a[:at].sum(), .01), ("bawah", a[bw:].sum(), .4)):
+                    if v / tot > batas: q = hasil.setdefault((s["_no"] + 1, k, sisi), [t, 0]); q[1] = max(q[1], 100 * v / tot)
+    return [f"shot {n}: {k} terpotong di {sisi} ({p:.0f}% badannya, mulai {t:.1f} dtk)" for (n, k, sisi), (t, p) in hasil.items()]
+
+
 def _frame(f, ss):
     a = ["-sseof", "-0.05"] if ss == "akhir" else ["-ss", str(ss)]
     r = subprocess.run(["ffmpeg", "-v", "error", *a, "-i", str(f), "-frames:v", "1", "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
@@ -91,10 +109,17 @@ def cek_video(eid):
         info.append("suara: bisu (benar untuk jalur pakai_audio)")
     else:
         info.append(f"suara: {I} LUFS, puncak {P} dBTP")
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "silencedetect=noise=-38dB:d=0.35", "-f", "null", "-"], capture_output=True, text=True).stderr
+        sn = [(float(a), float(b)) for a, b in re.findall(r"silence_start: (-?[\d.]+)[\s\S]*?silence_end: ([\d.]+)", r)]
+        if sn: salah.append("ada hening mati: " + ", ".join(f"{a:.1f}-{b:.1f} dtk" for a, b in sn) + " (rapatkan 'jeda'/'sela', atau isi 'suasana')")
+        x = baca_audio(f); L = {k: lufs(x[int(d["mulai"] * SR):int(d["akhir"] * SR)]) for k, d in ep.w["dialog"].items()}; m = float(np.median(list(L.values())))
+        info.append("keras tiap dialog: " + " ".join(f"{k} {v:.1f}" for k, v in L.items()) + f" (selisih {max(L.values()) - min(L.values()):.1f} LU)")
+        jauh = [k for k, v in L.items() if abs(v - m) > 2]
+        if jauh: salah.append(f"keras suara dialog {', '.join(jauh)} beda lebih dari 2 LU dari yang lain")
         if abs(I + 14) > 1.5: salah.append(f"keras suara {I} LUFS (target -14)")
         if float(P) > -.5: salah.append(f"puncak {P} dBTP terlalu tinggi")
     b = np.abs(_frame(f, 0) - _frame(f, "akhir")).mean(); info.append(f"loop: beda frame awal/akhir {b:.1f} dari 255")
-    if ep.loop.get("mode") == "geser" and b > 9: salah.append("loop tidak mulus")
+    if ep.loop.get("mode") in ("geser", "lingkar") and b > 9: salah.append("loop tidak mulus")
     l = np.mean([(_frame(f, dv * u) @ [.2126, .7152, .0722]).mean() for u in (.1, .3, .5, .7, .9)]); info.append(f"terang rata-rata {l:.0f}/255")
     if l < 70: salah.append("gambar terlalu gelap untuk HP")
     return salah, info
