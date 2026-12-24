@@ -7,13 +7,14 @@ import numpy as np
 import skia
 
 from mesin.adegan import AKAR, Episode
+from mesin import bibir, mutu
 from mesin.cek import bingkai, cek_naskah, luwes
 from mesin.efek_suara import SFX, ambil
 from mesin.jalur import JALUR, periksa
 from mesin.gerak import berjalan, pegas
 from mesin.latar import DEPAN, LATAR
 from mesin.properti import PEGANG, PROP
-from mesin.rig import EKSP, PEMERAN, POSE, eksp, gambar, gerak_pose, pose
+from mesin.rig import EKSP, PEMERAN, POSE, eksp, gambar, gerak_pose, pose, di_muka
 from mesin.suara import SR, _pasangkan, buat, campur, kelompokkan, lufs, rapatkan, samakan, selaras
 from mesin.teks import font, susun
 
@@ -94,6 +95,40 @@ class Tes(unittest.TestCase):
         ep = Episode("ep001_otw"); s = ep.shot[0]; ep.shot = [s]; self.assertEqual(bingkai(ep), [])
         s["kamera_aksi"] = []; s["kamera"] = {"x": 540, "y": 985, "zoom": 1.4}
         self.assertTrue(any("pakde terpotong di kiri" in x for x in bingkai(ep)))
+
+    def test_bibir_menutup_dan_tidak_bergetar(self):
+        self.assertEqual(["".join(c for c, _ in bibir.eja(k)) for k in ("RT!", "OTW", "5", "...Pak", "HILANG!")], ["erte", "otewe", "lima", "pak", "hilang"])
+        d = {"mulai": 0.0, "akhir": 1.4, "keras": [1.0] * 42, "kata": [K("bapak", 0, .5), K("mampu", .55, 1.0), K("pindah", 1.0, 1.4)]}
+        G = bibir.bentuk(d); self.assertTrue(all(abs(a[2] - b[1]) < 1e-6 for a, b in zip(G, G[1:])))                       # tanpa celah
+        self.assertTrue(all(q[2] - q[1] > .06 for q in G[:-1]), G); self.assertGreaterEqual(sum(q[0] == "A" for q in G), 5)     # b p m p p
+        J = bibir.lintasan(d); O = np.array([bibir.pada(J, i / 30)[0] for i in range(43)])
+        for f, a, _ in bibir.bunyi(d):                                                                                    # di frame 30 fps, bukan cuma di atas kertas
+            if f in "pbm": self.assertLess(O[max(0, int(a * 30) - 2):int(a * 30) + 3].min(), .08, (f, a))
+        self.assertGreater(O.max(), .8); self.assertEqual(bibir.pada(J, 5), bibir.DIAM)
+
+    def test_bicara_menang_atas_ekspresi(self):
+        ng = {**eksp("ngamuk")}; A, D = (*bibir.BENTUK["A"], 1, 1), (*bibir.BENTUK["D"], 1, 1)
+        self.assertLess(bibir.terlihat(ng, A)[0], .05); self.assertGreater(bibir.terlihat(ng, D)[0], .9); self.assertEqual(bibir.terlihat(ng, bibir.DIAM)[0], ng["mo"])
+
+    def test_waktu_huruf_ikut_digeser(self):
+        f = _pasangkan("...Tin tin.", [{**K("Tin,", 0, .4), "h": [0, .1, .2]}, {**K("tin!", .5, .9), "h": [.5, .6, .7]}])
+        self.assertEqual([k["h"] for k in f[0]], [[0, .1, .2], [.5, .6, .7]]); self.assertNotIn("h", _pasangkan("Tiin", [{**K("Tin", 0, .4), "h": [0, .1, .2]}])[0][0])
+
+    def test_qc_menangkap_yang_jelek(self):
+        ep = Episode("ep001_otw"); self.assertEqual(mutu.cerita(ep), ([], [])); self.assertEqual(mutu.subtitle(ep)[0], []); self.assertEqual(mutu.kaki(ep), [])
+        t, j, mati, asli = mutu.bibir_pas(ep); self.assertEqual((t, mati, asli), (j, [], 8)); a, n, geser = mutu.gestur(ep); self.assertGreaterEqual(a, .8 * n); self.assertLess(geser, .05); bagus = mutu.hook(ep)[0]
+        ep.n["sub_uk"] = 150; ep.shot[0]["sub_y"] = 820; self.assertTrue(any("menutupi mata" in x for x in mutu.subtitle(ep)[0])); del ep.n["sub_uk"]
+        ep.n["dialog"][0]["teks"] = "Halo semuanya, kali ini kita mau cerita soal Jangkung yang hilang kemarin sore di kampung"; ep.w["dialog"]["d1"]["frasa"][0]["teks"] = "Halo semuanya, kali ini kita mau cerita"
+        self.assertTrue(any("sapaan" in x for x in mutu.cerita(ep)[0])); self.assertLess(mutu.hook(ep)[0], bagus - 3)
+        ep.n["dialog"][-1]["sorot"] = ["Jangkung"]; self.assertTrue(any("punchline" in x and "Jangkung".lower() in x for x in mutu.cerita(ep)[1]))
+        ep.bicara = lambda k, t: (*bibir.BENTUK["D"], 1, 1); self.assertEqual(len(mutu.bibir_pas(ep)[2]), 8)                # mulut menganga terus = beku
+
+    def test_benda_di_tangan_tidak_bolak_balik_depan_belakang(self):
+        ep = Episode("ep001_otw")
+        for s in ep.shot:
+            for k in s["aktor"]:
+                f = [di_muka(k, q["p"], 1, True) for st, q in (ep._keadaan(s, k, t) for t in np.arange(max(0, s["_t"]), s["_akhir"], 1 / 30)) if st["pegang"]]
+                self.assertLessEqual(sum(a != b for a, b in zip(f, f[1:])), 1, (s["_no"], k))
 
     def test_episode_contoh(self):
         ep = Episode("ep001_otw"); self.assertEqual(cek_naskah("ep001_otw")[0], [])

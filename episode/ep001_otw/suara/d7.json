@@ -1,1 +1,1 @@
-{"kunci": "03941ff36e63", "suara": "Alqis", "model": "eleven_v3", "kata": [{"teks": "Tin,", "mulai": 0.136, "akhir": 0.24}, {"teks": "tin!", "mulai": 0.36, "akhir": 1.04}]}
+{"kunci": "03941ff36e63", "suara": "Alqis", "model": "eleven_v3", "kata": [{"teks": "Tin,", "mulai": 0.136, "akhir": 0.24, "h": [0.1, 0.16, 0.18]}, {"teks": "tin!", "mulai": 0.36, "akhir": 1.04, "h": [0.34, 0.42, 0.62]}]}

@@ -1,1 +1,1 @@
-{"kunci": "a213eb5b2728", "suara": "Bram", "model": "eleven_v3", "kata": [{"teks": "Satu", "mulai": 0.225, "akhir": 0.32}, {"teks": "orang", "mulai": 0.387, "akhir": 0.72}, {"teks": "HILANG!", "mulai": 0.96, "akhir": 2.08}]}
+{"kunci": "a213eb5b2728", "suara": "Bram", "model": "eleven_v3", "kata": [{"teks": "Satu", "mulai": 0.225, "akhir": 0.32, "h": [0.14, 0.2, 0.32, 0.34]}, {"teks": "orang", "mulai": 0.387, "akhir": 0.72, "h": [0.48, 0.54, 0.6, 0.66, 0.72]}, {"teks": "HILANG!", "mulai": 0.96, "akhir": 2.08, "h": [1.26, 1.36, 1.46, 1.5, 1.58, 1.66]}]}

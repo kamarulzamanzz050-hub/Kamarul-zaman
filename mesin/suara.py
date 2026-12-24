@@ -26,7 +26,7 @@ def _minta(metode, url, **k):
 
 
 def baca_audio(f, a=None, b=None):
-    cmd = ["ffmpeg", "-v", "error"] + (["-ss", str(a)] if a else []) + (["-to", str(b)] if b else []) + ["-i", str(f), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
+    cmd = ["ffmpeg", "-nostdin", "-v", "error"] + (["-ss", str(a)] if a else []) + (["-to", str(b)] if b else []) + ["-i", str(f), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
     r = subprocess.run(cmd, capture_output=True)
     if r.returncode or not r.stdout:
         raise SystemExit(f"Tidak bisa membaca suara dari {f}: {r.stderr.decode()[:200]}")
@@ -35,7 +35,7 @@ def baca_audio(f, a=None, b=None):
 
 def tulis_wav(f, x):
     Path(f).parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", str(f)], input=x.astype("<f4").tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", str(f)], input=x.astype("<f4").tobytes(), check=True)
 
 
 # ---------- transkrip ----------
@@ -45,6 +45,21 @@ def stt(f, pemisah_suara=False):
         d = _minta("POST", "/speech-to-text", files={"file": (Path(f).name, h)},
                    data={"model_id": "scribe_v1", "language_code": "ind", "timestamps_granularity": "word", "diarize": str(pemisah_suara).lower(), "tag_audio_events": "false"})
     return [{"teks": w["text"].strip(), "mulai": w["start"], "akhir": w["end"], "suara": w.get("speaker_id") or "speaker_0"} for w in d["words"] if w.get("type") == "word" and w["text"].strip()]
+
+
+def dengar(eid):
+    """Transkrip video jadi lalu bandingkan dengan naskah: kata mana yang TIDAK terdengar penonton. -> (hilang[], semua kata, terdengar[])"""
+    f = next(iter(sorted((AKAR / "keluaran" / eid).glob(f"{eid}_UPLOAD*.mp4"))), None); n = json.loads((AKAR / "episode" / eid / "naskah.json").read_text())
+    if not f: raise SystemExit("belum ada video UPLOAD: render dulu")
+    w = AKAR / "keluaran" / eid / "_dengar.wav"; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(f), "-ac", "1", "-ar", "16000", str(w)], check=True)
+    polos = lambda t: re.findall(r"[a-z0-9]+", t.lower()); ada = [k for q in stt(w) for k in polos(q["teks"])]; w.unlink(); hilang, i = [], 0
+    from difflib import SequenceMatcher
+    for x in n["dialog"]:
+        for k in polos(x["teks"]):
+            j = next((j for j in range(i, min(len(ada), i + 5)) if SequenceMatcher(None, k, ada[j]).ratio() >= .6), None)
+            if j is None: hilang.append(f"{x['id']}:{k}")
+            else: i = j + 1
+    return hilang, sum(len(polos(x["teks"])) for x in n["dialog"]), ada
 
 
 def kelompokkan(kata, maks=5, jeda_frasa=.28, jeda_dialog=.6):
@@ -67,7 +82,7 @@ def _rapi(w):
 
 
 def _bungkus(frasa, kata=None):
-    bersih = lambda k: {z: (round(k[z], 3) if z != "teks" else k[z]) for z in ("teks", "mulai", "akhir")}
+    bersih = lambda k: {**{z: (round(k[z], 3) if z != "teks" else k[z]) for z in ("teks", "mulai", "akhir")}, **({"h": [round(x, 3) for x in k["h"]]} if k.get("h") else {})}
     fr = [{"teks": " ".join(k["teks"] for k in f), "mulai": round(f[0]["mulai"], 3), "akhir": round(f[-1]["akhir"], 3)} for f in frasa]
     return {"mulai": fr[0]["mulai"], "akhir": fr[-1]["akhir"], "frasa": fr, "kata": [bersih(k) for k in (kata or [k for f in frasa for k in f])]}
 
@@ -106,9 +121,28 @@ def _kata_dari_huruf(al):
         if h.isspace():
             kini = None; continue
         if kini is None:
-            kini = {"teks": "", "mulai": a, "akhir": b}; kata.append(kini)
+            kini = {"teks": "", "mulai": a, "akhir": b, "h": []}; kata.append(kini)
         kini["teks"] += h; kini["akhir"] = b
+        if h.isalnum(): kini["h"].append(a)                     # waktu mulai tiap huruf: dasar lip-sync
     return [k for k in kata if re.search(r"\w", k["teks"])]
+
+
+def _isi_huruf(f, js):
+    """Lengkapi waktu PER HURUF untuk suara yang baru punya waktu per kata (rekaman sendiri, file lama). Sekali saja, hasilnya disimpan di js.
+    Gagal (tidak ada internet, dll.) bukan masalah: bibir.py membagi waktu kata menurut lazimnya panjang bunyi."""
+    d = json.loads(js.read_text())
+    if all("h" in k for k in d["kata"]) or d.get("tanpa_huruf"):
+        return d["kata"]
+    try:
+        with open(f, "rb") as h:
+            r = _minta("POST", "/forced-alignment", files={"file": (Path(f).name, h)}, data={"text": " ".join(k["teks"] for k in d["kata"])})
+        al = _kata_dari_huruf({"characters": [c["text"] for c in r["characters"]], "character_start_times_seconds": [c["start"] for c in r["characters"]], "character_end_times_seconds": [c["end"] for c in r["characters"]]})
+    except (SystemExit, Exception) as e:
+        print(f"  waktu per huruf {js.stem} tidak didapat ({str(e)[:80]}); lip-sync memakai perkiraan"); return d["kata"]
+    if len(al) == len(d["kata"]):
+        for k, q in zip(d["kata"], al): k["h"] = q["h"]
+    else: d["tanpa_huruf"] = True
+    js.write_text(json.dumps(d, ensure_ascii=False)); return d["kata"]
 
 
 def tts(d, folder, model):
@@ -124,7 +158,7 @@ def tts(d, folder, model):
         if lama:
             a, b = lama.with_suffix(".mp3").read_bytes(), lama.read_text(); mp3.write_bytes(a); js.write_text(b)
     if js.exists() and mp3.exists() and json.loads(js.read_text()).get("kunci") == kunci:
-        return mp3, json.loads(js.read_text())["kata"]
+        return mp3, _isi_huruf(mp3, js)
     r = _minta("POST", f"/text-to-speech/{sv['id']}/with-timestamps?output_format=mp3_44100_128", json={"text": teks, "model_id": model, "voice_settings": set_})
     folder.mkdir(parents=True, exist_ok=True); mp3.write_bytes(base64.b64decode(r["audio_base64"]))
     kata = _kata_dari_huruf(r["alignment"]); js.write_text(json.dumps({"kunci": kunci, "suara": sv["nama"], "model": model, "kata": kata}, ensure_ascii=False))
@@ -139,7 +173,7 @@ EFEK = {"toa": "highpass=f=560:p=2,lowpass=f=3100:p=2,equalizer=f=1700:t=q:w=1.1
 def _beri_efek(x, nama):
     if nama not in EFEK:
         raise SystemExit(f"efek dialog '{nama}' tidak ada. Pilihan: {', '.join(EFEK)}")
-    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", EFEK[nama], "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True)
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", EFEK[nama], "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True)
     return np.frombuffer(r.stdout, "<f4").astype(float)[:len(x)]
 
 
@@ -157,13 +191,13 @@ def rapatkan(x, kata, maks=.16):
         p = x[int(lalu * SR):int(a * SR)].copy(); p[-m:] *= np.linspace(1, 0, m); y.append(p); lalu = b
     y.append(x[int(lalu * SR):])
     geser = lambda t: t - sum(min(max(t, a), b) - a for a, b in buang)
-    return np.concatenate(y), [{**k, "mulai": geser(k["mulai"]), "akhir": max(geser(k["akhir"]), geser(k["mulai"]) + .04)} for k in kata]
+    return np.concatenate(y), [{**k, "mulai": geser(k["mulai"]), "akhir": max(geser(k["akhir"]), geser(k["mulai"]) + .04), **({"h": [geser(z) for z in k["h"]]} if "h" in k else {})} for k in kata]
 
 
 def lufs(x):
     """Keras suara menurut telinga (EBU R128)."""
     x = np.pad(x, (0, max(0, SR - len(x)))) if len(x) < SR // 2 else x
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=x.astype("<f4").tobytes(), capture_output=True).stderr.decode()
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=x.astype("<f4").tobytes(), capture_output=True).stderr.decode()
     v = re.findall(r"I:\s+(-?[\d.]+) LUFS", r); return float(v[-1]) if v else -70.0
 
 
@@ -187,7 +221,7 @@ def _pasangkan(teks, kata):
         kata = baru
     out, i = [], 0
     for f in frasa:
-        out.append([{**kata[i + n], "teks": k} for n, k in enumerate(f)]); i += len(f)
+        out.append([{**{a: b for a, b in kata[i + n].items() if a != "h" or len(b) == sum(map(str.isalnum, k))}, "teks": k} for n, k in enumerate(f)]); i += len(f)
     return out
 
 
@@ -216,11 +250,11 @@ def _simpan_rekaman(f, tujuan):
 def _stt_simpan(f):
     js = f.with_suffix(".json"); kunci = hashlib.sha1(f.read_bytes()).hexdigest()[:12]
     if js.exists() and json.loads(js.read_text()).get("kunci") == kunci:
-        return json.loads(js.read_text())["kata"]
+        return _isi_huruf(f, js)
     kata = stt(f)
     if not kata:
         raise SystemExit(f"Tidak ada ucapan terdengar di {f}")
-    js.write_text(json.dumps({"kunci": kunci, "kata": kata}, ensure_ascii=False)); return kata
+    js.write_text(json.dumps({"kunci": kunci, "kata": kata}, ensure_ascii=False)); return _isi_huruf(f, js)
 
 
 def selaras(eid):
@@ -231,6 +265,10 @@ def selaras(eid):
     for x in n["dialog"]:
         lama = w["dialog"][x["id"]]; w["dialog"][x["id"]] = {**_bungkus(_pasangkan(x["teks"], lama["kata"])), **({"keras": lama["keras"]} if "keras" in lama else {})}
     (d / "waktu.json").write_text(_rapi(w)); return w
+
+
+def _geser(k, f):
+    return {**k, "mulai": f(k["mulai"]), "akhir": f(k["akhir"]), **({"h": [f(z) for z in k["h"]]} if "h" in k else {})}
 
 
 def buat(eid, cara="tts", rekaman=None):
@@ -255,14 +293,14 @@ def buat(eid, cara="tts", rekaman=None):
             x, kata = _tiruan(d)
         v = d.get("kecepatan", n["audio"].get("kecepatan", 1.0 if cara != "tts" else 1.06))
         a, b = max(0, kata[0]["mulai"] - .04), min(len(x) / SR, kata[-1]["akhir"] + .12)
-        x, kata = rapatkan(x[int(a * SR):int(b * SR)], [{**k, "mulai": k["mulai"] - a, "akhir": k["akhir"] - a} for k in kata], d.get("sela", .16)); a = 0
+        x, kata = rapatkan(x[int(a * SR):int(b * SR)], [_geser(k, lambda z: z - a) for k in kata], d.get("sela", .16))
         if abs(v - 1) > .01:
             x = _tempo(x, v)
         if d.get("efek"):
             x = _beri_efek(x, d["efek"])
         x = samakan(x); m = min(len(x), int(.01 * SR)); x[:m] *= np.linspace(0, 1, m); m = min(len(x), int(.06 * SR)); x[-m:] *= np.linspace(1, 0, m)
         t += d.get("jeda", .08 if i == 0 else .2)
-        geser = [{**k, "mulai": t + (k["mulai"] - a) / v, "akhir": t + (k["akhir"] - a) / v} for k in kata]
+        geser = [_geser(k, lambda z: t + z / v) for k in kata]
         w = waktu["dialog"][d["id"]] = _bungkus(_pasangkan(d["teks"], geser)); w["keras"] = keras(x[int(max(0, w["mulai"] - t) * SR):int((w["akhir"] - t) * SR) + 1]); klip.append((t, x)); t += len(x) / SR
     y = np.zeros(int((t + .5) * SR))
     for a, x in klip:
@@ -273,7 +311,7 @@ def buat(eid, cara="tts", rekaman=None):
 
 
 def _tempo(x, v):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={v}", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True)
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={v}", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True)
     return np.frombuffer(r.stdout, "<f4").astype(float)
 
 
@@ -318,8 +356,8 @@ def campur(ep, keluar):
     y = y[:N]; m = int(.03 * SR); y[-m:] *= np.linspace(1, 0, m)
     mentah = keluar.with_suffix(".mentah.wav"); tulis_wav(mentah, np.clip(y, -1, 1))
     f = "acompressor=threshold=-20dB:ratio=2:attack=5:release=80,loudnorm=I=-14:TP=-1.5:LRA=9"
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mentah), "-af", f + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(mentah), "-af", f + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     u = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     f += f":measured_I={u['input_i']}:measured_TP={u['input_tp']}:measured_LRA={u['input_lra']}:measured_thresh={u['input_thresh']}:offset={u['target_offset']}"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mentah), "-af", f + ",alimiter=limit=0.84:level=false", "-ar", "48000", "-ac", "2", str(keluar)], check=True); mentah.unlink()
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(mentah), "-af", f + ",alimiter=limit=0.84:level=false", "-ar", "48000", "-ac", "2", str(keluar)], check=True); mentah.unlink()
     return keluar

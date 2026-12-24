@@ -71,6 +71,12 @@ def berjalan(T, ta, dur, x0, x1, m, tinggi):
     return X, kaki[0], kaki[1], (g + v) * np.pi + (np.pi if mulai else 0), np.where(gerak, np.minimum(1, np.minimum(u, 1 - u) / .12), 0.0)
 
 
+def puncak(d, w):
+    """Saat suara paling keras di satu kata = suku kata yang ditekan. Di sinilah gestur harus mendarat."""
+    kr = d.get("keras") or [1]; a = int((w["mulai"] - d["mulai"]) * 30); q = kr[a:max(a + 1, int((w["akhir"] - d["mulai"]) * 30) + 1)]
+    return d["mulai"] + (a + q.index(max(q)) + .5) / 30 if q else w["mulai"]
+
+
 class Jejak:
     def __init__(self, ep, s, k, nomor=0):
         r = s["_rantai"][k]; self.t0 = s["_t"] - TEPI; n = int((s["_akhir"] - s["_t"] + 2 * TEPI) * HZ) + 2
@@ -135,9 +141,18 @@ class Jejak:
                     X[:, IX["toleh"]] += q * ~rebah * .3 * np.sign(min(lain, key=lambda x: abs(x - letak[k])) - XB)
                 kt = [w for w in d["kata"] if f["mulai"] - .01 <= w["mulai"] < f["akhir"]]
                 tekan = [w for w in kt if _b(w["teks"]) in sorot] or [max(kt, key=lambda w: len(w["teks"]))] if kt else []
-                for w in tekan[:2]:                                     # hentakan di kata penting
-                    p = (T >= w["mulai"] - .06) & (T < w["mulai"] + .11); X[p, IX["ay"]] += 15 * kuat; X[p, IX["lean"]] += 1.8 * kuat
-                    for h in "lr": X[p & bebas[h] & ~rebah, IX[h + "hy"]] += 34 * kuat
+                hidup = f["mulai"] - .4 > s["_t"] and (i == 0 or f["mulai"] - d["frasa"][i - 1]["akhir"] > .1)
+                if hidup:                                               # tarik napas dulu: dada naik, dagu terangkat; paling jelas di awal dialog
+                    p = (T >= f["mulai"] - .36) & (T < f["mulai"] - .07) & ~rebah; z = kuat * (1 if i == 0 else .6); X[p, IX["ay"]] -= 9 * z; X[p, IX["py"]] -= 7 * z
+                p = q & ~rebah & (arah_jalan == 0); X[p, IX["px"]] += (9 if i % 2 else -9) * kuat; X[p, IX["lean"]] += (-1.1 if i % 2 else 1.1) * kuat      # berat badan pindah tiap frasa
+                lalu = -9.0
+                for w in tekan[:3]:                                     # ayunan: tangan & kepala naik dulu, lalu jatuh tepat di suku kata yang paling keras
+                    tp = puncak(d, w)
+                    if tp - lalu < .3: continue
+                    lalu = tp; naik_, turun = (T >= tp - .3) & (T < tp - .125), (T >= tp - .125) & (T < tp + .06)
+                    X[naik_, IX["ay"]] -= 8 * kuat; X[turun, IX["ay"]] += 17 * kuat; X[turun, IX["lean"]] += 2 * kuat
+                    for h in "lr":
+                        z = kuat * (1 if h == utama else .55) * (bebas[h] & ~rebah); X[:, IX[h + "hy"]] += z * (turun * 40.0 - naik_ * 34.0)
         X[:, IX["toleh"]] = np.clip(X[:, IX["toleh"]], -1, 1) * hadap
 
         # ---- mata: lirik kecil, dan 'take' (merem + merunduk sebelum melotot) ----
@@ -199,6 +214,8 @@ class Jejak:
         self.kedip = np.where(Y[:, IX["pop"]] > .85, 0, kedip)
         for a, lo, hi in (("lid", 0, 1), ("pop", 0, 1.35), ("mo", 0, 1.5), ("pup", .2, 1.2), ("mw", .3, 1.6), ("keringat", 0, 1), ("tangis", 0, 1), ("urat", 0, 1), ("pipi", 0, 1), ("biru", 0, 1), ("lx", -1, 1)):
             Y[:, IX[a]] = np.clip(Y[:, IX[a]], lo, hi)
+        L = np.stack([XB / sk * hadap + Y[:, IX["px"]] + Y[:, IX["lhx"]], Y[:, IX["py"]] + Y[:, IX["lhy"]], XB / sk * hadap + Y[:, IX["px"]] + Y[:, IX["rhx"]], Y[:, IX["py"]] + Y[:, IX["rhy"]]], 1)
+        self.V = np.zeros_like(L); self.V[2:] = L[2:] - L[:-2]; self.V[2:][hadap[2:] != hadap[:-2]] = 0      # laju tangan per frame video: dipakai untuk bentuk memanjang saat sangat cepat
         self.Y, self.X, self.SQ, self.n, self.T = Y, XB, SQ, n, T
 
     @staticmethod
@@ -213,7 +230,7 @@ class Jejak:
         L = lambda A: A[i] * (1 - f) + A[i + 1] * f
         y = L(self.Y); K = L(self.K); d = {a: float(y[j]) for a, j in IX.items()}
         return {"p": d, "e": d, "x": float(L(self.X)), "y": d["y"], "skala": d["skala"], "hadap": d["hadap"], "sq": float(L(self.SQ)), "kedip": float(L(self.kedip)),
-                "ik": {"kx": float(K[0]), "ky": float(K[1]), "bx": float(K[2]), "by": float(K[3])}}
+                "ik": {"kx": float(K[0]), "ky": float(K[1]), "bx": float(K[2]), "by": float(K[3]), "laju": L(self.V).tolist()}}
 
 
 def _b(k):

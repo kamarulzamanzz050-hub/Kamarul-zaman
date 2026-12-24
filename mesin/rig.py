@@ -9,6 +9,8 @@ from pathlib import Path
 
 import skia
 
+from .bibir import DIAM as DIAM_BIBIR, terlihat
+
 GARIS = skia.Color(0x2A, 0x22, 0x24)
 TEBAL = 9
 PEMERAN = {k: v for k, v in json.loads((Path(__file__).parent / "data/pemeran.json").read_text()).items()
@@ -228,24 +230,31 @@ def _mata(c, e, kedip, x, y, kulit):
     c.drawPath(o, garis(8))
 
 
-def _mulut(c, e, x, y, buka, lebar, w_bibir=GARIS):
-    w = 46 * e["mw"] * lebar
-    o = max(e["mo"], buka)
-    k = e["mc"]
-    if o < .08:
-        c.drawPath(jalur(("moveTo", x - w, y - k * 8), ("quadTo", x, y + k * 24, x + w, y - k * 8)), garis(TEBAL, w_bibir)); return
-    h = 78 * o
-    a = -k * 9
-    p = jalur(("moveTo", x - w, y + a), ("quadTo", x, y + a + k * 16 - (12 if k <= 0 else 0), x + w, y + a),
-              ("cubicTo", x + w * 1.04, y + h * (.75 + .25 * k), x + w * .5, y + h, x, y + h),
-              ("cubicTo", x - w * .5, y + h, x - w * 1.04, y + h * (.75 + .25 * k), x - w, y + a), ("close",))
+def _mulut(c, e, x, y, b, w_bibir=GARIS):
+    """Mulut dari ekspresi + bentuk bicara b (bibir.py). Bicara menang atas ekspresi: bibir tetap bisa menutup walau sedang panik."""
+    _, lebar, gigi, rapat, bulat, lidah, gigit, tekan, aktif, _ = b; o, _ = terlihat(e, b)
+    rapat *= min(1, max(0, (.62 - o) / .2))        # gigi rapat hanya saat mulut sempit; begitu membuka lebar, gigi bawah lepas
+    w = 46 * (e["mw"] + (min(1.15, max(.8, e["mw"])) - e["mw"]) * aktif) * lebar; k = e["mc"] * (1 - .45 * aktif * min(1, bulat + tekan)); h = 78 * o
+    if o < .08:                                   # menutup; 'tekan' = bibir dirapatkan (p, b, m): lebih lurus dan tebal
+        c.drawPath(jalur(("moveTo", x - w, y - k * 8), ("quadTo", x, y + k * 24, x + w, y - k * 8)), garis(TEBAL + 5 * tekan * aktif, w_bibir)); return
+    a = -k * 9; at = y + a + (k * 16 - (12 if k <= 0 else 0)) * .67 - bulat * h * .5; sudut = y + a + bulat * h * .3; u = .75 + .25 * k + bulat * .12
+    p = jalur(("moveTo", x - w, sudut), ("cubicTo", x - w * (.5 + .45 * bulat), at, x + w * (.5 + .45 * bulat), at, x + w, sudut),
+              ("cubicTo", x + w * 1.04, y + h * u, x + w * .5, y + h, x, y + h), ("cubicTo", x - w * .5, y + h, x - w * 1.04, y + h * u, x - w, sudut), ("close",))
     c.drawPath(p, isi("#5B1F27"))
     c.save(); c.clipPath(p, True)
-    c.drawPath(oval(x, y + h * 1.02, w * .72, h * .42), isi("#D9727A"))
-    if o > .22:
-        c.drawRect(skia.Rect.MakeLTRB(x - w * 1.1, y - 40, x + w * 1.1, y + min(14, h * .2)), isi("#FFFDF6"))
+    if lidah > .05:                               # l: lidah terangkat ke belakang gigi atas
+        c.drawPath(oval(x, y + h * (1.05 - .55 * lidah), w * .42, h * .5), isi("#D9727A"))
+    c.drawPath(oval(x, y + h * 1.02, w * .72, h * .42 * (1 - .8 * max(rapat, gigit))), isi("#D9727A"))
+    g = 1 + (gigi - 1) * aktif; atas = min(at, sudut) - 30
+    if g > .3 and (o > .2 or rapat * aktif > .3):
+        c.drawRect(skia.Rect.MakeLTRB(x - w * 1.1, atas, x + w * 1.1, y + (min(14, h * .2) + 5 * bulat * -1) * g + rapat * aktif * h * .9), isi(warna("#FFFDF6", int(255 * min(1, g * 1.4)))))
+    if rapat * aktif > .5:                        # i, s, t: gigi atas-bawah bertemu
+        c.drawLine(x - w, y + a + h * .42, x + w, y + a + h * .42, garis(4, "#B9A9A0"))
     c.restore()
-    c.drawPath(p, garis(TEBAL, w_bibir))
+    c.drawPath(p, garis(TEBAL + 3 * bulat * aktif, w_bibir))
+    if gigit * aktif > .4:                        # f, v: gigi atas menyentuh bibir bawah
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x - w * .5, y - 2, x + w * .5, y + h * .8), 5, 5), isi("#FFFDF6"))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x - w * .5, y - 2, x + w * .5, y + h * .8), 5, 5), garis(4)); c.drawLine(x, y, x, y + h * .75, garis(3))
 
 
 def _tetes(c, x, y, a=255):
@@ -257,6 +266,7 @@ def _tetes(c, x, y, a=255):
 
 KAKI = {"pakde": (44, 26), "jangkung": (24, 21), "tante": (40, 24), "pakrt": (36, 25)}      # jarak, tebal
 CELANA = ("jangkung", "pakrt")
+CEPAT = 42                                        # px per frame; di bawah ini tangan digambar biasa
 DIAM = {"kx": 0.0, "ky": 0.0, "bx": 0.0, "by": 0.0}
 
 
@@ -306,9 +316,14 @@ def _badan(c, kode, s, sq, ik, cermin=1):
         c.drawPath(jalur(("moveTo", -84 + g * .3, -168), ("quadTo", g * .2, -146, 84 + g * .3, -168)), garis(7))
 
 
-def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=1.0, sq=0.0, pegang=None, seed=0,
+def di_muka(kode, p, sisi, pegang=False):
+    """Tangan setinggi kepala digambar paling depan. Tangan yang memegang benda diberi kelonggaran: toa di mulut tidak boleh pindah ke belakang kepala saat mengangguk."""
+    s = PEMERAN[kode]; return s["bahu"] + p["rhy" if sisi > 0 else "lhy"] < s["leher"] + (84 if pegang else 6)
+
+
+def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, bicara=DIAM_BIBIR, sq=0.0, pegang=None, seed=0,
            bayangan=True, ik=DIAM, kedip=None, kaki=True):
-    """Gambar satu pemeran. p = pose, e = ekspresi, buka = bukaan mulut saat bicara, sq = squash (+) / stretch (-),
+    """Gambar satu pemeran. p = pose, e = ekspresi, bicara = bentuk mulut (bibir.pada), sq = squash (+) / stretch (-),
     ik = gerak susulan rambut & badan (lihat gerak.Jejak), hadap boleh pecahan saat sedang berbalik."""
     s = PEMERAN[kode]; w = s["warna"]; kulit = w["kulit"]
     a, b = s["kepala"]; cermin = 1 if hadap >= 0 else -1; hadap = cermin * max(.62, abs(hadap))
@@ -337,11 +352,13 @@ def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=
         _mi(c, bx, by, X, Y, s["lengan"], ar * sisi, 20, kulit, w["baju"] if kode != "pakde" else None)
         if sisi > 0 and pegang:
             c.save(); c.translate(X, Y); c.rotate(p["hpr"]); pegang(c); c.restore()
+        vx, vy = ik.get("laju", (0, 0, 0, 0))[2 if sisi > 0 else 0:][:2]; v = math.hypot(vx, vy)
+        if v > CEPAT and not pegang:              # sangat cepat: kepalan memanjang ke arah datangnya, supaya mata bisa mengikuti lompatan antar frame
+            f = min(.75, (v - CEPAT) / v * 1.3); q = jalur(("moveTo", X - vx * f, Y - vy * f), ("lineTo", X, Y)); c.drawPath(q, garis(36 + 8)); c.drawPath(q, garis(36 - 8, kulit))
         bentuk(c, oval(X, Y, 18, 18), kulit, 8)
+        if v > CEPAT and not pegang: c.drawLine(X - vx * .15, Y - vy * .15, X, Y, garis(28, kulit))
 
-    def di_muka(hx, hy):                          # tangan setinggi kepala digambar paling depan
-        return s["bahu"] + hy < s["leher"] + 6
-    depan = [sg for sg in (-1, 1) if di_muka(*((p["rhx"], p["rhy"]) if sg > 0 else (p["lhx"], p["lhy"])))]
+    depan = [sg for sg in (-1, 1) if di_muka(kode, p, sg, sg > 0 and pegang is not None)]
     _badan(c, kode, s, sq, ik, cermin)
     if kode == "jangkung":
         from .teks import tulis
@@ -351,7 +368,7 @@ def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=
             tangan(sg)
 
     # ---- kepala ----
-    o = max(e["mo"], buka); kx, ky = ik["kx"], ik["ky"]; tl = max(-1.15, min(1.15, p["toleh"]))
+    buka = bicara[0] * bicara[8]; o = terlihat(e, bicara)[0]; kx, ky = ik["kx"], ik["ky"]; tl = max(-1.15, min(1.15, p["toleh"]))
     rahang = 44 * max(0, o - .35)
     c.save(); c.translate(p["hx"], s["leher"] + p["hy"]); c.rotate(p["hrot"]); c.translate(0, -b * .9 - buka * 5 - rahang * .5)
     pop = max(0, e["pop"])
@@ -414,7 +431,7 @@ def gambar(c, kode, p, e, t, x=540, y=1400, skala=1.0, hadap=1, buka=0.0, lebar=
     nx, ny = s["hidung"]
     hy = {"pakde": 26, "jangkung": 30, "tante": 24, "pakrt": 26}[kode]
     ml = hy + ny + (14 if kode not in ("pakde", "pakrt") else 20) - (12 if kode == "jangkung" else 0)
-    _mulut(c, e, 4, ml, buka, lebar, "#8F2D3A" if kode == "tante" else GARIS)
+    _mulut(c, e, 4, ml, bicara, "#8F2D3A" if kode == "tante" else GARIS)
     kk, kv = kx * .22, ky * .25 - buka * 4
     if kode == "pakde":
         q = jalur(("moveTo", 4, ml - 18), ("cubicTo", 40, ml - 26, 62, ml - 8, 70 + kk, ml + 10 + kv), ("cubicTo", 44, ml + 4, 24, ml + 6, 4, ml - 2),

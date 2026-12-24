@@ -10,6 +10,7 @@ from . import FPS, H, W
 from .adegan import AKAR, Episode
 from .efek_suara import SFX, SR
 from .jalur import periksa
+from . import mutu
 from .suara import baca_audio, lufs
 
 
@@ -40,6 +41,14 @@ def cek_naskah(eid):
         g = max(b - a for a, b in zip(tt, tt[1:])) if len(tt) > 1 else 0
         if g > 2.8: saran.append(f"shot {i + 1} diam {g:.1f} dtk tanpa aksi baru")
     salah += bingkai(ep)
+    for f in (mutu.subtitle, mutu.cerita): x = f(ep); salah += x[0]; saran += x[1]
+    salah += mutu.kaki(ep); t, j, mati, asli = mutu.bibir_pas(ep); ada, jg, geser = mutu.gestur(ep); h, bagian = mutu.hook(ep); lemah = min(bagian, key=bagian.get)
+    if j and t < .9 * j: salah.append(f"lip-sync: bibir menutup hanya di {t} dari {j} bunyi p/b/m")
+    if mati: salah.append(f"lip-sync: mulut beku sepanjang dialog {', '.join(mati)}")
+    if asli < len(d) and ep.w.get("sumber") != "tiruan": saran.append(f"{len(d) - asli} dialog belum punya waktu per huruf (lip-sync memakai perkiraan): jalankan 'suara' lagi saat ada internet")
+    if jg and ada < .7 * jg: saran.append(f"hanya {ada} dari {jg} kata kunci yang diberi gestur: beri pose yang tangannya bebas")
+    if h < 6.5: saran.append(f"hook lemah ({h:.1f}/10), paling lemah: {lemah}")
+    ukur = [f"lip-sync: bibir menutup {t}/{j} bunyi p/b/m, waktu per huruf asli {asli}/{len(d)} dialog", f"gestur/anggukan di kata kunci {ada}/{jg}, meleset {geser * 1000:.0f} md dari suara terkeras", f"subtitle tercepat {mutu.subtitle(ep)[2]:.0f} huruf/dtk", f"hook {h:.1f}/10 (paling lemah: {lemah} {bagian[lemah]:.0f})"]
     b = luwes(ep)
     if b["diam"] > 8: saran.append(f"{b['diam']:.0f}% waktu ada pemeran yang tampak beku")
     if b["loncat"]: salah.append("gerak patah (berpindah terlalu jauh dalam 1 frame): " + "; ".join(b["loncat"][:3]))
@@ -49,7 +58,7 @@ def cek_naskah(eid):
         ep.waktu(e["t"])
         if e["nama"] not in SFX: salah.append(f"efek suara '{e['nama']}' tidak ada. Pilihan: {', '.join(SFX)}")
     if ep.brand["nama"] == "NAMA CHANNEL": saran.append("nama channel masih placeholder (mesin/brand.json)")
-    return salah, saran
+    return salah, saran + ["(ukuran) " + x for x in ukur]
 
 
 def luwes(ep):
@@ -85,7 +94,7 @@ def bingkai(ep, tiap=.12):
 
 def _frame(f, ss):
     a = ["-sseof", "-0.05"] if ss == "akhir" else ["-ss", str(ss)]
-    r = subprocess.run(["ffmpeg", "-v", "error", *a, "-i", str(f), "-frames:v", "1", "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", *a, "-i", str(f), "-frames:v", "1", "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(r, np.uint8).reshape(480, 270, 3).astype(float)
 
 
@@ -102,14 +111,14 @@ def cek_video(eid):
     if v["pix_fmt"] != "yuv420p" or v["codec_name"] != "h264": salah.append("codec bukan h264/yuv420p")
     if int(v["nb_frames"]) != ep.jml: salah.append(f"jumlah frame {v['nb_frames']} != {ep.jml}")
     if abs(dv - da) > .06: salah.append(f"panjang suara {da:.2f} != video {dv:.2f}")
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     I = float(re.findall(r"I:\s+(-?[\d.]+|-inf) LUFS", r)[-1]); P = re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", r)[-1]
     if ep.n["audio"]["jalur"] == "pakai_audio":
         if I > -60: salah.append("jalur pakai_audio tapi video berisi suara! Jangan upload.")
         info.append("suara: bisu (benar untuk jalur pakai_audio)")
     else:
         info.append(f"suara: {I} LUFS, puncak {P} dBTP")
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "silencedetect=noise=-38dB:d=0.35", "-f", "null", "-"], capture_output=True, text=True).stderr
+        r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(f), "-af", "silencedetect=noise=-38dB:d=0.35", "-f", "null", "-"], capture_output=True, text=True).stderr
         sn = [(float(a), float(b)) for a, b in re.findall(r"silence_start: (-?[\d.]+)[\s\S]*?silence_end: ([\d.]+)", r)]
         if sn: salah.append("ada hening mati: " + ", ".join(f"{a:.1f}-{b:.1f} dtk" for a, b in sn) + " (rapatkan 'jeda'/'sela', atau isi 'suasana')")
         x = baca_audio(f); L = {k: lufs(x[int(d["mulai"] * SR):int(d["akhir"] * SR)]) for k, d in ep.w["dialog"].items()}; m = float(np.median(list(L.values())))
@@ -120,6 +129,7 @@ def cek_video(eid):
         if float(P) > -.5: salah.append(f"puncak {P} dBTP terlalu tinggi")
     b = np.abs(_frame(f, 0) - _frame(f, "akhir")).mean(); info.append(f"loop: beda frame awal/akhir {b:.1f} dari 255")
     if ep.loop.get("mode") in ("geser", "lingkar") and b > 9: salah.append("loop tidak mulus")
+    x = mutu.irama(f, ep); salah += x[0]; info += x[2] + x[1]
     l = np.mean([(_frame(f, dv * u) @ [.2126, .7152, .0722]).mean() for u in (.1, .3, .5, .7, .9)]); info.append(f"terang rata-rata {l:.0f}/255")
     if l < 70: salah.append("gambar terlalu gelap untuk HP")
     return salah, info

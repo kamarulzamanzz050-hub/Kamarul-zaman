@@ -12,17 +12,16 @@ from pathlib import Path
 
 import skia
 
-from . import FPS, H, W
+from . import FPS, H, W, bibir
 from .gerak import DUDUK, REBAH, Jejak, lama_jalan
 from .latar import DEPAN, LATAR
 from .properti import PEGANG, PROP
 from .rig import PEMERAN, eksp, gambar, garis, isi, jalur, pose
-from .teks import font, subtitle
+from .teks import _bersih, font, subtitle
 
 AKAR = Path(__file__).resolve().parent.parent
 Y_HANDLE, Y_SUB = 262, 392          # garis dasar watermark, tengah baris pertama subtitle
 TRANSISI = {"potong": 0, "geser": .3, "lingkar": .5, "tembus": .28}      # nama: lamanya (detik)
-VOKAL = {"a": (.85, 1.0), "i": (.32, 1.25), "e": (.5, 1.15), "u": (.38, .55), "o": (.72, .7)}
 
 
 def muat_brand():
@@ -52,7 +51,7 @@ class Episode:
             raise SystemExit(f"{fw} belum ada. Jalankan dulu: python3 -m mesin suara {eid}  (atau transkrip {eid} FILE)")
         self.w = json.loads(fw.read_text())
         self.brand = muat_brand()
-        self.dialog = {d["id"]: d for d in self.n["dialog"]}
+        self.dialog = {d["id"]: d for d in self.n["dialog"]}; self._bibir = {}
         self.akhir_suara = max([v["akhir"] for v in self.w["dialog"].values()] or [0])
         self.durasi = round(self.waktu(self.n.get("durasi", "@suara+1.2")) * FPS) / FPS
         self.jml = round(self.durasi * FPS)
@@ -153,27 +152,14 @@ class Episode:
 
     # ---- mulut ----
     def bicara(self, siapa, t):
-        """(bukaan, lebar) mulut: bentuk dari huruf yang diucapkan, besarnya dari keras suara aslinya. Mendahului suara 30 md."""
-        b = l = 0.0
-        for dt, w in ((-.005, .25), (.03, .5), (.065, .25)):
-            x, y = self._huruf(siapa, t + dt); b += x * w; l += y * w
-        return b, l
-
-    def _huruf(self, siapa, t):
+        """Bentuk mulut saat ini (lihat bibir.py): buka, lebar, gigi, rapat, bulat, lidah, gigit, tekan, aktif, nyaring."""
+        hasil = bibir.DIAM
         for did, d in self.w["dialog"].items():
-            if self.dialog[did]["siapa"] != siapa or not d["mulai"] <= t <= d["akhir"]:
-                continue
-            kr = d.get("keras"); kuat = .3 + .8 * kr[min(len(kr) - 1, int((t - d["mulai"]) * 30))] if kr else 1.0
-            for i, kt in enumerate(d["kata"]):
-                if kt["mulai"] <= t < kt["akhir"]:
-                    h = re.sub(r"[^a-z]", "", kt["teks"].lower()) or "a"
-                    j = min(len(h) - 1, int((t - kt["mulai"]) / max(.01, kt["akhir"] - kt["mulai"]) * len(h)))
-                    if h[j] in VOKAL:
-                        return VOKAL[h[j]][0] * kuat, VOKAL[h[j]][1]
-                    return (0.0, .9) if h[j] in "mbp" else (.22 * kuat, 1.0)
-                if kt["akhir"] <= t < (d["kata"][i + 1]["mulai"] if i + 1 < len(d["kata"]) else 0) < kt["akhir"] + .12:
-                    return .14, 1.0                        # sela pendek antar kata: tidak menutup penuh
-        return 0.0, 1.0
+            if self.dialog[did]["siapa"] == siapa and d["mulai"] - .1 <= t + bibir.DULU <= d["akhir"] + .2:
+                if did not in self._bibir:
+                    self._bibir[did] = bibir.lintasan(d, {_bersih(k) for q in self.dialog[did].get("sorot", []) for k in q.split()})
+                hasil = max(hasil, bibir.pada(self._bibir[did], t), key=lambda b: b[8])     # dua dialog berdempetan: ikut yang sedang bicara
+        return hasil
 
     # ---- keadaan pemeran ----
     def _keadaan(self, s, k, t):
@@ -259,10 +245,10 @@ class Episode:
         c.restore()
 
     def gambar_pemeran(self, c, s, k, t, n=0):
-        st, q = self._keadaan(s, k, t); buka, lebar = self.bicara(k, t); g = PEGANG[st["pegang"]] if st["pegang"] else None; ik = q["ik"]
+        st, q = self._keadaan(s, k, t); b = self.bicara(k, t); g = PEGANG[st["pegang"]] if st["pegang"] else None; ik = q["ik"]
         if st.get("embus"):                                # rambut tertiup (disembur toa, angin): -1 ke kiri, 1 ke kanan
             ik = {**ik, "kx": ik["kx"] + st["embus"] * (46 + 9 * math.sin(t * 47)) * (1 if q["hadap"] > 0 else -1), "ky": ik["ky"] - 14 + 6 * math.sin(t * 39)}
-        gambar(c, k, q["p"], q["e"], t, q["x"], q["y"], q["skala"], q["hadap"], buka, lebar, q["sq"], (lambda cc, b=buka if st["pose"].startswith("toa") else 0: g(cc, t, buka=b)) if g else None, seed=n * 1.3, ik=ik, kedip=q["kedip"], kaki=not s["aktor"][k].get("tanpa_kaki"))
+        gambar(c, k, q["p"], q["e"], t, q["x"], q["y"], q["skala"], q["hadap"], b, q["sq"], (lambda cc, b=b[8] * b[9] if st["pose"].startswith("toa") else 0: g(cc, t, buka=b)) if g else None, seed=n * 1.3, ik=ik, kedip=q["kedip"], kaki=not s["aktor"][k].get("tanpa_kaki"))
 
     def _properti(self, c, p, t):
         if not p["_a"] <= t < p["_b"]:

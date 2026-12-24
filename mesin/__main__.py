@@ -53,8 +53,9 @@ def main():
     q = s.add_parser("baru", help="buat episode kosong"); q.add_argument("id"); q.add_argument("--judul"); q.add_argument("--tautan"); q.add_argument("--jalur", default="rekam_ulang", choices=JALUR)
     q = s.add_parser("transkrip", help="file audio/video -> dialog + waktu per frasa"); q.add_argument("id"); q.add_argument("file"); q.add_argument("--dari", type=float, default=0.0); q.add_argument("--sampai", type=float); q.add_argument("--peran", help="urutan pemeran per suara, mis. pakde,jangkung")
     q = s.add_parser("suara", help="buat suara dialog (TTS / rekaman / tiruan)"); q.add_argument("id"); q.add_argument("--rekaman", help="folder berisi d1.m4a, d2.m4a, ... (rekaman suara sendiri)"); q.add_argument("--tiruan", action="store_true", help="tanpa kredit, untuk cek timing")
-    for k, h in (("selaras", "pasang ulang teks yang diedit ke waktu hasil transkrip"), ("cek", "periksa naskah + video"), ("storyboard", "lembar gambar per adegan")):
+    for k, h in (("selaras", "pasang ulang teks yang diedit ke waktu hasil transkrip"), ("cek", "periksa naskah + video"), ("storyboard", "lembar gambar per adegan"), ("dengar", "transkrip video jadi: kata mana yang tidak terdengar")):
         s.add_parser(k, help=h).add_argument("id")
+    q = s.add_parser("lembar", help="lembar frame berurutan: periksa gerak, atau mulut dengan --muka"); q.add_argument("id"); q.add_argument("dari", nargs="?", default="0", help="detik atau jangkar, mis. @d1:hilang"); q.add_argument("--n", type=int, default=24); q.add_argument("--langkah", type=float, default=1 / 30); q.add_argument("--muka", choices=("pakrt", "pakde", "tante", "jangkung"))
     q = s.add_parser("render", help="render + paket upload"); q.add_argument("id"); q.add_argument("--cepat", action="store_true", help="setengah ukuran, untuk pratinjau")
     s.add_parser("jalur", help="jelaskan 4 jalur audio dan risikonya"); s.add_parser("daftar", help="daftar pose, ekspresi, latar, properti, efek")
     a = p.parse_args()
@@ -80,6 +81,12 @@ def main():
     elif a.p == "storyboard":
         from .render import storyboard
         print(storyboard(a.id))
+    elif a.p == "lembar":
+        from .render import lembar
+        print(lembar(a.id, a.dari, a.n, a.langkah, a.muka))
+    elif a.p == "dengar":
+        from .suara import dengar
+        h, n, ada = dengar(a.id); print(f"terdengar {n - len(h)}/{n} kata" + (f"; tidak terdengar: {', '.join(h)}" if h else "")); print("  " + " ".join(ada)); sys.exit(1 if len(h) > n * .1 else 0)
     elif a.p == "render":
         from .cek import cek_naskah, cek_video
         from .render import render
