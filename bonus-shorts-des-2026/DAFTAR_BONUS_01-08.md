@@ -2,22 +2,24 @@
 
 Semua tayang jam **20.00 WIB (13:00 UTC)** di YouTube. Ini video pengisi, bukan episode bernomor, jadi urutan EP40 sampai EP46 mulai 2 Januari tetap utuh. Belum ada yang diunggah atau dijadwalkan.
 
+**Yang diunggah adalah file berakhiran `_SFX_ONLY`.** Versi lama tanpa akhiran itu berisi musik dan sudah tidak dipakai.
+
 | Tayang | File | Durasi | Judul |
 |---|---|---|---|
-| Jumat, 25 Desember 2026 | `BONUS-01_2026-12-25_the-candle.mp4` | 24.80 detik | YOU Lit a Candle. He Couldn't Stand How Bright It Was 🕯️ |
-| Sabtu, 26 Desember 2026 | `BONUS-02_2026-12-26_the-seesaw.mp4` | 23.47 detik | YOU Are the Only Reason He's Up There. Watch What Happens When YOU Stand Up |
-| Minggu, 27 Desember 2026 | `BONUS-03_2026-12-27_the-boomerang.mp4` | 24.00 detik | YOU Never Turned Around. That's Why It Came Back to Him |
-| Senin, 28 Desember 2026 | `BONUS-04_2026-12-28_the-seed.mp4` | 23.20 detik | YOU Were Buried. He Had No Idea What YOU Really Were 🌱 |
-| Selasa, 29 Desember 2026 | `BONUS-05_2026-12-29_the-umbrella.mp4` | 24.20 detik | YOU Were Only Loved When It Rained ☔ |
-| Rabu, 30 Desember 2026 | `BONUS-06_2026-12-30_two-faces.mp4` | 24.00 detik | YOU Turned Around for One Second. Watch His Smile 🎭 |
-| Kamis, 31 Desember 2026 | `BONUS-07_2026-12-31_eggshells.mp4` | 24.27 detik | YOU Walk on Eggshells Around Him? Watch His Hands 🥚 |
-| Jumat, 1 Januari 2027 | `BONUS-08_2027-01-01_his-baggage.mp4` | 24.93 detik | YOU Were Never Too Heavy. Look Whose Bags Those Are 🎈 |
+| Jumat, 25 Desember 2026 | `BONUS-01_2026-12-25_the-candle_SFX_ONLY.mp4` | 24.80 detik | YOU Lit a Candle. He Couldn't Stand How Bright It Was 🕯️ |
+| Sabtu, 26 Desember 2026 | `BONUS-02_2026-12-26_the-seesaw_SFX_ONLY.mp4` | 23.47 detik | YOU Are the Only Reason He's Up There. Watch What Happens When YOU Stand Up |
+| Minggu, 27 Desember 2026 | `BONUS-03_2026-12-27_the-boomerang_SFX_ONLY.mp4` | 24.00 detik | YOU Never Turned Around. That's Why It Came Back to Him |
+| Senin, 28 Desember 2026 | `BONUS-04_2026-12-28_the-seed_SFX_ONLY.mp4` | 23.20 detik | YOU Were Buried. He Had No Idea What YOU Really Were 🌱 |
+| Selasa, 29 Desember 2026 | `BONUS-05_2026-12-29_the-umbrella_SFX_ONLY.mp4` | 24.20 detik | YOU Were Only Loved When It Rained ☔ |
+| Rabu, 30 Desember 2026 | `BONUS-06_2026-12-30_two-faces_SFX_ONLY.mp4` | 24.00 detik | YOU Turned Around for One Second. Watch His Smile 🎭 |
+| Kamis, 31 Desember 2026 | `BONUS-07_2026-12-31_eggshells_SFX_ONLY.mp4` | 24.27 detik | YOU Walk on Eggshells Around Him? Watch His Hands 🥚 |
+| Jumat, 1 Januari 2027 | `BONUS-08_2027-01-01_his-baggage_SFX_ONLY.mp4` | 24.93 detik | YOU Were Never Too Heavy. Look Whose Bags Those Are 🎈 |
 
 ## BONUS-01 · Jumat, 25 Desember 2026 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-01_2026-12-25_the-candle.mp4`
-- **Durasi terukur:** 24.80 detik (1488 frame, 1080×1920, 60 fps, H264 + AAC, 24.8 MB)
-- **Audio terukur:** -14.4 LUFS, puncak -1.3 dB
+- **File:** `BONUS-01_2026-12-25_the-candle_SFX_ONLY.mp4`
+- **Durasi terukur:** 24.80 detik (1488 frame, 1080×1920, 60 fps, H264 + AAC, 24.9 MB)
+- **Audio terukur (efek saja):** -16.6 LUFS, puncak -2.3 dB
 
 **Judul**
 
@@ -44,7 +46,15 @@ Someone else's light was never the reason yours is small.
 🔎 Clue: stop watching the big candles. Count the little ones on the table behind them. Whose light are they using?
 ```
 
-**Musik dan lisensi:** Pizzicato mengendap-endap di A minor yang membuka ke C mayor saat cahayanya dibagi, 116.1 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Gelap dan mengendap-endap, tempo santai, lalu lebih hangat setelah drop
+- **Kata kunci di pustaka lagu Shorts:** `dark phonk`, `slowed phonk`, `chill phonk`
+- **Cadangan di YouTube Audio Library:** filter Hip-Hop & Rap + Dark
+- **Drop paling pas:** detik 13,4, saat HIM menelan apinya sendiri
+- **BPM potongan gambar:** sekitar 116
 
 **Cerita:** HIM meniup lilin YOU supaya lilinnya sendiri kelihatan paling terang. Tiap kali ditiup, YOU menyalakannya lagi. HIM menarik napas makin rakus sampai apinya sendiri ikut tersedot dan mati. YOU yang masih menyala malah berbagi api ke HIM.
 
@@ -52,9 +62,9 @@ Someone else's light was never the reason yours is small.
 
 ## BONUS-02 · Sabtu, 26 Desember 2026 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-02_2026-12-26_the-seesaw.mp4`
-- **Durasi terukur:** 23.47 detik (1408 frame, 1080×1920, 60 fps, H264 + AAC, 22.0 MB)
-- **Audio terukur:** -14.5 LUFS, puncak -1.2 dB
+- **File:** `BONUS-02_2026-12-26_the-seesaw_SFX_ONLY.mp4`
+- **Durasi terukur:** 23.47 detik (1408 frame, 1080×1920, 60 fps, H264 + AAC, 22.2 MB)
+- **Audio terukur (efek saja):** -17.2 LUFS, puncak -2.3 dB
 
 **Judul**
 
@@ -81,7 +91,15 @@ Then YOU stood up.
 🔎 Clue: look at the two kids behind them. Same seesaw, zero stones. What are they doing that he never did?
 ```
 
-**Musik dan lisensi:** Mars taman bermain di F mayor, tuba dan banjo naik turun seperti papannya, 112.5 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Berat dan menghentak, bas tebal, sedikit jenaka
+- **Kata kunci di pustaka lagu Shorts:** `hard phonk`, `brazilian phonk`, `aggressive phonk`
+- **Cadangan di YouTube Audio Library:** filter Dance & Electronic + Angry
+- **Drop paling pas:** detik 14,4, saat HIM jatuh dan batunya menghujani dia
+- **BPM potongan gambar:** sekitar 112
 
 **Cerita:** HIM melempar batu demi batu ke sisi YOU karena tiap batu mengangkat HIM lebih tinggi. Papan mulai retak dan kaki YOU menyentuh tanah. YOU berdiri dan turun. HIM jatuh, dan semua batunya sendiri menghujani kepalanya.
 
@@ -89,9 +107,9 @@ Then YOU stood up.
 
 ## BONUS-03 · Minggu, 27 Desember 2026 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-03_2026-12-27_the-boomerang.mp4`
+- **File:** `BONUS-03_2026-12-27_the-boomerang_SFX_ONLY.mp4`
 - **Durasi terukur:** 24.00 detik (1440 frame, 1080×1920, 60 fps, H264 + AAC, 26.0 MB)
-- **Audio terukur:** -14.4 LUFS, puncak -1.3 dB
+- **Audio terukur (efek saja):** -16.9 LUFS, puncak -2.2 dB
 
 **Judul**
 
@@ -118,7 +136,15 @@ YOU didn't throw anything back. YOU just stepped aside once.
 🔎 Clue: before the last hit, don't look at the sky. Look at the ground. The shadow gets there first.
 ```
 
-**Musik dan lisensi:** Funk jalan kaki di E minor / G mayor, bas dan gitar tidak berhenti melangkah, 120 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Santai dan percaya diri, cowbell yang enak buat jalan
+- **Kata kunci di pustaka lagu Shorts:** `cowbell phonk`, `phonk walk`, `funk phonk`
+- **Cadangan di YouTube Audio Library:** filter Hip-Hop & Rap + Funky
+- **Drop paling pas:** detik 13,8, saat bumerang raksasa pulang ke HIM
+- **BPM potongan gambar:** sekitar 120
 
 **Cerita:** YOU berjalan santai membawa bunga. HIM melempar bumerang ke punggung YOU, makin lama makin besar, dan tiap bumerang balik menghantam HIM lebih keras. YOU cuma minggir satu langkah, dan yang raksasa pulang ke pemiliknya.
 
@@ -126,9 +152,9 @@ YOU didn't throw anything back. YOU just stepped aside once.
 
 ## BONUS-04 · Senin, 28 Desember 2026 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-04_2026-12-28_the-seed.mp4`
+- **File:** `BONUS-04_2026-12-28_the-seed_SFX_ONLY.mp4`
 - **Durasi terukur:** 23.20 detik (1392 frame, 1080×1920, 60 fps, H264 + AAC, 24.1 MB)
-- **Audio terukur:** -14.4 LUFS, puncak -1.2 dB
+- **Audio terukur (efek saja):** -16.8 LUFS, puncak -2.0 dB
 
 **Judul**
 
@@ -155,7 +181,15 @@ That is exactly how you grow a seed.
 🔎 Clue: he gave YOU exactly three things. Earth. Pressure. Water. Who else needs those three?
 ```
 
-**Musik dan lisensi:** Lagu kebun bergaya folk di D mayor, marimba lalu senar dan horn saat tanahnya pecah, 124.1 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Sedih dan pelan di awal, megah setelah drop
+- **Kata kunci di pustaka lagu Shorts:** `sad phonk`, `epic phonk`, `atmospheric phonk`
+- **Cadangan di YouTube Audio Library:** filter Hip-Hop & Rap + Dramatic
+- **Drop paling pas:** detik 13,1, saat YOU meledak keluar dari tanah
+- **BPM potongan gambar:** sekitar 124
 
 **Cerita:** HIM mengubur YOU, menepuk tanahnya, menginjak tunasnya dua kali, lalu menyiramnya. Tanah, tekanan, dan air adalah persis yang dibutuhkan benih. YOU meledak keluar sebagai bunga matahari raksasa yang ikut mengangkat HIM sampai dia tergelincir.
 
@@ -163,9 +197,9 @@ That is exactly how you grow a seed.
 
 ## BONUS-05 · Selasa, 29 Desember 2026 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-05_2026-12-29_the-umbrella.mp4`
-- **Durasi terukur:** 24.20 detik (1452 frame, 1080×1920, 60 fps, H264 + AAC, 28.8 MB)
-- **Audio terukur:** -14.6 LUFS, puncak -1.7 dB
+- **File:** `BONUS-05_2026-12-29_the-umbrella_SFX_ONLY.mp4`
+- **Durasi terukur:** 24.20 detik (1452 frame, 1080×1920, 60 fps, H264 + AAC, 29.1 MB)
+- **Audio terukur (efek saja):** -16.7 LUFS, puncak -2.3 dB
 
 **Judul**
 
@@ -192,7 +226,15 @@ That was never love. That was an umbrella.
 🔎 Clue: don't watch the umbrella, watch the cloud. Who does it follow every single time?
 ```
 
-**Musik dan lisensi:** Swing kecil di B♭ mayor, vibrafon tetes hujan dan akordeon matahari, 109.1 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Sedih dan melankolis, seperti hujan malam
+- **Kata kunci di pustaka lagu Shorts:** `sad phonk slowed`, `rain phonk`, `slowed reverb phonk`
+- **Cadangan di YouTube Audio Library:** filter Hip-Hop & Rap + Sad
+- **Drop paling pas:** detik 16,8, saat petir menyambar payung HIM
+- **BPM potongan gambar:** sekitar 109
 
 **Cerita:** HIM memeluk YOU di bawah payung cuma saat hujan, lalu mendorong YOU begitu cerah. Berkali-kali. Saat dia merebut gagang payung, YOU melepaskannya. Awannya ternyata selalu mengikuti HIM, dan petir menyambar payung itu. Seorang anak memberi YOU payung baru di bawah pelangi.
 
@@ -200,9 +242,9 @@ That was never love. That was an umbrella.
 
 ## BONUS-06 · Rabu, 30 Desember 2026 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-06_2026-12-30_two-faces.mp4`
-- **Durasi terukur:** 24.00 detik (1440 frame, 1080×1920, 60 fps, H264 + AAC, 24.6 MB)
-- **Audio terukur:** -14.4 LUFS, puncak -1.0 dB
+- **File:** `BONUS-06_2026-12-30_two-faces_SFX_ONLY.mp4`
+- **Durasi terukur:** 24.00 detik (1440 frame, 1080×1920, 60 fps, H264 + AAC, 24.9 MB)
+- **Audio terukur (efek saja):** -17.0 LUFS, puncak -2.1 dB
 
 **Judul**
 
@@ -229,7 +271,15 @@ So YOU baked one special cupcake. 🌶️
 🔎 Clue: YOU had a warning from the very first second. Watch the kid behind the table.
 ```
 
-**Musik dan lisensi:** Tango kafe yang licik di G minor, kotak musik manis saat topengnya dipakai, 120 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Licik dan misterius, gaya Memphis lama
+- **Kata kunci di pustaka lagu Shorts:** `memphis phonk`, `sneaky phonk`, `dark memphis`
+- **Cadangan di YouTube Audio Library:** filter Hip-Hop & Rap + Dark
+- **Drop paling pas:** detik 15,5, saat apinya meledakkan topeng HIM
+- **BPM potongan gambar:** sekitar 120
 
 **Cerita:** HIM memakai topeng senyum tiap kali YOU menengok dan mencuri kue tiap kali YOU berbalik ke oven. YOU mengintip, lalu memanggang satu kue cabai. HIM memakannya, menutupinya dengan topeng, dan apinya sendiri meledakkan topeng itu sampai dia menyelam ke tong air.
 
@@ -237,9 +287,9 @@ So YOU baked one special cupcake. 🌶️
 
 ## BONUS-07 · Kamis, 31 Desember 2026 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-07_2026-12-31_eggshells.mp4`
+- **File:** `BONUS-07_2026-12-31_eggshells_SFX_ONLY.mp4`
 - **Durasi terukur:** 24.27 detik (1456 frame, 1080×1920, 60 fps, H264 + AAC, 30.7 MB)
-- **Audio terukur:** -14.5 LUFS, puncak -1.2 dB
+- **Audio terukur (efek saja):** -17.1 LUFS, puncak -2.9 dB
 
 **Judul**
 
@@ -266,7 +316,15 @@ Then YOU saw who was putting the eggs there.
 🔎 Clue: watch it again and pause right before the first crack. Whose hand is that?
 ```
 
-**Musik dan lisensi:** Pizzicato berjinjit di C minor yang berubah jadi tarian biola di C mayor, 128.6 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Tegang lalu meledak kacau, paling agresif dari delapan video
+- **Kata kunci di pustaka lagu Shorts:** `drift phonk`, `aggressive phonk`, `phonk tension`
+- **Cadangan di YouTube Audio Library:** filter Dance & Electronic + Angry
+- **Drop paling pas:** detik 15,1, saat HIM terpeleset dan menabrak jerami
+- **BPM potongan gambar:** sekitar 129
 
 **Cerita:** YOU berjinjit di antara telur dan HIM berteriak tiap ada yang retak, padahal HIM sendiri yang menaruh telurnya. YOU melihat tangannya, lalu pindah ke rumput yang bebas. HIM mengamuk, terpeleset telurnya sendiri, menabrak jerami, dan seekor ayam duduk di kepalanya.
 
@@ -274,9 +332,9 @@ Then YOU saw who was putting the eggs there.
 
 ## BONUS-08 · Jumat, 1 Januari 2027 · 20.00 WIB (13:00 UTC)
 
-- **File:** `BONUS-08_2027-01-01_his-baggage.mp4`
+- **File:** `BONUS-08_2027-01-01_his-baggage_SFX_ONLY.mp4`
 - **Durasi terukur:** 24.93 detik (1496 frame, 1080×1920, 60 fps, H264 + AAC, 30.7 MB)
-- **Audio terukur:** -14.5 LUFS, puncak -1.4 dB
+- **Audio terukur (efek saja):** -17.2 LUFS, puncak -2.2 dB
 
 **Judul**
 
@@ -305,19 +363,51 @@ New year. Hand them back.
 🔎 Clue: look at the gold sign on every bag. Now look at who is wearing the same thing on his head. 👑
 ```
 
-**Musik dan lisensi:** Lagu balon udara di A mayor, ukulele dan flute naik, tuba menarik turun, 105.9 BPM. Komposisi orisinal, lihat bagian lisensi di bawah.
+**Isi suara file ini:** efek suara saja, tanpa musik. Lisensinya ada di bagian bawah.
+
+**Usulan phonk (ditambahkan saat unggah)**
+
+- **Suasana:** Berat di awal, lalu lega dan membangkitkan semangat untuk Tahun Baru
+- **Kata kunci di pustaka lagu Shorts:** `uplifting phonk`, `euphoric phonk`, `motivation phonk`
+- **Cadangan di YouTube Audio Library:** filter Dance & Electronic + Inspirational
+- **Drop paling pas:** detik 15,9, saat tas terakhir balik ke HIM dan balonnya lepas
+- **BPM potongan gambar:** sekitar 106
 
 **Cerita:** Balon YOU mau terbang, tapi HIM terus melempar tasnya ke keranjang, makin besar, sampai balonnya penyok dan YOU tertimbun. YOU melihat lambang mahkota di tasnya, lalu mengembalikan semuanya satu per satu. Tiap tas yang keluar menaikkan balon. HIM tertimpa barangnya sendiri dan YOU terbang.
 
 **Loop:** Balon masuk ke awan putih. Saat awannya terbuka, balon baru mau lepas dari tanah dan HIM sudah mengambil tas pertama. Bunyi jatuhnya adalah frame pertama. "IT WAS NEVER MINE TO CARRY" menyambung ke "HE KEPT PUTTING HIS BAGS ON ME".
 
-## Musik: sumber dan lisensi (berlaku untuk semua video)
+## Ringkasan phonk
 
-- **Komposisi:** delapan lagu orisinal yang ditulis khusus untuk tiap video lewat kode. Tidak ada sampel, melodi, atau potongan lagu orang lain, dan tidak ada lagu dari pustaka mana pun.
-- **Bunyi instrumen:** FluidR3 GM SoundFont karya Frank Wen, lisensi **MIT**, yang mengizinkan pemakaian komersial. Dimainkan dengan FluidSynth.
-- **Efek suara:** disintesis dari nol lewat kode, tanpa rekaman pihak lain.
-- **Batas jaminan:** lisensinya aman, tapi sistem Content ID bekerja otomatis dan bisa salah cocok. Kalau ada klaim, sanggah dengan alasan "komposisi orisinal" dan sertakan keterangan di atas.
-- Jangan tambahkan lagu dari pustaka aplikasi saat mengunggah. Itu yang membuat EP47 disenyapkan di beberapa negara.
+| Video | Suasana | Kata kunci | Drop (detik) | BPM |
+|---|---|---|---|---|
+| BONUS-01 | Gelap dan mengendap-endap, tempo santai, lalu lebih hangat setelah drop | `dark phonk`, `slowed phonk`, `chill phonk` | 13,4 | 116 |
+| BONUS-02 | Berat dan menghentak, bas tebal, sedikit jenaka | `hard phonk`, `brazilian phonk`, `aggressive phonk` | 14,4 | 112 |
+| BONUS-03 | Santai dan percaya diri, cowbell yang enak buat jalan | `cowbell phonk`, `phonk walk`, `funk phonk` | 13,8 | 120 |
+| BONUS-04 | Sedih dan pelan di awal, megah setelah drop | `sad phonk`, `epic phonk`, `atmospheric phonk` | 13,1 | 124 |
+| BONUS-05 | Sedih dan melankolis, seperti hujan malam | `sad phonk slowed`, `rain phonk`, `slowed reverb phonk` | 16,8 | 109 |
+| BONUS-06 | Licik dan misterius, gaya Memphis lama | `memphis phonk`, `sneaky phonk`, `dark memphis` | 15,5 | 120 |
+| BONUS-07 | Tegang lalu meledak kacau, paling agresif dari delapan video | `drift phonk`, `aggressive phonk`, `phonk tension` | 15,1 | 129 |
+| BONUS-08 | Berat di awal, lalu lega dan membangkitkan semangat untuk Tahun Baru | `uplifting phonk`, `euphoric phonk`, `motivation phonk` | 15,9 | 106 |
+
+Suasana dan drop lebih penting daripada BPM. BPM cuma membantu kalau ada dua lagu yang sama-sama cocok. Dua kali lipat atau setengah angkanya juga pas.
+
+## Suara: isi, sumber, dan lisensi (berlaku untuk semua video)
+
+- **Isi file:** efek suara saja, ditambah suara latar yang pelan: angin dan burung, hujan di BONUS-05, api oven di BONUS-06. Tidak ada musik yang tertanam.
+- **Sumber efek:** disintesis dari nol lewat kode khusus untuk video ini. Tidak ada rekaman, sampel, atau efek dari pustaka pihak lain, jadi tidak ada lisensi pihak ketiga yang perlu dicantumkan.
+- **Siap ditimpa lagu:** denting dan siulan yang punya nada sudah diganti bunyi tanpa nada, jadi tidak bentrok dengan kunci lagu mana pun. Volumenya sekitar -17 LUFS supaya masih ada ruang untuk lagu.
+- **Musik:** phonk dari pustaka platform, dipilih saat mengunggah.
+
+## Cara menambahkan phonk
+
+- **Pustaka lagu Shorts:** halaman bantuan YouTube menjelaskan caranya lewat aplikasi YouTube di HP: Tambahkan suara, pilih lagu, lalu atur Volume. Halaman yang dicek tidak menyebut cara menambahkan lagu ini dari komputer atau lewat unggahan terjadwal.
+- **YouTube Audio Library (di Studio):** YouTube menyebut lagunya aman dari klaim Content ID. Lagunya diunduh lalu harus digabung ke video sebelum diunggah. Kalau lagunya berlisensi Creative Commons, nama artisnya wajib ditulis di deskripsi. Ada filter genre, suasana, dan BPM.
+- **Kata "phonk" belum tentu ada di Audio Library.** Halaman bantuannya tidak menyebut genre itu. Kalau pencariannya kosong, pakai filter cadangan di tiap video. Nama filternya bisa sedikit berbeda di Studio.
+- **Ketersediaan negara:** lagu di pustaka Shorts bisa tidak tersedia di sebagian wilayah. Kalau jangkauan global lebih penting, Audio Library lebih aman.
+- **Facebook:** izin Audio Library di luar YouTube tidak dijelaskan, jadi ambil lagu dari pustaka Meta sendiri kalau video ini dipasang di sana.
+- **Volume:** mulai dari suara video 100% dan lagu 40-50%, lalu sesuaikan dengan telinga.
+- **Loop:** pilih potongan lagu yang sudah berjalan, tanpa intro pelan atau akhir yang memudar, supaya sambungan ulangnya tidak terasa.
 
 ## Catatan unggah
 
