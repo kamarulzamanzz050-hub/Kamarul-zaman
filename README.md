@@ -2,7 +2,8 @@
 
 Keadaan mesin produksi **sebelum upgrade**, 25 Desember 2026. Video terakhir dari mesin ini: EP47 dan BONUS-01 sampai BONUS-08.
 
-- **Tag:** `mesin-v1.0-pra-upgrade-2026-12-25`
+- **Nama checkpoint:** `mesin-v1.0-pra-upgrade-2026-12-25` (tag dengan nama ini ada di dalam arsip)
+- **Branch:** `claude/mesin-checkpoint-2026-12-25`
 - **File:** `mesin-v1.0-pra-upgrade-2026-12-25.bundle.age` (terkunci, karena repo ini publik)
 - **Commit di dalam arsip:** `4dcdb594a06b787b57629f0575b9ae4c8c117e81`
 - **Isi:** mesin FLEX, kit loop, suara, pencampur lagu, naskah, skill, alat cek. Tidak ada video dan tidak ada file lagu.
@@ -10,7 +11,7 @@ Keadaan mesin produksi **sebelum upgrade**, 25 Desember 2026. Video terakhir dar
 ## Rollback
 
 ```bash
-git clone --branch mesin-v1.0-pra-upgrade-2026-12-25 --depth 1 https://github.com/kamarulzamanzz050-hub/kamarul-zaman checkpoint && cd checkpoint
+git clone --branch claude/mesin-checkpoint-2026-12-25 --depth 1 https://github.com/kamarulzamanzz050-hub/kamarul-zaman checkpoint && cd checkpoint
 age -d -i KUNCI_CHECKPOINT.txt mesin-v1.0-pra-upgrade-2026-12-25.bundle.age > mesin.bundle     # kunci dipegang pemilik channel
 git clone mesin.bundle mesin && cd mesin && git checkout mesin-v1.0-pra-upgrade-2026-12-25
 sha256sum -c MANIFEST.sha256 --quiet                             # tanpa keluaran = semua file utuh
