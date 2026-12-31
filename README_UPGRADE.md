@@ -8,5 +8,5 @@ Cara memulihkan:
 2. `age -d -i KUNCI_CHECKPOINT.txt -o up.bundle mesin-v2-upgrade.bundle.age`
 3. Di folder mesin: `git fetch /path/up.bundle upgrade:upgrade && git checkout upgrade`
 
-Commit terakhir di dalamnya: `5d5cb3c54da999e3ececefb87f928b2b6ae861ad`
+Commit terakhir di dalamnya: `699305906a10d89296371bb6af58997cec5e9e18`
 Kembali ke versi lama: `git checkout mesin-v1.0-pra-upgrade-2026-12-25`
